@@ -230,12 +230,72 @@ def _torso(c, sp, pose, ow):
             c.drawCircle(0, yy, 0.012, fill("#d8b04a"))
         for sx in (-1, 1):
             c.drawLine(0.1 * sx, -0.52, 0.1 * sx, -0.22, stroke("#2a1c3a", 0.008, 120))
+    elif k == "tabard":  # mail shirt + coloured tabard + emblem + belt
+        for i in range(6):
+            c.drawLine(-0.16, -0.5 + i * 0.05, 0.16, -0.5 + i * 0.05, stroke("#000000", 0.006, 40))
+        tb = skia.Path(); tb.moveTo(-0.09, -0.53); tb.lineTo(0.09, -0.53); tb.lineTo(0.11, -0.2); tb.lineTo(-0.11, -0.2); tb.close()
+        c.drawPath(tb, fill(sp["coat"])); c.drawPath(tb, stroke(OUTLINE, 0.006))
+        em = sp.get("emblem", "#f2c744")
+        c.drawCircle(0, -0.40, 0.045, fill(em)); c.drawCircle(0, -0.40, 0.045, stroke(OUTLINE, 0.006))
+        c.drawLine(0, -0.44, 0, -0.36, stroke(sp["coat2"], 0.014)); c.drawLine(-0.04, -0.40, 0.04, -0.40, stroke(sp["coat2"], 0.014))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.285, 0.16, -0.255), fill("#3a2616"))
+        c.drawRect(skia.Rect.MakeLTRB(-0.022, -0.29, 0.022, -0.25), fill("#d8b04a"))
+        for sx in (-1, 1):
+            c.drawCircle(0.14 * sx, -0.5, 0.05, fill("#9aa3b2")); c.drawCircle(0.14 * sx, -0.5, 0.05, stroke(OUTLINE, 0.005))
+    elif k == "robe":  # long robe: trim down both sides, sash
+        for sx in (-1, 1):
+            c.drawRect(skia.Rect.MakeLTRB(0.03 * sx - 0.012, -0.53, 0.03 * sx + 0.012, -0.2), fill(sp.get("trim", "#e8c04a")))
+        v = skia.Path(); v.moveTo(-0.05, -0.53); v.quadTo(0, -0.44, 0.05, -0.53); v.close()
+        c.drawPath(v, fill(sp["coat2"]))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.30, 0.16, -0.25), fill(sp.get("sash", "#c4283a"))); c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.30, 0.16, -0.25), stroke(OUTLINE, 0.004))
+        c.drawCircle(0.0, -0.275, 0.022, fill("#e8c04a"))
+    elif k == "cloak":  # watchman's cloak: clasp, collar, lantern belt
+        for sx in (-1, 1):
+            c.drawLine(0.13 * sx, -0.53, 0.06 * sx, -0.2, stroke("#000000", 0.012, 50))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.53, 0.16, -0.47), fill(sp["coat2"]))
+        c.drawCircle(0, -0.48, 0.022, fill("#d8b04a")); c.drawCircle(0, -0.48, 0.022, stroke(OUTLINE, 0.004))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.30, 0.16, -0.27), fill("#2a1c10"))
+        c.drawRect(skia.Rect.MakeLTRB(-0.02, -0.305, 0.02, -0.265), fill("#d8b04a"))
+        for i in range(4):
+            c.drawLine(-0.1 + i * 0.07, -0.42, -0.1 + i * 0.07, -0.33, stroke("#000000", 0.006, 35))
+    elif k == "thief":  # dark tunic, cross-strap, guild scarf
+        c.drawLine(-0.15, -0.52, 0.15, -0.24, stroke("#3a2616", 0.04)); c.drawLine(-0.15, -0.52, 0.15, -0.24, stroke(OUTLINE, 0.005, 120))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.53, 0.16, -0.48), fill(sp.get("trim", "#7a5ab0")))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.285, 0.16, -0.255), fill("#17171c"))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0.04, -0.33, 0.12, -0.22), 0.02, 0.02), fill("#6a4a2e")); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0.04, -0.33, 0.12, -0.22), 0.02, 0.02), stroke(OUTLINE, 0.005))
+    elif k == "bandit":  # vest, wide red sash, crossed belts
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.31, 0.16, -0.23), fill(sp.get("sash", "#a8372c"))); c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.31, 0.16, -0.23), stroke(OUTLINE, 0.004))
+        for sx in (-1, 1):
+            c.drawLine(0.15 * sx, -0.52, -0.1 * sx, -0.3, stroke("#3a2616", 0.032))
+            vv = skia.Path(); vv.moveTo(0.015 * sx, -0.53); vv.lineTo(0.15 * sx, -0.53); vv.lineTo(0.15 * sx, -0.31); vv.lineTo(0.06 * sx, -0.31); vv.close()
+            c.drawPath(vv, fill(sp["coat2"], 200))
+        c.drawCircle(0, -0.4, 0.016, fill("#d8b04a"))
+    elif k == "armor":  # plate segments, pauldrons, coloured surcoat strip
+        for i in range(6):
+            c.drawLine(-0.16, -0.5 + i * 0.05, 0.16, -0.5 + i * 0.05, stroke("#000000", 0.007, 70))
+        c.drawRect(skia.Rect.MakeLTRB(-0.045, -0.53, 0.045, -0.2), fill(sp.get("emblem", "#d8b04a"), 230)); c.drawRect(skia.Rect.MakeLTRB(-0.045, -0.53, 0.045, -0.2), stroke(OUTLINE, 0.005))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.285, 0.16, -0.255), fill("#2a1c10"))
+        c.drawLine(-0.1, -0.5, -0.07, -0.26, stroke("#ffffff", 0.012, 60))
+        for sx in (-1, 1):
+            c.drawCircle(0.145 * sx, -0.505, 0.056, fill(mix(sp["coat"], "#9aa3b2", 0.5))); c.drawCircle(0.145 * sx, -0.505, 0.056, stroke(OUTLINE, 0.006))
+    elif k == "apron":  # simple smock + apron + straps
+        ap = skia.Path(); ap.moveTo(-0.09, -0.46); ap.lineTo(0.09, -0.46); ap.lineTo(0.12, -0.2); ap.lineTo(-0.12, -0.2); ap.close()
+        c.drawPath(ap, fill(sp.get("apron", "#efe8d4"))); c.drawPath(ap, stroke(OUTLINE, 0.005))
+        for sx in (-1, 1):
+            c.drawLine(0.075 * sx, -0.46, 0.1 * sx, -0.53, stroke(sp.get("apron", "#efe8d4"), 0.02))
+        c.drawRect(skia.Rect.MakeLTRB(-0.09, -0.34, 0.09, -0.32), fill("#000000", 30))
     # cloth folds + soft side shade
     for dx in (-0.06, 0.07):
         f = skia.Path(); f.moveTo(dx, -0.4); f.quadTo(dx + 0.02, -0.33, dx - 0.01, -0.24)
         c.drawPath(f, stroke("#000000", 0.007, 40))
     c.restore()
     c.drawRRect(rr, stroke(OUTLINE, ow))
+    if sp.get("long"):  # long robe/dress over the legs
+        sk = skia.Path(); sk.moveTo(-0.14, -0.30); sk.lineTo(0.14, -0.30); sk.lineTo(0.185, -0.045); sk.quadTo(0, -0.015, -0.185, -0.045); sk.close()
+        shs = skia.GradientShader.MakeLinear([(0, -0.3), (0, -0.03)], [col(sp["coat"]), col(sp["coat2"])], [0, 1])
+        c.drawPath(sk, fill(None, shader=shs)); c.drawPath(sk, stroke(OUTLINE, ow))
+        c.drawLine(-0.18, -0.06, 0.18, -0.06, stroke(sp.get("trim", sp["coat2"]), 0.016))
+        c.drawLine(0, -0.28, 0, -0.06, stroke("#000000", 0.006, 50))
 
 
 def _arms(c, sp, pose, ow):
@@ -354,6 +414,13 @@ def _head(c, sp, pose, ow):
             tx = cx + r * (0.72 if k == 0 else -0.78)
             tdp = _teardrop(tx, cy + dy, 0.022 + 0.008 * k)
             c.drawPath(tdp, fill("#8fd6ff", a)); c.drawPath(tdp, stroke(OUTLINE, 0.005, a))
+    if sp.get("mask"):  # cloth over nose + mouth: only the eyes show
+        m = skia.Path(); m.moveTo(cx - r * 0.97, cy + r * 0.06); m.quadTo(cx, cy + r * 0.28, cx + r * 0.97, cy + r * 0.06)
+        m.cubicTo(cx + r * 0.95, cy + r * 0.8, cx + r * 0.4, cy + r * 1.12, cx, cy + r * 1.1)
+        m.cubicTo(cx - r * 0.4, cy + r * 1.12, cx - r * 0.95, cy + r * 0.8, cx - r * 0.97, cy + r * 0.06); m.close()
+        c.drawPath(m, fill(sp["mask"])); c.drawPath(m, stroke(OUTLINE, ow))
+        c.drawLine(cx - r * 0.7, cy + r * 0.42, cx + r * 0.7, cy + r * 0.46, stroke("#000000", 0.006, 45))
+        c.drawLine(cx - r * 0.5, cy + r * 0.12, cx + r * 0.5, cy + r * 0.14, stroke("#ffffff", 0.008, 50))
     # hat (front layer)
     _hat(c, sp, cx, cy, r, ow, pose)
 
@@ -442,3 +509,133 @@ def _hat(c, sp, cx, cy, r, ow, pose):
         c.drawRRect(skia.RRect.MakeRectXY(cuff, 0.02, 0.02), fill(mix(sp["hatc"], "#ffffff", 0.25)))
         c.drawRRect(skia.RRect.MakeRectXY(cuff, 0.02, 0.02), stroke(OUTLINE, ow))
         c.drawCircle(cx + r * 0.1, cy - r * 1.42, 0.034, fill("#f1efe6")); c.drawCircle(cx + r * 0.1, cy - r * 1.42, 0.034, stroke(OUTLINE, 0.006))
+    elif h == "helmet":  # kettle helmet: dome + wide brim + rivets
+        d = skia.Path(); d.moveTo(cx - r * 0.95, by + r * 0.05)
+        d.cubicTo(cx - r * 1.0, cy - r * 1.45, cx + r * 1.0, cy - r * 1.45, cx + r * 0.95, by + r * 0.05); d.close()
+        sh = skia.GradientShader.MakeLinear([(cx - r, 0), (cx + r, 0)], [col(mix(sp["hatc"], "#ffffff", 0.45)), col(sp["hatc"]), col(mix(sp["hatc"], "#000000", 0.45))], [0, 0.45, 1])
+        c.drawPath(d, fill(None, shader=sh)); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        br = skia.Rect.MakeLTRB(cx - r * 1.32, by - r * 0.08, cx + r * 1.32, by + r * 0.2)
+        c.drawOval(br, fill(mix(sp["hatc"], "#000000", 0.2))); c.drawOval(br, stroke(OUTLINE, ow))
+        c.drawLine(cx, cy - r * 1.35, cx, by - r * 0.05, stroke(OUTLINE, ow * 0.7, 140))
+        for i in (-2, -1, 1, 2):
+            c.drawCircle(cx + i * r * 0.32, by + r * 0.06, 0.011, fill("#e8e8ee"))
+    elif h == "plume":  # open helm with nasal bar and optional crest
+        if sp.get("plume"):
+            pl = skia.Path(); pl.moveTo(cx - r * 0.2, cy - r * 1.3); pl.cubicTo(cx - r * 0.1, cy - r * 2.2, cx + r * 0.9, cy - r * 2.4, cx + r * 1.55, cy - r * 1.7)
+            pl.cubicTo(cx + r * 1.0, cy - r * 1.75, cx + r * 0.75, cy - r * 1.5, cx + r * 0.5, cy - r * 1.25); pl.close()
+            c.drawPath(pl, fill(sp["plume"])); c.drawPath(pl, stroke(OUTLINE, ow))
+            for i in range(4):
+                c.drawLine(cx + r * (0.1 + i * 0.3), cy - r * (1.75 - i * 0.05), cx + r * (0.2 + i * 0.28), cy - r * 1.35, stroke("#000000", 0.006, 60))
+        d = skia.Path(); d.moveTo(cx - r * 0.98, by + r * 0.55)
+        d.lineTo(cx - r * 0.98, by); d.cubicTo(cx - r * 1.0, cy - r * 1.4, cx + r * 1.0, cy - r * 1.4, cx + r * 0.98, by); d.lineTo(cx + r * 0.98, by + r * 0.55)
+        d.lineTo(cx + r * 0.8, by + r * 0.55); d.lineTo(cx + r * 0.8, by + r * 0.1); d.lineTo(cx - r * 0.8, by + r * 0.1); d.lineTo(cx - r * 0.8, by + r * 0.55); d.close()
+        sh = skia.GradientShader.MakeLinear([(cx - r, 0), (cx + r, 0)], [col(mix(sp["hatc"], "#ffffff", 0.4)), col(sp["hatc"]), col(mix(sp["hatc"], "#000000", 0.4))], [0, 0.45, 1])
+        c.drawPath(d, fill(None, shader=sh)); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawLine(cx, by + r * 0.08, cx, cy + r * 0.2, stroke(sp["hatc"], 0.026)); c.drawLine(cx, by + r * 0.08, cx, cy + r * 0.2, stroke(OUTLINE, 0.005))
+        c.drawLine(cx - r * 0.5, cy - r * 1.1, cx - r * 0.2, cy - r * 1.25, stroke("#ffffff", 0.012, 110))
+    elif h == "spike":  # raider helm: dome with spike and cheek flaps
+        d = skia.Path(); d.moveTo(cx - r * 0.98, by + r * 0.35)
+        d.lineTo(cx - r * 0.98, by); d.cubicTo(cx - r * 0.9, cy - r * 1.4, cx - r * 0.2, cy - r * 1.6, cx, cy - r * 1.75)
+        d.cubicTo(cx + r * 0.2, cy - r * 1.6, cx + r * 0.9, cy - r * 1.4, cx + r * 0.98, by); d.lineTo(cx + r * 0.98, by + r * 0.35); d.lineTo(cx + r * 0.75, by + r * 0.12); d.lineTo(cx - r * 0.75, by + r * 0.12); d.close()
+        sh = skia.GradientShader.MakeLinear([(cx - r, 0), (cx + r, 0)], [col(mix(sp["hatc"], "#ffffff", 0.35)), col(sp["hatc"]), col(mix(sp["hatc"], "#000000", 0.5))], [0, 0.45, 1])
+        c.drawPath(d, fill(None, shader=sh)); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawLine(cx, cy - r * 1.75, cx, cy - r * 2.2, stroke("#9aa3b2", 0.02)); c.drawLine(cx, cy - r * 1.75, cx, cy - r * 2.2, stroke(OUTLINE, 0.005))
+        c.drawLine(cx - r * 0.95, by + r * 0.02, cx + r * 0.95, by + r * 0.02, stroke("#8a8f9c", 0.016))
+    elif h == "hood":  # hood: ring around the face + pointed cowl
+        out = skia.Path(); out.addCircle(cx, cy - r * 0.05, r * 1.2)
+        out.moveTo(cx - r * 0.6, cy - r * 1.05); out.quadTo(cx - r * 0.2, cy - r * 1.8, cx + r * 0.7, cy - r * 1.75); out.quadTo(cx + r * 0.55, cy - r * 1.4, cx + r * 0.7, cy - r * 1.0); out.close()
+        ring = skia.Path(); ring.addCircle(cx, cy - r * 0.05, r * 1.2)
+        inner = skia.Path(); inner.addCircle(cx, cy + r * 0.04, r * 0.9)
+        ring.addPath(inner); ring.setFillType(skia.PathFillType.kEvenOdd)
+        c.drawPath(ring, fill(sp["hatc"])); c.drawPath(ring, stroke(OUTLINE, ow))
+        tip = skia.Path(); tip.moveTo(cx - r * 0.5, cy - r * 1.1); tip.quadTo(cx - r * 0.1, cy - r * 1.9, cx + r * 0.8, cy - r * 1.8); tip.quadTo(cx + r * 0.5, cy - r * 1.45, cx + r * 0.62, cy - r * 1.05); tip.close()
+        c.drawPath(tip, fill(sp["hatc"])); c.drawPath(tip, stroke(OUTLINE, ow))
+        c.drawLine(cx - r * 0.9, cy - r * 0.7, cx - r * 0.6, cy - r * 1.0, stroke("#ffffff", 0.01, 50))
+    elif h == "turban":  # wound turban with gem
+        d = skia.Path(); d.moveTo(cx - r * 1.05, by + r * 0.12)
+        d.cubicTo(cx - r * 1.2, cy - r * 1.7, cx + r * 1.2, cy - r * 1.7, cx + r * 1.05, by + r * 0.12)
+        d.quadTo(cx, by + r * 0.0, cx - r * 1.05, by + r * 0.12); d.close()
+        sh = skia.GradientShader.MakeLinear([(cx, cy - r * 1.7), (cx, by)], [col(mix(sp["hatc"], "#ffffff", 0.3)), col(sp["hatc"]), col(mix(sp["hatc"], "#000000", 0.3))], [0, 0.5, 1])
+        c.drawPath(d, fill(None, shader=sh)); c.drawPath(d, stroke(OUTLINE, ow * 1.15))
+        c.save(); c.clipPath(d, True)
+        for i in range(5):
+            yy = by - r * 0.12 - i * r * 0.3
+            w_ = skia.Path(); w_.moveTo(cx - r * 1.3, yy + r * 0.35); w_.quadTo(cx, yy - r * 0.2, cx + r * 1.3, yy + r * 0.05)
+            c.drawPath(w_, stroke(OUTLINE, 0.007, 130)); w2 = skia.Path(); w2.moveTo(cx - r * 1.3, yy + r * 0.29); w2.quadTo(cx, yy - r * 0.26, cx + r * 1.3, yy - r * 0.01)
+            c.drawPath(w2, stroke("#ffffff", 0.006, 90))
+        c.restore()
+        c.drawCircle(cx, by - r * 0.1, 0.026, fill(sp.get("gem", "#2fb0a0"))); c.drawCircle(cx, by - r * 0.1, 0.026, stroke(OUTLINE, 0.005))
+        c.drawCircle(cx - 0.006, by - r * 0.1 - 0.006, 0.007, fill("#ffffff", 200))
+    elif h == "fez":  # fez with tassel
+        d = skia.Path(); d.moveTo(cx - r * 0.78, by + r * 0.05); d.lineTo(cx - r * 0.6, cy - r * 1.45)
+        d.quadTo(cx, cy - r * 1.55, cx + r * 0.6, cy - r * 1.45); d.lineTo(cx + r * 0.78, by + r * 0.05); d.quadTo(cx, by + r * 0.14, cx - r * 0.78, by + r * 0.05); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawLine(cx - r * 0.8, by + r * 0.0, cx + r * 0.8, by + r * 0.0, stroke(mix(sp["hatc"], "#000000", 0.35), 0.016))
+        c.drawLine(cx + r * 0.1, cy - r * 1.5, cx + r * 0.95, cy - r * 1.1, stroke("#17171c", 0.01)); c.drawCircle(cx + r * 0.95, cy - r * 1.0, 0.018, fill("#e8c04a"))
+        c.drawLine(cx - r * 0.5, cy - r * 1.3, cx - r * 0.42, cy - r * 0.95, stroke("#ffffff", 0.01, 80))
+    elif h == "feltbrim":  # old watchman's felt hat: wide brim, soft crown
+        br = skia.Rect.MakeLTRB(cx - r * 1.5, by - r * 0.1, cx + r * 1.5, by + r * 0.28)
+        c.drawOval(br, fill(mix(sp["hatc"], "#000000", 0.25))); c.drawOval(br, stroke(OUTLINE, ow))
+        d = skia.Path(); d.moveTo(cx - r * 0.85, by + r * 0.05)
+        d.cubicTo(cx - r * 0.9, cy - r * 1.55, cx + r * 0.9, cy - r * 1.55, cx + r * 0.85, by + r * 0.05); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawRect(skia.Rect.MakeLTRB(cx - r * 0.86, by - r * 0.22, cx + r * 0.86, by + r * 0.03), fill("#17171c")); c.drawCircle(cx + r * 0.3, by - r * 0.1, 0.02, fill("#d8b04a"))
+        c.drawLine(cx - r * 0.5, cy - r * 1.2, cx - r * 0.2, cy - r * 1.3, stroke("#ffffff", 0.01, 80))
+    elif h == "council":  # floppy beret with gold band and feather
+        d = skia.Path(); d.moveTo(cx - r * 1.05, by + r * 0.08)
+        d.cubicTo(cx - r * 1.5, cy - r * 1.55, cx + r * 0.9, cy - r * 1.9, cx + r * 1.5, cy - r * 1.05); d.quadTo(cx + r * 1.2, by + r * 0.05, cx + r * 1.05, by + r * 0.08)
+        d.quadTo(cx, by + r * 0.2, cx - r * 1.05, by + r * 0.08); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawLine(cx - r * 1.04, by + r * 0.06, cx + r * 1.06, by + r * 0.06, stroke("#e8c04a", 0.03))
+        fe = skia.Path(); fe.moveTo(cx + r * 0.6, cy - r * 1.35); fe.quadTo(cx + r * 1.6, cy - r * 2.3, cx + r * 1.9, cy - r * 1.4); fe.quadTo(cx + r * 1.2, cy - r * 1.7, cx + r * 0.6, cy - r * 1.35)
+        c.drawPath(fe, fill("#efe8d4")); c.drawPath(fe, stroke(OUTLINE, ow * 0.8))
+    elif h == "scarf":  # headscarf tied under the chin with a knot
+        d = skia.Path(); d.moveTo(cx - r * 1.0, cy + r * 0.45)
+        d.cubicTo(cx - r * 1.25, cy - r * 1.4, cx + r * 1.25, cy - r * 1.4, cx + r * 1.0, cy + r * 0.45)
+        d.cubicTo(cx + r * 0.95, cy + r * 0.0, cx + r * 0.8, cy - r * 0.55, cx, cy - r * 0.6)
+        d.cubicTo(cx - r * 0.8, cy - r * 0.55, cx - r * 0.95, cy + r * 0.0, cx - r * 1.0, cy + r * 0.45); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        for i in range(7):
+            c.drawCircle(cx + math.cos(i * 0.9) * r * 0.8, cy - r * 0.9 - abs(math.sin(i * 0.9)) * r * 0.3 + (i % 2) * 0.03, 0.01, fill(mix(sp["hatc"], "#ffffff", 0.7)))
+        kn = skia.Path(); kn.moveTo(cx + r * 0.9, cy + r * 0.5); kn.lineTo(cx + r * 1.4, cy + r * 0.35); kn.lineTo(cx + r * 1.25, cy + r * 0.85); kn.close()
+        c.drawPath(kn, fill(sp["hatc"])); c.drawPath(kn, stroke(OUTLINE, ow * 0.8))
+
+def _sp(**k):
+    base = dict(shoe="#1c1c20", beard=None, mustache=None, brow="#3a2a20", hat=None, hatc="#000")
+    base.update(k); return base
+
+
+SPECS.update({
+    "tomas": _sp(coat="#6b4f2f", coat2="#47321c", pants="#2d2a30", shoe="#2a2420", hat="feltbrim", hatc="#3a3026", beard="#ececec", mustache="#dcdcdc", brow="#d0d0d0", kind="cloak"),
+    "guard": _sp(coat="#3d5a8c", coat2="#2a3f66", pants="#2b2b35", hat="helmet", hatc="#9aa3b2", mustache="#5a3b22", brow="#5a3b22", kind="tabard", emblem="#f2c744"),
+    "guard2": _sp(coat="#9a2a30", coat2="#6a181c", pants="#2b2b35", hat="helmet", hatc="#8a909e", mustache="#a8743a", brow="#a8743a", kind="tabard", emblem="#f1efe6"),
+    "thief": _sp(coat="#2e2f3e", coat2="#1b1c28", pants="#232330", shoe="#17171c", hat="hood", hatc="#2a2b3a", mask="#4a4a5e", kind="thief", trim="#7a5ab0"),
+    "thief2": _sp(coat="#25382f", coat2="#16241d", pants="#1e2622", shoe="#17171c", hat="hood", hatc="#24362c", mask="#3e5a4a", kind="thief", trim="#e0a830"),
+    "thief3": _sp(coat="#3a2a2a", coat2="#241818", pants="#241c1c", shoe="#17171c", hat="hood", hatc="#3a2424", mask="#5a3a3a", kind="thief", trim="#d8d8e0"),
+    "councilor": _sp(coat="#7a1f2b", coat2="#4d121a", pants="#222", hat="council", hatc="#2b2438", mustache="#9a9a9a", beard="#bdbdbd", brow="#9a9a9a", kind="robe", long=True, trim="#e8c04a", sash="#e8c04a"),
+    "wife": _sp(coat="#b0674a", coat2="#8a4a3a", pants="#4a3a30", hat="scarf", hatc="#e8dcc0", brow="#6b4a2b", kind="apron", long=True, trim="#e8dcc0"),
+    "idris": _sp(coat="#2f4a8c", coat2="#1f3068", pants="#2a2a33", hat="turban", hatc="#f2ead6", gem="#2fb0a0", beard=None, mustache="#1b1b22", brow="#1b1b22", kind="robe", long=True, trim="#e8c04a", sash="#c4283a"),
+    "accountant": _sp(coat="#2f6b57", coat2="#1c4235", pants="#2b2f3a", hat="fez", hatc="#b02a30", mustache="#4a3a2a", brow="#4a3a2a", kind="scholar", glasses=True),
+    "bandit": _sp(coat="#8a4a2a", coat2="#5a2e18", pants="#3a2a22", hat="turban", hatc="#a8372c", mask="#7a2a24", kind="bandit", gem="#e8c04a", sash="#a8372c"),
+    "bandit2": _sp(coat="#5a6a3a", coat2="#3a4624", pants="#3a3a2a", hat="turban", hatc="#d8b04a", mask="#a8883a", kind="bandit", gem="#c4283a", sash="#2f4a8c"),
+    "bandit3": _sp(coat="#6a3a5a", coat2="#44243a", pants="#2a2430", hat="turban", hatc="#2f6b8a", mask="#254a60", kind="bandit", gem="#f2c744", sash="#d8b04a"),
+    "chief": _sp(coat="#7a2a1c", coat2="#4d180f", pants="#241a16", hat="turban", hatc="#1f1f28", mask="#1f1f28", kind="bandit", gem="#c4283a", sash="#e8c04a", patch=True),
+    "raider": _sp(coat="#2a2c3a", coat2="#15161f", pants="#17171c", shoe="#0e0e12", hat="spike", hatc="#3a3d4a", mask="#15151c", kind="armor", emblem="#8a1c1c"),
+    "raider2": _sp(coat="#3a2a2a", coat2="#1c1414", pants="#1a1414", shoe="#0e0e12", hat="spike", hatc="#4a2a2a", mask="#24181a", kind="armor", emblem="#c4a030"),
+    "warlord": _sp(coat="#1c1d28", coat2="#0e0e14", pants="#101016", shoe="#0e0e12", hat="spike", hatc="#2a2c38", mask="#8a1c1c", kind="armor", emblem="#c4283a", mustache=None, brow="#c4a030"),
+    "cguard": _sp(coat="#d8c8a0", coat2="#b8a880", pants="#4a3a2a", hat="turban", hatc="#2f4a8c", gem="#e8c04a", mustache="#2f2118", brow="#2f2118", kind="tabard", emblem="#2f4a8c"),
+    "commander": _sp(coat="#2f6b57", coat2="#1c4235", pants="#2a2a33", hat="plume", hatc="#9aa3b2", beard="#5a3b22", mustache="#5a3b22", brow="#5a3b22", kind="armor", emblem="#f1efe6"),
+    "general_e": _sp(coat="#6a1a1a", coat2="#3a0e0e", pants="#1c1c22", shoe="#0e0e12", hat="plume", hatc="#d8b04a", plume="#c4283a", mustache="#3a2a20", brow="#3a2a20", kind="armor", emblem="#d8b04a"),
+    "soldier_e": _sp(coat="#7a2a2a", coat2="#4a1414", pants="#2a2024", hat="helmet", hatc="#7a808c", mustache="#4a3a2a", brow="#4a3a2a", kind="armor", emblem="#8a8f9c"),
+    "soldier_e2": _sp(coat="#5a1c1c", coat2="#340c0c", pants="#241c20", hat="helmet", hatc="#6a707c", mustache="#a8743a", brow="#a8743a", kind="armor", emblem="#8a8f9c"),
+    "citizen_m": _sp(coat="#8a6a3a", coat2="#5e4624", pants="#3a3026", hat="feltbrim", hatc="#6a4a2e", mustache="#4a3a2a", brow="#4a3a2a", kind="apron"),
+    "citizen_w": _sp(coat="#a8556a", coat2="#7a3a4c", pants="#3a2a30", hat="scarf", hatc="#e8dcc0", brow="#4a3a2a", kind="apron", long=True, trim="#e8dcc0"),
+    "citizen_w2": _sp(coat="#4a7a8a", coat2="#2e5260", pants="#2a3a40", hat="scarf", hatc="#b0603a", brow="#4a3a2a", kind="apron", long=True, trim="#b0603a"),
+    "elder": _sp(coat="#6a6a72", coat2="#46464e", pants="#33333a", hat=None, beard="#eeeeee", mustache="#e6e6e6", brow="#d8d8d8", kind="apron"),
+    "kid": _sp(coat="#c8a03a", coat2="#8a6a1c", pants="#3a3a4a", hat="knit", hatc="#2f4a7c", brow="#4a3a2a", kind="apron"),
+})
+
+SPECS.update({
+    "merchant2": _sp(coat="#3a7a4a", coat2="#235030", pants="#2a2a33", hat="turban", hatc="#e08a2a", gem="#c4283a", beard="#3a2a1c", mustache="#3a2a1c", brow="#3a2a1c", kind="robe", long=True, trim="#e8c04a", sash="#efe8d4"),
+    "merchant3": _sp(coat="#6a5a8a", coat2="#463a62", pants="#2a2a33", hat="fez", hatc="#7a2a2a", mustache="#8a8a8a", beard="#9a9a9a", brow="#8a8a8a", kind="robe", long=True, trim="#efe8d4", sash="#2f4a8c"),
+})

@@ -3,7 +3,9 @@ python align_el.py <audio.mp3> <outdir>  -> timeline.json, voice_fx.wav, env30.j
 import json, os, re, subprocess, sys
 import numpy as np, scipy.signal as ss, soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__))
-from story_script import LINES, RESPELL
+import importlib
+M = importlib.import_module(os.environ.get('STORY', 'story_script'))
+LINES, RESPELL = M.LINES, M.RESPELL
 src, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 SR = 44100
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR), "-af", "highpass=f=70", f"{OUT}/voice_fx_raw.wav"], check=True)
@@ -25,7 +27,7 @@ for lid, text, _, _ in LINES:
     lines.append(dict(id=lid, text=text, start=ws[0]["start"], end=ws[-1]["end"], w0=i, w1=i + n)); i += n
 # tighten long pauses (refs have no silent gap >= 0.25 s; keep dramatic beats a bit longer)
 CAP = {"L14": 0.50, "L15": 0.52, "L22": 0.46, "L21": 0.40}
-GAP = 0.32
+GAP = getattr(M, "GAP", 0.32)
 pieces, t_new = [], 0.0
 for k, l in enumerate(lines):
     r0, r1 = max(0.0, l["start"] - 0.10), min(len(a) / SR, l["end"] + 0.15)
