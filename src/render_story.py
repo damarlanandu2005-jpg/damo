@@ -31,12 +31,18 @@ PANTS = dict(hussar="#c4283a", hussar2="#27345e", general="#e8e4d8", sailor="#3a
 RED = {"ice", "froze", "frozen", "cold", "not", "shot", "blood", "maybe", "never", "cavalry", "hussars", "oath", "1795", "850", "fourteen", "negotiate"}
 
 
+CHAR = 0.60   # characters are drawn smaller than before so the backgrounds read bigger (wider framing)
+HMAX = 700    # tallest character in px
+ZSCALE = 0.45  # global calm-down of camera zoom (1 + (z-1)*ZSCALE)
+
+
 def A(spec, x, y, h, expr, arms, seed=1, light=None, keys=None, **kw):
     ks = keys or [(0, state(expr, arms, **kw), False)]
-    return Actor(spec, x, y, h, ks, seed=seed, light=light)
+    return Actor(spec, x, min(y, 1245), min(h * CHAR, HMAX), ks, seed=seed, light=light)
 
 
 def rider(spec, x0, x1, y, L, gait=1.0, coat="bay", wrapped=False, flip=1, expr="determined", pillion=None, seed=1, light=None, tilt=0.0):
+    L = L * 0.62
     ac = A(spec, 0, 0, 1, expr, "ride", seed, light)
     pa = A(pillion, 0, 0, 1, "worry", "clutch", seed + 3, light) if pillion else None
 
@@ -80,9 +86,9 @@ def qmark(x, y, size=1.0, delay=0.0):
     return draw
 
 
-def breath_at(x, y, s=1.0, seed=0):
+def breath_on(a, s=1.0, seed=0):
     def draw(c, t, gt, f):
-        S2.breath(c, x, y, gt, s, seed)
+        S2.breath(c, a.x + 0.10 * a.h, a.y - 0.60 * a.h, gt, s * a.h / 600, seed)
     return draw
 
 
@@ -156,6 +162,7 @@ def draw_card_shot(c, t, d, key):
 def cam_at(cam, f, t, hit=None):
     e = smooth(f)
     z = cam["z"][0] + (cam["z"][1] - cam["z"][0]) * e
+    z = 1 + (z - 1) * ZSCALE
     cx = cam["c"][0][0] + (cam["c"][1][0] - cam["c"][0][0]) * e
     cy = cam["c"][0][1] + (cam["c"][1][1] - cam["c"][0][1]) * e
     rot = cam.get("rot", (0, 0))
@@ -175,10 +182,10 @@ def make_shots(tl):
     wd = tl["words"]
     sh = []
 
-    def add(line, w, scene=None, cm=None, actors=(), extras=(), card=None, blur=0, snow=True, vig=True):
+    def add(line, w, scene=None, cm=None, actors=(), extras=(), card=None, blur=0, snow=True, vig=True, front=()):
         l = L[line]
         t0 = l["start"] if w == 0 else wd[l["w0"] + w]["start"]
-        sh.append(dict(t0=0.0 if not sh else t0, scene=scene, cam=cm or cam(1.0), actors=list(actors), extras=list(extras), card=card, blur=blur, snow=snow, vig=vig))
+        sh.append(dict(t0=0.0 if not sh else t0, scene=scene, cam=cm or cam(1.0), actors=list(actors), extras=list(extras), front=list(front), card=card, blur=blur, snow=snow, vig=vig))
 
     harb = lambda mode, **k: (lambda c, t: S2.ice_harbor(c, t, mode, **k))
     # ---- L01
@@ -189,8 +196,10 @@ def make_shots(tl):
     add("L02", 0, harb("dusk"), cam(2.3, 2.0, (330, 830), (360, 850)))
     add("L02", 3, lambda c, t: S2.hoof_scene(c, t, 0.0), cam(1.0, 1.1, (360, 700), (360, 740)))
     # ---- L03/L04
-    add("L03", 0, harb("dusk"), cam(1.0, 1.06, (360, 700), (360, 720)), [A("sailor", 360, 1280, 1000, "sad", "cross", 5, cold)], [breath_at(430, 820, 1.5)], blur=7)
-    add("L03", 3, harb("dusk"), cam(1.0, 1.05, (360, 700), (360, 700)), [A("sailor2", 360, 1480, 1500, "sad", "cross", 6, cold)], [breath_at(470, 1020, 2.2, 1)], blur=9)
+    s1 = A("sailor", 360, 1280, 1000, "sad", "cross", 5, cold)
+    add("L03", 0, harb("dusk"), cam(1.0, 1.06, (360, 700), (360, 720)), [s1], front=[breath_on(s1, 1.5)], blur=7)
+    s2 = A("sailor2", 360, 1480, 1500, "sad", "cross", 6, cold)
+    add("L03", 3, harb("dusk"), cam(1.0, 1.05, (360, 700), (360, 700)), [s2], front=[breath_on(s2, 1.4, 1)], blur=9)
     add("L04", 0, harb("dusk"), cam(1.3, 1.3, (200, 790), (520, 790)))
     add("L04", 3, harb("night"), cam(2.6, 2.3, (190, 860), (230, 850)))
     # ---- L05 / L06
@@ -220,7 +229,7 @@ def make_shots(tl):
     add("L10", 9, lambda c, t: S2.hoof_scene(c, t, 1.0), cam(1.1, 1.0, (360, 760), (360, 720)))
     add("L10", 10, harb("night", ships=4), cam(1.0, 1.1, (360, 800), (360, 830)), extras=[rider("hussar", 60, 600, 1150, 560, 0.4, "grey", wrapped=True, expr="neutral", seed=8, light=cold)])
     add("L11", 0, harb("night", ships=6), cam(1.0, 1.2, (360, 820), (360, 800)), extras=[rider("hussar", 120, 360, 960, 220, 0.4, "black", wrapped=True, seed=9), rider("hussar2", 400, 600, 980, 240, 0.4, "black", wrapped=True, seed=10), rider("hussar", 230, 480, 930, 190, 0.4, "black", wrapped=True, seed=11)])
-    add("L11", 4, harb("night", ships=4), cam(1.0, 1.05, (360, 780), (360, 780)), extras=[rider("hussar", 360, 380, 1260, 900, 0.3, "black", wrapped=True, expr="worry", seed=12, light=cold), breath_at(480, 1010, 1.4)], blur=5)
+    add("L11", 4, harb("night", ships=4), cam(1.0, 1.05, (360, 780), (360, 780)), extras=[rider("hussar", 360, 380, 1260, 900, 0.3, "black", wrapped=True, expr="worry", seed=12, light=cold)]  , blur=5)
     # ---- L12 / L13
     add("L12", 0, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.1, (360, 760), (380, 780)), [A("dutch_captain", 330, 1280, 920, "worry", "down", 3, warm, keys=[(0, state("worry", "down", look=(-1, 0)), False), (0.9, state("worry", "clutch", look=(1, -0.1)), True)])])
     add("L12", 4, lambda c, t: S2.far_shore(c, t), cam(1.0, 1.3, (360, 740), (330, 740)))
@@ -239,7 +248,7 @@ def make_shots(tl):
     add("L16", 2, card="nocas")
     # ---- L17 / L18
     add("L17", 0, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.12, (360, 840), (360, 860)), [A("dutch_captain", 200, 1280, 900, "neutral", "shake", 3, warm), A("hussar", 520, 1290, 960, "grin", "shake", 2, cold)])
-    add("L17", 4, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.05, (360, 800), (360, 800)), [A("dutch_captain", 190, 1280, 880, "confused", "shrug", 3, warm), A("hussar", 530, 1290, 960, "neutral", "cross", 2, cold)], [dots(240, 520)])
+    add("L17", 4, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.05, (360, 800), (360, 800)), [A("dutch_captain", 190, 1280, 880, "confused", "shrug", 3, warm), A("hussar", 530, 1290, 960, "neutral", "cross", 2, cold)], [dots(130, 730)])
     add("L18", 0, lambda c, t: S2.amsterdam(c, t), cam(1.3, 1.0, (500, 520), (360, 700)), [A("general", 210, 1280, 680, "smug", "hips", 3, dusk), A("dutch_captain", 520, 1290, 660, "smug", "hips", 8, dusk)])
     add("L18", 4, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.05, (360, 640), (360, 640)), extras=[scroll_text], blur=6)
     add("L18", 9, lambda c, t: S2.deck_night(c, t, False), cam(1.0, 1.06, (360, 840), (360, 830)), [A("dutch_captain", 360, 1330, 1000, "confused", "holdscroll", 3, warm)])
@@ -252,8 +261,8 @@ def make_shots(tl):
     add("L20", 3, lambda c, t: S2.flag_scene(c, t), cam(1.0, 1.12, (360, 640), (330, 640)))
     # ---- L21 - L25
     study = lambda c, t: S2.study(c, t)
-    add("L21", 0, study, cam(1.0, 1.08, (360, 780), (360, 800)), [A("historian", 360, 1330, 1050, "confused", "holdscroll", 4, warm)], [qmark(560, 560, 1.4, 0.5)])
-    add("L21", 5, harb("dusk", ships=4), cam(1.0, 1.05, (360, 760), (360, 790)), extras=[rider("hussar", -300, 1000, 1150, 520, 1.0, "bay", seed=2), qmark(560, 420, 1.6, 0.0)])
+    add("L21", 0, study, cam(1.0, 1.08, (360, 780), (360, 800)), [A("historian", 360, 1330, 1050, "confused", "holdscroll", 4, warm)], [qmark(520, 560, 1.2, 0.5)])
+    add("L21", 5, harb("dusk", ships=4), cam(1.0, 1.05, (360, 760), (360, 790)), extras=[rider("hussar", -300, 1000, 1150, 520, 1.0, "bay", seed=2), qmark(560, 520, 1.4, 0.0)])
     add("L22", 0, study, cam(1.0, 1.1, (360, 760), (360, 760)), [A("historian", 360, 1500, 1500, "smug", "shrug", 4, warm)], blur=0)
     add("L23", 0, lambda c, t: S2.book_scene(c, t), cam(1.0, 1.12, (360, 640), (360, 620)))
     add("L23", 5, card="yr")
@@ -289,7 +298,7 @@ def render_frame(surface, tl, shots, fonts, T):
         z *= 1 + 0.025 * max(0.0, 1 - t / 0.12) ** 2
         c.save(); c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-cx, -cy)
         if sh["blur"]:
-            bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(sh["blur"] * 1.2, sh["blur"] * 1.2))
+            bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(sh["blur"] * 0.6, sh["blur"] * 0.6))
             c.saveLayer(None, bp); sh["scene"](c, t); c.restore()
         else:
             sh["scene"](c, t)
@@ -298,6 +307,8 @@ def render_frame(surface, tl, shots, fonts, T):
         for a in sh["actors"]:
             c.drawOval(skia.Rect.MakeXYWH(a.x - a.h * 0.28, a.y - a.h * 0.03, a.h * 0.56, a.h * 0.07), fill("#000000", 95, blur=a.h * 0.02))
             draw_character(c, a.spec, a.pose(t, T, 0.0), a.x, a.y, a.h, a.flip, a.light)
+        for ex in sh["front"]:
+            ex(c, t, T, t / d)
         c.restore()
         if sh["snow"]:
             S2.snow_overlay(c, T, 90, 70, 190)

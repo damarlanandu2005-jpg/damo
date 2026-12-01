@@ -1,0 +1,1473 @@
+{
+ "words": [
+  {
+   "word": "in",
+   "start": 0.1,
+   "end": 0.27,
+   "line": "L01"
+  },
+  {
+   "word": "january",
+   "start": 0.27,
+   "end": 0.88,
+   "line": "L01"
+  },
+  {
+   "word": "seventeen",
+   "start": 0.88,
+   "end": 1.45,
+   "line": "L01"
+  },
+  {
+   "word": "ninety",
+   "start": 1.45,
+   "end": 1.71,
+   "line": "L01"
+  },
+  {
+   "word": "five",
+   "start": 1.71,
+   "end": 2.31,
+   "line": "L01"
+  },
+  {
+   "word": "cavalry",
+   "start": 2.31,
+   "end": 2.91,
+   "line": "L01"
+  },
+  {
+   "word": "captured",
+   "start": 2.91,
+   "end": 3.35,
+   "line": "L01"
+  },
+  {
+   "word": "a",
+   "start": 3.35,
+   "end": 3.4,
+   "line": "L01"
+  },
+  {
+   "word": "fleet",
+   "start": 3.4,
+   "end": 3.89,
+   "line": "L01"
+  },
+  {
+   "word": "of",
+   "start": 3.89,
+   "end": 4.05,
+   "line": "L01"
+  },
+  {
+   "word": "warships",
+   "start": 4.05,
+   "end": 4.75,
+   "line": "L01"
+  },
+  {
+   "word": "not",
+   "start": 5.07,
+   "end": 5.37,
+   "line": "L02"
+  },
+  {
+   "word": "at",
+   "start": 5.37,
+   "end": 5.5,
+   "line": "L02"
+  },
+  {
+   "word": "sea",
+   "start": 5.5,
+   "end": 5.98,
+   "line": "L02"
+  },
+  {
+   "word": "on",
+   "start": 6.44,
+   "end": 6.7,
+   "line": "L02"
+  },
+  {
+   "word": "ice",
+   "start": 6.7,
+   "end": 7.3,
+   "line": "L02"
+  },
+  {
+   "word": "that",
+   "start": 7.62,
+   "end": 7.85,
+   "line": "L03"
+  },
+  {
+   "word": "winter",
+   "start": 7.85,
+   "end": 8.4,
+   "line": "L03"
+  },
+  {
+   "word": "was",
+   "start": 8.4,
+   "end": 8.58,
+   "line": "L03"
+  },
+  {
+   "word": "brutally",
+   "start": 8.58,
+   "end": 9.27,
+   "line": "L03"
+  },
+  {
+   "word": "cold",
+   "start": 9.27,
+   "end": 9.73,
+   "line": "L03"
+  },
+  {
+   "word": "even",
+   "start": 10.05,
+   "end": 10.34,
+   "line": "L04"
+  },
+  {
+   "word": "the",
+   "start": 10.34,
+   "end": 10.42,
+   "line": "L04"
+  },
+  {
+   "word": "sea",
+   "start": 10.42,
+   "end": 10.89,
+   "line": "L04"
+  },
+  {
+   "word": "froze",
+   "start": 10.89,
+   "end": 11.26,
+   "line": "L04"
+  },
+  {
+   "word": "solid",
+   "start": 11.26,
+   "end": 11.79,
+   "line": "L04"
+  },
+  {
+   "word": "the",
+   "start": 12.11,
+   "end": 12.18,
+   "line": "L05"
+  },
+  {
+   "word": "french",
+   "start": 12.18,
+   "end": 12.56,
+   "line": "L05"
+  },
+  {
+   "word": "army",
+   "start": 12.56,
+   "end": 12.95,
+   "line": "L05"
+  },
+  {
+   "word": "had",
+   "start": 12.95,
+   "end": 13.17,
+   "line": "L05"
+  },
+  {
+   "word": "just",
+   "start": 13.17,
+   "end": 13.56,
+   "line": "L05"
+  },
+  {
+   "word": "marched",
+   "start": 13.56,
+   "end": 13.94,
+   "line": "L05"
+  },
+  {
+   "word": "into",
+   "start": 13.94,
+   "end": 14.11,
+   "line": "L05"
+  },
+  {
+   "word": "amsterdam",
+   "start": 14.11,
+   "end": 14.79,
+   "line": "L05"
+  },
+  {
+   "word": "a",
+   "start": 15.11,
+   "end": 15.17,
+   "line": "L06"
+  },
+  {
+   "word": "new",
+   "start": 15.17,
+   "end": 15.44,
+   "line": "L06"
+  },
+  {
+   "word": "dutch",
+   "start": 15.44,
+   "end": 15.71,
+   "line": "L06"
+  },
+  {
+   "word": "government",
+   "start": 15.71,
+   "end": 16.33,
+   "line": "L06"
+  },
+  {
+   "word": "friendly",
+   "start": 16.33,
+   "end": 16.65,
+   "line": "L06"
+  },
+  {
+   "word": "to",
+   "start": 16.65,
+   "end": 16.75,
+   "line": "L06"
+  },
+  {
+   "word": "france",
+   "start": 16.75,
+   "end": 17.27,
+   "line": "L06"
+  },
+  {
+   "word": "had",
+   "start": 17.27,
+   "end": 17.45,
+   "line": "L06"
+  },
+  {
+   "word": "taken",
+   "start": 17.45,
+   "end": 17.76,
+   "line": "L06"
+  },
+  {
+   "word": "over",
+   "start": 17.76,
+   "end": 18.14,
+   "line": "L06"
+  },
+  {
+   "word": "and",
+   "start": 18.46,
+   "end": 18.56,
+   "line": "L07"
+  },
+  {
+   "word": "the",
+   "start": 18.56,
+   "end": 18.62,
+   "line": "L07"
+  },
+  {
+   "word": "dutch",
+   "start": 18.62,
+   "end": 18.94,
+   "line": "L07"
+  },
+  {
+   "word": "fleet",
+   "start": 18.94,
+   "end": 19.5,
+   "line": "L07"
+  },
+  {
+   "word": "fourteen",
+   "start": 19.5,
+   "end": 20.07,
+   "line": "L07"
+  },
+  {
+   "word": "warships",
+   "start": 20.07,
+   "end": 20.64,
+   "line": "L07"
+  },
+  {
+   "word": "with",
+   "start": 20.64,
+   "end": 20.77,
+   "line": "L07"
+  },
+  {
+   "word": "about",
+   "start": 20.77,
+   "end": 21.11,
+   "line": "L07"
+  },
+  {
+   "word": "eight",
+   "start": 21.11,
+   "end": 21.29,
+   "line": "L07"
+  },
+  {
+   "word": "hundred",
+   "start": 21.29,
+   "end": 21.57,
+   "line": "L07"
+  },
+  {
+   "word": "and",
+   "start": 21.57,
+   "end": 21.68,
+   "line": "L07"
+  },
+  {
+   "word": "fifty",
+   "start": 21.68,
+   "end": 22.09,
+   "line": "L07"
+  },
+  {
+   "word": "guns",
+   "start": 22.09,
+   "end": 22.53,
+   "line": "L07"
+  },
+  {
+   "word": "was",
+   "start": 22.76,
+   "end": 22.93,
+   "line": "L07"
+  },
+  {
+   "word": "frozen",
+   "start": 22.93,
+   "end": 23.4,
+   "line": "L07"
+  },
+  {
+   "word": "in",
+   "start": 23.4,
+   "end": 23.53,
+   "line": "L07"
+  },
+  {
+   "word": "place",
+   "start": 23.53,
+   "end": 23.95,
+   "line": "L07"
+  },
+  {
+   "word": "at",
+   "start": 23.95,
+   "end": 24.12,
+   "line": "L07"
+  },
+  {
+   "word": "den",
+   "start": 24.12,
+   "end": 24.3,
+   "line": "L07"
+  },
+  {
+   "word": "helder",
+   "start": 24.3,
+   "end": 24.79,
+   "line": "L07"
+  },
+  {
+   "word": "the",
+   "start": 25.11,
+   "end": 25.2,
+   "line": "L08"
+  },
+  {
+   "word": "french",
+   "start": 25.2,
+   "end": 25.61,
+   "line": "L08"
+  },
+  {
+   "word": "general",
+   "start": 25.61,
+   "end": 25.98,
+   "line": "L08"
+  },
+  {
+   "word": "sent",
+   "start": 25.98,
+   "end": 26.23,
+   "line": "L08"
+  },
+  {
+   "word": "hazards",
+   "start": 26.23,
+   "end": 26.71,
+   "line": "L08"
+  },
+  {
+   "word": "across",
+   "start": 26.71,
+   "end": 27.17,
+   "line": "L08"
+  },
+  {
+   "word": "the",
+   "start": 27.17,
+   "end": 27.34,
+   "line": "L08"
+  },
+  {
+   "word": "ice",
+   "start": 27.34,
+   "end": 27.7,
+   "line": "L08"
+  },
+  {
+   "word": "each",
+   "start": 28.02,
+   "end": 28.24,
+   "line": "L09"
+  },
+  {
+   "word": "rider",
+   "start": 28.24,
+   "end": 28.64,
+   "line": "L09"
+  },
+  {
+   "word": "carried",
+   "start": 28.64,
+   "end": 28.96,
+   "line": "L09"
+  },
+  {
+   "word": "a",
+   "start": 28.96,
+   "end": 29.0,
+   "line": "L09"
+  },
+  {
+   "word": "soldier",
+   "start": 29.0,
+   "end": 29.48,
+   "line": "L09"
+  },
+  {
+   "word": "behind",
+   "start": 29.48,
+   "end": 29.88,
+   "line": "L09"
+  },
+  {
+   "word": "him",
+   "start": 29.88,
+   "end": 30.09,
+   "line": "L09"
+  },
+  {
+   "word": "the",
+   "start": 30.41,
+   "end": 30.47,
+   "line": "L10"
+  },
+  {
+   "word": "story",
+   "start": 30.47,
+   "end": 30.88,
+   "line": "L10"
+  },
+  {
+   "word": "says",
+   "start": 30.88,
+   "end": 31.31,
+   "line": "L10"
+  },
+  {
+   "word": "they",
+   "start": 31.31,
+   "end": 31.44,
+   "line": "L10"
+  },
+  {
+   "word": "wrapped",
+   "start": 31.44,
+   "end": 31.78,
+   "line": "L10"
+  },
+  {
+   "word": "the",
+   "start": 31.78,
+   "end": 31.85,
+   "line": "L10"
+  },
+  {
+   "word": "horses'",
+   "start": 31.85,
+   "end": 32.34,
+   "line": "L10"
+  },
+  {
+   "word": "hooves",
+   "start": 32.34,
+   "end": 32.7,
+   "line": "L10"
+  },
+  {
+   "word": "in",
+   "start": 32.7,
+   "end": 32.77,
+   "line": "L10"
+  },
+  {
+   "word": "cloth",
+   "start": 32.77,
+   "end": 33.42,
+   "line": "L10"
+  },
+  {
+   "word": "to",
+   "start": 33.42,
+   "end": 33.55,
+   "line": "L10"
+  },
+  {
+   "word": "muffle",
+   "start": 33.55,
+   "end": 34.0,
+   "line": "L10"
+  },
+  {
+   "word": "every",
+   "start": 34.09,
+   "end": 34.37,
+   "line": "L10"
+  },
+  {
+   "word": "step",
+   "start": 34.37,
+   "end": 34.83,
+   "line": "L10"
+  },
+  {
+   "word": "slowly",
+   "start": 35.15,
+   "end": 35.98,
+   "line": "L11"
+  },
+  {
+   "word": "in",
+   "start": 35.98,
+   "end": 36.13,
+   "line": "L11"
+  },
+  {
+   "word": "the",
+   "start": 36.13,
+   "end": 36.2,
+   "line": "L11"
+  },
+  {
+   "word": "dark",
+   "start": 36.2,
+   "end": 36.66,
+   "line": "L11"
+  },
+  {
+   "word": "they",
+   "start": 36.82,
+   "end": 36.91,
+   "line": "L11"
+  },
+  {
+   "word": "crept",
+   "start": 36.91,
+   "end": 37.34,
+   "line": "L11"
+  },
+  {
+   "word": "toward",
+   "start": 37.34,
+   "end": 37.71,
+   "line": "L11"
+  },
+  {
+   "word": "the",
+   "start": 37.71,
+   "end": 37.77,
+   "line": "L11"
+  },
+  {
+   "word": "ships",
+   "start": 37.77,
+   "end": 38.29,
+   "line": "L11"
+  },
+  {
+   "word": "the",
+   "start": 38.61,
+   "end": 38.67,
+   "line": "L12"
+  },
+  {
+   "word": "dutch",
+   "start": 38.67,
+   "end": 38.98,
+   "line": "L12"
+  },
+  {
+   "word": "captain",
+   "start": 38.98,
+   "end": 39.4,
+   "line": "L12"
+  },
+  {
+   "word": "saw",
+   "start": 39.4,
+   "end": 39.6,
+   "line": "L12"
+  },
+  {
+   "word": "french",
+   "start": 39.6,
+   "end": 39.98,
+   "line": "L12"
+  },
+  {
+   "word": "campfires",
+   "start": 39.98,
+   "end": 40.63,
+   "line": "L12"
+  },
+  {
+   "word": "on",
+   "start": 40.63,
+   "end": 40.7,
+   "line": "L12"
+  },
+  {
+   "word": "the",
+   "start": 40.7,
+   "end": 40.76,
+   "line": "L12"
+  },
+  {
+   "word": "shore",
+   "start": 40.76,
+   "end": 41.23,
+   "line": "L12"
+  },
+  {
+   "word": "he",
+   "start": 41.55,
+   "end": 41.64,
+   "line": "L13"
+  },
+  {
+   "word": "prepared",
+   "start": 41.64,
+   "end": 42.06,
+   "line": "L13"
+  },
+  {
+   "word": "to",
+   "start": 42.06,
+   "end": 42.14,
+   "line": "L13"
+  },
+  {
+   "word": "spike",
+   "start": 42.14,
+   "end": 42.58,
+   "line": "L13"
+  },
+  {
+   "word": "his",
+   "start": 42.58,
+   "end": 42.74,
+   "line": "L13"
+  },
+  {
+   "word": "guns",
+   "start": 42.74,
+   "end": 43.07,
+   "line": "L13"
+  },
+  {
+   "word": "and",
+   "start": 43.07,
+   "end": 43.24,
+   "line": "L13"
+  },
+  {
+   "word": "sink",
+   "start": 43.24,
+   "end": 43.64,
+   "line": "L13"
+  },
+  {
+   "word": "his",
+   "start": 43.64,
+   "end": 43.76,
+   "line": "L13"
+  },
+  {
+   "word": "ships",
+   "start": 43.76,
+   "end": 44.3,
+   "line": "L13"
+  },
+  {
+   "word": "then",
+   "start": 44.8,
+   "end": 45.38,
+   "line": "L14"
+  },
+  {
+   "word": "the",
+   "start": 45.38,
+   "end": 45.47,
+   "line": "L14"
+  },
+  {
+   "word": "riders",
+   "start": 45.47,
+   "end": 46.01,
+   "line": "L14"
+  },
+  {
+   "word": "reached",
+   "start": 46.01,
+   "end": 46.41,
+   "line": "L14"
+  },
+  {
+   "word": "his",
+   "start": 46.41,
+   "end": 46.59,
+   "line": "L14"
+  },
+  {
+   "word": "deck",
+   "start": 46.59,
+   "end": 47.02,
+   "line": "L14"
+  },
+  {
+   "word": "not",
+   "start": 47.54,
+   "end": 47.84,
+   "line": "L15"
+  },
+  {
+   "word": "one",
+   "start": 47.84,
+   "end": 48.08,
+   "line": "L15"
+  },
+  {
+   "word": "shot",
+   "start": 48.08,
+   "end": 48.43,
+   "line": "L15"
+  },
+  {
+   "word": "was",
+   "start": 48.43,
+   "end": 48.64,
+   "line": "L15"
+  },
+  {
+   "word": "fired",
+   "start": 48.64,
+   "end": 49.1,
+   "line": "L15"
+  },
+  {
+   "word": "no",
+   "start": 49.42,
+   "end": 49.59,
+   "line": "L16"
+  },
+  {
+   "word": "battle",
+   "start": 49.59,
+   "end": 50.05,
+   "line": "L16"
+  },
+  {
+   "word": "no",
+   "start": 50.4,
+   "end": 50.58,
+   "line": "L16"
+  },
+  {
+   "word": "blood",
+   "start": 50.58,
+   "end": 51.02,
+   "line": "L16"
+  },
+  {
+   "word": "both",
+   "start": 51.34,
+   "end": 51.55,
+   "line": "L17"
+  },
+  {
+   "word": "sides",
+   "start": 51.55,
+   "end": 51.93,
+   "line": "L17"
+  },
+  {
+   "word": "simply",
+   "start": 51.93,
+   "end": 52.32,
+   "line": "L17"
+  },
+  {
+   "word": "agreed",
+   "start": 52.32,
+   "end": 52.69,
+   "line": "L17"
+  },
+  {
+   "word": "to",
+   "start": 52.69,
+   "end": 52.78,
+   "line": "L17"
+  },
+  {
+   "word": "wait",
+   "start": 52.78,
+   "end": 52.98,
+   "line": "L17"
+  },
+  {
+   "word": "for",
+   "start": 52.98,
+   "end": 53.12,
+   "line": "L17"
+  },
+  {
+   "word": "orders",
+   "start": 53.12,
+   "end": 53.64,
+   "line": "L17"
+  },
+  {
+   "word": "and",
+   "start": 53.96,
+   "end": 54.07,
+   "line": "L18"
+  },
+  {
+   "word": "the",
+   "start": 54.07,
+   "end": 54.13,
+   "line": "L18"
+  },
+  {
+   "word": "new",
+   "start": 54.13,
+   "end": 54.32,
+   "line": "L18"
+  },
+  {
+   "word": "government",
+   "start": 54.32,
+   "end": 54.8,
+   "line": "L18"
+  },
+  {
+   "word": "had",
+   "start": 54.8,
+   "end": 54.93,
+   "line": "L18"
+  },
+  {
+   "word": "already",
+   "start": 54.93,
+   "end": 55.38,
+   "line": "L18"
+  },
+  {
+   "word": "told",
+   "start": 55.38,
+   "end": 55.67,
+   "line": "L18"
+  },
+  {
+   "word": "its",
+   "start": 55.67,
+   "end": 55.83,
+   "line": "L18"
+  },
+  {
+   "word": "fleets",
+   "start": 55.83,
+   "end": 56.23,
+   "line": "L18"
+  },
+  {
+   "word": "not",
+   "start": 56.23,
+   "end": 56.49,
+   "line": "L18"
+  },
+  {
+   "word": "to",
+   "start": 56.49,
+   "end": 56.61,
+   "line": "L18"
+  },
+  {
+   "word": "resist",
+   "start": 56.61,
+   "end": 57.18,
+   "line": "L18"
+  },
+  {
+   "word": "days",
+   "start": 57.5,
+   "end": 57.81,
+   "line": "L19"
+  },
+  {
+   "word": "later",
+   "start": 57.81,
+   "end": 58.22,
+   "line": "L19"
+  },
+  {
+   "word": "the",
+   "start": 58.37,
+   "end": 58.45,
+   "line": "L19"
+  },
+  {
+   "word": "crews",
+   "start": 58.45,
+   "end": 58.85,
+   "line": "L19"
+  },
+  {
+   "word": "swore",
+   "start": 58.85,
+   "end": 59.25,
+   "line": "L19"
+  },
+  {
+   "word": "an",
+   "start": 59.25,
+   "end": 59.34,
+   "line": "L19"
+  },
+  {
+   "word": "oath",
+   "start": 59.34,
+   "end": 59.7,
+   "line": "L19"
+  },
+  {
+   "word": "to",
+   "start": 59.7,
+   "end": 59.81,
+   "line": "L19"
+  },
+  {
+   "word": "follow",
+   "start": 59.81,
+   "end": 60.22,
+   "line": "L19"
+  },
+  {
+   "word": "french",
+   "start": 60.22,
+   "end": 60.57,
+   "line": "L19"
+  },
+  {
+   "word": "orders",
+   "start": 60.57,
+   "end": 61.05,
+   "line": "L19"
+  },
+  {
+   "word": "the",
+   "start": 61.37,
+   "end": 61.43,
+   "line": "L20"
+  },
+  {
+   "word": "ships",
+   "start": 61.43,
+   "end": 61.89,
+   "line": "L20"
+  },
+  {
+   "word": "kept",
+   "start": 61.89,
+   "end": 62.28,
+   "line": "L20"
+  },
+  {
+   "word": "their",
+   "start": 62.28,
+   "end": 62.41,
+   "line": "L20"
+  },
+  {
+   "word": "dutch",
+   "start": 62.41,
+   "end": 62.67,
+   "line": "L20"
+  },
+  {
+   "word": "flag",
+   "start": 62.67,
+   "end": 63.13,
+   "line": "L20"
+  },
+  {
+   "word": "so",
+   "start": 63.53,
+   "end": 63.87,
+   "line": "L21"
+  },
+  {
+   "word": "was",
+   "start": 63.87,
+   "end": 64.26,
+   "line": "L21"
+  },
+  {
+   "word": "it",
+   "start": 64.26,
+   "end": 64.36,
+   "line": "L21"
+  },
+  {
+   "word": "really",
+   "start": 64.36,
+   "end": 64.96,
+   "line": "L21"
+  },
+  {
+   "word": "a",
+   "start": 64.96,
+   "end": 65.01,
+   "line": "L21"
+  },
+  {
+   "word": "cavalry",
+   "start": 65.01,
+   "end": 65.48,
+   "line": "L21"
+  },
+  {
+   "word": "charge",
+   "start": 65.48,
+   "end": 65.94,
+   "line": "L21"
+  },
+  {
+   "word": "maybe",
+   "start": 66.4,
+   "end": 66.84,
+   "line": "L22"
+  },
+  {
+   "word": "not",
+   "start": 66.84,
+   "end": 67.19,
+   "line": "L22"
+  },
+  {
+   "word": "the",
+   "start": 67.51,
+   "end": 67.59,
+   "line": "L23"
+  },
+  {
+   "word": "famous",
+   "start": 67.59,
+   "end": 68.05,
+   "line": "L23"
+  },
+  {
+   "word": "version",
+   "start": 68.05,
+   "end": 68.44,
+   "line": "L23"
+  },
+  {
+   "word": "comes",
+   "start": 68.44,
+   "end": 68.73,
+   "line": "L23"
+  },
+  {
+   "word": "mostly",
+   "start": 68.73,
+   "end": 69.13,
+   "line": "L23"
+  },
+  {
+   "word": "from",
+   "start": 69.13,
+   "end": 69.34,
+   "line": "L23"
+  },
+  {
+   "word": "french",
+   "start": 69.34,
+   "end": 69.72,
+   "line": "L23"
+  },
+  {
+   "word": "accounts",
+   "start": 69.72,
+   "end": 70.13,
+   "line": "L23"
+  },
+  {
+   "word": "written",
+   "start": 70.13,
+   "end": 70.47,
+   "line": "L23"
+  },
+  {
+   "word": "decades",
+   "start": 70.47,
+   "end": 70.95,
+   "line": "L23"
+  },
+  {
+   "word": "later",
+   "start": 70.95,
+   "end": 71.38,
+   "line": "L23"
+  },
+  {
+   "word": "and",
+   "start": 71.7,
+   "end": 71.83,
+   "line": "L24"
+  },
+  {
+   "word": "some",
+   "start": 71.83,
+   "end": 72.09,
+   "line": "L24"
+  },
+  {
+   "word": "historians",
+   "start": 72.09,
+   "end": 72.68,
+   "line": "L24"
+  },
+  {
+   "word": "say",
+   "start": 72.68,
+   "end": 72.94,
+   "line": "L24"
+  },
+  {
+   "word": "the",
+   "start": 72.94,
+   "end": 73.05,
+   "line": "L24"
+  },
+  {
+   "word": "hazards",
+   "start": 73.05,
+   "end": 73.52,
+   "line": "L24"
+  },
+  {
+   "word": "only",
+   "start": 73.52,
+   "end": 73.84,
+   "line": "L24"
+  },
+  {
+   "word": "crossed",
+   "start": 73.84,
+   "end": 74.23,
+   "line": "L24"
+  },
+  {
+   "word": "to",
+   "start": 74.23,
+   "end": 74.32,
+   "line": "L24"
+  },
+  {
+   "word": "negotiate",
+   "start": 74.32,
+   "end": 75.03,
+   "line": "L24"
+  },
+  {
+   "word": "either",
+   "start": 75.35,
+   "end": 75.59,
+   "line": "L25"
+  },
+  {
+   "word": "way",
+   "start": 75.59,
+   "end": 76.18,
+   "line": "L25"
+  },
+  {
+   "word": "the",
+   "start": 76.18,
+   "end": 76.27,
+   "line": "L25"
+  },
+  {
+   "word": "navy",
+   "start": 76.27,
+   "end": 76.69,
+   "line": "L25"
+  },
+  {
+   "word": "never",
+   "start": 76.69,
+   "end": 77.06,
+   "line": "L25"
+  },
+  {
+   "word": "fired",
+   "start": 77.06,
+   "end": 77.41,
+   "line": "L25"
+  },
+  {
+   "word": "a",
+   "start": 77.41,
+   "end": 77.45,
+   "line": "L25"
+  },
+  {
+   "word": "shot",
+   "start": 77.45,
+   "end": 78.06,
+   "line": "L25"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "text": "In January seventeen ninety five, cavalry captured a fleet of warships.",
+   "start": 0.1,
+   "end": 4.75,
+   "w0": 0,
+   "w1": 11
+  },
+  {
+   "id": "L02",
+   "text": "Not at sea. On ice.",
+   "start": 5.07,
+   "end": 7.3,
+   "w0": 11,
+   "w1": 16
+  },
+  {
+   "id": "L03",
+   "text": "That winter was brutally cold.",
+   "start": 7.62,
+   "end": 9.73,
+   "w0": 16,
+   "w1": 21
+  },
+  {
+   "id": "L04",
+   "text": "Even the sea froze solid.",
+   "start": 10.05,
+   "end": 11.79,
+   "w0": 21,
+   "w1": 26
+  },
+  {
+   "id": "L05",
+   "text": "The French army had just marched into Amsterdam.",
+   "start": 12.11,
+   "end": 14.79,
+   "w0": 26,
+   "w1": 34
+  },
+  {
+   "id": "L06",
+   "text": "A new Dutch government, friendly to France, had taken over.",
+   "start": 15.11,
+   "end": 18.14,
+   "w0": 34,
+   "w1": 44
+  },
+  {
+   "id": "L07",
+   "text": "And the Dutch fleet, fourteen warships with about eight hundred and fifty guns, was frozen in place at Den Helder.",
+   "start": 18.46,
+   "end": 24.79,
+   "w0": 44,
+   "w1": 64
+  },
+  {
+   "id": "L08",
+   "text": "The French general sent hussars across the ice.",
+   "start": 25.11,
+   "end": 27.7,
+   "w0": 64,
+   "w1": 72
+  },
+  {
+   "id": "L09",
+   "text": "Each rider carried a soldier behind him.",
+   "start": 28.02,
+   "end": 30.09,
+   "w0": 72,
+   "w1": 79
+  },
+  {
+   "id": "L10",
+   "text": "The story says they wrapped the horses' hooves in cloth, to muffle every step.",
+   "start": 30.41,
+   "end": 34.83,
+   "w0": 79,
+   "w1": 93
+  },
+  {
+   "id": "L11",
+   "text": "Slowly, in the dark, they crept toward the ships.",
+   "start": 35.15,
+   "end": 38.29,
+   "w0": 93,
+   "w1": 102
+  },
+  {
+   "id": "L12",
+   "text": "The Dutch captain saw French campfires on the shore.",
+   "start": 38.61,
+   "end": 41.23,
+   "w0": 102,
+   "w1": 111
+  },
+  {
+   "id": "L13",
+   "text": "He prepared to spike his guns and sink his ships.",
+   "start": 41.55,
+   "end": 44.3,
+   "w0": 111,
+   "w1": 121
+  },
+  {
+   "id": "L14",
+   "text": "Then the riders reached his deck.",
+   "start": 44.8,
+   "end": 47.02,
+   "w0": 121,
+   "w1": 127
+  },
+  {
+   "id": "L15",
+   "text": "Not one shot was fired.",
+   "start": 47.54,
+   "end": 49.1,
+   "w0": 127,
+   "w1": 132
+  },
+  {
+   "id": "L16",
+   "text": "No battle. No blood.",
+   "start": 49.42,
+   "end": 51.02,
+   "w0": 132,
+   "w1": 136
+  },
+  {
+   "id": "L17",
+   "text": "Both sides simply agreed to wait for orders.",
+   "start": 51.34,
+   "end": 53.64,
+   "w0": 136,
+   "w1": 144
+  },
+  {
+   "id": "L18",
+   "text": "And the new government had already told its fleets not to resist.",
+   "start": 53.96,
+   "end": 57.18,
+   "w0": 144,
+   "w1": 156
+  },
+  {
+   "id": "L19",
+   "text": "Days later, the crews swore an oath to follow French orders.",
+   "start": 57.5,
+   "end": 61.05,
+   "w0": 156,
+   "w1": 167
+  },
+  {
+   "id": "L20",
+   "text": "The ships kept their Dutch flag.",
+   "start": 61.37,
+   "end": 63.13,
+   "w0": 167,
+   "w1": 173
+  },
+  {
+   "id": "L21",
+   "text": "So was it really a cavalry charge?",
+   "start": 63.53,
+   "end": 65.94,
+   "w0": 173,
+   "w1": 180
+  },
+  {
+   "id": "L22",
+   "text": "Maybe not.",
+   "start": 66.4,
+   "end": 67.19,
+   "w0": 180,
+   "w1": 182
+  },
+  {
+   "id": "L23",
+   "text": "The famous version comes mostly from French accounts written decades later.",
+   "start": 67.51,
+   "end": 71.38,
+   "w0": 182,
+   "w1": 193
+  },
+  {
+   "id": "L24",
+   "text": "And some historians say the hussars only crossed to negotiate.",
+   "start": 71.7,
+   "end": 75.03,
+   "w0": 193,
+   "w1": 203
+  },
+  {
+   "id": "L25",
+   "text": "Either way, the navy never fired a shot.",
+   "start": 75.35,
+   "end": 78.06,
+   "w0": 203,
+   "w1": 211
+  }
+ ],
+ "duration": 78.55895691609977
+}
