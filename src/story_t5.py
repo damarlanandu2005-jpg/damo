@@ -61,7 +61,7 @@ def make_shots(tl, B):
     add("L04", 0, BS, K(1.0, 1.06, 360, 360, 800, 820), [hero(170, 600, "determined", "hips"), boss(560, 620, "neutral", "hips")], extras=[rope(360, 90, 600), canopy_x(360, 800, 0.6, 60, *BLUE, 0.03, 300, False)])
     add("L04", 3, BS, K(1.0, 1.08, 400, 400, 800, 820), [hero(170, 600, "determined", "hips"), boss(560, 620, "shock", "raise_")], extras=[rope(360, 90, 600), canopy_x(360, 800, 0.6, 60, *BLUE, 0.03, 300, False), exclaim(560, 640, 1.0, 0.1)])
     add("L04", 5, BS, K(1.0, 1.12, 360, 360, 800, 820), [], extras=[rope(360, 90, 520), canopy_x(360, 780, 0.9, 60, *BLUE, 0.0, 300, False), bob_arrow(360, 440, "#ff4a3a")], overlay=[label("A HOLE?!", 230, "#ff6a5a")])
-    add("L04", 6, BS, K(1.0, 1.08, 360, 360, 840, 860), [boss(360, 800, "shock", "raise_")], extras=[glasses_fog(360, Y0 - 800 * 0.77, 800)])
+    add("L04", 6, BS, K(1.0, 1.08, 360, 360, 840, 860), [boss(360, 800, "shock", "raise_")], front=[glasses_fog(358, 724, 800)])
     # ---------------- L05 / L06
     add("L05", 0, BS, K(1.0, 1.08, 440, 440, 800, 820), [boss(520, 660, "shock", "finger", talk=(T("L05", 0), L["L05"]["end"])), hero(170, 600, "determined", "cross")], extras=[rope(330, 90, 600), canopy_x(330, 760, 0.55, 60, *BLUE, 0.03, 300, False)])
     add("L06", 0, SKYP, K(1.0, 1.05, 360, 360, 780, 780), [], extras=[air_view(360, 700, 1.0, "solid", 0, 0.0, *BLUE)], overlay=[label("AIR GOES IN", 230)])
@@ -74,13 +74,13 @@ def make_shots(tl, B):
         extras=[washline([(110, 0.3, 0, *RED_), (240, 0.3, 0, "#ff8a3a", "#ffffff"), (370, 0.3, 0, *RED_), (500, 0.3, 0, "#ff8a3a", "#ffffff"), (630, 0.3, 0, *RED_)], 470), sm(210, 1040, 0.5, "#ff4a3a")])
     add("L08", 4, BU("#d84a3a", "#ff7a5a", "#ffd0c0"), K(1.0, 1.04, 360, 360, 700, 700), [], extras=[canopy_x(360, 860, 1.15, 0.0, *RED_, 0.0, 330)], overlay=[label("SOLID CANOPIES", 230)])
     add("L08", 7, BU("#d84a3a", "#ff7a5a", "#ffd0c0"), K(1.0, 1.04, 360, 360, 700, 700), [], extras=[canopy_x(360, 860, 1.15, 0.0, *RED_, 0.0, 330), no_hole(360, 860 - 230 * 1.15 * 0.795, 1.15, 0.3)], overlay=[label("NO HOLES AT ALL", 230)])
-    add("L08", 11, S(calendar, "FINISHED", "EARLY"), cam(1.0), [])
-    add("L08", 14, RS, K(1.0, 1.06, 360, 360, 800, 820), [cr(120, 540, "cheer", "raise_", 31), rival(360, 640, "cheer", "raise_", fl=1), cr(600, 540, "cheer", "raise_", 32)], extras=[confetti(60, 5, 150)])
+    add("L08", 11, S(S5.calendar2), cam(1.0), [])
+    add("L08", 15, RS, K(1.0, 1.06, 360, 360, 800, 820), [cr(120, 540, "cheer", "raise_", 31), rival(360, 640, "cheer", "raise_", fl=1), cr(600, 540, "cheer", "raise_", 32)], extras=[confetti(60, 5, 150)])
     # ---------------- L09 / L10
     add("L09", 0, RS, K(1.0, 1.05, 300, 340, 800, 810), [rival(560, 620, "smug", "hips")], extras=[washline([(90, 0.32, 0, *RED_), (230, 0.32, 0, *RED_), (370, 0.32, 0, *RED_)], 480)])
     add("L09", 3, BU("#d84a3a", "#ff7a5a", "#ffd0c0"), K(1.0, 1.04, 360, 360, 640, 640), [], extras=[umbrella(360, 700, 1.15, "#d8352a", "#ffffff", 0.5), ], overlay=[label("PERFECT UMBRELLAS", 230)])
     add("L10", 0, BS, K(1.0, 1.06, 360, 360, 800, 820), [hero(170, 620, "sad", "down")], extras=[rope(520, 90, 520), canopy_x(520, 700, 0.6, 60, *BLUE, 0.03, 300, False)])
-    add("L10", 4, BU("#ff8ab8", "#ffb0d0", "#fff0f8"), K(1.0, 1.04, 360, 360, 640, 640), [], extras=[topview(360, 700, 1.0, 60, *BLUE, 10, 0.0, 0.7)], overlay=[label("A DOUGHNUT", 230, "#ff6aa8")])
+    add("L10", 4, BU("#ff8ab8", "#ffb0d0", "#fff0f8"), K(1.0, 1.04, 360, 360, 640, 640), [], extras=[topview(360, 700, 1.0, 60, *BLUE, 10, 0.0, 0.15)], overlay=[label("A DOUGHNUT", 230, "#ff6aa8")])
     # ---------------- L11 papers + festival
     add("L11", 0, S(S4.newspaper, "SWISS CHEESE CHUTE", "FESTIVAL LAUGHS"), cam(1.0), [], extras=[canopy_x(360, 960, 0.36, 60, *BLUE, 0.0, 300, False), cheese(470, 1010, 0.4)])
     add("L11", 5, BU("#ffd23a", "#ffe270", "#fff8c8"), K(1.0, 1.04, 360, 360, 700, 700), [], extras=[cheese(190, 870, 0.9, -0.1), canopy_x(520, 760, 0.62, 60, *BLUE, 0.03, 300, False)])
@@ -111,7 +111,7 @@ def make_shots(tl, B):
     add("L18", 9, SKYP, K(1.1, 1.25, 360, 360, 560, 520), [], extras=[air_view(360, 700, 1.0, "hole", 0, 0.0, *BLUE, speed=0.8)], overlay=[label("SMOOTHLY", 230, "#ffd23a")])
     add("L18", 12, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[air_view(360, 700, 1.0, "hole", 0, 0.0, *BLUE), checkmark(580, 420, 0.7, 0.9)], overlay=[label("HANGS STILL", 230, "#7ad05a")])
     # ---------------- L19 / L20
-    add("L19", 0, BS, K(1.0, 1.1, 360, 360, 820, 850), [bossr(420, 780, "grin", "hips")], extras=[sparks(300, 900, 8, 4, "#ffe45e")])
+    add("L19", 0, RS, K(1.0, 1.1, 360, 360, 820, 850), [bossr(420, 780, "grin", "hips")], extras=[sparks(300, 900, 8, 4, "#ffe45e")])
     add("L20", 0, BU("#ff8a2a", "#ffc23a", "#fff0b0"), K(1.0, 1.04, 360, 360, 780, 780), [bossr(200, 640, "cheer", "raise_", 1), hero(540, 640, "cheer", "raise_", flip=-1)], extras=[confetti(80, 2, 220)])
     # ---------------- L21 festival day
     add("L21", 0, FE, K(1.0, 1.06, 360, 360, 860, 820), crowd(8, 1110, 8, 10, 710, 440, 520, cheer=True), extras=[confetti(60, 4, 100)])
@@ -121,12 +121,14 @@ def make_shots(tl, B):
     add("L22", 0, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[plane_fly(-200, 920, 520, 0.8, "#d8352a", 1)])
     add("L22", 2, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[faller(360, 180, 360, 760, 640, "mayor", "shock", "raise_", 3, 0.2)], overlay=[label("THE MAYOR JUMPS", 230)])
     add("L22", 7, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[jumper5(360, 560, 0.95, "mayor", 0.05, 3.0, 0, "#ff4a3a", "#fff4d0", 470, "cheer", "cheer", 5), flash(0.0, 0.25)], overlay=[label("SOLID CANOPY", 230)])
-    add("L22", 10, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[jumper5(360, 560, 0.95, "mayor", 0.2, 3.0, 0, "#ff4a3a", "#fff4d0", 470, "worry", "panic", 5)])
-    add("L22", 11, SKYP, K(1.0, 1.06, 360, 360, 780, 780), [], extras=[jumper5(360, 560, 0.95, "mayor", 0.38, 3.0, 0, "#ff4a3a", "#fff4d0", 470, "worry", "panic", 5)], overlay=[label("WIDER...", 230, "#ffd23a")])
-    add("L22", 13, SKYP, K(1.0, 1.08, 360, 360, 780, 780), [], extras=[jumper5(360, 560, 0.95, "mayor", 0.6, 3.0, 0, "#ff4a3a", "#fff4d0", 470, "panic", "panic", 5)], overlay=[label("AND WIDER...", 230, "#ff9a3a")])
-    add("L22", 15, SKYP, K(1.0, 1.1, 360, 360, 780, 780), [], extras=[jumper5(360, 560, 0.95, "mayor", 0.85, 3.0, 0, "#ff4a3a", "#fff4d0", 470, "panic", "panic", 5)], overlay=[label("AND WIDER!", 230, "#ff6a5a")])
-    add("L22", 18, SKYP, K(1.0, 1.1, 360, 360, 900, 900), [], extras=[jumper5(360, 560, 1.15, "mayor", 0.5, 3.4, 0, "#ff4a3a", "#fff4d0", 470, "cheer", "raise_", 5, talk=(T("L22", 19), L["L22"]["end"]))])
-    add("L23", 0, S(S5.splash), K(1.0, 1.06, 440, 440, 900, 920), [], overlay=[word_pop("SPLASH!", 0.0)])
+    JM = lambda lo, hi, ex="worry", ar="panic", sc=0.85, **k: jumper5(370, 540, sc, "mayor", 0, 3.0, 0, "#ff4a3a", "#fff4d0", 470, ex, ar, 5, ampfn=lambda f: lo + (hi - lo) * f, **k)
+    add("L22", 10, SKYP, K(1.0, 1.04, 360, 360, 780, 780), [], extras=[JM(0.25, 0.5)], overlay=[label("HE SWINGS", 230)])
+    add("L22", 11, SKYP, K(1.0, 1.06, 360, 360, 780, 780), [], extras=[JM(0.5, 0.8)], overlay=[label("WIDER...", 230, "#ffd23a")])
+    add("L22", 13, SKYP, K(1.0, 1.08, 360, 360, 780, 780), [], extras=[JM(0.8, 1.0, "panic")], overlay=[label("AND WIDER...", 230, "#ff9a3a")])
+    add("L22", 15, SKYP, K(1.0, 1.1, 360, 360, 780, 780), [], extras=[JM(1.0, 1.15, "panic")], overlay=[label("AND WIDER!", 230, "#ff6a5a")])
+    add("L22", 18, SKYP, K(1.0, 1.12, 360, 360, 840, 840), [], extras=[JM(1.15, 1.2, "cheer", "raise_", 0.8, talk=(T("L22", 19), L["L22"]["end"]))])
+    add("L22", 21, S(S5.lake_scene), K(1.0, 1.04, 360, 360, 700, 700), [], extras=[mayor_fall()], overlay=[flash(0.0, 0.2)])
+    add("L23", 0, S(S5.splash), K(1.0, 1.06, 440, 440, 900, 920), [], extras=[mayor_splash()], overlay=[word_pop("SPLASH!", 0.0)])
     return B.sh
 
 

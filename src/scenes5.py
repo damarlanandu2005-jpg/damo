@@ -229,7 +229,7 @@ def fabric_roll(c, x, y, cc, w=110, r=22):
 
 
 def scissors(c, x, y, s=1.0, ang=0.0):
-    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.save(); c.translate(x, y); c.rotate(math.degrees(ang)); c.scale(s, s)
     for sg in (-1, 1):
         poly(c, [(-4, 0), (4, 0), (10 * sg, -62), (0, -78)], "#d8dee8", 3); c.drawCircle(sg * 14, 22, 12, stroke("#d8352a", 6))
     c.drawCircle(0, 0, 4, fill("#3a3a4a")); c.restore()
@@ -284,15 +284,15 @@ def sewshop(c, t, theme="warm", sign=True, window=True, lamps=True):
     # hanging canopies + lamps
     for x0, cc, ph in ((250, "#ff4a3a", 0.0), (470, "#3a9aff", 1.3), (640, "#ffd23a", 2.4)):
         sw = 0.05 * math.sin(t * 1.3 + ph)
-        c.save(); c.translate(x0, 150); c.rotate(sw); c.drawLine(0, 0, 0, 70, stroke(OUTLINE, 4)); canopy(c, 0, 150, 0.32, 0.0, 0.0, cc, "#ffffff", panels=6, risers=False); c.restore()
+        c.save(); c.translate(x0, 150); c.rotate(math.degrees(sw)); c.drawLine(0, 0, 0, 70, stroke(OUTLINE, 4)); canopy(c, 0, 150, 0.32, 0.0, 0.0, cc, "#ffffff", panels=6, risers=False); c.restore()
     if lamps:
         for x0 in (120, 430, 700):
-            sw = 0.08 * math.sin(t * 1.1 + x0); c.save(); c.translate(x0, 90); c.rotate(sw)
+            sw = 0.08 * math.sin(t * 1.1 + x0); c.save(); c.translate(x0, 90); c.rotate(math.degrees(sw))
             c.drawLine(0, 0, 0, 90, stroke(OUTLINE, 5)); poly(c, [(-44, 150), (44, 150), (18, 96), (-18, 96)], "#ffd23a", 6); c.drawOval(skia.Rect.MakeLTRB(-18, 152, 18, 168), fill("#fff6c0"))
             c.drawLine(-26, 130, -12, 108, stroke("#ffffff", 5, 160))
             glow(c, 0, 170, 120, "#fff0a0", 150); c.restore()
     if sign:
-        c.save(); c.translate(360, 188); c.rotate(0.012 * math.sin(t * 1.5))
+        c.save(); c.translate(360, 188); c.rotate(math.degrees(0.012 * math.sin(t * 1.5)))
         rr(c, -190, -34, 190, 30, mix(w3, "#000000", 0.2), 14, 6); rr(c, -178, -24, 178, 20, acc, 10, 0)
         draw_text(c, name, 0, 14, S4.FONTS_T["tag"], "#ffffff", 5, 0.95 if len(name) < 10 else 0.8, False); c.restore()
     r = random.Random(8)
@@ -330,7 +330,7 @@ def mannequin(c, x, y, s=1.0, cc="#3a9aff"):
 
 # ------------------------------------------------------------------------- glossy parachute
 def canopy(c, x, y, s=1.0, vent=0.0, swing=0.0, c1="#ff4a3a", c2="#fff4d0", panels=8, risers=True, flip=1, breath=0.0, hang=330, hl=True, pull=0.0):
-    c.save(); c.translate(x, y); c.rotate(swing); c.scale(s * flip * (1 + breath), s * (1 - breath * 0.6))
+    c.save(); c.translate(x, y); c.rotate(math.degrees(swing)); c.scale(s * flip * (1 + breath), s * (1 - breath * 0.6))
     r = 230
     if risers:
         for k in range(0, panels + 1, 2):
@@ -352,7 +352,7 @@ def canopy(c, x, y, s=1.0, vent=0.0, swing=0.0, c1="#ff4a3a", c2="#fff4d0", pane
     c.drawRect(skia.Rect.MakeLTRB(-r - 10, -r * 1.2, r + 10, 60), fill(None, shader=lin(-r, 0, r, 0, [("#000000", 90, 0), ("#000000", 0, 0.3), ("#ffffff", 40, 0.38), ("#000000", 0, 0.62), ("#000000", 100, 1)])))
     c.drawRect(skia.Rect.MakeLTRB(-r - 10, -40, r + 10, 60), fill(None, shader=lin(0, -40, 0, 40, [("#000000", 0, 0), ("#000000", 80, 1)])))
     if hl:
-        c.save(); c.rotate(-0.5); c.drawOval(skia.Rect.MakeLTRB(-150, -r * 0.92, -40, -r * 0.62), fill("#ffffff", 110)); c.restore()
+        c.save(); c.rotate(math.degrees(-0.5)); c.drawOval(skia.Rect.MakeLTRB(-150, -r * 0.92, -40, -r * 0.62), fill("#ffffff", 110)); c.restore()
     c.restore()
     c.drawPath(body, stroke(OUTLINE, 8))
     vy = -r * 0.795
@@ -406,7 +406,7 @@ def confetti(n=60, seed=3, speed=140):
     def draw(c, t, gt, f):
         for x, y0, cc, sp, ph in it:
             y = (y0 + gt * speed * sp) % 1500 - 100; xx = x + 24 * math.sin(gt * 2 + ph)
-            c.save(); c.translate(xx, y); c.rotate(gt * 3 * sp + ph); c.drawRect(skia.Rect.MakeLTRB(-6, -3, 6, 3), fill(cc)); c.restore()
+            c.save(); c.translate(xx, y); c.rotate(math.degrees(gt * 3 * sp + ph)); c.drawRect(skia.Rect.MakeLTRB(-6, -3, 6, 3), fill(cc)); c.restore()
     return draw
 
 
@@ -450,4 +450,41 @@ def splash(c, t, big=True):
         c.drawOval(skia.Rect.MakeLTRB(cx - rw, cy + 8 - rw * 0.16, cx + rw, cy + 8 + rw * 0.16), stroke("#ffffff", 7, int(max(0, 255 - t * 160 - q * 40))))
     canopy(c, cx - 150, cy - 60 + 26 * t, 0.7, 0.0, 0.5 * t, "#ff4a3a", "#fff4d0", panels=8, risers=False)
     hx = cx + 150 + 120 * t; hy = cy - 300 + 700 * (t - 0.35) ** 2 if t < 0.9 else cy - 40
-    c.save(); c.translate(hx, hy); c.rotate(t * 5); c.drawOval(skia.Rect.MakeLTRB(-70, -8, 70, 22), fill("#f0dca0")); c.drawOval(skia.Rect.MakeLTRB(-70, -8, 70, 22), stroke(OUTLINE, 6)); c.drawRect(skia.Rect.MakeLTRB(-44, -50, 44, -4), fill("#f6e6b0")); c.drawRect(skia.Rect.MakeLTRB(-44, -50, 44, -4), stroke(OUTLINE, 6)); c.drawRect(skia.Rect.MakeLTRB(-44, -26, 44, -10), fill("#d8352a")); c.restore()
+    c.save(); c.translate(hx, hy); c.rotate(math.degrees(t * 5)); c.drawOval(skia.Rect.MakeLTRB(-70, -8, 70, 22), fill("#f0dca0")); c.drawOval(skia.Rect.MakeLTRB(-70, -8, 70, 22), stroke(OUTLINE, 6)); c.drawRect(skia.Rect.MakeLTRB(-44, -50, 44, -4), fill("#f6e6b0")); c.drawRect(skia.Rect.MakeLTRB(-44, -50, 44, -4), stroke(OUTLINE, 6)); c.drawRect(skia.Rect.MakeLTRB(-44, -26, 44, -10), fill("#d8352a")); c.restore()
+
+
+def calendar2(c, t, month="JUNE", done_day=12, deadline=30, banner="1 MONTH EARLY"):
+    S4.burst(c, t, "#d84a3a", "#ff8a6a", "#ffe0c0", 18, 0.1)
+    k = 1 + 0.12 * max(0.0, 1 - t / 0.15) ** 2
+    c.save(); c.translate(360, 560); c.rotate(math.degrees(-0.03)); c.scale(k, k)
+    c.drawRoundRect(skia.Rect.MakeLTRB(-262, -302, 278, 338), 26, 26, fill("#000000", 90, blur=16))
+    rr(c, -270, -310, 270, 330, "#fffdf2", 26, 9)
+    gr(c, -270, -310, 270, -200, "#f0382e", "#c4201a", None, 9, 26)
+    c.drawRect(skia.Rect.MakeLTRB(-268, -228, 268, -200), fill("#c4201a"))
+    for sx in (-150, 150):
+        c.drawRoundRect(skia.Rect.MakeLTRB(sx - 14, -350, sx + 14, -270), 10, 10, fill("#cfd8e8")); c.drawRoundRect(skia.Rect.MakeLTRB(sx - 14, -350, sx + 14, -270), 10, 10, stroke(OUTLINE, 6))
+    draw_text(c, month, 0, -235, S4.FONTS_T["sm"], "#ffffff", 8, 1.2, False)
+    for i, d in enumerate("MTWTFSS"):
+        draw_text(c, d, -216 + i * 72, -170, S4.FONTS_T["sm"], "#8a8aa0", 0, 0.5, False)
+    cell = lambda n: (-216 + ((n - 1) % 7) * 72, -110 + ((n - 1) // 7) * 82)
+    for n in range(1, 32):
+        x, y = cell(n)
+        if n == deadline:
+            c.drawCircle(x, y - 14, 38, fill("#ffd23a")); c.drawCircle(x, y - 14, 38, stroke("#d8261e", 8))
+        draw_text(c, str(n), x, y, S4.FONTS_T["sm"], "#2a2a3a", 0, 0.62, False)
+        cd = t - 0.05 - n * 0.03
+        if n <= done_day and cd > 0:
+            z = smooth(cd / 0.1)
+            c.drawLine(x - 26 * z, y - 40, x + 26 * z, y + 12, stroke("#d8261e", 9)); c.drawLine(x + 26 * z, y - 40, x - 26 * z, y + 12, stroke("#d8261e", 9)) if z > 0.99 else None
+    kk = smooth((t - 0.05 - done_day * 0.03 - 0.05) / 0.12)
+    if kk > 0:
+        x, y = cell(done_day + 1)
+        c.save(); c.translate(x, y - 14); c.scale(kk, kk); c.drawCircle(0, 0, 40, fill("#3ac860")); c.drawCircle(0, 0, 40, stroke(OUTLINE, 6))
+        p = skia.Path(); p.moveTo(-18, 2); p.lineTo(-4, 18); p.lineTo(22, -14); c.drawPath(p, stroke("#ffffff", 10)); c.restore()
+    c.restore()
+    bt = t - 0.5
+    if bt > 0:
+        z = 1 + 0.6 * max(0, 1 - bt / 0.12) ** 2
+        c.save(); c.translate(360, 960); c.rotate(math.degrees(-0.06)); c.scale(z, z)
+        rr(c, -270, -52, 270, 52, "#2aa84a", 16, 8); rr(c, -258, -42, 258, 42, "#3ac860", 10, 0)
+        draw_text(c, banner, 0, 20, S4.FONTS_T["sm"], "#ffffff", 8, 1.1, False); c.restore()

@@ -40,9 +40,9 @@ def scissors_cut(x, y, s=1.0, t0=0.0, dur=1.0):
         k = (t - t0) / dur
         if k < 0 or k > 1.6: return
         op = 0.5 + 0.5 * math.sin(t * 24)
-        c.save(); c.translate(x - 120 * s * min(1, k) , y); c.rotate(0.5); c.scale(s, s)
+        c.save(); c.translate(x - 120 * s * min(1, k) , y); c.rotate(math.degrees(0.5)); c.scale(s, s)
         for sg in (-1, 1):
-            c.save(); c.rotate(sg * 0.25 * op); poly(c, [(-6, 0), (6, 0), (12, -90), (0, -112)], "#e0e6f0", 4); c.restore()
+            c.save(); c.rotate(math.degrees(sg * 0.25 * op)); poly(c, [(-6, 0), (6, 0), (12, -90), (0, -112)], "#e0e6f0", 4); c.restore()
             c.drawCircle(sg * 18, 40, 15, stroke("#d8352a", 8))
         c.restore()
     return draw
@@ -106,7 +106,7 @@ def topview(x, y, s, vent, c1="#3a6ad8", c2="#ffffff", panels=10, t0=0.0, morph=
             rg = random.Random(4)
             for i in range(18):
                 aa = rg.uniform(0, 6.28); rd = rg.uniform(r * 0.42, r * 0.8); cc = ("#ffffff", "#ffd23a", "#7ad0ff", "#8aff8a")[i % 4]
-                c.save(); c.translate(math.cos(aa) * rd, math.sin(aa) * rd); c.rotate(aa); c.drawLine(-10, 0, 10, 0, stroke(cc, 7 * s * 1.3)); c.restore()
+                c.save(); c.translate(math.cos(aa) * rd, math.sin(aa) * rd); c.rotate(math.degrees(aa)); c.drawLine(-10, 0, 10, 0, stroke(cc, 7 * s * 1.3)); c.restore()
             c.drawCircle(0, 0, r * 0.3, fill("#8ad4ff", a)); c.drawCircle(0, 0, r * 0.3, stroke(OUTLINE, 8, a))
         c.restore()
     return draw
@@ -118,7 +118,7 @@ def _circle(x, y, r):
 
 def cheese(x, y, s=1.0, rot=0.0):
     def draw(c, t, gt, f):
-        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+        c.save(); c.translate(x, y); c.rotate(math.degrees(rot)); c.scale(s, s)
         p = skia.Path(); p.moveTo(-190, 80); p.lineTo(190, 80); p.lineTo(190, -10); p.quadTo(40, -150, -190, 80); p.close()
         c.drawPath(p, fill(None, shader=lin(0, -140, 0, 90, [("#fff08a", 255, 0), ("#ffc23a", 255, 1)]))); c.drawPath(p, stroke(OUTLINE, 9))
         poly(c, [(-190, 80), (190, 80), (190, 120), (-190, 120)], "#e8a020", 8)
@@ -162,7 +162,7 @@ def stamp(x, y, text, t0, color="#2aa84a", s=1.0, rot=-0.15):
         k = (t - t0)
         if k < 0: return
         z = 1 + 1.6 * max(0, 1 - k / 0.12) ** 2
-        c.save(); c.translate(x, y); c.rotate(rot); c.scale(z * s, z * s)
+        c.save(); c.translate(x, y); c.rotate(math.degrees(rot)); c.scale(z * s, z * s)
         rr(c, -200, -52, 200, 52, "#ffffff", 14, 0); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-200, -52, 200, 52), 14, 14), stroke(color, 12)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-186, -40, 186, 40), 8, 8), stroke(color, 4))
         draw_text(c, text, 0, 22, S4.FONTS_T["sm"], color, 0, 1.0, False); c.restore()
     return draw
@@ -176,7 +176,7 @@ def ha_texts(seed=3, n=7):
             k = (t - d * 0.4) / 0.2
             if k <= 0: continue
             z = min(1.0, k) * (1 + 0.1 * math.sin(gt * 9 + x))
-            c.save(); c.translate(x, y - 20 * math.sin(gt * 5 + x)); c.rotate(rot); c.scale(z, z); draw_text(c, tx, 0, 0, S4.FONTS_T["sm"], "#ffe45e", 10, 0.9, True); c.restore()
+            c.save(); c.translate(x, y - 20 * math.sin(gt * 5 + x)); c.rotate(math.degrees(rot)); c.scale(z, z); draw_text(c, tx, 0, 0, S4.FONTS_T["sm"], "#ffe45e", 10, 0.9, True); c.restore()
     return draw
 
 
@@ -203,8 +203,8 @@ def jumper5(x, y, s, spec, amp=0.0, freq=3.0, vent=0.0, c1="#ff4a3a", c2="#fff4d
     def draw(c, t, gt, f):
         yy = y if fallto is None else y + (fallto - y) * f
         xx = x if xto is None else x + (xto - x) * f
-        a = (ampfn(f) if ampfn else (amp + grow * t)) * math.sin(gt * freq)
-        c.save(); c.translate(xx, yy); c.rotate(a)
+        a = (ampfn(f) * math.sin(t * 3.4) if ampfn else (amp + grow * t) * math.sin(gt * freq))
+        c.save(); c.translate(xx, yy); c.rotate(math.degrees(a))
         S5.canopy(c, 0, 0, s, vent, 0.0, c1, c2, panels=panels, risers=True, hang=hang, breath=breath)
         HH = E.real_h(hh)
         draw_character(c, spec, ac.pose(t, gt, 0.0), 0, hang * s + HH * 0.55, HH * s * 0.9, 1, None, legs=True)
@@ -219,7 +219,7 @@ def faller(x0, y0, x1, y1, h, spec="mayor", expr="shock", arms="raise_", seed=3,
         xx = x0 + (x1 - x0) * f; yy = y0 + (y1 - y0) * f
         for i in range(7):
             lx = xx + (i - 3) * 46; c.drawLine(lx, yy - 380 - (i % 3) * 60, lx, yy - 240 - (i % 3) * 60 + 60 * math.sin(gt * 30 + i), stroke("#ffffff", 5, 150))
-        c.save(); c.translate(xx, yy); c.rotate(spin * math.sin(gt * 4)); draw_character(c, spec, ac.pose(t, gt, 0.0), 0, 0, E.real_h(h), 1, None, legs=True); c.restore()
+        c.save(); c.translate(xx, yy); c.rotate(math.degrees(spin * math.sin(gt * 4))); draw_character(c, spec, ac.pose(t, gt, 0.0), 0, 0, E.real_h(h), 1, None, legs=True); c.restore()
     return draw
 
 
@@ -245,9 +245,9 @@ def air_view(cx, cy, s, mode="solid", spill=0, swing=0.0, c1="#ff4a3a", c2="#fff
             ang = -spill * swing * 0.9 * (0.5 + 0.5 * math.sin(gt * 6))
         if trail and mode == "solid":
             for k in range(1, 4):
-                c.save(); c.translate(cx, cy); c.rotate(ang * math.cos(gt * 3) * 0 + (swing * math.sin(gt * 3 - k * 0.35))); S5.canopy(c, 0, 0, s, 0.0, 0.0, c1, c2, risers=False, hl=False)
+                c.save(); c.translate(cx, cy); c.rotate(math.degrees(ang * math.cos(gt * 3) * 0 + (swing * math.sin(gt * 3 - k * 0.35)))); S5.canopy(c, 0, 0, s, 0.0, 0.0, c1, c2, risers=False, hl=False)
                 c.restore()
-        c.save(); c.translate(cx, cy); c.rotate(ang)
+        c.save(); c.translate(cx, cy); c.rotate(math.degrees(ang))
         S5.canopy(c, 0, 0, s, vent if mode == "hole" else 0.0, 0.0, c1, c2, risers=True)
         HH = E.real_h(hh)
         draw_character(c, spec, ac.pose(t, gt, 0.0), 0, 330 * s + HH * 0.55, HH * s * 0.9, 1, None, legs=True)
@@ -312,18 +312,18 @@ def sm(x, y, s, color="#ff4a3a"):
 
 def glasses_fog(x, y, h):
     def draw(c, t, gt, f):
-        k = ez(t / 0.5)
+        k = ez(t / 0.45)
         for sg in (-1, 1):
-            c.drawCircle(x + sg * h * 0.075, y, h * 0.062, fill("#ffffff", int(235 * k))); c.drawCircle(x + sg * h * 0.075, y, h * 0.062, stroke("#c8e0f0", 6, int(200 * k)))
-        for i in range(6):
-            ph = (gt * 0.9 + i / 6.0) % 1.0
-            c.drawCircle(x + 70 * math.sin(i * 2.1 + ph * 3) , y - 90 - ph * 160, 20 + 26 * ph, fill("#ffffff", int(170 * (1 - ph) * k)))
+            c.drawCircle(x + sg * 34, y, 27, fill("#ffffff", int(240 * k))); c.drawCircle(x + sg * 34, y, 27, stroke("#b8d8f0", 5, int(220 * k)))
+        for i in range(7):
+            ph = (gt * 0.8 + i / 7.0) % 1.0
+            c.drawCircle(x + 60 * math.sin(i * 2.1 + ph * 3), y - 40 - ph * 150, 14 + 22 * ph, fill("#ffffff", int(190 * (1 - ph) * k)))
     return draw
 
 
 def needle(x, y, s=1.0):
     def draw(c, t, gt, f):
-        c.save(); c.translate(x, y); c.rotate(-0.6); c.scale(s, s)
+        c.save(); c.translate(x, y); c.rotate(math.degrees(-0.6)); c.scale(s, s)
         c.drawLine(0, -170, 0, 170, stroke(OUTLINE, 18)); c.drawLine(0, -170, 0, 170, stroke("#e8eef8", 9))
         c.drawOval(skia.Rect.MakeLTRB(-12, -150, 12, -96), fill("#3a3a4a"))
         p = skia.Path(); p.moveTo(0, -130); p.cubicTo(120, -80, -120, 40, 80, 140); c.drawPath(p, stroke(OUTLINE, 12)); c.drawPath(p, stroke("#ff4a3a", 6))
@@ -372,4 +372,30 @@ def word_pop(text, t0):
         if k < 0: return
         z = 1 + 0.45 * max(0, 1 - k / 0.14) ** 2 + 0.02 * math.sin(k * 20)
         draw_text(c, text, 360, 420, E.FONTS["med"], "#ffffff", 22, z * 0.9, True)
+    return draw
+
+
+def mayor_fall():
+    """canopy tilts away and mayor tumbles down to the lake"""
+    ac = Actor("mayor", 0, 0, 1, [(0, state("panic", "raise_"), False)], seed=5)
+
+    def draw(c, t, gt, f):
+        # canopy drifting off up-left, tilted
+        c.save(); c.translate(250 - 120 * f, 360 - 60 * f); c.rotate(math.degrees(-1.2 + 0.5 * f)); S5.canopy(c, 0, 0, 0.8, 0.0, 0.0, "#ff4a3a", "#fff4d0", risers=True, hang=260); c.restore()
+        xx = 420 + 60 * f; yy = 300 + 640 * f * f + 80 * f
+        c.save(); c.translate(xx, yy); c.rotate(math.degrees(2.4 * f + 0.4 * math.sin(gt * 9))); draw_character(c, "mayor", ac.pose(t, gt, 0.0), 0, 0, E.real_h(520), 1, None, legs=True); c.restore()
+        draw_text(c, "WHAAA!", 560, 420 - 40 * f, E.FONTS["txt"], "#ffffff", 12, 0.8 + 0.1 * math.sin(gt * 12), True)
+    return draw
+
+
+def mayor_splash():
+    ac = Actor("mayor", 0, 0, 1, [(0, state("shock", "raise_"), False)], seed=5)
+
+    def draw(c, t, gt, f):
+        cx, cy = 460, 1190
+        rise = smooth(t / 0.25) * 150
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(-300, -700, 1100, cy + 6))
+        c.translate(cx, cy + 30 - rise * 1.1); c.rotate(180 + 10 * math.sin(gt * 10)); draw_character(c, "mayor", ac.pose(t, gt, 0.0), 0, 0, E.real_h(520), 1, None, legs=True); c.restore()
+        for i in range(3):
+            rw = 60 + 160 * ((t * 1.2 + i * 0.3) % 1.0); c.drawOval(skia.Rect.MakeLTRB(cx - rw, cy - rw * 0.14, cx + rw, cy + rw * 0.14), stroke("#ffffff", 6, int(220 * (1 - ((t * 1.2 + i * 0.3) % 1.0)))))
     return draw
