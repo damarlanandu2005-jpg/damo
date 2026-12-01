@@ -1,0 +1,28 @@
+# 10 story ideas (hook + one-line summary)
+
+None of these retells a reference video. 6 are real (researched; sources below) and 4 are original fiction.
+**Real** stories must be told as real, with the caveats listed. **Fiction** must be labelled as fiction/legend in the video or description and never presented as history.
+
+| # | Status | Hook (first line) | One-line summary |
+|---|---|---|---|
+| 1 | REAL | "He invented 27 spies, and Germany paid every one of them." | A Spanish chicken farmer turned British double agent built a fake spy network that fed Germany false reports in the run-up to D-Day. |
+| 2 | REAL | "In 1795, a cavalry charge captured an entire navy." | French hussars rode over the ice to a Dutch fleet frozen in at Den Helder; it surrendered without a shot. |
+| 3 | REAL | "A town that never existed got its own general store." | Mapmakers invented Agloe, NY as a copyright trap; a store then took the name from the map, making the fake town briefly real. |
+| 4 | REAL | "Every day they carried a wooden horse out to the fence. The tunnel crew was inside." | Three POWs dug under a vaulting horse at Stalag Luft III and escaped on 29 October 1943. |
+| 5 | REAL | "1,100 soldiers fooled Hitler's army with rubber tanks." | The US "Ghost Army" staged 20+ deceptions with inflatable tanks, loudspeakers and fake radio traffic. |
+| 6 | REAL (numbers disputed) | "13 ships against at least 133, and he chose the one strait where numbers didn't matter." | Admiral Yi Sun-sin fought at Myeongnyang in 1597, using the strait's currents to cancel the enemy's size advantage. |
+| 7 | FICTION | "A storm was coming, so the keeper put out the lighthouse lamp." | Pirates steering by the light wreck on a reef the harbour captains know by heart. (This is the test clip's script.) |
+| 8 | FICTION | "He painted one red cross on the gate, and 5,000 soldiers turned around." | A fortress commander slips his garrison out and marks the gate as plague-struck; the besiegers will not touch it. |
+| 9 | FICTION | "Every month, a merchant paid bandits to rob his caravan." | The same "robbery" makes rival gangs think the road is already taken. |
+| 10 | FICTION | "Every thief in the city timed the job by the night watchman's bell. One night he stopped ringing it." | Without the signal, the guilds all strike in the same hour and walk into the guards. |
+
+## Sources and fact-check notes for the real stories
+1. **Garbo (Juan Pujol García).** MI5 describes GARBO's network as 27 characters who were "a figment of the imagination" (https://www.mi5.gov.uk/agent-garbo). Wikipedia: the Germans were eventually funding a network of 27 fictitious agents (https://en.wikipedia.org/wiki/Juan_Pujol_Garc%C3%ADa). The National Archives has his files (https://www.nationalarchives.gov.uk/double-agent-operations/). *Caveat:* other sources say 26 or 28 agents; use "27 (per MI5)". Do not use the dollar figure circulating on low-quality sites.
+2. **Texel 1795.** Smithsonian Magazine (https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/) and Wikipedia (https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder): night/morning of 23 January 1795, frozen fleet, no French casualties. *Caveats:* "the only time ever" is repeated by Smithsonian but is a strong claim, so say "one of the only times". Ship counts differ (14 warships in several sources; Wikipedia's infobox lists more vessels including smaller craft), so say "about 14 warships".
+3. **Agloe.** Created by General Drafting Co. as a copyright trap by Otto Lindberg and Ernest Alpers (https://en.wikipedia.org/wiki/Agloe,_New_York; https://atlasobscura.com/places/agloe-new-york; NPR retelling https://www.kuer.org/2014-03-18/an-imaginary-town-becomes-real-then-not-true-story). *Caveats:* sources give 1920s, 1930s or 1937 for its creation, so avoid a precise year. The "store named after the map" step comes from a cartographer's 2002 recollection (Wikipedia flags it as needing better citations), so tell it as "according to the mapmakers".
+4. **Wooden Horse.** UK National Archives (https://www.nationalarchives.gov.uk/whats-on/exhibitions/great-escapes/) and IWM (https://www.iwm.org.uk/history/second-world-war/bombing/real-life-escape-attempts-by-allied-prisoners-of-war): 29 Oct 1943, Codner, Philpot, Williams; tunnel dug for 114 days; all three reached Sweden. *Caveat:* the 1950 film is fictionalised, so do not take details from it.
+5. **Ghost Army.** Smithsonian (https://www.smithsonianmag.com/history/how-the-ghost-army-of-wwii-used-art-to-deceive-the-nazis-180980336/): 23rd Headquarters Special Troops, 20+ deception campaigns in the last year of the war. National WWII Museum: activated 20 Jan 1944. ghostarmy.org (https://ghostarmy.org/about/23rd-headquarters-special-troops): 1,100 men. Official history declassified 1996 (https://ghostarmy.org/thearchive/introduction-by-rick-beyer).
+6. **Myeongnyang.** Wikipedia (https://en.wikipedia.org/wiki/Battle_of_Myeongnyang): 26 Oct 1597; 13 Korean ships; Japanese strength unclear (Korean sources say 120-133 warships in combat, up to 330 counting support ships); Yi's own record claims about 30 Japanese ships destroyed. *Caveat:* nearly all numbers come from Korean accounts. Say "13 ships against at least 133, by Yi's own count".
+
+## Selection rules used (from the 8 references)
+A paradox in the first sentence, a number or time marker in the first 10 seconds, a turn around 30 %, escalating beats, a flat ironic last line. Real stories need two independent sources, primary sources preferred, disputed numbers hedged, dramatised dialogue labelled, and no living people.
