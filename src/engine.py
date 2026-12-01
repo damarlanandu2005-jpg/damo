@@ -299,6 +299,9 @@ def render_frame(surface, M, tl, env, shots, fonts, T):
         for ov in sh["overlay"]:
             ov(c, t, T, t / d)
     wd = tl["words"]; skip = getattr(M, "SKIP", set())
+    if hasattr(M, "caption"):
+        M.caption(c, T, tl, fonts)
+        wd = []
     for k, w in enumerate(wd):
         s0 = w["start"] if k > 0 else 0.0
         s1 = wd[k + 1]["start"] if k + 1 < len(wd) else tl["duration"]
@@ -317,6 +320,12 @@ def main():
     tf = lambda n: skia.Font(skia.Typeface.MakeFromFile(R.FONT), n)
     fonts = dict(cap=tf(54))
     FONTS.update(big=tf(330), med=tf(150), txt=tf(78), small=tf(40))
+    fonts["cap2"] = tf(66)
+    try:
+        import scenes4
+        scenes4.FONTS_T.update(tag=tf(44), vs=tf(70), sm=tf(48), med=tf(74), txt=tf(78), big=tf(330), head=tf(80))
+    except Exception:
+        pass
     B = Builder(tl)
     M.make_shots(tl, B)
     shots = B.done()
