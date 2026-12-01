@@ -57,6 +57,7 @@ def lerp(a, b, f):
 class Actor:
     def __init__(self, spec, x, y, h, keys, flip=1, talk=False, seed=0, light=None, gain=1.0):
         self.spec, self.x, self.y, self.h, self.flip, self.talk, self.seed, self.light, self.gain = spec, x, y, h, flip, talk, seed, light, gain
+        self.win = None  # (start,end) global seconds when this character actually speaks
         self.keys = keys  # [(t, state_dict, pop?)]
         r = random.Random(seed)
         self.blinks, tt = [], r.uniform(0.3, 1.2)
@@ -104,7 +105,7 @@ class Actor:
             p["brow_l"] = (p["brow_l"][0] + 0.02 * max(pulse, 0), p["brow_l"][1])
             p["brow_r"] = (p["brow_r"][0] + 0.02 * max(pulse, 0), p["brow_r"][1])
         # talking mouth from the voice envelope
-        if self.talk:
+        if self.talk and self.win and self.win[0] <= gt < self.win[1]:
             e = min(1.0, env * self.gain)
             base = p["mouth"]
             p["mouth"] = max(base * 0.4, min(1.0, 0.08 + 0.95 * e))
@@ -164,13 +165,19 @@ def make_shots(tl):
     S[11] = dict(scene=lambda c, t: SC.s_reef(c, t, 0, smooth((t - tl_crash) / 0.12)), cam=dict(z=(1.3, 1.0), c=((360, 930), (360, 640)), rot=(0, 0), shake=1.0, hit=(tl_crash, 16)),
                  actors=[Actor("pirate", 150, 1150, 460, [(0, state("worry", "down"), False), (tl_crash, state("shock", "panic"), True), (tl_crash + 0.4, state("sad", "down"), False)], talk=False, seed=6, light=dawn),
                          Actor("pirate", 575, 1135, 440, [(0, state("worry", "clutch"), False), (tl_crash, state("shock", "panic"), True), (tl_crash + 0.4, state("sad", "shrug"), False)], talk=False, seed=7, flip=-1, light=dawn)])
+    # only in-story dialogue moves a mouth: the captain's "Light it!" (words 22-23); narration is off-screen
+    S[5]["actors"][0].win = (wd[22]["start"] - 0.05, wd[24]["start"])
     return S
 
 
 # ---------------------------------------------------------------- drawing helpers
+ZOOM_SCALE = 0.4
+
+
 def cam_at(cam, f, t, hit=None):
     e = smooth(f)
     z = cam["z"][0] + (cam["z"][1] - cam["z"][0]) * e
+    z = 1 + (z - 1) * ZOOM_SCALE  # global calm-down of zoom
     cx = cam["c"][0][0] + (cam["c"][1][0] - cam["c"][0][0]) * e
     cy = cam["c"][0][1] + (cam["c"][1][1] - cam["c"][0][1]) * e
     rot = cam["rot"][0] + (cam["rot"][1] - cam["rot"][0]) * e
@@ -242,7 +249,7 @@ def render_frame(surface, tl, env, S, fonts, T):
         draw_card(c, t, tl, sh, tl["words"], fonts["big"], fonts["txt"])
     else:
         z, cx, cy, rot = cam_at(cfg["cam"], t / d, t, cfg["cam"].get("hit"))
-        z *= 1 + 0.045 * max(0.0, 1 - t / 0.12) ** 2  # tiny punch-in on each cut
+        z *= 1 + 0.02 * max(0.0, 1 - t / 0.12) ** 2  # tiny punch-in on each cut
         c.save()
         c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-cx, -cy)
         if cfg.get("blur"):
