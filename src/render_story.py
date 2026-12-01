@@ -123,8 +123,8 @@ def build_cards():
         gov=dict(style="gold", big="NEW", small="DUTCH GOVERNMENT", flag="dutch"),
         ships=dict(style="night", big="14", small="WARSHIPS", count=14),
         guns=dict(style="red", big="850", small="GUNS", count=850),
-        zero=dict(style="night", big="0", small="SHOTS FIRED", count=None),
-        nocas=dict(style="ice", big="ZERO", small="CASUALTIES", count=None, bigfont="med"),
+        zero=dict(style="night", big="NO", small="SHOTS FIRED", count=None, bigfont="med"),
+        nocas=dict(style="ice", big="NO", small="CASUALTIES", count=None, bigfont="med"),
         later=dict(style="gold", big="DAYS", small="LATER", count=None, bigfont="med"),
         yr=dict(style="gold", big="1819", small="24 YEARS LATER", count=None),
     )

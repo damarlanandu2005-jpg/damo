@@ -14,8 +14,7 @@ W = lambda lid, i: wd[L[lid]["w0"] + i]["start"] if i else L[lid]["start"]
 
 gen = dict(thunder=S.thunder, whoosh=S.whoosh, boom=S.boom, clunk=S.clunk, powerdown=S.powerdown, pop=S.pop, tick=S.tick, bell=S.bell, creak=S.creak, crash=S.crash)
 cues = []  # (name, time, dB re unity)
-for s in shots[1:]:
-    cues.append(("whoosh", s["t0"] - 0.1, -17))
+# (no whoosh on cuts: removed on request)
 for s in shots:
     if s["card"]:
         cues.append(("pop", s["t0"], -6))
@@ -23,8 +22,6 @@ for k in range(14):  # warship counter
     cues.append(("tick", W("L07", 4) + 0.15 + k * 0.06, -12))
 for k in range(18):  # guns counter
     cues.append(("tick", W("L07", 12) + 0.1 + k * 0.045, -13))
-for k, i in enumerate((4, 6, 8)):  # cloth wrapping
-    cues.append(("whoosh", W("L10", i), -14))
 for k in range(4):  # spike hammering
     cues.append(("clunk", W("L13", 3) + 0.12 + k * 0.22, -7))
 cues += [("bell", W("L19", 4) - 0.05, -10), ("powerdown", L["L22"]["start"], -8), ("pop", W("L21", 0) + 0.5, -8),
