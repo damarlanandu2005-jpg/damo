@@ -63,6 +63,20 @@ SPECS = {
                      beard="#3a2a20", mustache="#3a2a20", brow="#3a2a20", kind="captain"),
     "captain3": dict(coat="#2f6b57", coat2="#1c4235", pants="#2b2f3a", shoe="#222", hat="cap", hatc="#245345",
                      beard=None, mustache="#a0703a", brow="#a0703a", kind="captain"),
+    "general": dict(coat="#1f3a7a", coat2="#132250", pants="#e8e4d8", shoe="#17171c", hat="bicorn", hatc="#15161e",
+                    beard=None, mustache="#6b4a2b", brow="#6b4a2b", kind="general"),
+    "hussar": dict(coat="#2a4fa0", coat2="#1a3270", pants="#c4283a", shoe="#17171c", hat="shako", hatc="#3b2a22",
+                   beard=None, mustache="#2f2118", brow="#2f2118", kind="hussar"),
+    "hussar2": dict(coat="#8a2430", coat2="#5a141c", pants="#27345e", shoe="#17171c", hat="shako", hatc="#2b2b34",
+                    beard=None, mustache="#a8743a", brow="#a8743a", kind="hussar"),
+    "dutch_captain": dict(coat="#2c3250", coat2="#181c30", pants="#2a2a33", shoe="#1c1c20", hat="tricorn", hatc="#1b1b22",
+                          beard=None, mustache="#a9a9a9", brow="#a9a9a9", kind="captain"),
+    "sailor": dict(coat="#efeadb", coat2="#cfc8b4", pants="#3a3d4d", shoe="#2a2420", hat="knit", hatc="#2f4a7c",
+                   beard=None, mustache=None, brow="#4a3a2a", kind="sailor", stripec="#2f4a7c"),
+    "sailor2": dict(coat="#efeadb", coat2="#cfc8b4", pants="#4a3a30", shoe="#2a2420", hat="knit", hatc="#a8372c",
+                    beard="#6a4a30", mustache="#6a4a30", brow="#4a3a2a", kind="sailor", stripec="#a8372c"),
+    "historian": dict(coat="#6a4b8a", coat2="#46305f", pants="#33303c", shoe="#2a2420", hat=None, hatc="#000",
+                      beard="#eeeeee", mustache="#e6e6e6", brow="#d8d8d8", kind="scholar", glasses=True),
     "pirate": dict(coat="#8b1e24", coat2="#5e1217", pants="#232027", shoe="#1e1a1a", hat="bandana", hatc="#b02a30",
                    beard=None, mustache="#2b2b2b", brow="#2b2b2b", kind="pirate", stubble=True, patch=True),
 }
@@ -102,7 +116,7 @@ def default_pose():
                 hand_l=(-0.2, -0.21), hand_r=(0.2, -0.21), bend_l=1, bend_r=-1, wet=0.0, lean=0.0)
 
 
-def draw_character(canvas, spec_name, pose, x, y, H, flip=1, light=None):
+def draw_character(canvas, spec_name, pose, x, y, H, flip=1, light=None, legs=True):
     """Draw at feet position (x,y), total height H px. light=(hex colour, (dx,dy) direction, strength)."""
     sp = SPECS[spec_name]
     canvas.saveLayer(None, None)
@@ -116,7 +130,8 @@ def draw_character(canvas, spec_name, pose, x, y, H, flip=1, light=None):
     canvas.translate(0, -0.30)
     canvas.rotate(pose["tilt"])
     canvas.translate(0, 0.30)
-    _legs(canvas, sp, ow)
+    if legs:
+        _legs(canvas, sp, ow)
     _torso(canvas, sp, pose, ow)
     _arms(canvas, sp, pose, ow)
     canvas.save()
@@ -180,6 +195,41 @@ def _torso(c, sp, pose, ow):
             c.drawPath(vv, fill("#1d1a1f")); c.drawPath(vv, stroke(OUTLINE, 0.006))
         c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.29, 0.16, -0.255), fill("#3a2616"))
         c.drawRect(skia.Rect.MakeLTRB(-0.025, -0.296, 0.025, -0.25), fill("#d8b04a"))
+    elif k == "general":  # blue coat, white lapels, tricolour sash, gold epaulets
+        for sx in (-1, 1):
+            lp = skia.Path(); lp.moveTo(0.0, -0.53); lp.lineTo(0.11 * sx, -0.53); lp.lineTo(0.05 * sx, -0.30); lp.close()
+            c.drawPath(lp, fill("#f1efe6")); c.drawPath(lp, stroke(OUTLINE, 0.005))
+            for yy in (-0.44, -0.37, -0.30):
+                c.drawCircle(0.025 * sx, yy, 0.014, fill("#e8c04a"))
+            c.drawLine(0.15 * sx, -0.515, 0.10 * sx, -0.49, stroke("#e8c04a", 0.05)); c.drawLine(0.15 * sx, -0.515, 0.10 * sx, -0.49, stroke(OUTLINE, 0.006, 160))
+        for i, cc in enumerate(("#2a4fa0", "#f4f4f4", "#c4283a")):  # diagonal sash
+            sp_ = skia.Path(); sp_.moveTo(-0.15 + i * 0.045, -0.53); sp_.lineTo(-0.105 + i * 0.045, -0.53); sp_.lineTo(0.15, -0.28 + (2 - i) * 0.0); sp_.lineTo(0.15, -0.2 - 0.0)
+            sp_.close()
+        for i, cc in enumerate(("#2a4fa0", "#f4f4f4", "#c4283a")):
+            c.drawLine(-0.15, -0.5 + i * 0.03, 0.15, -0.22 + i * 0.03, stroke(cc, 0.03))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.26, 0.16, -0.235), fill("#e8c04a", 220))
+    elif k == "hussar":  # short jacket with gold frogging
+        for yy in (-0.47, -0.40, -0.33, -0.26):
+            c.drawLine(-0.12, yy, 0.12, yy, stroke("#f2c744", 0.018))
+            for sx in (-1, 1):
+                c.drawCircle(0.06 * sx, yy, 0.012, fill("#f2c744"))
+        c.drawLine(0, -0.52, 0, -0.2, stroke("#f2c744", 0.01))
+        for sx in (-1, 1):
+            c.drawRect(skia.Rect.MakeLTRB(0.11 * sx - 0.03, -0.53, 0.11 * sx + 0.03, -0.2), fill("#e0b33a", 70))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.255, 0.16, -0.225), fill("#f2c744", 230))
+    elif k == "sailor":  # horizontal stripes, scarf
+        for i in range(7):
+            c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.52 + i * 0.05, 0.16, -0.52 + i * 0.05 + 0.022), fill(sp["stripec"], 235))
+        c.drawRect(skia.Rect.MakeLTRB(-0.16, -0.27, 0.16, -0.24), fill("#5a3f25"))
+        sc = skia.Path(); sc.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.1, -0.55, 0.1, -0.49), 0.03, 0.03))
+        c.drawPath(sc, fill("#c9a24a")); c.drawPath(sc, stroke(OUTLINE, 0.005))
+    elif k == "scholar":  # waistcoat + cravat
+        v = skia.Path(); v.moveTo(-0.07, -0.53); v.lineTo(0, -0.36); v.lineTo(0.07, -0.53); v.close()
+        c.drawPath(v, fill("#e9dcc0")); c.drawPath(v, stroke(OUTLINE, 0.005))
+        for yy in (-0.33, -0.27):
+            c.drawCircle(0, yy, 0.012, fill("#d8b04a"))
+        for sx in (-1, 1):
+            c.drawLine(0.1 * sx, -0.52, 0.1 * sx, -0.22, stroke("#2a1c3a", 0.008, 120))
     # cloth folds + soft side shade
     for dx in (-0.06, 0.07):
         f = skia.Path(); f.moveTo(dx, -0.4); f.quadTo(dx + 0.02, -0.33, dx - 0.01, -0.24)
@@ -262,6 +312,14 @@ def _head(c, sp, pose, ow):
     ey = cy + r * 0.02
     _eye(c, cx - ex, ey, pose["look"], lid, pose["pupil"])
     _eye(c, cx + ex, ey, pose["look"], lid, pose["pupil"])
+    if sp.get("glasses"):
+        for sx in (-1, 1):
+            c.drawCircle(cx + sx * ex, ey, 0.062, stroke("#3a2a18", 0.009))
+        c.drawLine(cx - ex + 0.062, ey, cx + ex - 0.062, ey, stroke("#3a2a18", 0.008))
+        for sx in (-1, 1):
+            c.drawLine(cx + sx * (ex + 0.062), ey, cx + sx * r * 0.98, ey - 0.01, stroke("#3a2a18", 0.007))
+        g1 = skia.Path(); g1.moveTo(cx - ex - 0.03, ey - 0.03); g1.lineTo(cx - ex + 0.0, ey - 0.052)
+        c.drawPath(g1, stroke("#ffffff", 0.007, 200))
     if sp.get("patch"):
         c.drawLine(cx - r * 0.95, cy - r * 0.42, cx + ex * 1.0, cy - r * 0.12, stroke("#15151c", 0.012))
         pe = skia.Path(); pe.addOval(skia.Rect.MakeXYWH(cx + ex - 0.058, ey - 0.052, 0.116, 0.1))
@@ -349,3 +407,38 @@ def _hat(c, sp, cx, cy, r, ow, pose):
             c.drawCircle(cx + (i - 2.5) * r * 0.33, cy - r * (0.85 + 0.1 * ((i * 7) % 3) * 0.5), 0.011, fill("#f3e9d2"))
         kn = skia.Path(); kn.moveTo(cx + r * 0.95, by); kn.lineTo(cx + r * 1.4, by + r * 0.22); kn.lineTo(cx + r * 1.32, by - r * 0.16); kn.close()
         c.drawPath(kn, fill(sp["hatc"])); c.drawPath(kn, stroke(OUTLINE, ow))
+    elif h == "bicorn":  # wide black crescent, gold edge, tricolour cockade
+        d = skia.Path(); d.moveTo(cx - r * 1.45, by - r * 0.1)
+        d.cubicTo(cx - r * 1.1, cy - r * 1.55, cx + r * 1.1, cy - r * 1.55, cx + r * 1.45, by - r * 0.1)
+        d.quadTo(cx, by + r * 0.05, cx - r * 1.45, by - r * 0.1); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke("#e8c04a", ow * 1.6)); c.drawPath(d, stroke(OUTLINE, ow * 0.6))
+        for i, cc in enumerate(("#2a4fa0", "#f4f4f4", "#c4283a")):
+            c.drawCircle(cx + r * 1.1, by - r * 0.2, 0.03 - i * 0.009, fill(cc))
+        c.drawLine(cx - r * 0.7, cy - r * 1.25, cx - r * 0.25, cy - r * 1.4, stroke("#ffffff", 0.012, 90))
+    elif h == "shako":  # tall cylinder hat with plume, badge, chin strap
+        d = skia.Path(); d.moveTo(cx - r * 0.85, by + r * 0.02); d.lineTo(cx - r * 0.72, cy - r * 1.75)
+        d.quadTo(cx, cy - r * 1.9, cx + r * 0.72, cy - r * 1.75); d.lineTo(cx + r * 0.85, by + r * 0.02)
+        d.quadTo(cx, by + r * 0.14, cx - r * 0.85, by + r * 0.02); d.close()
+        sh = skia.GradientShader.MakeLinear([(cx - r, 0), (cx + r, 0)], [col(mix(sp["hatc"], "#ffffff", 0.18)), col(sp["hatc"]), col(mix(sp["hatc"], "#000000", 0.4))], [0, 0.5, 1])
+        c.drawPath(d, fill(None, shader=sh)); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        c.drawLine(cx - r * 0.82, by - r * 0.02, cx + r * 0.82, by - r * 0.02, stroke("#e8c04a", 0.02))
+        c.drawCircle(cx, cy - r * 1.05, 0.03, fill("#e8c04a")); c.drawCircle(cx, cy - r * 1.05, 0.03, stroke(OUTLINE, 0.004))
+        pl = skia.Path(); pl.moveTo(cx + r * 0.1, cy - r * 1.8); pl.quadTo(cx + r * 0.45, cy - r * 2.5, cx + r * 0.05, cy - r * 2.7)
+        pl.quadTo(cx - r * 0.1, cy - r * 2.3, cx + r * 0.1, cy - r * 1.8)
+        c.drawPath(pl, fill("#d03030")); c.drawPath(pl, stroke(OUTLINE, ow * 0.8))
+        c.drawLine(cx - r * 0.55, cy - r * 1.5, cx - r * 0.5, cy - r * 1.1, stroke("#ffffff", 0.012, 80))
+    elif h == "tricorn":  # three-cornered hat, gold braid
+        d = skia.Path(); d.moveTo(cx - r * 1.35, by + r * 0.05); d.lineTo(cx - r * 0.6, cy - r * 1.35); d.lineTo(cx + r * 0.6, cy - r * 1.35)
+        d.lineTo(cx + r * 1.35, by + r * 0.05); d.quadTo(cx, by + r * 0.2, cx - r * 1.35, by + r * 0.05); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke("#e8c04a", ow * 1.4)); c.drawPath(d, stroke(OUTLINE, ow * 0.6))
+        c.drawCircle(cx, by - r * 0.2, 0.026, fill("#e8c04a"))
+    elif h == "knit":  # woolly cap with folded cuff + pom
+        d = skia.Path(); d.moveTo(cx - r * 0.97, by + r * 0.02)
+        d.cubicTo(cx - r * 1.0, cy - r * 1.5, cx + r * 1.0, cy - r * 1.5, cx + r * 0.97, by + r * 0.02); d.close()
+        c.drawPath(d, fill(sp["hatc"])); c.drawPath(d, stroke(OUTLINE, ow * 1.1))
+        for i in range(5):
+            c.drawLine(cx - r * 0.7 + i * r * 0.35, cy - r * 1.1, cx - r * 0.7 + i * r * 0.35, by - r * 0.3, stroke("#000000", 0.006, 50))
+        cuff = skia.Rect.MakeLTRB(cx - r * 1.0, by - r * 0.22, cx + r * 1.0, by + r * 0.06)
+        c.drawRRect(skia.RRect.MakeRectXY(cuff, 0.02, 0.02), fill(mix(sp["hatc"], "#ffffff", 0.25)))
+        c.drawRRect(skia.RRect.MakeRectXY(cuff, 0.02, 0.02), stroke(OUTLINE, ow))
+        c.drawCircle(cx + r * 0.1, cy - r * 1.42, 0.034, fill("#f1efe6")); c.drawCircle(cx + r * 0.1, cy - r * 1.42, 0.034, stroke(OUTLINE, 0.006))
