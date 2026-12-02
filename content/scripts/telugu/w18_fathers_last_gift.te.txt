@@ -1,4 +1,4 @@
-# w24 Telugu track (adapted, spoken style). Line N = English line N (16 lines). Native-speaker read advised.
+# w18 Telugu track (adapted, spoken style). Line N = English line N (16 lines). Native-speaker read advised.
 మా నాన్న ఇరవై ఏళ్లు పాడైపోయిన గడియారం పెట్టుకున్నాడు.
 ప్రతి ఆదివారం ఉదయం వరండాలో కూర్చుని, చిన్న గుడ్డతో దాన్ని నెమ్మదిగా తుడిచేవాడు, కొత్తదానిలా.
 దాని అద్దం పగిలిపోయింది, ముళ్లు ఎప్పుడూ కదలలేదు.

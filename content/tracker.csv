@@ -16,10 +16,9 @@ w14,twist_story,en,Loaf for the boy,warmth,script,pass,,,,,
 w15,why_question,en,Why bridges have gaps,curiosity,script,pass,,,,,~47s; verify expansion numbers
 w16,rule_world,en,Shadow walks away when you lie,wonder,script,pass,,,,,~44s
 w17,family_story,en,Fathers broken watch,warm sadness,script,pass,,323,42.8,59.9,~53s narrated; Telugu version needs owner voice check; 2026-12-03 studio: 48h; weak opening tension; studio lifetime to 2026-12-02 (Dec-2 uploads <12h old)
-w18,family_story,en,Fathers last gift (grandmothers watch),love and loss,video,pass,pass,,,,56.9 s rendered; audio from owner ElevenLabs
+w18,family_story,en,Fathers last gift (grandmothers watch),love and loss,video,pass,pass,,,,56.9 s rendered; audio from owner ElevenLabs; Telugu audio track fitted to the uploaded video (src/te_fit_to_video.py)
 w19,twist_story,en+te,Village clock five minutes slow,quiet love,video,pass,pass,1308,62.7,71.2,bilingual EN+TE track; 61.1 s; English audio file + Telugu mp3 track; 2026-12-03 studio: ~24h so far; retention not recorded yet; studio lifetime to 2026-12-02 (Dec-2 uploads <12h old)
 w20,twist_story,en+te,Lakshmi two pots (brinjals stay fresh),curiosity + cleverness,video,pass,,541,58.9,64.4,video 56.5s rendered; new; bilingual; comic puzzle in AI_VANI style; fact: MIT D-Lab eggplant 3 vs 15 days; Telugu needs native read; studio lifetime to 2026-12-02 (Dec-2 uploads <12h old)
 w21,why_question,en+te,Why a green chilli makes you cry,curiosity,script,,,,,,from top-viewed research (inside-the-body explainers 20M-97M); fact: capsaicin/TRPV1; earlier comedy drafts parked; Telugu needs native read
 w22,why_question,en+te,Why does ice float on water,curiosity,video,pass,,122,60.0,45.4,video 47.4s rendered; owner-written script saved as given (hook split for gate); Telugu needs native read; 2026-12-03 studio: early hours only; science explainer swipes away more (45% avg viewed) than story-twist videos (~80%); studio lifetime to 2026-12-02 (Dec-2 uploads <12h old)
 w23,twist_story,en+te,Oxen with burning horns (Hannibal escape),surprise,video,,,,,,from Studio analysis (odd-action hook + loop wins; science explainers lose); real history; Telugu needs native read
-w24,family_story,en+te,Fathers cracked watch (holding her),love and loss,script,pass,,,,,owner-written revision of w17 idea; weak loop/hook per gate WARN; audio pending
