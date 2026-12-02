@@ -1,15 +1,7 @@
 # one query per line: query | language | region
-animated story with twist ending | en
-true story that will shock you animated | en
-mystery story shorts animation | en
-horror story animated shorts | en
-motivational story animation shorts | en
-emotional story animation sad | en
-amazing facts you did not know animated | en
-why does this happen explained animation | en
-rich vs poor story animation | en
-kindness story animation shorts | en
-telugu story animation shorts | te | IN
-telugu moral story shorts | te | IN
-telugu facts shorts | te | IN
-hindi emotional story animation | hi | IN
+prisoner watered his wall story animation | en
+baker burned one loaf every night story | en
+clay pots stopped an entire army story | en
+he planted one tree every day for ten years story | en
+king caught a thief with sticks story animation | en
+why did he build roads for ants story | en
