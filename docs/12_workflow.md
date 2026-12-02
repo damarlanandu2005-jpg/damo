@@ -41,3 +41,10 @@
 - Eleven v3 lists Telugu (74 languages); a PVC English voice speaking Telugu is untested.
 - Write the Telugu script as an adaptation (not literal), same shots. Needs: Telugu-capable caption font (not Poppins), a Telugu aligner (align_el.py is English pocketsphinx only; use ElevenLabs Scribe timestamps or a free multilingual forced aligner), and shots anchored by line + fraction instead of English word index.
 - ElevenLabs automatic dubbing (90+ languages) is an option for a quick test but costs credits.
+
+## Bilingual video (one picture, two audio tracks) - built for w19
+- Picture has NO burned captions (story module defines caption() that draws nothing). Telugu viewers pick the Telugu audio track in the player; needs YouTube Multi-language audio (Studio > Settings > Upload defaults > Advanced settings).
+- Scripts: content/scripts/<fmt>/wNN.txt (English) and content/scripts/telugu/wNN.te.txt (line N = English line N, same number of lines).
+- Steps: (1) `STORY=story_wNN python3 align_el.py en.mp3 /tmp/wNNa`; (2) `python3 te_split.py <te.txt> te.mp3 regions.json` (splits the one-take Telugu file by pauses + akshara counts; check the per-line seconds it prints); (3) `python3 bilingual_fit.py /tmp/wNNa te.mp3 regions.json /tmp/wNNen /tmp/wNNte 1.12 0.30` (shared timeline: window = max(EN, TE/1.12); Telugu sped up only where needed, pitch kept); (4) `python3 mix_gen.py story_wNN /tmp/wNNen` and the same for /tmp/wNNte (copy timeline.json is done by the fit script); (5) render the video once with the EN dir; (6) Telugu track = /tmp/wNNte/mix_final.wav -> mp3 for upload.
+- Write Telugu shorter than a literal translation; if a line needs more than x1.12 speed, rewrite it.
+- No Telugu font on this machine yet, so Telugu thumbnails/captions are not possible here.

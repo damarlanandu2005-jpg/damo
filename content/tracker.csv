@@ -17,4 +17,4 @@ w15,why_question,en,Why bridges have gaps,curiosity,script,pass,,,,,~47s; verify
 w16,rule_world,en,Shadow walks away when you lie,wonder,script,pass,,,,,~44s
 w17,family_story,en,Fathers broken watch,warm sadness,script,pass,,,,,~53s narrated; Telugu version needs owner voice check
 w18,family_story,en,Fathers last gift (grandmothers watch),love and loss,video,pass,pass,,,,56.9 s rendered; audio from owner ElevenLabs
-w19,twist_story,en+te,Village clock five minutes slow,quiet love,script,pass,,,,,bilingual test: one video with English audio + Telugu track; no burned captions
+w19,twist_story,en+te,Village clock five minutes slow,quiet love,video,pass,pass,,,,bilingual EN+TE track; 61.1 s; English audio file + Telugu mp3 track
