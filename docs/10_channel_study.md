@@ -191,3 +191,6 @@ Rules for all: 20-35 s, one idea, first word of the voice is on screen at 0 s, l
 | 10 | Rule-horror | If The Lights Flicker Twice, Don't Open The Door | fear (mild, no gore) |
 
 How to judge (after 2 weeks): keep the format with the best "viewed vs swiped away" and average % viewed in Studio. Drop the rest.
+
+## 11. Script gate (built 2 Dec): `src/script_gate.py`
+Plain-code checks on the script text before any drawing or voice: spoken length (<= 40 s), short first sentence (<= 10 words), no throat-clearing opener, hook matches a winning pattern (weird rule / why-question / if-don't / number), short sentences, one idea, loop ending. Run on all 8 of our scripts: **all 8 fail on length (69-82 s) and on sentence count (23-33 sentences)**; 5 also fail the 10-word hook. This matches the low views. It is a heuristic filter; the real judge is Studio retention data.
