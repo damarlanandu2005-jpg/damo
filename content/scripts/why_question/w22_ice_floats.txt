@@ -1,16 +1,16 @@
-# w22 Why ice floats. Owner-written script (pasted in chat), saved as given; bilingual EN + TE.
+# w22 Why ice floats. Reworked from the owner's script: molecule characters, lake reveal earlier, ~40 s, loops to the question. Bilingual EN + TE. Owner's original kept in git history.
 # TOPIC: why does ice float on water
-# SOURCE NOTE: Ice (hexagonal, hydrogen-bonded open lattice) is about 9% less dense than liquid water; water is densest near 4 C, so lakes freeze from the top and the ice layer insulates the water below. Sources: USGS Water Science School, NOAA.
-Why does ice float on water? Ice is literally made from water!
-Shouldn't frozen water be heavier?
-Here's the strange part.
-When water freezes, its molecules slow down, and arrange themselves into a special open structure.
-That structure takes up more space.
-So the same amount of water becomes less dense when it freezes.
-And that's why ice is lighter than the water around it.
-It floats.
-But there's something even more important.
-Because ice floats, it forms a layer on top of lakes and ponds, instead of sinking to the bottom.
-That layer acts like a blanket, keeping the water underneath from freezing completely.
-And that's one reason aquatic life can survive through winter.
-So the next time you drop an ice cube into a glass, remember, you're watching one of water's strangest properties.
+# SOURCE NOTE: Ice (hexagonal, hydrogen-bonded open lattice) is about 9% less dense than liquid water; water is densest near 4 C, so lakes freeze from the top and the ice layer insulates the water below. If ice sank, lakes could freeze from the bottom up. Sources: USGS Water Science School, NOAA.
+Why does ice float on water? Ice is made from water!
+Frozen water should be heavier, right?
+Inside warm water, tiny molecules dance and bump into each other.
+Then it freezes. They slow down, and hold hands in a wide, open ring.
+Every ring needs more room than the dancing crowd.
+So frozen water takes up more space, and becomes lighter.
+That is why ice floats.
+But the real surprise is in winter lakes.
+The ice stays on top, like a blanket.
+Underneath, the water stays liquid.
+Fish swim safely below, while the lake above is frozen.
+If ice sank, lakes would freeze from the bottom up.
+That is why ice floats, and why the fish are still alive.
