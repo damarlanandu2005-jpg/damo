@@ -168,3 +168,26 @@ The scroll tool timed out again on the channel page, so the numbers come from a 
 | "Library" | 18K | relatable |
 
 Pattern: one-word Telugu titles + hashtags like #relatable #nostalgia #village. The biggest hits are about **mother, father, village childhood**, either funny or emotional. A flop is a topic with no family or nostalgia hook ("Library" 18K). All hits use the same recurring characters.
+
+**Step 7 (2 Dec): What If history and Telugu emotional-story search.**
+- What If history: the search did not find more of its Shorts. The 3 latest seen earlier (16K-27K) stay the only data. Other "What if history" Shorts from other small channels get 15 to 30K.
+- Telugu emotional village stories (search): 9.8K to 28K, a 3-year-old "vegetables funny story" at 560K. Copies of funmoji2d's idea by other channels stay small, so **the winning part is the recurring cast and the steady daily upload, not just the topic.**
+
+## 10. First 10 test Shorts (ideas only, for owner approval; nothing made yet)
+
+Rules for all: 20-35 s, one idea, first word of the voice is on screen at 0 s, loops back to the first picture, our own original script, own drawings.
+
+| # | Format | Working title | Hook / emotion |
+|---|---|---|---|
+| 1 | Weird-rule world | Everyone Here Walks Backwards On Sundays | wonder, absurd |
+| 2 | Weird-rule world | Nothing Here Is Allowed To Be Loud | wonder |
+| 3 | Weird-rule world | In Our Town, Rain Falls Upward | wonder |
+| 4 | Why-question (mechanism) | Why Do Railway Tracks Have Gaps? | curiosity |
+| 5 | Why-question (mechanism) | Why Is A Manhole Round? (reuse T1 idea in 25 s) | curiosity |
+| 6 | Telugu family story, 2 recurring characters | Amma's Last Rupee (mother's love) | warm sadness |
+| 7 | Telugu family story | Nanna's Old Cycle (father-son) | nostalgia |
+| 8 | Telugu village comedy | Mama and Alludu: The Wedding Sweets | laugh |
+| 9 | Recurring-character comedy (English, no dialogue needed) | Round-Head Goes To School Bus | laugh, relatable |
+| 10 | Rule-horror | If The Lights Flicker Twice, Don't Open The Door | fear (mild, no gore) |
+
+How to judge (after 2 weeks): keep the format with the best "viewed vs swiped away" and average % viewed in Studio. Drop the rest.
