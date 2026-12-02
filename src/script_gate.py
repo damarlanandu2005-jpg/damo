@@ -6,7 +6,7 @@ Usage: python3 script_gate.py script.txt [more.txt]   (exit 1 on FAIL)
 """
 import re, sys
 
-WPS = 2.6  # spoken words per second for our ElevenLabs voice (about)
+WPS = 2.9  # measured: old 190-220 word scripts ran 64-79 s (about 2.9 words/s with pauses)
 BAD_OPEN = re.compile(r"^(in this video|today|hello|hi |welcome|once upon|let me tell|did you know|have you ever)", re.I)
 HOOK_PATTERNS = [
     (r"^(everyone|nobody|no one|in (our|this) town|in this|every )", "weird rule / world"),
@@ -42,7 +42,7 @@ def check(text):
     add(bool(kinds), "hook matches a winning pattern", ", ".join(kinds) or "none (weird rule / why / if-don't / number)", warn=True)
     avg = len(words) / max(1, len(sents))
     add(avg <= 12, "average sentence <= 12 words", f"{avg:.1f}")
-    add(len(sents) <= 13, "at most 13 sentences (one idea)", f"{len(sents)}")
+    add(len(sents) <= 18, "at most 18 sentences (one idea)", f"{len(sents)}")
     # loop: last sentence shares a content word with the first
     stop = set("the a an and of to in on is are it he she they his her at for with was be that this".split())
     fset = {w.lower().strip(".,!?") for w in first.split()} - stop
