@@ -111,3 +111,7 @@ Method: YouTube opened in the built-in browser. Channel Shorts tabs and searches
 | MoneyPrinterTurbo (MIT, ~100K stars), ShortGPT | Make videos from stock footage. No story quality gate | Not useful for our look |
 
 **Test result of `src/qc_gate.py` on our 8 finished videos (T1-T5, S1-S3):** all pass format, loudness, true peak, silence, black frames and frozen-picture checks. The only flag on every video is length (64-79 s against the 15-40 s of winners). Technical quality is not why the views are low. The Shorts limit is 180 s, not 60 s, so I set the hard limit to 180 s.
+
+## 9. Step-by-step additions
+
+**Step 1 (2 Dec): Zakatoon (@ZAKATOON, English version).** 6.61M subscribers, 287 videos. Original funny and storytelling cartoons with a positive tone. Latest Shorts: 264K, 141K, 85K views ("Modern fashion...", "A little song about Genshin...", "The ZOO at the pickup point..."). Short titles in the form "everyday situation + ...". Recurring cartoon cast. Its big hit (18M, "Don't hurt my daughter!") was seen in a Russian search. YouTube showed only 3 Shorts at once, so there is no full top-10 list.
