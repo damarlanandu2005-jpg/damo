@@ -1,3 +1,4 @@
 Why do big bridges have tiny gaps in the road?
 Drive over one and you feel a small bump. Look down and you see a steel comb, with teeth that don't touch. It looks like a mistake. It is not. Steel grows when the sun heats it. A one kilometre bridge gets about twelve millimetres longer for every degree. On a hot day, that is nearly half a metre of extra bridge. Now you see why there is no road without a gap. With nowhere to go, that steel would push, buckle and crack. So the bridge is given room to breathe. Those little teeth are the bridge, stretching in the sun. The bump is the sound of a bridge breathing.
 # SOURCE NOTE: steel linear expansion ~11-13 millionths per degree C -> ~12 mm per C per km. Expansion joints (finger joints). Verify the "nearly half a metre" for a ~40 C swing (12 mm x 40 = 480 mm) before voicing.
+# TOPIC: bridge expansion gap
