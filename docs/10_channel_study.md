@@ -80,3 +80,34 @@ Method: YouTube opened in the built-in browser. Channel Shorts tabs and searches
 - 8 to 12 more channels (Casi Creativo, Zakatoon, Hindi moral-story channels, Korean, Arabic, Turkish).
 - The per-channel last-10 lists for the big channels.
 - Frame-by-frame structure of 3 more hits.
+
+## 8. Added 2 Dec (second pass)
+
+**More language findings (search pages, Shorts filter):**
+
+| Language / emotion | Seen |
+|---|---|
+| Hindi, sweet-sad village stories (Ghibli-style) | "Never judge someone without knowing about them" (Animated Aryu) 7.7M; "Periods ke dard mein bhi ghar sambhalti ek maa" 26M; smaller siblings: 86K "Built a home for helpless animals", 50K "Winter nankhatai", 79K "Knock at the door". Many copies sit at 4.6K. Emotion: kindness, nostalgia, a mother's sacrifice |
+| Korean | "How to survive a zombie apocalypse" 2.1M; "The saddest truth we forget as we grow up" 64K; poor-farmer twist moral story 138K; many 500 to 1K |
+| English moral twist | "I thought it was love... the shocking truth" 28K |
+| What If history (stickman, 9.86K subs, 59 videos) | Latest Shorts 16K-27K ("Why straight snowplows don't work" 24K). Small steady channel with a "Why X doesn't work" title format |
+
+**Emotion map (what each emotion looks like in winners):**
+- Wonder / absurd: Qubik "one weird rule" worlds.
+- Curiosity: "Why did X stop doing Y?" (Engineer Explain).
+- Body fascination / disgust: Daylix 30-day experiments.
+- Fear: "If X appears, don't Y" rule-horror (Russian moose 536K, The If Files).
+- Laugh: recurring-cast comedy (funmoji2d, Telugu).
+- Warm sadness / kindness: Hindi and Telugu village moral stories (7.7M-26M at the top, but most copies stay small, so the twist and the cast matter).
+
+**Quality-gate search (GitHub/web):**
+
+| Tool | What it does | Fit |
+|---|---|---|
+| rendercheck (MIT) | 19 checks: pace, loudness, dead air, truncation, clipping, true peak, black frames, frozen picture, caption alignment, format. 18 need no network | Best fit by ideas. I did not install it (unvetted package install was blocked). I re-wrote the same checks with ffmpeg in `src/qc_gate.py` |
+| sonic-gate (MIT) | LUFS, silence, format check | Covered by our gate |
+| Jenkins/ffprobe QC posts | Loudness window -18..-12 LUFS, tail silence, black/silence thresholds | Thresholds copied into `qc_gate.py` |
+| qctools, rendiff probe | Broadcast QC | Too heavy |
+| MoneyPrinterTurbo (MIT, ~100K stars), ShortGPT | Make videos from stock footage. No story quality gate | Not useful for our look |
+
+**Test result of `src/qc_gate.py` on our 8 finished videos (T1-T5, S1-S3):** all pass format, loudness, true peak, silence, black frames and frozen-picture checks. The only flag on every video is length (64-79 s against the 15-40 s of winners). Technical quality is not why the views are low. The Shorts limit is 180 s, not 60 s, so I set the hard limit to 180 s.
