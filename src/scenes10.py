@@ -18,6 +18,8 @@ SPECS.update({
     "carth3": _sp(coat="#4a4a9a", coat2="#2c2c6a", pants="#2a2830", hat="turban", hatc="#e8dcc0", gem="#d8b04a", mustache="#1c1410", brow="#1c1410", kind="tabard", emblem="#f2c744"),
     "roman": _sp(coat="#b42a2a", coat2="#7a1818", pants="#3a2a28", shoe="#2a1c18", hat="helmet", hatc="#b8c0cc", mustache="#5a3b22", brow="#5a3b22", kind="armor", emblem="#d8b04a"),
     "roman2": _sp(coat="#a02424", coat2="#681414", pants="#3a2a28", shoe="#2a1c18", hat="helmet", hatc="#aab2be", mustache="#a8743a", brow="#a8743a", kind="armor", emblem="#d8b04a"),
+    "carth4": _sp(coat="#8a5a2a", coat2="#5a3a1a", pants="#2a2830", hat="plume", hatc="#c89a4a", plume="#c42a2a", mustache="#1c1410", brow="#1c1410", kind="armor", emblem="#f2c744"),
+    "romanc": _sp(coat="#c23a2a", coat2="#821c18", pants="#3a2a28", shoe="#2a1c18", hat="plume", hatc="#d8dde6", plume="#c42a2a", mustache="#3a2a20", brow="#3a2a20", kind="armor", emblem="#e8c04a"),
     "roman3": _sp(coat="#c23a2a", coat2="#821c18", pants="#3a2a28", shoe="#2a1c18", hat="plume", hatc="#b8c0cc", plume="#e8c04a", mustache="#3a2a20", brow="#3a2a20", kind="armor", emblem="#d8b04a"),
 })
 
@@ -362,3 +364,347 @@ def night_tint(a=70):
 
 def sunrise_wash(a=60):
     return lambda c, t, gt, f: c.drawRect(skia.Rect.MakeLTRB(-400, -700, W + 400, 2000), fill("#ffb070", a))
+
+
+# ================================================================== v2 kit: slope, herds, army, map, shield wall, cape
+SLOPE_A = 0.56      # rise per px of the hillside (side view, uphill = +x)
+
+
+def slope_y(x):
+    """ground line of the hillside: rises left to right, flattens on the Roman ridge near x=700"""
+    return 1210 - SLOPE_A * (min(x, 700) + 100) - (0 if x < 700 else 0.0)
+
+
+def slope(c, t, mode="night"):
+    """side view of the hill the oxen climb: ground rises from lower-left to the ridge on the right where the Roman camp sits"""
+    dawn = mode == "dawn"
+    night_sky(c, 900, t, (150, 190), "dawn" if dawn else "night", 110)
+    far = "#6a6a96" if dawn else "#141c3a"; mid = "#4a4a78" if dawn else "#0e1430"
+    _ridge(c, [(-400, 640), (-150, 560), (60, 610), (250, 520), (480, 600), (700, 500), (900, 580), (1120, 520)], far)
+    _ridge(c, [(-400, 760), (-200, 700), (20, 760), (260, 690), (520, 740), (780, 660), (1120, 700)], mid)
+    g1, g2 = ("#7a8a58", "#4a5a38") if dawn else ("#34502e", "#0e180c")
+    p = skia.Path(); p.moveTo(-400, 1900); p.lineTo(-400, slope_y(-400))
+    for xx in range(-400, 701, 50):
+        p.lineTo(xx, slope_y(xx))
+    p.lineTo(1120, slope_y(700)); p.lineTo(1120, 1900); p.close()
+    c.drawPath(p, fill(None, shader=lin(0, 620, 0, 1500, [(g1, 255, 0), (g2, 255, 1)]))); c.drawPath(p, stroke(OUTLINE, 5))
+    rnd = random.Random(8)
+    for k in range(40):
+        gx = rnd.uniform(-380, 1100); gy = slope_y(gx) + rnd.uniform(20, 560)
+        for j in (-1, 0, 1):
+            c.drawLine(gx + j * 6, gy, gx + j * 9, gy - 16 - abs(j) * 4, stroke("#3a5a38" if not dawn else "#8aa868", 4))
+    for (px, s) in ((-300, 1.0), (-120, 0.8), (60, 0.9), (210, 0.75), (330, 0.7)):
+        _pine_dark(c, px, slope_y(px) + 40, s * 0.9)
+
+
+def roman_ridge(c, t, mode="night"):
+    """the Roman guard post on the ridge top: slope falls away on the left, tents + watch-fires on a plateau"""
+    slope(c, t, mode)
+    for (tx, ty, s) in ((760, slope_y(700) + 30, 1.0), (930, slope_y(700) + 70, 1.1), (1060, slope_y(700) + 20, 0.9)):
+        tent(tx, ty + 60, s * 0.9, "#cfc2a0", "#b42a2a")(c, t, t, 0)
+
+
+def valley2(c, t, mode="night"):
+    """closed valley seen head on: tall cliffs both sides, wide camp floor, one road narrowing into a notch pass"""
+    dawn = mode == "dawn"
+    night_sky(c, 860, t, (590, 170), "dawn" if dawn else "night", 120)
+    c1, c2, c3 = (("#7a7aa6", "#5a5a88", "#3a3a68") if dawn else ("#141c3a", "#0e1430", "#080c22"))
+    _ridge(c, [(-400, 460), (-120, 380), (80, 450), (200, 580), (290, 700), (335, 760), (385, 760), (430, 700), (520, 580), (640, 450), (840, 380), (1120, 460)], c1)
+    _ridge(c, [(-400, 620), (-100, 560), (60, 640), (170, 760), (270, 840), (335, 862), (385, 862), (450, 840), (550, 760), (660, 640), (840, 560), (1120, 620)], c2, 6)
+    for k in range(8):   # cliff face strata
+        yy = 520 + k * 38
+        c.drawLine(-60 + k * 14, yy + 40, 130 + k * 12, yy, stroke(c3, 5, 90)); c.drawLine(780 - k * 14, yy + 40, 590 - k * 12, yy, stroke(c3, 5, 90))
+    c.drawRect(skia.Rect.MakeLTRB(-400, 860, W + 400, 1900), fill(None, shader=lin(0, 860, 0, 1400, [("#2c3a2c" if not dawn else "#8a9a64", 255, 0), ("#141c14" if not dawn else "#5a6a42", 255, 1)])))
+    p = skia.Path(); p.moveTo(335, 862); p.lineTo(385, 862); p.lineTo(600, 1900); p.lineTo(120, 1900); p.close()
+    c.drawPath(p, fill(None, shader=lin(0, 862, 0, 1400, [("#8a7a62" if not dawn else "#d0b894", 255, 0), ("#5a4e3c" if not dawn else "#a08a68", 255, 1)]))); c.drawPath(p, stroke(OUTLINE, 4))
+    rnd = random.Random(14)
+    for k in range(34):
+        gx = rnd.uniform(-60, 780); gy = rnd.uniform(930, 1330)
+        if abs(gx - 360) < 60 + (gy - 862) * 0.4:
+            continue
+        for j in (-1, 0, 1):
+            c.drawLine(gx + j * 6, gy, gx + j * 9, gy - 16 - abs(j) * 4, stroke("#3a5a38" if not dawn else "#7a9a58", 4))
+    # distant gap glow (the way out)
+    glow(c, 360, 820, 70, "#c8d8ff" if not dawn else "#fff0c0", 70)
+
+
+def pass2(c, t, mode="night"):
+    """the pass up close: two rock walls, a narrow gap with the road going through into the far plain"""
+    dawn = mode == "dawn"
+    night_sky(c, 940, t, (170, 160), "dawn" if dawn else "night", 100)
+    far = "#7a7aa6" if dawn else "#141c3a"
+    c.drawRect(skia.Rect.MakeLTRB(-400, 700, W + 400, 1000), fill("#2a3a2a" if not dawn else "#8a9a64"))
+    for (ax, bx, sgn) in ((-400, 300, -1), (1120, 420, 1)):
+        p = skia.Path(); p.moveTo(ax, 330); p.lineTo(ax + (bx - ax) * 0.30, 300); p.lineTo(ax + (bx - ax) * 0.52, 400); p.lineTo(ax + (bx - ax) * 0.70, 380); p.lineTo(bx - sgn * 50, 560); p.lineTo(bx + sgn * 14, 700); p.lineTo(bx - sgn * 18, 900); p.lineTo(bx, 1300); p.lineTo(ax, 1300); p.close()
+        c.drawPath(p, fill(None, shader=lin(0, 330, 0, 1300, [("#2a3250" if not dawn else "#9a8a9a", 255, 0), ("#10142a" if not dawn else "#6a5a6a", 255, 1)]))); c.drawPath(p, stroke(OUTLINE, 6))
+        for k in range(7):
+            yy = 450 + k * 100
+            c.drawLine(ax + (bx - ax) * 0.2, yy, bx - sgn * 40, yy + 30, stroke(OUTLINE, 4, 90))
+    rnd = random.Random(21)
+    for (ax, bx) in ((-400, 300), (1120, 420)):   # rock facets + cracks on the walls
+        for k in range(9):
+            fx = ax + (bx - ax) * rnd.uniform(0.15, 0.85); fy = rnd.uniform(420, 950); sz = rnd.uniform(40, 90)
+            poly(c, [(fx, fy - sz), (fx + sz * 0.8, fy + sz * 0.2), (fx - sz * 0.5, fy + sz * 0.6)], "#3a4468" if not dawn else "#b8a8b8", 0, 120)
+        c.drawLine(ax + (bx - ax) * 0.5, 420, ax + (bx - ax) * 0.62, 700, stroke(OUTLINE, 4, 120))
+    c.drawRect(skia.Rect.MakeLTRB(-400, 1000, W + 400, 1900), fill(None, shader=lin(0, 1000, 0, 1500, [("#2c3a2c" if not dawn else "#8a9a64", 255, 0), ("#141c14" if not dawn else "#5a6a42", 255, 1)])))
+    p = skia.Path(); p.moveTo(300, 960); p.lineTo(420, 960); p.lineTo(760, 1900); p.lineTo(-40, 1900); p.close()
+    c.drawPath(p, fill("#6a5e48" if not dawn else "#d0b894")); c.drawPath(p, stroke(OUTLINE, 5))
+    q = skia.Path(); q.moveTo(352, 705); q.lineTo(370, 705); q.lineTo(420, 960); q.lineTo(300, 960); q.close()
+    c.drawPath(q, fill("#6a5e48" if not dawn else "#d0b894"))
+    for (bxx, byy, bs) in ((120, 1000, 1.3), (620, 990, 1.4), (30, 1090, 1.0), (700, 1100, 1.1)):
+        boulder(bxx, byy, bs, "#3a4258" if not dawn else "#8a7a8a")(c, 0, 0, 0)
+
+
+def red_shield(x, y, s=1.0, rot=0.0):
+    """Roman scutum: wide rounded rectangle, gold rim, boss, lightning-wing motif"""
+    def draw(c):
+        c.save(); c.translate(x, y); c.rotate(math.degrees(rot)); c.scale(s, s)
+        rr(c, -62, -78, 62, 78, "#a82424", 7, 20)
+        c.drawRoundRect(skia.Rect.MakeLTRB(-52, -68, 52, 68), 14, 14, stroke("#e8c04a", 7))
+        poly(c, [(-44, -8), (-10, -22), (-26, 0), (-44, 14)], "#f2e6c0", 3); poly(c, [(44, -8), (10, -22), (26, 0), (44, 14)], "#f2e6c0", 3)
+        c.drawCircle(0, 0, 17, fill("#e8c04a")); c.drawCircle(0, 0, 17, stroke(OUTLINE, 4))
+        c.restore()
+    return draw
+
+
+def shield_wall(x0, x1, y, s=0.5, k=1.0, seed=0, jitter=1.0):
+    """front-layer row of Roman shields (drawn in front of the soldiers so only heads show); k = 0..1 closes the wall from the centre outwards"""
+    def draw(c, t, gt, f):
+        kk = val(k, t)
+        n = max(2, int((x1 - x0) / (95 * s)))
+        rnd = random.Random(seed)
+        for i in range(n):
+            xx = x0 + (x1 - x0) * (i + 0.5) / n
+            lag = abs(i - n / 2) / max(1, n / 2)
+            a = smooth((kk - lag * 0.6) / 0.4)
+            if a <= 0:
+                continue
+            red_shield(xx, y + (1 - a) * 60 + rnd.uniform(-4, 4) * jitter, s * a)(c)
+    return draw
+
+
+def round_shield(c, x, y, r, color="#2f6a8c"):
+    c.drawCircle(x, y, r, fill(color)); c.drawCircle(x, y, r, stroke(OUTLINE, r * 0.1))
+    c.drawCircle(x, y, r * 0.62, stroke("#f2e6c0", r * 0.1)); c.drawCircle(x, y, r * 0.2, fill("#f2e6c0"))
+
+
+def cape(a, color="#8a1c3c", sway=0.0, tone2="#5a1028"):
+    """cloak drawn behind an actor (extras layer)"""
+    def draw(c, t, gt, f):
+        h = a.h; x = a.x; fl = a.flip
+        sh = a.y - 0.52 * h; hem = a.y - 0.06 * h
+        w = 0.16 * h; fl_ = 0.30 * h + 0.03 * h * math.sin(gt * 2.4 + sway)
+        p = skia.Path(); p.moveTo(x - w, sh); p.lineTo(x + w, sh)
+        p.cubicTo(x + w + fl_ * 0.5 * fl, sh + 0.2 * h, x + fl_ * fl, hem - 0.1 * h, x + fl_ * 0.9 * fl, hem)
+        p.lineTo(x - fl_ * 0.9 * fl, hem); p.cubicTo(x - fl_ * fl, hem - 0.1 * h, x - w - fl_ * 0.5 * fl, sh + 0.2 * h, x - w, sh); p.close()
+        c.drawPath(p, fill(color)); c.drawPath(p, stroke(OUTLINE, max(3, 0.012 * h)))
+        c.drawLine(x - 0.05 * h, sh + 0.04 * h, x - 0.1 * h, hem - 0.04 * h, stroke(tone2, max(3, 0.012 * h), 160))
+    return draw
+
+
+def carry_bundle(c, x, y, HH, t):
+    sticks(c, x + 6, y - 20, HH * 0.0015 + 0.45, 0.5)
+
+
+def carry_torch(c, x, y, HH, t):
+    c.drawLine(x, y + 8, x, y - 70, stroke(OUTLINE, 10)); c.drawLine(x, y + 8, x, y - 70, stroke("#6a4a2a", 5))
+    fire_glow(c, x, y - 100, 90, 160); flame(c, x, y - 62, 0.6, t, x * 0.1)
+
+
+def carry_spear(c, x, y, HH, t):
+    c.save(); c.translate(x, y)
+    c.drawLine(0, 120, 0, -240, stroke(OUTLINE, 9)); c.drawLine(0, 120, 0, -240, stroke("#8a6a3a", 5))
+    poly(c, [(0, -290), (12, -236), (-12, -236)], "#d8dde6", 4)
+    c.restore()
+
+
+def tactical_map(stage=0, t0=0.0, x=360, y=640, s=1.0):
+    """parchment map (no text). stage 0: valley with blue army inside, red wall closing the pass; 1: one narrow road highlighted; 2: red moves off to the hill (arrows), blue slips out the pass"""
+    def draw(c, t, gt, f):
+        k = smooth((t - t0) / 0.3)
+        if k <= 0:
+            return
+        c.save(); c.translate(x, y); c.scale(s * (0.8 + 0.2 * k), s * (0.8 + 0.2 * k))
+        rr(c, -300, -380, 300, 380, "#e8d6a8", 8, 16)
+        for j in range(9):   # paper stains
+            c.drawCircle(-220 + j * 60, -300 + (j * 97) % 560, 40 + (j * 13) % 30, fill("#d8c490", 70, blur=12))
+        # valley (oval with cliffs), pass at the top, hill at the right
+        p = skia.Path(); p.moveTo(-170, -80); p.cubicTo(-210, 120, -120, 270, 0, 280); p.cubicTo(120, 270, 210, 120, 170, -80); p.lineTo(60, -230); p.lineTo(-60, -230); p.close()
+        c.drawPath(p, fill("#9ab070")); c.drawPath(p, stroke("#5a4a2a", 8))
+        for yy in range(-230, 290, 60):
+            c.drawLine(-190, yy, -150, yy + 10, stroke("#6a5a38", 5)); c.drawLine(190, yy, 150, yy + 10, stroke("#6a5a38", 5))
+        c.drawLine(0, -230, 0, -330, stroke("#c8a868", 30)); c.drawLine(0, -230, 0, -330, stroke("#5a4a2a", 4))
+        if stage >= 2:   # hill on the right
+            p2 = skia.Path(); p2.moveTo(150, -140); p2.cubicTo(180, -300, 270, -320, 280, -160); p2.close()
+            c.drawPath(p2, fill("#7a8a5a")); c.drawPath(p2, stroke("#5a4a2a", 6))
+        # blue army inside
+        ph = t * 3
+        for i in range(12):
+            bx = -90 + (i % 4) * 60 + 5 * math.sin(ph + i); by = 40 + (i // 4) * 60
+            if stage >= 2:
+                bk = smooth((t - t0 - 0.6) / 1.6)
+                bx = bx * (1 - bk) + 0 * bk; by = by * (1 - bk) + (-100 - (i * 22) % 250) * bk
+            c.drawRect(skia.Rect.MakeXYWH(bx - 18, by - 12, 36, 24), fill("#2f6a8c")); c.drawRect(skia.Rect.MakeXYWH(bx - 18, by - 12, 36, 24), stroke(OUTLINE, 4))
+        # red wall at the pass
+        if stage == 0 or stage == 1:
+            wk = smooth((t - t0 - 0.2) / 0.8)
+            for i in range(6):
+                rx = -70 + i * 28
+                c.drawRect(skia.Rect.MakeXYWH(rx - 12, -250 + (1 - wk) * -60, 24, 30), fill("#b42a2a")); c.drawRect(skia.Rect.MakeXYWH(rx - 12, -250 + (1 - wk) * -60, 24, 30), stroke(OUTLINE, 4))
+        else:
+            rk = smooth((t - t0 - 0.2) / 1.5)
+            for i in range(6):
+                rx = -70 + i * 28 + (230 - (-70 + i * 28) + 0) * rk * 0.8; ry = -250 - (i % 3) * 14 + rk * -30
+                c.drawRect(skia.Rect.MakeXYWH(rx - 12, ry, 24, 30), fill("#b42a2a")); c.drawRect(skia.Rect.MakeXYWH(rx - 12, ry, 24, 30), stroke(OUTLINE, 4))
+            a = int(255 * rk)
+            c.drawLine(-20, -255, 150, -255, stroke("#b42a2a", 12, a))
+            poly(c, [(150, -275), (190, -255), (150, -235)], "#b42a2a", 0, a)
+        if stage == 1:   # the one road, pulsing
+            pulse = 0.6 + 0.4 * math.sin(t * 6)
+            c.drawLine(0, -230, 0, -340, stroke("#ffe45e", 18, int(220 * pulse)))
+        c.restore()
+    return draw
+
+
+def slope_herd(rows=3, per=9, s=0.4, speed=0.18, lit=1.0, bundle=1.0, seed=1.0, xrange=(-260, 780), row_gap=76, fade=True, ox_flip=1, lead=0.0):
+    """oxen climbing the hillside: staggered rows parallel to the slope, front rows bigger and lower; they travel uphill (+x) and loop"""
+    ang = -math.atan(SLOPE_A)
+    def draw(c, t, gt, f):
+        rnd = random.Random(int(seed * 7))
+        items = []
+        L = xrange[1] - xrange[0]
+        for r in range(rows):
+            for i in range(per):
+                ph = ((i + (0.5 if r % 2 else 0.0)) / per + gt * speed * (0.92 + 0.16 * rnd.random()) + lead) % 1.0
+                x = xrange[0] + L * ph + rnd.uniform(-14, 14)
+                y = slope_y(x) + 22 + r * row_gap - r * 0.0 + rnd.uniform(-8, 8)
+                sc = s * (0.8 + 0.14 * r)
+                a = 1.0
+                if fade:
+                    a = min(1.0, ph * 8, (1 - ph) * 8)
+                items.append((y, x, sc, i * 1.9 + r * 3.1 + seed, a, r))
+        for y, x, sc, sd, a, r in sorted(items):
+            ox(c, x, y, sc, ox_flip, gt, 1.0, val(bundle, t), val(lit, t) * a, ang * 0.8, sd, r + int(sd))
+    return draw
+
+
+def floor_herd(rows=4, per=9, x0=30, x1=690, y0=960, y1=1230, s0=0.30, s1=0.52, bundle=1.0, wave=None, seed=2.0, lit_all=None, settle=True):
+    """a crowd of oxen standing in the camp floor, rows from far (small, high) to near (big, low). wave=(t0, dur): each ox catches fire one after another."""
+    def draw(c, t, gt, f):
+        rnd = random.Random(int(seed * 13))
+        items = []
+        for r in range(rows):
+            yy = y0 + (y1 - y0) * (r / max(1, rows - 1)); sc = s0 + (s1 - s0) * (r / max(1, rows - 1))
+            for i in range(per):
+                x = x0 + (x1 - x0) * (i + 0.5 + (0.45 if r % 2 else 0.0)) / (per + 0.5) + rnd.uniform(-10, 10)
+                items.append((yy + rnd.uniform(-6, 6), x, sc, i * 1.3 + r * 2.1))
+        n = len(items)
+        order = list(range(n)); rnd.shuffle(order)
+        for k, (y, x, sc, sd) in enumerate(sorted(items)):
+            lit = 0.0
+            if wave is not None:
+                tt = wave[0] + wave[1] * order[k] / n
+                lit = smooth((t - tt) / 0.4)
+            elif lit_all is not None:
+                lit = val(lit_all, t)
+            ox(c, x, y, sc, 1 if k % 3 else -1, gt, 0.0, val(bundle, t), lit, 0.0, sd, k)
+    return draw
+
+
+def lights_field(rows=6, per=26, seed=4, a=255, size=0.55, speed=0.14, xr=(-340, 760)):
+    """hundreds of small flames climbing the slope (seen from far)"""
+    ang = -math.atan(SLOPE_A)
+    def draw(c, t, gt, f):
+        rnd = random.Random(seed)
+        L = xr[1] - xr[0]
+        for r in range(rows):
+            for i in range(per):
+                ph = ((i + rnd.random()) / per + gt * speed * (0.9 + 0.2 * rnd.random())) % 1.0
+                x = xr[0] + L * ph
+                y = slope_y(x) + 14 + r * 46 + rnd.uniform(-14, 14) + 5 * math.sin(gt * 5 + i + r)
+                sc = size * (0.7 + 0.06 * r) * min(1.0, ph * 10, (1 - ph) * 10)
+                fire_glow(c, x, y - 18 * sc, 34 * sc + 10, int(a * 0.55)); flame(c, x, y, 0.28 * sc * 1.8, gt, i + r * 3, a)
+    return draw
+
+
+def sit_fire_group(cx, cy, s=1.0):
+    """tiny log seats around a campfire (props only)"""
+    def draw(c, t, gt, f):
+        for dx in (-90, 90):
+            c.drawRoundRect(skia.Rect.MakeXYWH(cx + dx * s - 30 * s, cy + 12 * s, 60 * s, 22 * s), 8, 8, fill("#6a4a2a")); c.drawRoundRect(skia.Rect.MakeXYWH(cx + dx * s - 30 * s, cy + 12 * s, 60 * s, 22 * s), 8, 8, stroke(OUTLINE, 4))
+    return draw
+
+
+def smoke_wisp(x, y, a=110, n=6, seed=1):
+    def draw(c, t, gt, f):
+        for k in range(n):
+            ph = (gt * 0.3 + k / n) % 1.0
+            c.drawCircle(x + 26 * math.sin(gt + k) + ph * 30, y - ph * 280, 18 + ph * 44, fill("#9a9aa6", int(a * (1 - ph)), blur=14))
+    return draw
+
+
+def crowd_row(specs, xs, y, h, expr="neutral", arms="down", fl=1, seed=1, jitter_y=6, hjit=0.06):
+    """actor list for a row of soldiers"""
+    from tkit import act
+    r = random.Random(seed); out = []
+    for i, x in enumerate(xs):
+        out.append(act(specs[i % len(specs)], x, h * (1 + r.uniform(-hjit, hjit)), expr, arms, seed * 10 + i, flip=fl, y=y + r.uniform(-jitter_y, jitter_y)))
+    return out
+
+
+# ---- camp dressing
+def banner(x, y, color="#2f6a8c", s=1.0, emblem="#f2c744"):
+    """pole planted at (x, y) with a waving pennant"""
+    def draw(c, t, gt, f):
+        c.drawLine(x, y, x, y - 300 * s, stroke(OUTLINE, 10 * s)); c.drawLine(x, y, x, y - 300 * s, stroke("#8a6a3a", 5 * s))
+        sw = 10 * s * math.sin(gt * 2.6)
+        p = skia.Path(); p.moveTo(x, y - 296 * s); p.cubicTo(x + 40 * s, y - 290 * s + sw, x + 80 * s, y - 300 * s - sw, x + 120 * s, y - 286 * s)
+        p.lineTo(x + 120 * s, y - 214 * s); p.cubicTo(x + 80 * s, y - 226 * s - sw, x + 40 * s, y - 216 * s + sw, x, y - 222 * s); p.close()
+        c.drawPath(p, fill(color)); c.drawPath(p, stroke(OUTLINE, 5 * s))
+        c.drawCircle(x + 58 * s, y - 256 * s + sw * 0.3, 18 * s, fill(emblem)); c.drawCircle(x + 58 * s, y - 256 * s + sw * 0.3, 18 * s, stroke(OUTLINE, 3 * s))
+    return draw
+
+
+def barrel(x, y, s=1.0):
+    def draw(c, t, gt, f):
+        rr(c, x - 34 * s, y - 70 * s, x + 34 * s, y, "#8a5a2a", 6, 14)
+        for yy in (-52, -22):
+            c.drawLine(x - 34 * s, y + yy * s, x + 34 * s, y + yy * s, stroke("#4a3220", 6 * s))
+    return draw
+
+
+def crate(x, y, s=1.0):
+    def draw(c, t, gt, f):
+        rr(c, x - 40 * s, y - 70 * s, x + 40 * s, y, "#a8743a", 6, 6)
+        c.drawLine(x - 40 * s, y - 70 * s, x + 40 * s, y, stroke("#6a4220", 5 * s)); c.drawLine(x + 40 * s, y - 70 * s, x - 40 * s, y, stroke("#6a4220", 5 * s))
+    return draw
+
+
+def spear_rack(x, y, s=1.0):
+    def draw(c, t, gt, f):
+        for k in range(5):
+            xx = x + (k - 2) * 22 * s
+            c.drawLine(xx - (k - 2) * 8 * s, y, xx, y - 210 * s, stroke(OUTLINE, 9 * s)); c.drawLine(xx - (k - 2) * 8 * s, y, xx, y - 210 * s, stroke("#8a6a3a", 5 * s))
+            poly(c, [(xx, y - 246 * s), (xx + 10 * s, y - 208 * s), (xx - 10 * s, y - 208 * s)], "#d8dde6", 3)
+        c.drawLine(x - 70 * s, y - 70 * s, x + 70 * s, y - 70 * s, stroke("#6a4a2a", 8 * s))
+    return draw
+
+
+def boulder(x, y, s=1.0, color="#3a4258"):
+    def draw(c, t, gt, f):
+        p = skia.Path(); p.moveTo(x - 70 * s, y); p.lineTo(x - 58 * s, y - 50 * s); p.lineTo(x - 10 * s, y - 78 * s); p.lineTo(x + 46 * s, y - 60 * s); p.lineTo(x + 74 * s, y); p.close()
+        c.drawPath(p, fill(color)); c.drawPath(p, stroke(OUTLINE, 5))
+        c.drawLine(x - 30 * s, y - 50 * s, x - 4 * s, y - 20 * s, stroke(OUTLINE, 3, 110))
+    return draw
+
+
+def war_camp(level=1):
+    """background dressing for the valley floor: stacked props, banner, tents on both flanks (list of extras)"""
+    out = [boulder(30, 1000, 1.0), boulder(700, 990, 1.1), tent(60, 1040, 0.85), tent(660, 1050, 0.9)]
+    if level >= 1:
+        out += [banner(590, 1090, "#2f6a8c", 1.0), barrel(640, 1150, 0.9), crate(56, 1140, 0.9)]
+    if level >= 2:
+        out += [spear_rack(150, 1110, 0.8), barrel(110, 1150, 0.7)]
+    return out
+
+
