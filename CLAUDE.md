@@ -21,3 +21,6 @@ Repo: damarlanandu2005-jpg/damo (PUBLIC: never commit third-party files). Full d
 6. `python3 mix_gen.py story_wNN /tmp/wNNa` (music + sfx + loudnorm -14 LUFS), then `python3 engine.py story_wNN /tmp/wNNa out.mp4` (~2 min).
 7. `python3 src/qc_gate.py out.mp4`; send the mp4 (SendUserFile); thumbnail with src/thumbnail.py; YouTube details in content/youtube/wNN.md.
 8. Update content/tracker.csv; commit and push. After upload the owner sends views_48h / viewed % / avg % watched; record them and learn.
+
+## Bilingual videos (one picture, English + Telugu audio track) - see docs/12_workflow.md "Bilingual video"
+Scripts: English in content/scripts/<fmt>/, Telugu in content/scripts/telugu/wNN.te.txt (line N = English line N). No burned captions (story caption() draws nothing). Owner records both in ElevenLabs; run align_el.py (EN) -> te_split.py -> bilingual_fit.py -> mix_gen.py for both dirs -> render once with the EN dir. Upload: English video, then Studio > Languages > Telugu > Audio > Add (needs multi-language audio on the channel; owner's channel has it). First bilingual video: w19 (src/story_w19.py, src/scenes7.py, content/youtube/w19.md). Reference style channel for Telugu wording: AI_VANI (@AI_VANI-h4h).
