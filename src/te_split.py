@@ -11,7 +11,7 @@ def ak(s):
         prev_vir=(o==0x0C4D)
     return n
 W=[ak(t) for t in T]; print(W, sum(W))
-out=subprocess.run(['ffmpeg','-i',sys.argv[2],'-af','silencedetect=noise=-40dB:d=0.15','-f','null','-'],capture_output=True,text=True).stderr
+out=subprocess.run(['ffmpeg','-i',sys.argv[2],'-af','silencedetect=noise=%s:d=%s'%(__import__('os').environ.get('NOISE','-40dB'),__import__('os').environ.get('MINSIL','0.15')),'-f','null','-'],capture_output=True,text=True).stderr
 v=[float(m) for m in re.findall(r'silence_(?:start|end): ([\d.]+)',out)]
 st=v[0::2]; en=v[1::2]
 D=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',sys.argv[2]],capture_output=True,text=True).stdout)
