@@ -1,0 +1,82 @@
+# Channel study (2 Dec 2026): what wins in animated-story Shorts, and what we can copy
+
+Method: YouTube opened in the built-in browser. Channel Shorts tabs and searches were read as text. Views are public numbers read on 2 Dec 2026. One Short was watched frame by frame.
+
+**Limits (honest):**
+- 8 channels were read in depth, plus about 8 language searches. The target of 10-20 channels is not complete.
+- YouTube loads only part of a channel grid in the pane, so "top 10 / last 10" is complete only for small channels.
+- I cannot watch whole videos. Story structure comes from titles plus one watched Short.
+- Retention data (viewed vs swiped away) is only visible in YouTube Studio for our own videos.
+
+## 1. Channels read
+
+| Channel | Language / niche | Subs | Format | What wins | What fails |
+|---|---|---|---|---|---|
+| Qubik (@QubikBlox) | English, Roblox-engine 3D | 118K | 9:16, ~15-30 s, bright 3D, one big word caption at a time, loops | **"Our town has ONE weird rule"**: Our Houses Are Dominoes 9.7M, Tidy Man changes one thing every night 1.6M, Your Drawings Are Alive 1.3M, Nothing Is Allowed To Be Sharp 1.2M, Everyone Lives In A Beehive 1.1M. Title = the whole idea, with an emoji | Same-format Shorts still range from 9.7K to 9.7M. Plain gag/"glitch" ideas get 16K-44K |
+| Daylix (@Daylix_r) | English, health "what if" | 407K | 2D, 30-60 s | "What happens if you [daily habit] for 30 days?!": cold showers 5.9M, cold plunge 666K, drink more water 537K. Everything else 28K-474K | Ideas with no strong body effect (100,000 steps 28K). Health advice risk |
+| Engineer Explain (Hindi/English) | "How X was invented / why trains stopped using rubber tyres", 3D | 510K | 3D clean machines, ~30-40 s | Why trains stopped rubber tyres 5.5M, G-Shock 3.8M, elevator 2.7M, tower crane 2.4M, steam bicycle to motorcycle 1.7M. A **question title + visible mechanism**. Same video exists in Hindi and English | Common inventions with no twist: thermos 12K, bulb 24K |
+| Mark Digs In | English, 3D absurd + true facts | 1.7K | 3D, ~20 s | One hit: "What to do if your shadow goes to work without you" 648K | Same format 76 to 28K. One lucky topic, not a formula |
+| Zack D. Films | English, true-story Shorts | 29.9M | Footage/photos, emoji-ended titles | Strange true stories, 1.7M-2.8M each ("They left a corpse in the supermarket", "How a stick reveals Earth's shape") | Few Shorts. The hits are the topic |
+| Flippo Explains (our reference style) | English stickman | 8.95K | Stickman | None seen | Shorts get 228-1.7K views. The stickman look alone does not win |
+| The If Files | English, "if X happens, don't Y" horror | 398 | Animated, 1-1.7 min | Multi-part "Skinwalker At Dinner" 71K | Small. Rule-horror hooks work in several languages |
+| funmoji2d | **Telugu**, village comedy | 3.04M | 2D emoji-style characters (Mama and Alludu) | Daily relatable scenes, 5M-18M views each | None. Recurring cast + relatable family comedy |
+
+## 2. Language searches (Shorts filter)
+
+| Language | Result |
+|---|---|
+| Spanish ("qué pasaría si") | Saturated, most 100 to 5K views. Best 22K ("¿Y si cada excusa te hiciera encoger?"), a rule-world idea |
+| Russian | Mostly 1K-24K. **"If a moose stands at the window at night, don't turn on the light" 536K**, rule-horror. A comedy cartoon (Zakatoon) 18M |
+| Indonesian | Mostly under 5K. Two 100K+: "What if no rain all year" 106K, "IQ rises every day for 30 days" 171K |
+| Portuguese | 200 to 27K. Best: "Nesse mundo nunca olhe pra trás" 27K, rule-world |
+| Japanese horror | Mostly under 9K, low demand |
+| Hindi | 3D explainers 19M, Ghibli-style emotional village story 26M, kids cartoon 129M |
+| **Telugu** | Kids' cartoons/comedy 1M-18M, cat comedy 12M, a moral story ("The daughter who wouldn't listen to her mom") 853K, village comedy 1.1M, but most moral stories 1K-40K |
+
+## 3. Patterns
+
+1. **Generic "What if…?" is the most crowded format in every language, and most Shorts get 100 to 5K views.** We are in that crowd.
+2. Winners put the **entire hook in 3-8 words as a rule or a world**: "Our houses are dominoes", "Nothing is allowed to be sharp", "Stand still when the bell rings". The viewer wants to see the world.
+3. The second winning type is **a surprising mechanism question**: "Why did trains stop using rubber tyres?", and "what happens if you [daily habit] for 30 days".
+4. The third is **recurring characters in relatable comedy** (funmoji2d, Zakatoon). Subscribers come back for the characters, not the topic.
+5. One watched Short (Qubik, Dominoes, about 15 s):
+   - It opens with the character mid-action, and the first word is already on screen.
+   - It shows one new picture roughly every 3 s.
+   - Captions are one big word at a time.
+   - There is one idea, no explaining, and the video loops back to its start.
+6. Our Shorts are 60-80 s. The winners above are 15-40 s. Every hit I could measure is short, with one idea.
+7. Emotions that carry: wonder/absurd (Qubik), curiosity (Engineer Explain), body fascination/disgust (Daylix), fear (rule-horror), laugh (funmoji2d), sweet sadness (Hindi/Telugu moral stories).
+
+## 4. Where we fail (matches the low views)
+
+- Our topics are story ideas, not a single "rule/world" or "mechanism question" hook.
+- 60-80 s is long for an unknown channel, and the first seconds do not show the weird thing.
+- Very few channels in this study won with a plain stickman look. Qubik, Engineer Explain and funmoji2d win with a recurring cast and bright, clear 3D or 2D art.
+- We have no recurring cast viewers return for.
+
+## 5. Dubbing foreign hits into English / Telugu: what is safe
+
+- Re-uploading or dubbing another creator's video is **not allowed** (reused content, copyright). Do not do it.
+- **Allowed:** take the *idea type* (for example "one weird rule of a world", or "why did X stop using Y"), write our **own original** script, draw our own scenes, and voice it in English or Telugu.
+- Strong candidates by language:
+  - English: Qubik-style rule worlds.
+  - Telugu: funmoji2d-style recurring family comedy, moral stories with a twist. Telugu has far less competition than English, and views of 1M-18M show demand.
+- Telugu voice needs a test (ElevenLabs Telugu or Indic Parler-TTS). Not yet tested.
+
+## 6. Recommended plan
+
+1. **Cut to 20-35 s**, one idea, looping ending.
+2. Use titles in the form **"[Everyone/Our town] [one weird rule]"** and **"Why did X stop doing Y?"**.
+3. Make 10 test Shorts over 2 weeks across 3 formats (rule world, mechanism "why", Telugu comedy with 2 recurring characters). Keep the one that beats the others on "viewed vs swiped away".
+4. Reuse from yt-auto:
+   - `research/winners.py` (hit vs normal method).
+   - `yt_auto/emotion_topics.py` (outlier finder and safety filter).
+   - `yt_auto/gate.py` (quality gate).
+   - Needs a YouTube API key, which is not available in this session.
+5. From the user: YouTube Studio screenshots for our 4 videos (viewed vs swiped away, average % viewed, first 30 s retention).
+
+## 7. Not finished
+
+- 8 to 12 more channels (Casi Creativo, Zakatoon, Hindi moral-story channels, Korean, Arabic, Turkish).
+- The per-channel last-10 lists for the big channels.
+- Frame-by-frame structure of 3 more hits.
