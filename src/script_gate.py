@@ -9,10 +9,11 @@ import re, sys
 WPS = 2.6  # spoken words per second for our ElevenLabs voice (about)
 BAD_OPEN = re.compile(r"^(in this video|today|hello|hi |welcome|once upon|let me tell|did you know|have you ever)", re.I)
 HOOK_PATTERNS = [
+    (r"^(everyone|nobody|no one|in (our|this) town|in this|every )", "weird rule / world"),
     (r"\b(everyone|nobody|no one|every night|every day|our town|in this town|here)\b.*\b(is|are|must|can't|cannot|never|always|only)\b", "weird rule / world"),
     (r"^(why|how)\b.*\?|^why\b", "why-question"),
     (r"\b(if|when)\b.*\b(don't|do not|never|stop|run)\b", "if X, don't Y"),
-    (r"\b\d+\b", "number"),
+    (r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|forty|hundred|thousand)\b", "number"),
 ]
 
 def clean(t):

@@ -1,0 +1,12 @@
+id,format,language,title,emotion,status,gate_script,gate_video,views_48h,viewed_pct,avg_pct_watched,notes
+w01,why_question,en,Why are manhole covers always round?,curiosity,script,pass,,,,,rewrite of T1 (was 82 s)
+w02,why_question,en,Why does a stop sign have eight sides?,curiosity,script,pass,,,,,rewrite of T2 (was 76 s)
+w03,why_question,en,Why is there a giant steel ball inside a skyscraper?,curiosity,script,pass,,,,,rewrite of T3 (was 82 s)
+w04,why_question,en,Why do big ships have a bump under the nose?,curiosity,script,pass,,,,,rewrite of T4 (was 78 s)
+w05,why_question,en,Why does a parachute have a hole in the top?,curiosity,script,pass,,,,,rewrite of T5 (was 80 s)
+w06,twist_story,en,Every thief in town obeyed one bell.,surprise,script,pass,,,,,rewrite of S1 (was 80 s)
+w07,twist_story,en,He paid bandits to rob him every month.,surprise,script,pass,,,,,rewrite of S2 (was 71 s)
+w08,twist_story,en,One red cross turned back five thousand soldiers.,surprise,script,pass,,,,,rewrite of S3 (was 69 s)
+w09,rule_world,en,Everyone in this town walks backwards on Sundays.,wonder,script,pass,,,,,new
+w10,rule_world,en,"In our town, rain falls upward.",wonder,script,pass,,,,,new
+w11,family_story,te,Amma gave her last rupee to a stranger.,warm sadness,script,pass,,,,,new; English draft; Telugu needs owner voice check
