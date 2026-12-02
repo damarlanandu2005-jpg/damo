@@ -19,4 +19,4 @@ w17,family_story,en,Fathers broken watch,warm sadness,script,pass,,,,,~53s narra
 w18,family_story,en,Fathers last gift (grandmothers watch),love and loss,video,pass,pass,,,,56.9 s rendered; audio from owner ElevenLabs
 w19,twist_story,en+te,Village clock five minutes slow,quiet love,video,pass,pass,,,,bilingual EN+TE track; 61.1 s; English audio file + Telugu mp3 track
 w20,twist_story,en+te,Lakshmi two pots (brinjals stay fresh),curiosity + cleverness,video,pass,,,,,video 56.5s rendered; new; bilingual; comic puzzle in AI_VANI style; fact: MIT D-Lab eggplant 3 vs 15 days; Telugu needs native read
-w21,twist_story,en+te,Meena white roof (cool roof),curiosity + cleverness,script,,,,,,new; bilingual; same pattern as w20; fact: cool roofs Ahmedabad; Telugu needs native read
+w21,comedy_cast,en+te,Mom says two minutes (leaving aunt's house),relatable laugh,script,,,,,,new comedy style; bilingual; white roof script parked in scripts/parked; Telugu needs native read
