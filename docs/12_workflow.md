@@ -1,0 +1,34 @@
+# Workflow in detail (learned building w17 and w18)
+
+## Script rules (from the channel study + a pattern analysis, rewritten in our words)
+- 45-57 s spoken (about 150-160 words at 2.9 words/s with the owner's voice), 12-18 sentences, average <= 12 words.
+- First sentence = the whole strange act, <= 10 words. Describe the hero object, name it at the reveal.
+- Scene narration, not talking heads: say what is happening; keep spoken character lines to 1-2 short ones.
+- Emotion comes from a specific cost or love (e.g. the watch is his mother's last gift), not a coincidence. The mockers must laugh at something sacred without knowing it.
+- Ending: a quiet reversal line that lands on a person, not on an object.
+- Facts true; `# SOURCE NOTE:` line for factual formats. Gate: src/script_gate.py (WPS 2.9). YouTube demand check: src/yt_check.py via the script-check workflow (needs repo secret YOUTUBE_API_KEY).
+
+## Audio
+- Owner generates the voice in ElevenLabs (Brady J voice so far). Plain text and a v3 tagged text are both given; tags only work on v3.
+- align_el.py forced-aligns with pocketsphinx; any word missing from the CMU dictionary needs a RESPELL entry in the story module (e.g. "amma": "mama"). CAP in the story module keeps dramatic pauses; GAP is the default tightened pause.
+- Mix: music bpm ~66 gain -27, almost no sfx (soft tick, one bell). No whooshes.
+
+## Picture plan then shots
+- Fill content/PICTURE_PLAN_TEMPLATE.md first (see content/plans/w17_picture_plan.md).
+- Shots are anchored to (line id, word index) of timeline.json so everything follows the voice; shots shorter than ~0.5 s feel jumpy.
+- Kit: src/scenes6.py (veranda dawn/day/dusk, street, kitchen, office, watch shop, flashback room, macro table; props old_watch, old_watch_back, watch_flip, new_watch, watch_box, hand_holding, cloth, coin_jar, month_cards, envelope, baby, ghost_char, ripple, sparkle, time_tag, day_strip). Older kits: tkit5.py/scenes5.py (parachute style), rig.py/rig_t.py (characters).
+- Characters are drawn at h*0.6 (CHAR). Spec list in rig.py and the SPECS.update block of each story. Use expressions "neutral", "grin", "cheer", "worry", "confused"; "sad" reads as angry with sweat, avoid. Arms: down, cross, hips, beg, watch, reach, cheer, raise_, shh, listen.
+- Seated look: the rig has no sitting pose; use chair_front/chair_back from story_w17.py (armchair hides the legs). Characters' feet y about 1180-1215 on a veranda.
+- Camera: scenes are 720 wide; keep camera x at 360 or you see black edges. ZSCALE damps zoom, so draw big props at large scale instead of zooming.
+- In-story dialogue: act(..., talk=(t0, t1)) so the mouth moves only then. Memory scenes: sepia overlay; a translucent figure with S6.ghost_char.
+- Quality: check the contact sheet for black edges, overlapping labels, props floating, sweaty faces.
+
+## QC and delivery
+- qc_gate.py: 9:16, fps, -14 LUFS, no silence/black/frozen frames. Length warning above 40 s is expected for 55 s stories.
+- Ricks Clips skill's check_film.py is calibrated to 3D moving cameras; do not use its camera numbers on our 2D (cut rate is the only useful signal).
+- Thumbnail: src/thumbnail.py (no spoilers). YouTube details file per video in content/youtube/.
+- Learn loop: record views_48h, viewed %, avg % watched in content/tracker.csv.
+
+## Open items
+- YouTube API key lives as a secret in yt-auto; add YOUTUBE_API_KEY to damo secrets to enable the demand check.
+- Telugu voice not yet tested. Pending scripts: w12-w16 (see tracker).

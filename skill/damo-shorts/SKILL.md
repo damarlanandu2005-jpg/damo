@@ -23,5 +23,6 @@ why_question, rule_world, twist_story, family_story (English/Telugu), comedy_cas
 ## 4. Picture plan
 Fill content/PICTURE_PLAN_TEMPLATE.md: one row per thing the voice names (what we see, close vs scene and why, feeling, effect, pieces). New picture every 2-3 s, a living detail in every shot, check a rough preview before the full render.
 
-## 5. Build and QC
+## 5. Build and QC (full steps: CLAUDE.md and docs/12_workflow.md)
+Read CLAUDE.md first. Pipeline: ElevenLabs mp3 from the owner -> src/story_wNN.py (copy story_w18.py) -> align_el.py -> stills check -> mix_gen.py -> engine.py render -> qc_gate.py -> thumbnail.py + content/youtube/wNN.md -> tracker -> commit.
 `engine.py story_module audio_dir out.mp4`, then `python3 src/qc_gate.py out.mp4` (9:16, -14 LUFS, silence, black/frozen frames). Update tracker status; after upload record views_48h, viewed_pct, avg_pct_watched and learn from them.
