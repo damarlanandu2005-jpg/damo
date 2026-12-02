@@ -274,16 +274,22 @@ def shop_counter(c, t, gt, f):
         c.drawCircle(x, 940, 22, fill(cc)); c.drawCircle(x, 940, 22, stroke(OUTLINE, 4)); c.drawLine(x, 940, x, 926, stroke("#1a1410", 3))
 
 
-def hospital(c, t, mode="gold"):
+def hospital(c, t, mode="gold", clock=True, bed=True):
     """warm flashback room: soft peach wall, window light, bed with a wall clock stuck at 4:10"""
     gr(c, -20, -400, 740, 1020, "#ffe6c8", "#ffd0a0")
     glow(c, 160, 460, 420, "#fff2c8", 150)
     rr(c, 60, 300, 280, 640, "#c8d8e8", 8, 6); gr(c, 76, 316, 264, 624, "#fff6d8", "#ffe0a8", ow=4)
-    wall_clock(c, 520, 420, 76, t, False, (4, 10), glowing=True)
+    if clock:
+        wall_clock(c, 520, 420, 76, t, False, (4, 10), glowing=True)
+    else:
+        rr(c, 440, 340, 600, 520, "#8a6a4a", 6, 6); gr(c, 452, 352, 588, 508, "#f6e0c0", "#e0b888", ow=3)
+        glow(c, 360, 260, 140, "#ffd890", 120)
     for k in range(14):
         fx = (80 + k * 53 + t * 5) % 740; fy = 260 + (k * 67) % 780 + 14 * math.sin(t * 0.8 + k)
         c.drawCircle(fx, fy, 3 + (k % 3), fill("#fffbe8", 170))
     gr(c, -20, 1020, 740, 1400, "#d8b898", "#a8805a"); c.drawRect(skia.Rect.MakeLTRB(-20, 1020, 740, 1040), fill("#000000", 50))
+    if not bed:
+        tint(c, mode); return
     # bed
     rr(c, 40, 860, 520, 1000, "#f6f6ee", 16, 6); rr(c, 40, 830, 160, 900, "#ffffff", 20, 6)
     rr(c, 40, 760, 70, 1040, "#8a6a4a", 4, 5); rr(c, 500, 800, 530, 1040, "#8a6a4a", 4, 5)
@@ -580,4 +586,70 @@ def sepia(a=70):
     def draw(c, t, gt, f):
         c.drawRect(skia.Rect.MakeWH(W, H), fill("#b88a50", a), )
         c.drawRect(skia.Rect.MakeWH(W, H), fill(None, shader=rad(360, 640, 900, [("#000000", 0, 0.5), ("#3a1c08", 150, 1)])))
+    return draw
+
+
+def old_watch_back(x, y, s=1.0, t0=0.0, dur=1.6, engraved=True, glowk=0.0):
+    """case back with four scratched words 'FOR MY SON. MOTHER'; text is scratched in over [t0, t0+dur]"""
+    def draw(c, t, gt, f):
+        k = min(1.0, max(0.0, (t - t0) / dur))
+        c.save(); c.translate(x, y); c.scale(s, s)
+        glow(c, 0, 0, 240, "#ffe9a0", 70 + int(110 * glowk))
+        c.drawCircle(0, 0, 150, fill(None, shader=rad(-40, -50, 210, [("#eef0f4", 255, 0), ("#9aa4b4", 255, 0.65), ("#5a6270", 255, 1)]))); c.drawCircle(0, 0, 150, stroke(OUTLINE, 8))
+        c.drawCircle(0, 0, 118, stroke("#7a8494", 5)); c.drawCircle(0, 0, 118, fill("#b4bcc8", 70))
+        for a in (45, 135, 225, 315):
+            px, py = 134 * math.cos(math.radians(a)), 134 * math.sin(math.radians(a))
+            c.drawCircle(px, py, 10, fill("#7a8494")); c.drawCircle(px, py, 10, stroke(OUTLINE, 3)); c.drawLine(px - 6, py - 3, px + 6, py + 3, stroke(OUTLINE, 2.5))
+        rr_ = random.Random(7)
+        for i in range(16):
+            x0 = rr_.uniform(-100, 100); y0 = rr_.uniform(-100, 100)
+            c.drawLine(x0, y0, x0 + rr_.uniform(10, 30), y0 + rr_.uniform(-8, 12), stroke("#ffffff", 2, 150))
+        if engraved and k > 0:
+            c.save(); c.clipRect(skia.Rect.MakeLTRB(-130, -100, -130 + 260 * k, 100))
+            fnt = S4.FONTS_T["sm"]
+            for i, (txt, yy) in enumerate((("FOR MY SON.", -8), ("MOTHER", 52))):
+                sc = 0.62 if i == 0 else 0.78
+                draw_text(c, txt, 1.5, yy + 1.5, fnt, "#3a4252", 0, sc, False)
+                draw_text(c, txt, 0, yy, fnt, "#fff6d8", 0, sc, False)
+            c.restore()
+        gl = skia.Path(); gl.moveTo(-110, -70); gl.quadTo(-60, -130, 20, -134); gl.quadTo(-50, -100, -84, -34); gl.close(); c.drawPath(gl, fill("#ffffff", 110))
+        c.restore()
+    return draw
+
+
+def watch_flip(x, y, s, t0, dur=0.9, tilt=0.0):
+    """the old watch is turned over: front squeezes away, back opens"""
+    front = old_watch(x, y, s, (4, 10), 0.0, tilt, 0.5, True, True)
+    back = old_watch_back(x, y, s, 10.0, 1.0, False)
+
+    def draw(c, t, gt, f):
+        k = min(1.0, max(0.0, (t - t0) / dur))
+        a = k * math.pi; cs = math.cos(a)
+        c.save(); c.translate(x, y); c.scale(max(0.04, abs(cs)), 1.0); c.translate(-x, -y)
+        (front if cs > 0 else back)(c, t, gt, f)
+        c.restore()
+    return draw
+
+
+def cot_bed(c, t, gt, f):
+    """grandmother's bed (flashback): headboard, pillow, quilt"""
+    rr(c, 20, 900, 420, 1080, "#c8a0d8", 18, 6); rr(c, 20, 900, 420, 950, "#e0c8ec", 18, 6)
+    rr(c, 30, 800, 150, 920, "#ffffff", 22, 6); rr(c, 10, 760, 40, 1120, "#7a4a24", 6, 6); rr(c, 400, 860, 430, 1120, "#7a4a24", 6, 6)
+    for k in range(5):
+        c.drawLine(60 + k * 70, 930, 40 + k * 70, 1070, stroke("#a880c0", 3, 140))
+
+
+def ghost_char(spec, x, y, h, flip=1, alpha=90, seed=1):
+    """a translucent standing figure (memory); uses the same rig as the cast"""
+    from render import Actor, state
+    from rig import draw_character
+    from engine import real_h
+    ac = Actor(spec, x, y, real_h(h), [(0, state("neutral", "reach"), False)], flip=flip, seed=seed)
+
+    def draw(c, t, gt, f):
+        k = min(1.0, t / 0.9)
+        c.saveLayerAlpha(None, int(alpha * k))
+        glow(c, x, y - 220, 230, "#fff0b0", 130)
+        draw_character(c, spec, ac.pose(t, gt, 0.0), x, y, real_h(h), flip, None)
+        c.restore()
     return draw
