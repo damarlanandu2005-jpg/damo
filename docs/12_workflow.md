@@ -48,3 +48,14 @@
 - Steps: (1) `STORY=story_wNN python3 align_el.py en.mp3 /tmp/wNNa`; (2) `python3 te_split.py <te.txt> te.mp3 regions.json` (splits the one-take Telugu file by pauses + akshara counts; check the per-line seconds it prints); (3) `python3 bilingual_fit.py /tmp/wNNa te.mp3 regions.json /tmp/wNNen /tmp/wNNte 1.12 0.30` (shared timeline: window = max(EN, TE/1.12); Telugu sped up only where needed, pitch kept); (4) `python3 mix_gen.py story_wNN /tmp/wNNen` and the same for /tmp/wNNte (copy timeline.json is done by the fit script); (5) render the video once with the EN dir; (6) Telugu track = /tmp/wNNte/mix_final.wav -> mp3 for upload.
 - Write Telugu shorter than a literal translation; if a line needs more than x1.12 speed, rewrite it.
 - No Telugu font on this machine yet, so Telugu thumbnails/captions are not possible here.
+
+## Richer shots (ideas from the Ricks Clips craft rules, rewritten in our own words; no Ricks files here)
+Plan gate, before any drawing:
+- Every line names who does what and what comes of it. The first frame is the hook and must read with the sound off.
+- 5-8 places and 2-3 light moods across the film. About a third to a half of the shots are "world" shots (characters tiny or absent) mixed with close-ups.
+Build order: finish ONE hook shot first, look at it, then build the rest; show a rough whole-film pass early before polishing.
+Per shot: render a still, list 5 specific details of the main object, fix, repeat. A shot is done when it looks right, not only when it runs.
+Richness: big foreground props plus small objects in clusters (not lines); 3 details only this place and time would have, plus 1-2 small jokes; 2+ things moving in every shot (smoke, flags, birds, dust, leaves); 2+ visible light sources with glow at night/indoors; distance a little hazier than near; one loud accent colour per film; faces stay above the caption band.
+Motion: characters are dead still on holds (blinks only); 1-2 smear frames for a fast move, never a long blur; effects land 0-3 frames BEFORE the word; one beat = one camera move; enter a move already moving and land it settled; hide a cut inside a big foreground pass.
+Recipes: crowd or army = hold the crowd still and move the camera, with one fast mover through the foreground. Small object (coin, key, lever) = push in and glide back out inside the shot, no separate insert. Big reveal = low-to-high move with a push, subject fills two thirds of the height at the end. Impact = slow push toward it, contact just before the word, a small shake, then pull back on the aftermath.
+Not for us: the 3D camera numbers (rolls, tracking %, long takes); our flat 2D wants a new picture every 2-3 s.
