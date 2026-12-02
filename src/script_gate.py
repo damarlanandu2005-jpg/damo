@@ -17,6 +17,7 @@ HOOK_PATTERNS = [
 ]
 
 def clean(t):
+    t = "\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#"))  # notes
     t = re.sub(r"\[[^\]]*\]", " ", t)          # [short pause] style tags
     return re.sub(r"\s+", " ", t).strip()
 

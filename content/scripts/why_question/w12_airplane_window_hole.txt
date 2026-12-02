@@ -1,0 +1,3 @@
+Why does every airplane window have a tiny hole?
+Look at the bottom of the glass. There are three panes. The outer pane carries the pressure. The middle one is only a backup. The hole lets cabin air reach the outer pane, so it takes the squeeze. It also keeps the window from fogging. If the outer pane ever cracks, the backup holds. That tiny hole is why the window is safe.
+# SOURCE NOTE: "bleed hole / breather hole" in the middle pane of cabin windows; purpose = pressure load on outer pane, backup pane, fog/moisture. Confirm against an aviation source before voicing.

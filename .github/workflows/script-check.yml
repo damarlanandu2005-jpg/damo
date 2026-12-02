@@ -1,0 +1,27 @@
+name: script-check
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script path, e.g. content/scripts/why_question/w12_x.txt"
+        required: true
+  push:
+    paths: ["content/scripts/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Text gate
+        run: |
+          F="${{ github.event.inputs.script }}"
+          [ -z "$F" ] && F=$(git diff --name-only HEAD~1 HEAD -- content/scripts | tr '\n' ' ')
+          echo "FILES=$F" >> $GITHUB_ENV
+          python3 src/script_gate.py $F | tee gate.txt || true
+      - name: YouTube demand check
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 src/yt_check.py $FILES | tee yt.md
+          { echo '## Text gate'; echo '```'; cat gate.txt; echo '```'; cat yt.md; } >> $GITHUB_STEP_SUMMARY
