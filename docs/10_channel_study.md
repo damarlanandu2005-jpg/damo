@@ -134,3 +134,13 @@ Finding: the weird-rule-of-a-world idea works in English (Qubik 9.7M) and Arabic
 - Limit: I could see pictures only, no audio, so the narration style is not studied.
 
 Useful for us: YouTube's auto-dubbing is a free way to put our own original Shorts into other languages (to be checked in Studio for our account).
+
+**Step 4 (2 Dec): Telugu voice options (web research, not yet listened to).**
+
+| Option | Telugu | Cost / licence | Notes |
+|---|---|---|---|
+| ElevenLabs | Has a Telugu text-to-speech page; Eleven v3 lists 74 languages; the older Multilingual v2 lists 29 (check whether Telugu is among them in the app) | Your own ElevenLabs credits | Same tool you already use for English. Telugu quality must be heard by a Telugu speaker |
+| Indic Parler-TTS (AI4Bharat) | Telugu is one of its supported Indic languages, with voice-style control by text description | Apache-2.0, free. Hugging Face lists it as gated (needs one-click access approval). Runs on a Kaggle GPU | Free, but expressiveness needs testing |
+| YouTube auto-dubbing | Seen on Engineer Explain Shorts | Free in YouTube | Dubs an existing video; check availability for our channel |
+
+Next test (needs the user): generate one 30 s Telugu line in ElevenLabs with the existing script and say whether it sounds natural.
