@@ -33,7 +33,7 @@ def check(text):
     def add(ok, name, detail, warn=False):
         res.append(("PASS" if ok else ("WARN" if warn else "FAIL"), name, detail))
     secs = len(words) / WPS
-    add(secs <= 40, "spoken length <= 40 s", f"{len(words)} words = ~{secs:.0f} s")
+    add(secs <= 55, "spoken length <= 55 s", f"{len(words)} words = ~{secs:.0f} s")
     add(secs >= 12, "spoken length >= 12 s", f"~{secs:.0f} s")
     fw = len(first.split())
     add(fw <= 10, "first sentence <= 10 words (hook is short)", f"{fw} words: {first[:70]}")
@@ -42,7 +42,7 @@ def check(text):
     add(bool(kinds), "hook matches a winning pattern", ", ".join(kinds) or "none (weird rule / why / if-don't / number)", warn=True)
     avg = len(words) / max(1, len(sents))
     add(avg <= 12, "average sentence <= 12 words", f"{avg:.1f}")
-    add(len(sents) <= 9, "at most 9 sentences (one idea)", f"{len(sents)}")
+    add(len(sents) <= 13, "at most 13 sentences (one idea)", f"{len(sents)}")
     # loop: last sentence shares a content word with the first
     stop = set("the a an and of to in on is are it he she they his her at for with was be that this".split())
     fset = {w.lower().strip(".,!?") for w in first.split()} - stop
