@@ -1,5 +1,5 @@
 """Stage 1 (own recording / ElevenLabs): align a recorded voice file to story_script.LINES.
-python align_el.py <audio.mp3> <outdir>  -> timeline.json, voice_fx.wav, env30.json"""
+python align_el.py <audio.mp3> <outdir>   (optional env TEMPO=1.08 speeds the voice up without changing pitch)  -> timeline.json, voice_fx.wav, env30.json"""
 import json, os, re, subprocess, sys
 import numpy as np, scipy.signal as ss, soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__))
@@ -8,7 +8,7 @@ M = importlib.import_module(os.environ.get('STORY', 'story_script'))
 LINES, RESPELL = M.LINES, M.RESPELL
 src, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 SR = 44100
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR), "-af", "highpass=f=70", f"{OUT}/voice_fx_raw.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR), "-af", "highpass=f=70" + (f",atempo={os.environ['TEMPO']}" if os.environ.get("TEMPO") else ""), f"{OUT}/voice_fx_raw.wav"], check=True)
 a, _ = sf.read(f"{OUT}/voice_fx_raw.wav")
 words_of = lambda t: re.sub(r"[^a-z' ]", " ", t.lower()).split()
 script = [(lid, w) for lid, text, _, _ in LINES for w in words_of(text)]

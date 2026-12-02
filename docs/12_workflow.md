@@ -32,3 +32,12 @@
 ## Open items
 - YouTube API key lives as a secret in yt-auto; add YOUTUBE_API_KEY to damo secrets to enable the demand check.
 - Telugu voice not yet tested. Pending scripts: w12-w16 (see tracker).
+
+## Voice speed (checked 2 Dec 2026)
+- ElevenLabs docs: the Speed slider (0.7-1.2) is NOT available on Eleven v3 (nor v4); it works on Flash v2/v2.5 and Multilingual v2. With v3 use TEMPO=1.06-1.10 when aligning (src/align_el.py) instead.
+- Pace measured: reference Shorts about 2.85 words/s; w18 final about 2.74 (raw file 2.5).
+
+## Telugu plan (not built yet)
+- Eleven v3 lists Telugu (74 languages); a PVC English voice speaking Telugu is untested.
+- Write the Telugu script as an adaptation (not literal), same shots. Needs: Telugu-capable caption font (not Poppins), a Telugu aligner (align_el.py is English pocketsphinx only; use ElevenLabs Scribe timestamps or a free multilingual forced aligner), and shots anchored by line + fraction instead of English word index.
+- ElevenLabs automatic dubbing (90+ languages) is an option for a quick test but costs credits.
