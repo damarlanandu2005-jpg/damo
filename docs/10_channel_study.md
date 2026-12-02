@@ -125,3 +125,12 @@ Method: YouTube opened in the built-in browser. Channel Shorts tabs and searches
 | Arabic search | **"In our neighbourhood everyone grows animal ears" 1.5M** (the same "our town has one weird rule" idea as Qubik, in Arabic); "If you woke up 10x stronger each day, what happens on day 10?" 182K; "What do you do if your mum sent you to the shop and you forgot what to buy?" 341K; a kids' fruit-story cartoon 1.3M; "Three brothers with weird names... and it ends in court" 40K. Most others 28 to 11K |
 
 Finding: the weird-rule-of-a-world idea works in English (Qubik 9.7M) and Arabic (1.5M), so it travels across languages. Everyday-relatable comedy works in Spanish, Telugu and Russian.
+
+**Step 3 (2 Dec): frame sampling of Engineer Explain "Why Did Trains Stop Using Rubber Tyres" (3D Animation).**
+- Length: about 10-12 s only (the picture went black by 10 s, then it looped).
+- Opens straight on a clean 3D train side view, no intro and no text overlay or captions in the sampled frames.
+- The YouTube page shows an **"Auto-dubbed"** label: the channel uses YouTube's own audio dubbing to reach other languages. 32K likes, 44 comments on this copy.
+- Other channels copy the same topic (for example "Why They Put Tires on a Train", "He Put Rubber Tires on a Train... and Won"), so a winning topic gets reused fast.
+- Limit: I could see pictures only, no audio, so the narration style is not studied.
+
+Useful for us: YouTube's auto-dubbing is a free way to put our own original Shorts into other languages (to be checked in Studio for our account).
