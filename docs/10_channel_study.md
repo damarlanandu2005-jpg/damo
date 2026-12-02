@@ -153,3 +153,18 @@ Next test (needs the user): generate one 30 s Telugu line in ElevenLabs with the
 - Titles are 2-6 words, end in "…", plain everyday situations (school, bus, bathroom, family). No big topic, no facts. The same style hooks viewers who then watch the next one.
 - Lesson: one recurring character world with a steady comedy tone gives a stable floor. Our one-off story Shorts have no such floor.
 - Method note: YouTube loads the full Shorts list only after scrolling the page; the scroll tool worked once (Zakatoon) and then timed out on Casi Creativo and funmoji2d, so their full lists are still missing (Casi Creativo may simply have only 3 Shorts).
+
+**Step 6 (2 Dec): funmoji2d (Telugu) top Shorts, from the search page.**
+The scroll tool timed out again on the channel page, so the numbers come from a Shorts-filtered search instead (7 Shorts, not a full list).
+
+| Short (title as shown) | Views | Emotion |
+|---|---|---|
+| "Kickuu ra Kickuu" (village comedy) | 14M | laugh |
+| "Anni maaratayi.. okka amma prema tappa" (everything changes except a mother's love) | 13M | mother's love, nostalgia |
+| "Satvika Sanivaram" (village Saturday, pooja, food, mom, dad) | 9.8M | nostalgia, family |
+| "Koduku" (son, dad, money) | 3.9M | emotional dad-son |
+| "Palletoori pilla" (village girl, farming, women empowerment) | 1M | pride |
+| "Appatlo Nanna" (dad, nostalgia) | 166K | nostalgia |
+| "Library" | 18K | relatable |
+
+Pattern: one-word Telugu titles + hashtags like #relatable #nostalgia #village. The biggest hits are about **mother, father, village childhood**, either funny or emotional. A flop is a topic with no family or nostalgia hook ("Library" 18K). All hits use the same recurring characters.
