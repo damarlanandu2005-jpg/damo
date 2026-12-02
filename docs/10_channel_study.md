@@ -144,3 +144,12 @@ Useful for us: YouTube's auto-dubbing is a free way to put our own original Shor
 | YouTube auto-dubbing | Seen on Engineer Explain Shorts | Free in YouTube | Dubs an existing video; check availability for our channel |
 
 Next test (needs the user): generate one 30 s Telugu line in ElevenLabs with the existing script and say whether it sounds natural.
+
+**Step 5 (2 Dec): full Shorts list of Zakatoon (50 Shorts read).**
+- Channel: 6.61M subscribers, English channel of a Russian-origin animator (many titles also in Russian). All Shorts are 2D funny cartoons with a recurring drawn character and a "relatable situation" title.
+- **Floor is very high: every one of the 50 Shorts has 85K or more views; the middle is about 600K.**
+- Top: "Don't hurt my daughter!" 18M, "Drew myself…" 7.9M, "Someone under my bed…" (horror comedy) 7.4M, "How my drawing style changed" 4.7M, "What is this strange thing on my leg?" 2.3M, "Awkward on the bus…" 1.9M, "Leap of faith…" 1.6M.
+- Lowest: "The ZOO at the pickup point…" 85K, "Grandpa knows best…" 265K.
+- Titles are 2-6 words, end in "…", plain everyday situations (school, bus, bathroom, family). No big topic, no facts. The same style hooks viewers who then watch the next one.
+- Lesson: one recurring character world with a steady comedy tone gives a stable floor. Our one-off story Shorts have no such floor.
+- Method note: YouTube loads the full Shorts list only after scrolling the page; the scroll tool worked once (Zakatoon) and then timed out on Casi Creativo and funmoji2d, so their full lists are still missing (Casi Creativo may simply have only 3 Shorts).
