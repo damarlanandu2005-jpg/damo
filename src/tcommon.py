@@ -6,6 +6,7 @@ STORIES = os.path.join(HERE, "..", "stories")
 
 def lines_from(fname):
     txt = open(os.path.join(STORIES, fname), encoding="utf8").read()
+    txt = "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("#"))
     txt = re.sub(r"\[[^\]]*\]", " ", txt)
     sents = []
     for para in txt.split("\n"):
