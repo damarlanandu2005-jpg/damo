@@ -1,0 +1,29 @@
+name: video-review
+on:
+  workflow_dispatch:
+  push:
+    paths: ["review/*.mp4"]
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-genai
+      - name: Review every video that has no review yet
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY secret is missing"; exit 1; }
+          for v in review/*.mp4; do
+            [ -e "$v" ] || continue
+            o="${v%.mp4}.review.md"
+            [ -e "$o" ] || python3 src/gemini_review.py "$v" "$o"
+          done
+      - name: Commit reviews
+        run: |
+          git config user.name "video-review bot"; git config user.email "bot@users.noreply.github.com"
+          git add review/*.review.md
+          git commit -m "review: gemini notes" || exit 0
+          git pull --rebase -q; git push
