@@ -5,8 +5,8 @@ w03,why_question,en,Why is there a giant steel ball inside a skyscraper?,curiosi
 w04,why_question,en,Why do big ships have a bump under the nose?,curiosity,script,pass,,,,,rewrite of T4 (was 78 s)
 w05,why_question,en,Why does a parachute have a hole in the top?,curiosity,script,pass,,,,,rewrite of T5 (was 80 s)
 w06,twist_story,en,Every thief in town obeyed one bell.,surprise,script,pass,,,,,rewrite of S1 (was 80 s)
-w07,twist_story,en,He paid bandits to rob him every month.,surprise,script,pass,,,,,rewrite of S2 (was 71 s)
-w08,twist_story,en,One red cross turned back five thousand soldiers.,surprise,script,pass,,,,,rewrite of S3 (was 69 s)
+w07,twist_story,en,He paid bandits to rob him every month.,surprise,script,pass,,3984,80.1,82.3,rewrite of S2 (was 71 s); 2026-12-03 studio: 48h; hour1 only 4 views then took off
+w08,twist_story,en,One red cross turned back five thousand soldiers.,surprise,script,pass,,2496,79.7,78.9,rewrite of S3 (was 69 s); 2026-12-03 studio: 48h; hour1 39 views
 w09,rule_world,en,Everyone in this town walks backwards on Sundays.,wonder,script,pass,,,,,new
 w10,rule_world,en,"In our town, rain falls upward.",wonder,script,pass,,,,,new
 w11,family_story,te,Amma gave her last rupee to a stranger.,warm sadness,script,pass,,,,,new; English draft; Telugu needs owner voice check
@@ -15,9 +15,9 @@ w13,rule_world,en,One lantern town,wonder,script,pass,,,,,
 w14,twist_story,en,Loaf for the boy,warmth,script,pass,,,,,
 w15,why_question,en,Why bridges have gaps,curiosity,script,pass,,,,,~47s; verify expansion numbers
 w16,rule_world,en,Shadow walks away when you lie,wonder,script,pass,,,,,~44s
-w17,family_story,en,Fathers broken watch,warm sadness,script,pass,,,,,~53s narrated; Telugu version needs owner voice check
+w17,family_story,en,Fathers broken watch,warm sadness,script,pass,,322,42.8,60.3,~53s narrated; Telugu version needs owner voice check; 2026-12-03 studio: 48h; weak opening tension
 w18,family_story,en,Fathers last gift (grandmothers watch),love and loss,video,pass,pass,,,,56.9 s rendered; audio from owner ElevenLabs
-w19,twist_story,en+te,Village clock five minutes slow,quiet love,video,pass,pass,,,,bilingual EN+TE track; 61.1 s; English audio file + Telugu mp3 track
+w19,twist_story,en+te,Village clock five minutes slow,quiet love,video,pass,pass,1301,,,bilingual EN+TE track; 61.1 s; English audio file + Telugu mp3 track; 2026-12-03 studio: ~24h so far; retention not recorded yet
 w20,twist_story,en+te,Lakshmi two pots (brinjals stay fresh),curiosity + cleverness,video,pass,,,,,video 56.5s rendered; new; bilingual; comic puzzle in AI_VANI style; fact: MIT D-Lab eggplant 3 vs 15 days; Telugu needs native read
 w21,why_question,en+te,Why a green chilli makes you cry,curiosity,script,,,,,,from top-viewed research (inside-the-body explainers 20M-97M); fact: capsaicin/TRPV1; earlier comedy drafts parked; Telugu needs native read
-w22,why_question,en+te,Why does ice float on water,curiosity,video,pass,,,,,video 47.4s rendered; owner-written script saved as given (hook split for gate); Telugu needs native read
+w22,why_question,en+te,Why does ice float on water,curiosity,video,pass,,55,56.9,45.2,video 47.4s rendered; owner-written script saved as given (hook split for gate); Telugu needs native read; 2026-12-03 studio: early hours only; science explainer swipes away more (45% avg viewed) than story-twist videos (~80%)
