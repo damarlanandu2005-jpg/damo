@@ -115,3 +115,13 @@ Method: YouTube opened in the built-in browser. Channel Shorts tabs and searches
 ## 9. Step-by-step additions
 
 **Step 1 (2 Dec): Zakatoon (@ZAKATOON, English version).** 6.61M subscribers, 287 videos. Original funny and storytelling cartoons with a positive tone. Latest Shorts: 264K, 141K, 85K views ("Modern fashion...", "A little song about Genshin...", "The ZOO at the pickup point..."). Short titles in the form "everyday situation + ...". Recurring cartoon cast. Its big hit (18M, "Don't hurt my daughter!") was seen in a Russian search. YouTube showed only 3 Shorts at once, so there is no full top-10 list.
+
+**Step 2 (2 Dec): Casi Creativo (Spanish), Turkish and Arabic searches.**
+
+| Source | Seen |
+|---|---|
+| Casi Creativo (@Casicreativo, Spanish) | 8.79M subs, 487 videos. Latest Shorts: "Primer día caminando 10,000 pasos" 2.6M, "Patatas fritas o boniato asado?" 1.8M, "De todos los suplementos..." 703K. Everyday, relatable comedy with a recurring cartoon character |
+| Turkish search | "Dinozorlar gerçekten yok oldu mu?" (Did dinosaurs really die out?) 3.7M; "Dinosaurs and humans lived at the same time" 1.5M; "If you lived forever" 418K. Most others 35 to 3K. Winners are big-curiosity questions with a visual hook, not generic "what if" |
+| Arabic search | **"In our neighbourhood everyone grows animal ears" 1.5M** (the same "our town has one weird rule" idea as Qubik, in Arabic); "If you woke up 10x stronger each day, what happens on day 10?" 182K; "What do you do if your mum sent you to the shop and you forgot what to buy?" 341K; a kids' fruit-story cartoon 1.3M; "Three brothers with weird names... and it ends in court" 40K. Most others 28 to 11K |
+
+Finding: the weird-rule-of-a-world idea works in English (Qubik 9.7M) and Arabic (1.5M), so it travels across languages. Everyday-relatable comedy works in Spanish, Telugu and Russian.
