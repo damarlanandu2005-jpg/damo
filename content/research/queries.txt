@@ -1,0 +1,9 @@
+# one query per line: query | language | region
+funny family comedy animated story | en | IN
+mom funny comedy cartoon | en
+relatable funny story animation | en
+stickman comedy story shorts | en
+telugu comedy short story animation | te | IN
+village comedy telugu cartoon | te | IN
+funny moral story cartoon short | en | IN
+dad vs mom funny cartoon | en
