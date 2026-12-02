@@ -1,9 +1,15 @@
 # one query per line: query | language | region
-funny family comedy animated story | en | IN
-mom funny comedy cartoon | en
-relatable funny story animation | en
-stickman comedy story shorts | en
-telugu comedy short story animation | te | IN
-village comedy telugu cartoon | te | IN
-funny moral story cartoon short | en | IN
-dad vs mom funny cartoon | en
+animated story with twist ending | en
+true story that will shock you animated | en
+mystery story shorts animation | en
+horror story animated shorts | en
+motivational story animation shorts | en
+emotional story animation sad | en
+amazing facts you did not know animated | en
+why does this happen explained animation | en
+rich vs poor story animation | en
+kindness story animation shorts | en
+telugu story animation shorts | te | IN
+telugu moral story shorts | te | IN
+telugu facts shorts | te | IN
+hindi emotional story animation | hi | IN
