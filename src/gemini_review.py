@@ -23,11 +23,15 @@ pref.sort(reverse=True)
 cands = pref[:4] + [n for n in ("gemini-2.5-flash", "gemini-2.0-flash") if n not in pref[:4]]
 print("trying models:", cands)
 text, model = None, None
-for model in cands:
-    try:
-        r = client.models.generate_content(model=model, contents=[f, PROMPT], config={"response_mime_type": "application/json"}); text = r.text; break
-    except Exception as e:
-        print("model", model, "failed:", getattr(e, "code", ""), str(e)[:300]); text = None
+for attempt in range(4):
+    for model in cands:
+        try:
+            r = client.models.generate_content(model=model, contents=[f, PROMPT], config={"response_mime_type": "application/json"}); text = r.text; break
+        except Exception as e:
+            print("model", model, "failed:", getattr(e, "code", ""), str(e)[:300]); text = None
+    if text:
+        break
+    time.sleep(30)
 if not text:
     sys.exit("no model answered")
 import json
