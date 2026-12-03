@@ -59,3 +59,7 @@ Richness: big foreground props plus small objects in clusters (not lines); 3 det
 Motion: characters are dead still on holds (blinks only); 1-2 smear frames for a fast move, never a long blur; effects land 0-3 frames BEFORE the word; one beat = one camera move; enter a move already moving and land it settled; hide a cut inside a big foreground pass.
 Recipes: crowd or army = hold the crowd still and move the camera, with one fast mover through the foreground. Small object (coin, key, lever) = push in and glide back out inside the shot, no separate insert. Big reveal = low-to-high move with a push, subject fills two thirds of the height at the end. Impact = slow push toward it, contact just before the word, a small shake, then pull back on the aftermath.
 Not for us: the 3D camera numbers (rolls, tracking %, long takes); our flat 2D wants a new picture every 2-3 s.
+
+
+## Review gate (Gemini, last step before sending a video)
+Setup: private repo, secret GEMINI_API_KEY, workflow .github/workflows/video-review.yml, script src/gemini_review.py (asks Gemini for JSON: score + issues with severity; picks the newest available flash model). Put the render in review/<id>_rN.mp4 and push; read review/<id>_rN.review.md after ~2 min (git pull). Pass mark 8 (env REVIEW_PASS), max 3 rounds. Verify each issue yourself before fixing.

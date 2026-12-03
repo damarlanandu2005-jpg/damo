@@ -20,6 +20,7 @@ Repo: damarlanandu2005-jpg/damo (PUBLIC: never commit third-party files). Full d
 5. Check shot stills: `python3 engine.py story_wNN /tmp/wNNa --still <seconds> out.png`, view contact sheets, fix.
 6. `python3 mix_gen.py story_wNN /tmp/wNNa` (music + sfx + loudnorm -14 LUFS), then `python3 engine.py story_wNN /tmp/wNNa out.mp4` (~2 min).
 7. `python3 src/qc_gate.py out.mp4`; send the mp4 (SendUserFile); thumbnail with src/thumbnail.py; YouTube details in content/youtube/wNN.md.
+7b. REVIEW GATE (every new video): copy the mp4 to review/<id>_rN.mp4 (N = round), commit + push; the `video-review` workflow writes review/<id>_rN.review.md (SCORE, issues, VERDICT). PASS = score >= 8 and no HIGH issue. If FAIL: check each issue in the frames (reject invented ones and say why), fix, re-render, next round. Max 3 rounds, then send the video anyway with the open issues listed. Gemini cannot see motion perfectly: treat notes as leads. Delete review/*.mp4 when done (repo is private). Record rounds + final score in tracker notes.
 8. Update content/tracker.csv; commit and push. After upload the owner sends views_48h / viewed % / avg % watched; record them and learn.
 
 ## Bilingual videos (one picture, English + Telugu audio track) - see docs/12_workflow.md "Bilingual video"

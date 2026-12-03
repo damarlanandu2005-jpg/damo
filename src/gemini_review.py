@@ -5,13 +5,9 @@ from google import genai
 video, out = sys.argv[1:3]
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 PROMPT = """You are a strict reviewer of a vertical 2D cartoon YouTube Short (flat vector characters, no burned captions). Watch the whole video and listen to it.
-Return a numbered list of concrete problems, each with a timestamp (m:ss) and what is wrong and a one-line fix idea. Cover:
-1. Motion: characters sliding, jumping, overlapping, stiff or missing animation; objects that move wrongly.
-2. Match with the voice: the picture at that moment does not show what the voice says.
-3. Composition: clipped text or props, characters hidden behind others, empty or boring frames, black edges.
-4. Story clarity: any moment a first-time viewer would not understand.
-5. Audio: music too loud, sound effects out of place, voice cut off.
-Then give: (a) the 3 worst problems, (b) 3 things that work well, (c) a 1-10 score for polish. Be specific and honest; do not praise generally. If unsure, say 'unsure'."""
+Find concrete problems. Cover: (1) motion: characters sliding, jumping, overlapping, stiff or missing animation; (2) the picture at that moment does not show what the voice says; (3) composition: clipped text or props, characters hidden behind others, empty or boring frames, black edges, duplicate objects; (4) story clarity for a first-time viewer; (5) audio: music too loud, odd sound effects, voice cut off.
+Answer ONLY with JSON: {"score": <1-10 integer, polish and clarity>, "issues": [{"time": "m:ss", "severity": "high|medium|low", "problem": "...", "fix": "one line"}], "works_well": ["..."]}.
+severity high = a real bug or something that confuses the viewer (duplicate object, clipped text, wrong picture, missing prop, broken motion). Be specific and honest, no general praise. If unsure about something, leave it out or mark it low."""
 f = client.files.upload(file=video)
 while f.state.name == "PROCESSING":
     time.sleep(3); f = client.files.get(name=f.name)
@@ -29,10 +25,25 @@ print("trying models:", cands)
 text, model = None, None
 for model in cands:
     try:
-        r = client.models.generate_content(model=model, contents=[f, PROMPT]); text = r.text; break
+        r = client.models.generate_content(model=model, contents=[f, PROMPT], config={"response_mime_type": "application/json"}); text = r.text; break
     except Exception as e:
         print("model", model, "failed:", getattr(e, "code", ""), str(e)[:300]); text = None
 if not text:
     sys.exit("no model answered")
-open(out, "w").write("# Gemini review of %s\n\nModel: %s\n\n%s\n" % (os.path.basename(video), model, text))
-print("wrote", out)
+import json
+THRESHOLD = int(os.environ.get("REVIEW_PASS", "8"))
+try:
+    j = json.loads(text); score = int(j.get("score", 0)); issues = j.get("issues", [])
+except Exception:
+    j, score, issues = None, 0, []
+high = [i for i in issues if str(i.get("severity", "")).lower() == "high"]
+verdict = "PASS" if (j is not None and score >= THRESHOLD and not high) else "FAIL"
+lines = ["# Gemini review of %s" % os.path.basename(video), "", "SCORE: %s/10 | HIGH ISSUES: %d | VERDICT: %s (pass = score >= %d and no high issue) | model: %s" % (score, len(high), verdict, THRESHOLD, model), ""]
+for i in sorted(issues, key=lambda x: {"high": 0, "medium": 1, "low": 2}.get(str(x.get("severity", "")).lower(), 3)):
+    lines.append("- [%s] %s: %s -> fix: %s" % (str(i.get("severity", "?")).upper(), i.get("time", "?"), i.get("problem", ""), i.get("fix", "")))
+if j and j.get("works_well"):
+    lines += ["", "Works well: " + "; ".join(map(str, j["works_well"]))]
+if j is None:
+    lines += ["", "RAW (unparsed):", text]
+open(out, "w").write("\n".join(lines) + "\n")
+print(lines[2])
