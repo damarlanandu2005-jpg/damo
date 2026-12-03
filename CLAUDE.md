@@ -1,6 +1,6 @@
 # damo: how we work (read this first in every new session)
 Owner makes faceless YouTube Shorts (9:16, flat 2D cartoon, round-white-head characters, word-by-word captions) at zero extra cost.
-Repo: damarlanandu2005-jpg/damo (PUBLIC: never commit third-party files). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
+Repo: damarlanandu2005-jpg/damo (now PRIVATE; still never commit third-party files). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
 
 ## Standing rules (owner's, do not break)
 - Original content only. No paid services or sign-ups without asking. No whoosh sounds on cuts. Mouths move only in in-story dialogue.
