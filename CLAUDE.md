@@ -14,6 +14,7 @@ Repo: damarlanandu2005-jpg/damo (now PRIVATE; still never commit third-party fil
 
 ## Pipeline in one screen
 1. Idea -> script in content/scripts/<format>/wNN_name.txt (rules: docs/12_workflow.md). `python3 src/script_gate.py <file>` must have no FAIL.
+1b. SCRIPT REVIEW GATE (every new script, before the owner records): copy EN script (+ `=== TELUGU ===` + TE lines) to `review/scripts/<id>_rN.txt`, commit + push; the `script-review` workflow writes `review/scripts/<id>_rN.review.md` (SCORE, issues with exact line fixes, VERDICT). PASS = score >= 8 and no HIGH issue. If FAIL: verify each note (reject wrong ones and say why, esp. facts and Telugu), fix the script files, next round. Max 3 rounds, then send the script with the open notes. Note: the script-check yt_check demand number is weak (queries are loose), do not trust GO alone.
 2. Owner pastes script into ElevenLabs (plain or tagged version) and sends the mp3.
 3. Make src/story_wNN.py (copy story_w18.py: LINES from the script, SPECS for the cast, make_shots, sfx) and use scenes6.py props/scenes.
 4. `cd src && STORY=story_wNN python3 align_el.py <mp3> /tmp/wNNa` (writes timeline.json)

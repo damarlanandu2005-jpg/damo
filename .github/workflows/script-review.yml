@@ -1,0 +1,29 @@
+name: script-review
+on:
+  workflow_dispatch:
+  push:
+    paths: ["review/scripts/*.txt", "src/gemini_script_review.py"]
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-genai
+      - name: Review every script round that has no review yet
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY secret is missing"; exit 1; }
+          for v in review/scripts/*.txt; do
+            [ -e "$v" ] || continue
+            o="${v%.txt}.review.md"
+            [ -e "$o" ] || python3 src/gemini_script_review.py "$v" "$o"
+          done
+      - name: Commit reviews
+        run: |
+          git config user.name "script-review bot"; git config user.email "bot@users.noreply.github.com"
+          git add review/scripts/*.review.md
+          git commit -m "review: gemini script notes" || exit 0
+          git pull --rebase -q; git push
