@@ -816,3 +816,12 @@ def fireflies(n=14, seed=5, a=200):
             x = r.uniform(0, 720) + 16 * math.sin(gt * 0.8 + k); y = r.uniform(900, 1250) + 10 * math.sin(gt * 1.1 + k * 2)
             c.drawCircle(x, y, 3, fill("#f0ff9a", int(a * (0.4 + 0.6 * abs(math.sin(gt * 1.5 + k))))))
     return draw
+
+
+def patch_swap(x, y, s=1.0, kinds=(0, 1, 2, 3), period=0.8):
+    """a shoulder patch that swaps through kinds (sits on a character's sleeve)"""
+    def draw(c, t, gt, f):
+        n = len(kinds); u = (gt / period) % n; i = int(u); fr = smooth((u - i) / 0.25)
+        a = kinds[i % n]; b = kinds[(i + 1) % n]
+        patch(c, x, y, s, a, int(255 * (1 - fr))); patch(c, x, y, s, b, int(255 * fr))
+    return draw

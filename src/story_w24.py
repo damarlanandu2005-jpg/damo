@@ -134,7 +134,7 @@ def make_shots(tl, B):
     add("L08", 6, MAP, K(1.0, 1.06, 360, 360, 640, 650), [], extras=[S11.map_flags([100, 190, 280, 130, 220, 330], 560, 0.0, False, "#2a5ad8", 1.2), S11.map_flags([110, 210, 100, 200], 880, 0.0, False, "#d8261e", 1.5)], overlay=[exclaim(560, 360, 0.8, 1.2, "?", "#ffe45e")])
 
     # ==== L09 They even wore the badges of other divisions and chatted in local bars.
-    add("L09", 0, TENT, FULL(1.0, 1.05, 360, 640, 660), [], extras=[S11.sleeve(360, 700, 1.6, (0, 1, 2, 3), 0.8, True)], overlay=[WARM(15)])
+    add("L09", 0, TENT, K(1.0, 1.06, 360, 360, 760, 760), [A_("gi", 360, "grin", "down", 1, 760, 1330, 46)], extras=[], front=[S11.patch_swap(360 - 0.2 * E.real_h(760), 1330 - 0.54 * E.real_h(760), 1.6, (0, 1, 2, 3), 0.8), S11.sleeve(600, 330, 0.0, (0,), 1.0)], overlay=[WARM(15)])
     def badges(c, t, gt, f):
         for k in range(4):
             u = smooth((t - 0.05 - k * 0.18) / 0.3)
@@ -167,7 +167,7 @@ def make_shots(tl, B):
     def ctank(c, t, gt, f):
         S11.tank(228 + 110 * f, 1050, 1.05, 1, None, 1.0, 0.0)(c, t, gt, f)
     add("L12", 5, MD, FULL(1.0, 1.04), car, extras=[ctank] + fld(FAR, 20), overlay=[WARM(25)])
-    add("L12", 8, MD, K(1.3, 1.4, 360, 360, 900, 900), [A_("gi", 180, "cheer", "raise_", 1, 330, 1215, 66), A_("gi2", 540, "cheer", "raise_", -1, 330, 1215, 67)], extras=[S11.tank(360, 1060, 0.9, 1, None, 1.0, 0.0)] + fld(FAR, 21), overlay=[WARM(25)])
+    add("L12", 8, MD, K(1.3, 1.4, 360, 360, 900, 900), [A_(GIS[k % 3], x, "cheer", "raise_", 1 if x < 360 else -1, 330, 1215 - (k % 2) * 16, 66 + k) for k, x in enumerate((130, 270, 450, 590))], extras=[S11.tank(360, 1060, 1.0, 1, None, 1.0, 0.0)] + fld(FAR, 21), overlay=[WARM(25)])
 
     # ==== L13 The unit stayed secret for over fifty years.
     add("L13", 0, ARC, FULL(1.0, 1.06, 360, 640, 640), [], extras=[S11.vault_door(360, 700, 1.2), S11.cobweb(40, 60, 1.4), S11.dust_motes(130, 30)])
