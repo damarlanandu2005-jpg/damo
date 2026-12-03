@@ -77,7 +77,7 @@ def make_shots(tl, B):
     add("L04", 5, PD, K(1.15, 1.25, 360, 360, 940, 940), [A_("farmer", 120, "sad", "down", 1, 320, 1215, 15)], extras=[S12.farmhouse(480, 1090, 1.5, 90)], overlay=[WARM(15)])
 
     # ==== L05 He did it anyway, on the third of August.
-    add("L05", 0, PD, FULL(1.0, 1.06, 360, 640, 650), [A_("prince", 90, "neutral", "reach", 1, 330, 1215, 16), A_("dutch", 250, "grin", "reach", 1, 310, 1225, 17), A_("dutch3", 400, "grin", "reach", 1, 300, 1235, 18)], extras=[S12.breach(590, 1010, 1.2, 0.0, 1.0, 0.5, 1), S12.pickaxe(300, 1100, 1.2, 1.0, 1), S12.pickaxe(440, 1110, 1.2, 1.0, 1), S12.shovel_dirt(470, 1030, 1.1, 6, 3)], overlay=[WARM(20), exclaim(360, 250, 0.85, 0.6, "AUG 3", "#ffe45e")])
+    add("L05", 0, PD, FULL(1.0, 1.06, 360, 640, 650), [A_("prince", 90, "neutral", "reach", 1, 330, 1215, 16), A_("dutch", 250, "grin", "reach", 1, 310, 1225, 17), A_("dutch3", 400, "grin", "reach", 1, 300, 1235, 18)], extras=[S12.breach(590, 1010, 1.2, 0.0, 1.0, 0.5, 1), S12.pickaxe(300, 1100, 1.2, 1.0, 1), S12.pickaxe(440, 1110, 1.2, 1.0, 1), S12.shovel_dirt(470, 1030, 1.1, 6, 3)], overlay=[WARM(20), exclaim(360, 250, 0.5, 0.6, "AUG 3", "#ffe45e")])
     add("L05", 4, PD, K(1.3, 1.4, 420, 420, 1060, 1060), [A_("dutch", 250, "grin", "reach", 1, 330, 1245, 8)], extras=[S12.breach(480, 1030, 1.5, 0.0, 0.8, 0.5, 1), S12.pickaxe(350, 1130, 1.3, 1.0, 1), S12.shovel_dirt(420, 1010, 1.4, 7, 6)], overlay=[WARM(20)])
 
     # ==== L06 And nothing happened. The water barely rose.
@@ -110,7 +110,7 @@ def make_shots(tl, B):
     add("L11", 8, CG, K(1.0, 1.1, 360, 360, 900, 900), [], extras=[S12.spanish_camp(1, 1010, 4), S12.flood(1090, 0.0, 2.0, 120, WATER, flow=0.5, wave=1.0)], overlay=[COOL(15)])
 
     # ==== L12 On October third, the boats reached Leiden with herring and white bread.
-    add("L12", 0, CG, K(1.0, 1.08, 360, 360, 900, 900), [], extras=[S12.flood(1010, 0.0, 0.1, 0, WATER, flow=0.5, wave=1.0), S12.flatboat(-120, 1120, 1.0, 1, 1.0, True, 2, 0.0, 300, 3.0), S12.flatboat(-300, 1190, 1.0, 1, 1.0, True, 2, 0.3, 560, 3.0)], overlay=[WARM(15), exclaim(360, 250, 0.85, 0.2, "OCT 3", "#ffe45e")])
+    add("L12", 0, CG, K(1.0, 1.08, 360, 360, 900, 900), [], extras=[S12.flood(1010, 0.0, 0.1, 0, WATER, flow=0.5, wave=1.0), S12.flatboat(-120, 1120, 1.0, 1, 1.0, True, 2, 0.0, 300, 3.0), S12.flatboat(-300, 1190, 1.0, 1, 1.0, True, 2, 0.3, 560, 3.0)], overlay=[WARM(15), exclaim(360, 250, 0.5, 0.2, "OCT 3", "#ffe45e")])
     add("L12", 6, ST, FULL(1.0, 1.06, 360, 640, 650), line_up(THN, (110, 250, 400, 560), 1230, 300, "cheer", "raise_", 1, 31), extras=[S12.herring_bread(520, 1260, 1.2), S12.bowl(660, 1255, 1.3, False)], overlay=[WARM(35)])
     add("L12", 9, ST, K(1.3, 1.4, 360, 360, 960, 960), [A_("thin", 140, "grin", "raise_", 1, 420, 1290, 32), A_("thin2", 560, "cheer", "raise_", -1, 400, 1290, 33)], extras=[S12.herring_bread(350, 1170, 1.6)], overlay=[WARM(35)])
 
