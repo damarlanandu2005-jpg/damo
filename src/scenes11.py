@@ -825,3 +825,43 @@ def patch_swap(x, y, s=1.0, kinds=(0, 1, 2, 3), period=0.8):
         a = kinds[i % n]; b = kinds[(i + 1) % n]
         patch(c, x, y, s, a, int(255 * (1 - fr))); patch(c, x, y, s, b, int(255 * fr))
     return draw
+
+
+# ------------------------------------------------------------------ 2.5D parallax meadow (layers move at different camera speeds)
+import render_story as RS
+
+
+def meadow_px(mode, cam, d, ks=(0.92, 0.80, 0.65, 0.50, -0.22)):
+    """same picture as meadow(), but split in layers: sky, far ridge, mid ridge, tree line move less than the camera, near grass tufts move more.
+    cam = the shot's camera, d = shot length in seconds."""
+    far, mid, tr = {"day": ("#7aa0a8", "#5a8a58", "#2f5a2c"), "dusk": ("#5a5a8a", "#3e4a62", "#1c2a24"), "dawn": ("#8a8ab8", "#6a7a78", "#3a5a3c"), "night": ("#101a38", "#0a1228", "#060c14")}[mode]
+
+    def scene(c, t):
+        z, cx, cy, _ = RS.cam_at(cam, t / d, t)
+        z0, cx0, cy0, _ = RS.cam_at(cam, 0.0, 0.0)
+
+        def layer(k, fn):
+            zf = 1 + (z - 1) * (1 - k); fx = cx0 + (cx - cx0) * (1 - k); fy = cy0 + (cy - cy0) * (1 - k)
+            c.save(); c.translate(cx, cy); c.scale(zf / z, zf / z); c.translate(-fx, -fy); fn(); c.restore()
+
+        def sky():
+            sky_mode(c, 860, t, mode)
+        layer(ks[0], sky)
+        layer(ks[1], lambda: _ridge(c, [(-900, 760), (-400, 760), (-100, 720), (120, 770), (300, 730), (520, 780), (760, 720), (1120, 770), (1620, 760)], far))
+        layer(ks[2], lambda: _ridge(c, [(-900, 830), (-400, 830), (-150, 800), (80, 840), (320, 810), (560, 845), (820, 805), (1120, 840), (1620, 830)], mid))
+
+        def trees():
+            r = random.Random(5)
+            for k in range(26):
+                _tree(c, -480 + k * 70 + r.uniform(-12, 12), 872 + r.uniform(-4, 6), r.uniform(0.55, 0.85), tr)
+        layer(ks[3], trees)
+        _ground(c, 868, mode)
+
+        def tufts():
+            r = random.Random(11)
+            for k in range(26):
+                gx = r.uniform(-300, 1020); gy = r.uniform(1120, 1500)
+                for j in (-1, 0, 1):
+                    c.drawLine(gx + j * 10, gy, gx + j * 15, gy - 30 - abs(j) * 8, stroke("#8aae56" if mode != "night" else "#3a6a40", 6))
+        layer(ks[4], tufts)
+    return scene
