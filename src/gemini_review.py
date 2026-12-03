@@ -17,13 +17,22 @@ while f.state.name == "PROCESSING":
     time.sleep(3); f = client.files.get(name=f.name)
 if f.state.name != "ACTIVE":
     sys.exit("upload failed: " + f.state.name)
-last = None
-for model in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"):
+names = []
+try:
+    names = [m.name.split("/")[-1] for m in client.models.list() if "generateContent" in (m.supported_actions or [])]
+except Exception as e:
+    print("list models failed:", getattr(e, "code", ""), str(e)[:200])
+pref = [n for n in names if "flash" in n and "lite" not in n and "preview" not in n and "image" not in n and "tts" not in n and "live" not in n]
+pref.sort(reverse=True)
+cands = pref[:4] + [n for n in ("gemini-2.5-flash", "gemini-2.0-flash") if n not in pref[:4]]
+print("trying models:", cands)
+text, model = None, None
+for model in cands:
     try:
         r = client.models.generate_content(model=model, contents=[f, PROMPT]); text = r.text; break
     except Exception as e:
-        last = e; text = None
+        print("model", model, "failed:", getattr(e, "code", ""), str(e)[:300]); text = None
 if not text:
-    sys.exit("no model answered: %s" % type(last).__name__)
+    sys.exit("no model answered")
 open(out, "w").write("# Gemini review of %s\n\nModel: %s\n\n%s\n" % (os.path.basename(video), model, text))
 print("wrote", out)

@@ -2,7 +2,7 @@ name: video-review
 on:
   workflow_dispatch:
   push:
-    paths: ["review/*.mp4"]
+    paths: ["review/*.mp4", "src/gemini_review.py"]
 permissions:
   contents: write
 jobs:
