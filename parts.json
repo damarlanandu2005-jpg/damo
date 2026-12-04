@@ -1,0 +1,20 @@
+{"part":0,"frames":14,"total":264,"load_s":4.392,"frames_s":78.5,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":1,"frames":14,"total":264,"load_s":4.286,"frames_s":50.992,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":10,"frames":13,"total":264,"load_s":1.514,"frames_s":39.57,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":11,"frames":13,"total":264,"load_s":5.02,"frames_s":74.732,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":12,"frames":13,"total":264,"load_s":2.812,"frames_s":39.734,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":13,"frames":13,"total":264,"load_s":4.134,"frames_s":40.202,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":14,"frames":13,"total":264,"load_s":3.557,"frames_s":56.627,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":15,"frames":13,"total":264,"load_s":2.736,"frames_s":40.805,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":16,"frames":13,"total":264,"load_s":4.156,"frames_s":63.992,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":17,"frames":13,"total":264,"load_s":4.117,"frames_s":56.712,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":18,"frames":13,"total":264,"load_s":1.537,"frames_s":40.342,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":19,"frames":13,"total":264,"load_s":3.779,"frames_s":56.273,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":2,"frames":14,"total":264,"load_s":4.227,"frames_s":73.537,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":3,"frames":14,"total":264,"load_s":2.989,"frames_s":45.838,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":4,"frames":13,"total":264,"load_s":3.204,"frames_s":37,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":5,"frames":13,"total":264,"load_s":4.939,"frames_s":71.782,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":6,"frames":13,"total":264,"load_s":3.912,"frames_s":56.668,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":7,"frames":13,"total":264,"load_s":4.982,"frames_s":74.541,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":8,"frames":13,"total":264,"load_s":4.869,"frames_s":75.36,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":9,"frames":13,"total":264,"load_s":5.454,"frames_s":74.696,"cpu":"AMD EPYC 7763 64-Core Processor"}
