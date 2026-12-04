@@ -1,0 +1,59 @@
+name: render-test
+on:
+  push:
+    branches: ["claude/render-test"]
+    paths: ["tools/render-test/**", ".github/workflows/render-test.yml"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    defaults:
+      run:
+        working-directory: tools/render-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Same libraries, same browser, same font
+        run: |
+          npm ci --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+          mkdir -p ~/.local/share/fonts
+          curl -fsSL -o ~/.local/share/fonts/Gelasio.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/gelasio/Gelasio%5Bwght%5D.ttf"
+          sha256sum ~/.local/share/fonts/Gelasio.ttf
+          printf '%s\n' '<?xml version="1.0"?><fontconfig><alias binding="same"><family>Georgia</family><prefer><family>Gelasio</family></prefer></alias></fontconfig>' > ~/.fonts.conf
+          fc-cache -f && fc-match Georgia
+      - name: Render this part
+        run: node render.mjs ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: tools/render-test/out
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: out, merge-multiple: true}
+      - name: Join the parts and publish the result to a side branch
+        run: |
+          test "$(ls out/wf | wc -l)" -eq 144
+          which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          mkdir -p result/samples
+          ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p result/github.mp4
+          (cd out/wf && sha256sum *.jpg) > result/hashes.txt
+          cat out/part*.json | sed 's/}{/}\n{/g' > result/parts.json
+          for n in 0000 0023 0024 0047 0048 0071 0072 0095 0096 0119 0120 0143; do cp out/wf/$n.jpg result/samples/; done
+          cd result && git init -q && git checkout -q -b claude/render-test-result
+          git config user.name "render-test bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "render-test result for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/render-test-result
