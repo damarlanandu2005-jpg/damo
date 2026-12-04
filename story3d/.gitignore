@@ -1,0 +1,10 @@
+node_modules/
+out/
+test/
+bundle.js
+page.html
+sheet*.html
+sheet*.js
+sheet.png
+*.mp4
+*.wav

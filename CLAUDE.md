@@ -1,4 +1,5 @@
 # damo: how we work (read this first in every new session)
+3D work (folder story3d/) is separate: read story3d/NOTES.md for it; the rules below are for the 2D pipeline.
 Owner makes faceless YouTube Shorts (9:16, flat 2D cartoon, round-white-head characters, word-by-word captions) at zero extra cost.
 Repo: damarlanandu2005-jpg/damo (now PRIVATE; still never commit third-party files). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
 
