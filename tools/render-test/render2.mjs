@@ -9,8 +9,8 @@ writeFileSync('walk.html', '<!doctype html><meta charset="utf-8"><body style="ma
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files']});
 const page = await browser.newPage({viewport: {width: 1080, height: 1920}});
 page.on('pageerror', (e) => { console.log('ERROR', e.message); process.exit(1); });
-await page.goto(`file://${process.cwd()}/walk.html`);
-await page.waitForFunction('window.done', null, {timeout: 200000});
+await page.goto(`file://${process.cwd()}/walk.html`, {timeout: 240000});
+await page.waitForFunction('window.done', null, {timeout: 240000});
 const {TOTAL, FPS} = await page.evaluate(() => ({TOTAL: window.TOTAL, FPS: window.FPS}));
 const part = Number(process.argv[2] ?? 0), parts = Number(process.argv[3] ?? 1);
 const list = process.argv[2] === 'frames' ? process.argv[3].split(',').map(Number) : [...Array(TOTAL).keys()].slice(Math.floor(TOTAL * part / parts), Math.floor(TOTAL * (part + 1) / parts));
