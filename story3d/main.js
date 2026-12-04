@@ -288,7 +288,7 @@ function act(t) {
       const u = t - L(18, wordAt(18, 'twice') - L(18) - 0.15), day = true;
       barrelLid.position.set(X.bank + 1.97, 0.27, -1.32); barrelLid.rotation.z = -1.9; gold.visible = day;
       person('hero', A.hero, 0.95, P, -1.4, rest({hA: [0.46, 0.95], eA: -1, face: face('wink', {mouth: 'smirk'}), over: (c, h) => { shape(c, '#ffcb30', () => c.arc(h.A[0], h.A[1] + 0.13 + Math.abs(Math.sin(u * 3.4)) * 0.18, 0.075, 0, TAU), 0.022); } }));
-      person('banker', A.banker, 0.08, 0, -0.7, rest({yaw: 0.5, tilt: 0.2, lean: -0.12, hA: [0.1, 0.4], hB: [-0.1, 0.4], face: face('shock')}));
+      person('banker', A.banker, 0.3, 0, -0.75, rest({yaw: 0.5, tilt: 0.2, lean: -0.12, hA: [0.1, 0.4], hB: [-0.1, 0.4], face: face('shock')}));
     }
   }
 }
