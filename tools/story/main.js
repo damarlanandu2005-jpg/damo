@@ -224,9 +224,9 @@ function mirrorShots(t) {
     const rub = Math.sin(t * 9) * 0.025;
     const shy = stand(0, {yaw: 0.3, head: 0.12, roll: 0.14, hA: [0.2 + rub, 1.5], eA: -1, hB: [-0.16, 0.86], f: mix(FACES.neutral, FACES.shy, span(t, 27.5, 28.1))});
     hero.show(-0.4, 0.5); hero.draw((c) => drawPerson(c, CAST.hero, shy, {shag: 0, blink: blinkAt(t)}), 0); hero.draw(() => {}, 1);
-    const bx = lerp(1.15, 0.42, span(t, 27.6, 28.8));
-    const bp = stride(1.15 - bx, t > 27.6 && t < 28.75 ? 1 : 0, {f: FACES.smile}); if (t >= 28.75) bp.yaw = 0.7;
-    barber.show(bx, 0.5, t > 27.4); barber.draw((c) => person(c, CAST.barber, bp, 0, -1, {blink: blinkAt(t, 0.7)}));
+    const bx = lerp(0.95, 0.42, span(t, 28.0, 28.8));
+    const bp = stride(0.95 - bx, t > 28.0 && t < 28.75 ? 1 : 0, {f: FACES.smile}); if (t >= 28.75) bp.yaw = 0.7;
+    barber.show(bx, 0.5, t >= 28.0); barber.draw((c) => person(c, CAST.barber, bp, 0, -1, {blink: blinkAt(t, 0.7)}));
   }
   let v = blend(view([-1.05, 2.05, 2.45], [-0.05, 1.5, -1.95], 36), MIRROR, span(t, 18.5, 20.5));
   v = blend(v, NEWS, span(t, 21.55, 22.9));                 // camera turns from the mirror to the reader, no cut
@@ -241,13 +241,14 @@ function coinShot(t) {
   chair.position.set(-0.1, 0, -0.75); chairBlob.position.set(-0.07, 0.004, -0.72); pair.show(0, 0, false); readerIdle(t);
   const HX = -0.4, BX = 0.42;
   // customer: hand to pocket, offers coin, flicks it, then waves
-  let hp = stand(0, {yaw: 0.55, roll: 0.06, hA: [0.22, 0.86], f: FACES.shy});
+  const calm = span(t, 28.8, 29.15);                       // lower the hand from the head instead of snapping
+  let hp = mix(stand(0, {yaw: 0.3, head: 0.12, roll: 0.14, hA: [0.2 + Math.sin(t * 9) * 0.025, 1.5], hB: [-0.16, 0.86], f: FACES.shy}), stand(0, {yaw: 0.55, roll: 0.06, hA: [0.22, 0.86], f: FACES.shy}), calm);
   hp = mix(hp, stand(0, {yaw: 0.6, hA: [0.06, 0.78], f: FACES.shy}), span(t, 28.85, 29.2));
   hp = mix(hp, stand(0, {yaw: 0.65, hA: [0.34, 1.05], f: FACES.smile}), span(t, 29.35, 29.8));
   hp = mix(hp, stand(0, {yaw: 0.6, hA: [0.36, 1.2], f: FACES.smile}), span(t, FLIP - 0.12, FLIP));
   hp = mix(hp, stand(0, {yaw: 0.65, hA: [0.24, 0.9], f: FACES.smile}), span(t, 30.5, 30.9));
   const wave = span(t, 33.5, 33.8); hp = mix(hp, stand(0, {yaw: 0.45, hA: [0.38 + Math.sin(t * 11) * 0.05, 1.42], f: FACES.happy}), wave);
-  hp.kA = hp.kB = 1; hp.eB = -1; hp.eA = wave > 0.5 ? -1 : 1;
+  hp.kA = hp.kB = 1; hp.eB = -1; hp.eA = wave > 0.5 || calm < 0.5 ? -1 : 1;
   if (t > 30.3 && t < CATCH) { hp.head = -0.1; hp.roll = -0.12; hp.f = {...FACES.smile, py: 0.8}; }
   // barber (mirrored, so +x in his pose is towards the customer)
   let bp = stand(0, {yaw: 0.7, hA: [0.22, 0.84], f: FACES.smile});
@@ -279,7 +280,7 @@ function coinShot(t) {
 
 window.frame = (t) => {
   if (t < 8) streetShot(t); else if (t < 12) welcomeShot(t); else if (t < 18.5) cutShot(t); else if (t < 28.8) mirrorShots(t); else coinShot(t);
-  const fade = Math.max(1 - span(t, 0, 0.3), span(t, 8.0 - 0.18, 8.0) * (1 - span(t, 8.0, 8.2)));
+  const fade = Math.max(0, span(t, 8.0 - 0.18, 8.0) * (1 - span(t, 8.0, 8.2)));
   if (fade > 0) { o.fillStyle = `rgba(20,8,30,${fade})`; o.fillRect(0, 0, out.width, out.height); }
   return out.toDataURL('image/jpeg', 0.92);
 };
