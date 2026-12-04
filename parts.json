@@ -1,0 +1,16 @@
+{"part":0,"from":0,"to":19,"total":312,"load_s":32.348,"frames_s":222.836,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":1,"from":19,"to":39,"total":312,"load_s":30.511,"frames_s":232.521,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":10,"from":195,"to":214,"total":312,"load_s":22.726,"frames_s":177.85,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":11,"from":214,"to":234,"total":312,"load_s":31.53,"frames_s":231.157,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":12,"from":234,"to":253,"total":312,"load_s":18.635,"frames_s":123.014,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":13,"from":253,"to":273,"total":312,"load_s":17.803,"frames_s":133.074,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":14,"from":273,"to":292,"total":312,"load_s":22.393,"frames_s":191.169,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":15,"from":292,"to":312,"total":312,"load_s":20.075,"frames_s":134.618,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":2,"from":39,"to":58,"total":312,"load_s":31.916,"frames_s":223.677,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":3,"from":58,"to":78,"total":312,"load_s":31.085,"frames_s":229.395,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":4,"from":78,"to":97,"total":312,"load_s":31.369,"frames_s":237.283,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":5,"from":97,"to":117,"total":312,"load_s":31.417,"frames_s":260.388,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":6,"from":117,"to":136,"total":312,"load_s":16.121,"frames_s":105.458,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":7,"from":136,"to":156,"total":312,"load_s":30.897,"frames_s":231.919,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":8,"from":156,"to":175,"total":312,"load_s":31.813,"frames_s":221.553,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":9,"from":175,"to":195,"total":312,"load_s":30.092,"frames_s":230.506,"cpu":"AMD EPYC 7763 64-Core Processor"}
