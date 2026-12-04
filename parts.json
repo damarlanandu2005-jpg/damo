@@ -1,0 +1,20 @@
+{"part":0,"frames":84,"total":1672,"load_s":9.516,"frames_s":259.519,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":1,"frames":84,"total":1672,"load_s":7.938,"frames_s":205.878,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":10,"frames":84,"total":1672,"load_s":8.156,"frames_s":216.815,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":11,"frames":84,"total":1672,"load_s":11.15,"frames_s":249.619,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":12,"frames":83,"total":1672,"load_s":8.088,"frames_s":200.993,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":13,"frames":83,"total":1672,"load_s":7.592,"frames_s":202.542,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":14,"frames":83,"total":1672,"load_s":11.51,"frames_s":248.275,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":15,"frames":83,"total":1672,"load_s":12.362,"frames_s":250.619,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":16,"frames":83,"total":1672,"load_s":11.113,"frames_s":236.739,"cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"}
+{"part":17,"frames":83,"total":1672,"load_s":9.271,"frames_s":208.506,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":18,"frames":83,"total":1672,"load_s":8.434,"frames_s":198.617,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":19,"frames":83,"total":1672,"load_s":10.241,"frames_s":250.643,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":2,"frames":84,"total":1672,"load_s":7.425,"frames_s":204.664,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":3,"frames":84,"total":1672,"load_s":6.121,"frames_s":129.932,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":4,"frames":84,"total":1672,"load_s":7.328,"frames_s":210.305,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":5,"frames":84,"total":1672,"load_s":5.846,"frames_s":135.567,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":6,"frames":84,"total":1672,"load_s":5.825,"frames_s":135.311,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":7,"frames":84,"total":1672,"load_s":8.69,"frames_s":209.314,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":8,"frames":84,"total":1672,"load_s":7.923,"frames_s":147.412,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":9,"frames":84,"total":1672,"load_s":9.963,"frames_s":255.047,"cpu":"AMD EPYC 7763 64-Core Processor"}
