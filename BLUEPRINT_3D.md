@@ -51,6 +51,10 @@ bananas, an open door that was a black hole, door leaves folding inward, a wheel
 looked like a curtain and then like milk. Checking only inside finished scenes misses these.
 For very important work a fresh pair of eyes helps (ask the owner before starting extra agents).
 
+Even for a stills-only test, do round 1 and round 2 (movement can wait). Say which rounds were done before being asked.
+When looking at a character, also check: do props or clothes cover the face or chin; is it clear which hand holds
+what; does anything cross the body in a confusing way?
+
 ## Code map (copy the nearest one as a starting point)
 | Folder | Video | Good example of |
 |---|---|---|
@@ -60,6 +64,12 @@ For very important work a fresh pair of eyes helps (ask the owner before startin
 
 `stick.js` = characters and faces, `world.js` / `main.js` = places, acting, camera, `render.mjs` = frames,
 `audio.py` = sound. `audio.py` and some scripts contain `/home/claude/...` paths from the old session: fix them first.
+
+**Building up our own library:** assets should get richer with each video, not stay buried in one scene file.
+When a character part, prop or effect is good and likely to be useful again, move it into `assets3d/` and add it to
+one preview sheet, so the owner can see what exists. Look there before building something new. Reuse is a start,
+not a limit: improve a piece when the new story needs more. (The folder is created with the first such piece.)
+Test pieces that did not pass the checks stay out of it. Commit and push work the owner wants to keep.
 
 ## Settings that worked
 - Frame 1080x1920, 24 fps. three.js, headless Chrome through Playwright, esbuild.
@@ -88,6 +98,9 @@ For very important work a fresh pair of eyes helps (ask the owner before startin
 - Then give YouTube title, description, tags and pinned comment if asked.
 
 ## Lessons and open weak points
+- Reflections, rain and glow support the scene. If they pull the eye away from the character, turn them down.
+- Soft things (steam, smoke, liquid) need volume and movement; thin flat lines read as squiggles.
+- A place should continue into its surroundings. A raised slab with nothing joining it looks like a toy model.
 - Build the thing the story is about first and spend the most care there.
 - Check that new geometry really appears (an instance limit once silently hid the wave's foam).
 - Simple parts stand out next to detailed ones: trees, hills, flames and thin liquid spurts still need work.
