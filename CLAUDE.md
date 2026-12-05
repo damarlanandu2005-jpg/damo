@@ -1,7 +1,7 @@
 # damo: how we work (read this first in every new session)
 3D work (story3d/, flood3d/, grassbus3d/) is separate: read BLUEPRINT_3D.md for it (a guide, not strict rules); the rules below are for the 2D pipeline.
 Owner makes faceless YouTube Shorts (9:16, flat 2D cartoon, round-white-head characters, word-by-word captions) at zero extra cost.
-Repo: damarlanandu2005-jpg/damo (now PRIVATE; still never commit third-party files). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
+Repo: damarlanandu2005-jpg/damo (now PUBLIC: never commit third-party files or voice recordings). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
 
 ## Standing rules (owner's, do not break)
 - Original content only. No paid services or sign-ups without asking. No whoosh sounds on cuts. Mouths move only in in-story dialogue.
@@ -22,7 +22,7 @@ Repo: damarlanandu2005-jpg/damo (now PRIVATE; still never commit third-party fil
 5. Check shot stills: `python3 engine.py story_wNN /tmp/wNNa --still <seconds> out.png`, view contact sheets, fix.
 6. `python3 mix_gen.py story_wNN /tmp/wNNa` (music + sfx + loudnorm -14 LUFS), then `python3 engine.py story_wNN /tmp/wNNa out.mp4` (~2 min).
 7. `python3 src/qc_gate.py out.mp4`; send the mp4 (SendUserFile); thumbnail with src/thumbnail.py; YouTube details in content/youtube/wNN.md.
-7b. REVIEW GATE (every new video): copy the mp4 to review/<id>_rN.mp4 (N = round), commit + push; the `video-review` workflow writes review/<id>_rN.review.md (SCORE, issues, VERDICT). PASS = score >= 8 and no HIGH issue. If FAIL: check each issue in the frames (reject invented ones and say why), fix, re-render, next round. Max 3 rounds, then send the video anyway with the open issues listed. Gemini cannot see motion perfectly: treat notes as leads. Delete review/*.mp4 when done (repo is private). Record rounds + final score in tracker notes.
+7b. REVIEW GATE (every new video): copy the mp4 to review/<id>_rN.mp4 (N = round), commit + push; the `video-review` workflow writes review/<id>_rN.review.md (SCORE, issues, VERDICT). PASS = score >= 8 and no HIGH issue. If FAIL: check each issue in the frames (reject invented ones and say why), fix, re-render, next round. Max 3 rounds, then send the video anyway with the open issues listed. Gemini cannot see motion perfectly: treat notes as leads. Delete review/*.mp4 when done (repo is public; deleted files stay in history). Record rounds + final score in tracker notes.
 8. Update content/tracker.csv; commit and push. After upload the owner sends views_48h / viewed % / avg % watched; record them and learn.
 
 ## Bilingual videos (one picture, English + Telugu audio track) - see docs/12_workflow.md "Bilingual video"

@@ -6,7 +6,7 @@ Look we want (a guide, not a gate):
 - Layered worlds (near, middle, far), one sun per time of day, soft shadow under feet, cast keeps its own brightness plus a little of the place colour.
 - One moving camera; fly to the next place instead of cutting. Soft white fade only for jumps in time.
 - Original stories only. No paid services. No whoosh sounds. Mouths move only for quoted dialogue. Title and thumbnail never show the twist.
-- Check in this order, stop early if right: parts alone, still frames, whole video.
+- Checking: see BLUEPRINT_3D.md (alone, in the world, moving; the first two even for stills).
 
 Files: script.js (lines and timing), stick.js (characters), world.js (town), main.js (acting and camera).
 Stills: node render.mjs frames 1.5,10 0.35   Full render: GitHub workflow render-story3d.

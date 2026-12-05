@@ -9,8 +9,7 @@ give the look the owner wanted, so do not rebuild them. The 2D pipeline in `src/
 - Original stories, characters and art. Reference videos show a *look* only; never copy them. Never commit third-party files.
 - No paid services or sign-ups without asking. Do not use Gemini (no credits).
 - Do not use the owner's computer. Work in the cloud session and render on GitHub.
-- The owner records the voice. Sound effects are made by code. No voice recordings in git (the repo is public now,
-  although CLAUDE.md still says private).
+- The owner records the voice. Sound effects are made by code. No voice recordings in git (the repo is public).
 - No whoosh sounds on cuts. Mouths move only when a character is being quoted. Title and thumbnail never show the twist.
 - Talk in plain, simple words with concrete examples. When asked to only discuss, build nothing.
 - Say honestly what was checked, what was not, and what is still weak.
@@ -55,6 +54,14 @@ Even for a stills-only test, do round 1 and round 2 (movement can wait). Say whi
 When looking at a character, also check: do props or clothes cover the face or chin; is it clear which hand holds
 what; does anything cross the body in a confusing way?
 
+**Viewing one thing alone:** there is no ready-made tool for any object yet. `story3d/sheet.mjs` shows characters and
+faces; `grassbus3d/main.js` shows how to isolate an object with `window.ONLY` and `window.VIEW`. When `assets3d/` is
+started, a simple "show this one object from several angles" preview would be worth making.
+
+**Held things and moving cameras:** anything drawn on the character's flat card (glass, kettle) is not really in the
+world. If it should rest on a counter or table, make it a 3D object there, or it floats when seen from the side.
+After the last change, look at every camera angle again, not only the ones you edited.
+
 ## Code map (copy the nearest one as a starting point)
 | Folder | Video | Good example of |
 |---|---|---|
@@ -62,6 +69,7 @@ what; does anything cross the body in a confusing way?
 | `flood3d/` | The Wave That Wasn't Water (1814) | period costumes, many rooms, liquid, per-place lighting (`main.js` near line 100), voice timing |
 | `grassbus3d/` | 11 s grass and bus test | dense wind grass, a detailed vehicle, sunny daylight, sound without voice |
 
+**Newest stickman:** `flood3d/stick.js` (same file as `grassbus3d/`); `story3d/` has an older one. Start from the newest.
 `stick.js` = characters and faces, `world.js` / `main.js` = places, acting, camera, `render.mjs` = frames,
 `audio.py` = sound. `audio.py` and some scripts contain `/home/claude/...` paths from the old session: fix them first.
 
@@ -84,6 +92,15 @@ Test pieces that did not pass the checks stay out of it. Commit and push work th
   as an arc so it keeps its length, light sheen when bent, extra push from the passing bus.
 - Bus: teal `#1f8f96`, cream `#f6ead0`, red `#c8372c`, shiny chrome. Detail sells it: wheel arches, hub nuts, rivets,
   wipers, grille, luggage, passengers, driver; it rocks when it brakes, wheels turn with the distance, dust and smoke.
+
+## Rain, night, signs and the Shorts screen (starting points)
+- Rain: thinner and fainter near the face. Ripples and splashes soft and varied; bright identical rings look like stickers.
+- Night or evening: the character keeps its brightness but takes some of the place's tint, so it does not look pasted
+  on. A firm shadow under the feet helps.
+- Telugu signs need a Telugu font in the render (the second tea stall test used Baloo Tammudu 2). The GitHub render
+  machine must get the same font; check a rendered sign letter by letter.
+- The Shorts app covers parts of the screen: roughly the bottom fifth, a strip on the right and a little at the top.
+  Keep faces and important words clear of them (rough figures; check on a phone).
 
 ## Render, sound, deliver
 - Quick stills: `npm ci` once, then `node render.mjs frames 1.5,8.8 0.35` (output in `test/`).
