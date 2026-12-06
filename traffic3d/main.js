@@ -144,7 +144,7 @@ const SH = [
   [33.6, 38.6, (t) => { const tb = VEH.redL.tab[Math.round(t / ST)]; return K(tb[0], 6.2 - (t - 33.6) * 0.1, tb[1] + 10.5 - (t - 33.6) * 0.3, tb[0], 1.0, tb[1] - 10, 52); }, null], [38.6, 39.97, (t) => { const tb = VEH.redL.tab[Math.round(t / ST)]; return K(tb[0], 5.7, tb[1] + 9.5, tb[0], 1.0, tb[1] - 10, 52); }, null],
   [39.67, 41.0, (t) => { const tb = VEH.red.tab[Math.round(t / ST)]; return K(tb[0], 5.6, tb[1] + 9.6, tb[0], 1.0, tb[1] - 10, 52); }, null], [41.0, 42.6, (t) => { const tb = VEH.red.tab[Math.round(t / ST)]; return K(tb[0] + 0.8, 1.5, tb[1] + 14, tb[0] + 0.8, 1.1, tb[1], 46); }, null],
   [42.6, 45.0, K(5.4, 1.5, 19.5, 5.0, 1.2, 5.8, 44), K(5.4, 1.5, 18.8, 5.0, 1.2, 5.8, 44)], [45.0, 45.3, K(0, 3, 16, 0, 1.4, 0, 60), K(0, 3, 16, 0, 1.4, 0, 60)],
-  [45.3, 48.0, K(-6, 17, 21, 0, 0, 0, 46), K(5, 14, 17, 0, 0, 0, 46)], [48.0, 50.0, K(-13.4, 2.3, 22, -11.8, 2.0, 12.5, 46), K(-12.4, 2.3, 21, -11.6, 2.0, 12.5, 46)],
+  [45.3, 48.0, K(-6, 17, 21, 0, 0, 0, 46), K(5, 14, 17, 0, 0, 0, 46)], [48.0, 50.0, K(-10.9, 2.3, 26, -9.6, 2.0, 17, 46), K(-10.2, 2.3, 25, -9.4, 2.0, 17, 46)],
   [50.0, 52.3, K(0.5, 1.4, 24, 0.5, 1.6, 9, 46), K(0.5, 1.4, 22.5, 0.5, 1.6, 9, 46)], [52.3, 54.0, K(0, 1.6, 24, 0, 1.7, 8, 46), K(0, 1.6, 24, 0, 1.7, 8, 46)], [54.0, 56.7, K(0.5, 1.7, 23, 0.5, 1.5, 6, 46), K(0.5, 1.8, 20, 0.5, 1.4, 3.5, 46)],
   [56.7, 58.3, K(1, 2.6, 21, 1, 1.0, 2, 46), K(1, 15, 24, 1, 0, -1, 48)], [58.3, 59.6, K(1, 15, 24, 1, 0, -1, 48), K(5, 18, 20, 1, 0, -1, 50)],
 ];
@@ -222,7 +222,7 @@ const boardC = document.createElement('canvas'); boardC.width = 512; boardC.heig
 function drawBoard(t) { const c = boardC.getContext('2d'); c.fillStyle = '#f6efde'; c.fillRect(0, 0, 512, 340); c.fillStyle = '#2d5fa8'; c.fillRect(0, 0, 512, 80); c.fillStyle = '#fff'; c.font = 'bold 56px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CRASHES', 256, 42);
   c.fillStyle = '#222'; c.font = 'bold 28px sans-serif'; c.textAlign = 'left'; c.fillText('BEFORE', 14, 130); c.fillText('NOW', 14, 250); const ic = (x, y, col) => { c.fillStyle = col; c.fillRect(x, y, 40, 16); c.fillRect(x + 8, y - 12, 24, 14); c.fillStyle = '#222'; c.beginPath(); c.arc(x + 9, y + 18, 6, 0, TAU); c.arc(x + 31, y + 18, 6, 0, TAU); c.fill(); };
   for (let i = 0; i < 8; i++) ic(150 + (i % 4) * 85, 105 + Math.floor(i / 4) * 40, '#d6342a'); for (let i = 0; i < 4; i++) if (t > 48.3 + i * 0.22) ic(150 + i * 85, 235, '#2fa55a'); boardT.needsUpdate = true; }
-const board = group(-11.5, 0, 12.5, scene); bx(0.15, 2.0, 0.15, mat('#5a4636'), -1.6, 1, 0, board); bx(0.15, 2.0, 0.15, mat('#5a4636'), 1.6, 1, 0, board); add(new THREE.PlaneGeometry(3.6, 2.4), new THREE.MeshBasicMaterial({map: boardT}), 0, 2.5, 0.1, board, false); bx(3.8, 2.6, 0.12, mat('#5a4636'), 0, 2.5, 0, board);
+const board = group(-9.4, 0, 17, scene); bx(0.15, 2.0, 0.15, mat('#5a4636'), -1.6, 1, 0, board); bx(0.15, 2.0, 0.15, mat('#5a4636'), 1.6, 1, 0, board); add(new THREE.PlaneGeometry(3.6, 2.4), new THREE.MeshBasicMaterial({map: boardT}), 0, 2.5, 0.1, board, false); bx(3.8, 2.6, 0.12, mat('#5a4636'), 0, 2.5, 0, board);
 const thrown = group(0, 0, 0, scene); { const lt = new THREE.Group(); bx(0.5, 1.3, 0.4, mat('#16181c'), 0, 0, 0, lt); bx(0.2, 3.2, 0.2, mat('#6a6e76', 0.5, 0.5), 0, -2.2, 0, lt); thrown.add(lt); }
 const rub = group(-6.2, 0, 6.2, scene); for (let k = 0; k < 9; k++) bx(0.25 + rr(k, 1) * 0.3, 0.2, 0.25 + rr(k, 2) * 0.3, mat(k % 3 ? '#8a8a8a' : '#c4473c', 0.9), (rr(k, 3) - 0.5) * 1.6, 0.1 + rr(k, 4) * 0.1, (rr(k, 5) - 0.5) * 1.6, rub);
 
