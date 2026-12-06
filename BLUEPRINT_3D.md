@@ -8,12 +8,39 @@ give the look the owner wanted, so do not rebuild them. The 2D pipeline in `src/
 ## The owner's firm wishes (these are not suggestions)
 - Original stories, characters and art. Reference videos show a *look* only; never copy them. Never commit third-party files.
 - No paid services or sign-ups without asking. Do not use Gemini (no credits).
-- Do not use the owner's computer. Work in the cloud session and render on GitHub.
+- Do not use the owner's computer. Work in the cloud session.
 - The owner records the voice. Sound effects are made by code. No voice recordings in git (the repo is public).
 - No whoosh sounds on cuts. Mouths move only when a character is being quoted. Title and thumbnail never show the twist.
 - Talk in plain, simple words with concrete examples. When asked to only discuss, build nothing.
 - Say honestly what was checked, what was not, and what is still weak.
 - Do not touch already-uploaded videos.
+
+## How to pick (read the story first)
+Pick what serves the story, say why in one line, keep it short. The tea stall, grass and flood videos are
+examples, not templates. If unsure about a big choice (new look, new service), ask the owner one short question.
+
+**Fixed (this is our style):** 2D hand-drawn stickmen inside a code-built 3D world. Round hand-drawn head, dot hands,
+thin limbs, painted costume, no nose or ears. Everything below is a choice.
+
+**Place detail**
+- Plain: mood or action matters most.
+- Lived-in: add what a real one would have even if the script does not name it (tea stall: biscuit jars, mithai boxes,
+  radio, groceries).
+- Packed: the place itself is the story.
+
+**Camera:** calm, travelling, or fast and close.
+
+**Light and colour:** pick from time of day and mood (warm lamp against cool rain; bright sun with deep shade; dim fire
+and long shadows). Sunny-day numbers below do not fit a rainy night.
+
+**Checking depth**
+- Main character, or the thing the story is about: all three rounds, always.
+- Minor props: one check in the scene.
+- Important videos: also check expressions, actions and physics, and watch the moving frames.
+
+**Render**
+- Cloud session: stills and short tests.
+- GitHub: full videos (the repo is public, so it is free). Ask the owner before pushing.
 
 ## The look we are after
 **2D hand-drawn stickmen living inside a code-built 3D toon world**, 9:16, bright and rich.
@@ -28,7 +55,7 @@ give the look the owner wanted, so do not rebuild them. The 2D pipeline in `src/
 - Camera: always gently moving; travels fast to the next place instead of a hard cut. Soft white fade only for time jumps.
 - Story: strong hook in the first line, length decided by the script.
 
-## How a video gets built
+## One way that has worked (an example, not a recipe)
 1. **Script first**, short plain lines, one idea per line. For true stories, check facts on the web.
    Give English and Telugu line for line (line N matches line N) so one picture can carry both.
 2. **Voice**: owner sends an mp3. `flood3d/align.py` finds the time of every word (needs numpy, scipy, soundfile,
@@ -38,7 +65,7 @@ give the look the owner wanted, so do not rebuild them. The 2D pipeline in `src/
    If there is no voice yet, build with guessed timings and retime later.
 3. **Picture plan**: a new meaningful picture every 2-3 s, tied to the words (see `S(n)` and `wordAt` in `flood3d/script.js`).
 4. **Build in code** with three.js. Everything is a pure function of time, so any frame can be rendered alone.
-5. **Check** (next section), then render on GitHub, add sound, send the mp4.
+5. **Check** (next section), then render, add sound, send the mp4.
 
 ## Three rounds of checking (every important character, object and world)
 1. **Alone**, on its own sheet, from several angles. Does it read as what it is? (`grass` sheets used `window.ONLY`, `window.VIEW`.)
