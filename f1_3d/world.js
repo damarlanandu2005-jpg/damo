@@ -39,8 +39,8 @@ function wallRun(s0, s1, latFn, h, material, capMat, side, step = 2, vScale = 8)
 export function buildWorld(scene) {
   const W0 = {}, world = new THREE.Group(); scene.add(world); W0.root = world; const sceneAdd = (o) => { world.add(o); return o; };
   /* ground */
-  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({map: fixRepeat(grassT, 150, 150), roughness: 1})); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; sceneAdd(gnd);
-  const inf = new THREE.Mesh(new THREE.PlaneGeometry(1400, 800), new THREE.MeshStandardMaterial({map: fixRepeat(infieldT, 80, 46), roughness: 1, polygonOffset: true, polygonOffsetFactor: -0.5, polygonOffsetUnits: -1})); inf.rotation.x = -Math.PI / 2; inf.position.set(-20, 0.01, 190); inf.receiveShadow = true; sceneAdd(inf);
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({map: fixRepeat(grassT, 150, 150), roughness: 1})); gnd.rotation.x = -Math.PI / 2; gnd.position.y = -0.15; gnd.receiveShadow = true; sceneAdd(gnd);
+  const inf = new THREE.Mesh(new THREE.PlaneGeometry(1400, 800), new THREE.MeshStandardMaterial({map: fixRepeat(infieldT, 80, 46), roughness: 1, })); inf.rotation.x = -Math.PI / 2; inf.position.set(-20, -0.06, 190); inf.receiveShadow = true; sceneAdd(inf);
   /* track surface, kerbs, gravel */
   sceneAdd(ribbon(0, L, -HALF, HALF, 0.03, flat(asphaltT, {layer: 3}), 2, 14, 2));
   const kerbs = (a, b) => { const m = flat(kerbT, {layer: 4}); for (const side of [-1, 1]) { const r = ribbon(a, b, side * HALF, side * (HALF + 1.3), 0.045, m, 2, 2.6, 3); sceneAdd(r); } };
