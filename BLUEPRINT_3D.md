@@ -150,6 +150,8 @@ Test pieces that did not pass the checks stay out of it. Commit and push work th
 - Simple parts stand out next to detailed ones: trees, hills, flames and thin liquid spurts still need work.
 - People often stand too still. Give everyone something small to do.
 - Stills cannot judge motion feel or sound. Ask the owner to watch and name the seconds that look wrong.
+- Shorts right strip: biryani3d slides the picture per frame (lens shift in `main.js` frame()) so the two talking characters sit at ~43% of the width. Check a 1-per-second survey sheet with safe-area boxes (`biryani3d/survey.py`) before rendering; it caught uncles cut off at the edge.
+- A plane faces +z: a sign seen from the other side is invisible (the EXIT sign was missing). Check long Telugu text fits its texture (the name board lost its first and last letters).
 - Bilingual (English picture + Telugu audio) is planned for the flood video but not yet done in 3D.
 
 ## When this file is out of date

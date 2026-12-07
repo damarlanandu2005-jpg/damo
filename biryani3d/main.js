@@ -90,14 +90,16 @@ shot(at(10, 0.46), 'gate', 'dusk', [k(at(10, 0.46), [-3.0, 2.3, 8.2], [-5.4, 2.2
 shot(at(10, 0.82), 'hall', 'hallB', [k(at(10, 0.82), [6.6, 1.7, 2.0], [5.7, 1.55, -2.5], 34), k(S(11) - 0.1, [6.4, 1.7, 1.8], [5.7, 1.55, -2.5], 31)]);
 // K. he wants to run
 shot(S(11), 'hall', 'hallB', [k(S(11), [4.2, 1.8, 1.4], [5.0, 1.6, -2.6], 36), k(at(11, 0.4), [4.3, 1.75, 1.0], [5.0, 1.6, -2.6], 30)]);
-shot(at(11, 0.42), 'hall', 'hallB', [k(at(11, 0.42), [5.0, 1.75, -2.0], [2.5, 2.0, 11.0], 34), k(at(11, 0.74), [5.0, 1.75, -2.0], [2.0, 2.0, 11.0], 24)]);
+shot(at(11, 0.42), 'hall', 'hallB', [k(at(11, 0.42), [5.0, 1.75, -2.0], [1.4, 2.7, 11.0], 40), k(at(11, 0.74), [5.0, 1.75, -2.0], [0.8, 3.1, 11.0], 30)]);
 shot(at(11, 0.74), 'hall', 'hallB', [k(at(11, 0.74), [5.8, 0.55, -0.2], [5.0, 0.8, -2.6], 42), k(S(12) - 0.1, [5.6, 0.7, -0.4], [5.0, 0.95, -2.6], 38)]);
 // L. aside, towards the pillar
 shot(S(12), 'hall', 'hallB', [k(S(12), [3.0, 1.9, 3.4], [6.0, 1.5, -2.4], 46), k(at(12, 0.6), [7.4, 1.8, 3.4], [9.6, 1.45, -1.8], 42), k(S(13) - 0.1, [8.2, 1.6, 2.8], [10.6, 1.4, -1.8], 40)]);
-shot(S(13), 'hall', 'hallB', [k(S(13), [8.2, 1.6, 2.8], [10.7, 1.4, -1.8], 40), k(at(13, 0.55), [8.7, 1.6, 2.4], [10.7, 1.4, -1.8], 36), k(S(14) - 0.1, [9.0, 1.6, 2.0], [10.7, 1.4, -1.8], 34)]);
-shot(S(14), 'hall', 'hallB', [k(S(14), [8.4, 1.6, 2.8], [10.7, 1.4, -1.8], 40), k(at(14, 0.55), [8.9, 1.6, 2.3], [10.7, 1.4, -1.8], 36), k(S(15) - 0.1, [8.0, 1.7, 3.0], [10.5, 1.45, -1.8], 44)]);
+shot(S(13), 'hall', 'hallB', [k(S(13), [8.0, 1.4, 3.2], [10.7, 1.2, -1.8], 42), k(at(13, 0.42), [8.6, 1.4, 2.9], [10.7, 1.2, -1.8], 40)]);
+shot(at(13, 0.45), 'hall', 'hallB', [k(at(13, 0.45), [1.5, 2.8, 7.6], [9.5, 1.3, -1.8], 52), k(S(14) - 0.1, [3.5, 2.6, 7.0], [10.0, 1.3, -1.8], 48)]);
+shot(S(14), 'hall', 'hallB', [k(S(14), [8.5, 1.35, 3.2], [10.8, 1.2, -1.8], 42), k(at(14, 0.5), [9.0, 1.3, 3.0], [10.8, 1.2, -1.8], 40)]);
+shot(at(14, 0.58), 'hall', 'hallB', [k(at(14, 0.58), [7.6, 2.0, 3.4], [10.5, 1.3, -1.8], 46), k(S(15) - 0.1, [8.2, 1.8, 3.0], [10.5, 1.3, -1.8], 42)]);
 // O. the table
-shot(S(15), 'hall', 'hallC', [k(S(15), [1.2, 2.6, 6.6], [3.2, 1.2, 0.4], 46), k(at(15, 0.5), [2.6, 2.1, 4.4], [3.1, 1.15, 0.2], 38), k(S(16) - 0.1, [3.0, 1.8, 3.4], [3.1, 1.2, 0.0], 32)]);
+shot(S(15), 'hall', 'hallC', [k(S(15), [1.2, 2.6, 6.6], [3.2, 1.2, 0.4], 46), k(at(15, 0.5), [2.9, 2.2, 5.8], [3.4, 1.15, 0.2], 46), k(S(16) - 0.1, [3.2, 2.1, 5.6], [3.5, 1.2, 0.0], 46)]);
 // P. the gate at night
 shot(S(16), 'gate', 'night', [k(S(16), [3.6, 2.4, 12.0], [0.4, 2.7, -3.4], 54), k(at(16, 0.36), [0.9, 1.8, 4.2], [-1.9, 1.9, -3.5], 44), k(at(16, 0.62), [0.0, 2.0, 3.6], [-1.6, 1.8, -3.0], 46), k(at(16, 0.84), [2.4, 2.6, 7.6], [3.2, 1.8, -1.6], 54), k(DURATION, [1.8, 6.6, 16.0], [1.8, 2.4, -3.0], 54)], 'fade');
 
@@ -329,6 +331,15 @@ function frame(t) {
   if (window.VIEW) { const v = window.VIEW; camera.position.set(setX + v[0], v[1], v[2]); camera.lookAt(setX + v[3], v[4], v[5]); camera.fov = v[6] ?? 44; camera.updateProjectionMatrix(); }
   light(sh.env, setX, c.l, t);
   act(t, sh.set, sh.env);
+  // keep the Suresh + uncle pair clear of the Shorts right strip: slide the picture (lens shift) so their midpoint sits a little left of centre
+  { let n = 1; while (n < 16 && t >= S(n + 1)) n++;
+    const A = actors.suresh, B = actors.uncle, insert = n === 10 && t > at(10, 0.44) && t < at(10, 0.84), door = n === 11;
+    if (!window.VIEW && (set === SETS.hall || (set === SETS.gate && n === 16)) && A && B && A.root.visible && B.root.visible && !insert && !door) {
+      camera.updateMatrixWorld(true);
+      const dx = Math.abs(B.root.position.x - A.root.position.x), wgt = 0.5 * Math.max(0, Math.min(1, 1 - (dx - 0.9) / 0.7));   // while the uncle is still walking in, stay on Suresh
+      const v = new THREE.Vector3(A.root.position.x + (B.root.position.x - A.root.position.x) * wgt, 1.5, A.root.position.z + (B.root.position.z - A.root.position.z) * wgt).project(camera);
+      if (Math.abs(v.x) < 1.4 && v.z < 1) { const d = Math.max(-0.7, Math.min(0.7, -0.14 - v.x)); camera.projectionMatrix.elements[8] -= d; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); }
+    } }
   renderer.render(scene, camera);
   const w = out.width, h = out.height;
   o2.globalAlpha = 1; o2.drawImage(renderer.domElement, 0, 0);

@@ -222,6 +222,14 @@ export const gate = {}, hall = {};
   for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) ball(0.34 - i * 0.02, mat(['#ff6a8a', '#ffd24a', '#6ac8ff', '#a8e86a'][i], 0.3, 0.1), sx * (5.2 + (i % 2) * 0.35), 2.0 + i * 0.34, -8.3 - (i % 2) * 0.1, g, false);   // balloon bunches
   // pillars
   for (const [x, z] of [[-12.2, -2.0], [12.2, -2.0], [-12.2, 6.5], [12.2, 6.5]]) { cyl(0.42, 0.46, 6.4, mat('#f6ead0', 0.5, 0.05), x, 3.2, z, g, 24); box(1.2, 0.3, 1.2, gold, x, 0.15, z, g, 0.05); box(1.2, 0.34, 1.2, gold, x, 6.3, z, g, 0.05); for (const y of [1.2, 4.4]) { const r = add(new THREE.TorusGeometry(0.45, 0.04, 6, 24), gold, x, y, z, g); r.rotation.x = Math.PI / 2; } garland(g, [x - 0.45, 3.2, z - 0.1], [x + 0.45, 3.2, z - 0.1], 0, 8, 'marigold'); }
+  // back-wall decor above the buffet corner: framed paintings, wall lamps, potted palms (so the huddle corner is not a bare wall)
+  { const frameM = mat('#c99a3c', 0.4, 0.5), bgs = ['#2f6f86', '#8a3a4a', '#3f7a4a'], sun = mat('#f4c542', 0.6, 0, {emissive: '#f0a020', emissiveIntensity: 0.25}), hill = mat('#1f4a3a', 0.9);
+    [8.4, 10.9, 13.1].forEach((x, i) => { box(1.7, 2.3, 0.1, frameM, x, 4.3, -9.52, g, 0.03); box(1.5, 2.1, 0.06, mat(bgs[i], 0.85), x, 4.3, -9.47, g, 0.02);
+      const s = ball(0.32, sun, x - 0.25 + i * 0.2, 4.7, -9.42, g, false); s.scale.z = 0.2; const h1 = ball(0.6, hill, x + 0.15, 3.5, -9.42, g, false); h1.scale.set(1.0, 0.5, 0.2); });
+    [[9.6, 3.1], [12.1, 3.1]].forEach(([x, y]) => { box(0.16, 0.5, 0.2, frameM, x, y - 0.1, -9.5, g, 0.03); ball(0.13, mat('#ffe6a8', 0.4, 0, {emissive: '#ffb347', emissiveIntensity: 1.8}), x, y + 0.2, -9.4, g, false); glowSprite(x, y + 0.2, -9.3, 1.3, g); });
+    const palm = (x, z, s) => { cyl(0.3 * s, 0.23 * s, 0.5 * s, mat('#9a4a2a', 0.7), x, 0.25 * s, z, g, 16); cyl(0.04 * s, 0.05 * s, 1.0 * s, mat('#6a4a2a', 0.8), x, 0.9 * s, z, g, 8); const lm = mat('#2f7d33', 0.8), lm2 = mat('#4da043', 0.8);
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, r = 0.42 * s, l = ball(0.3 * s, k % 2 ? lm : lm2, x + Math.cos(a) * r * 0.8, 1.45 * s - (k % 3) * 0.1 * s, z + Math.sin(a) * r * 0.8, g); l.scale.set(0.3, 1.0, 0.12); l.rotation.y = -a; l.rotation.z = 1.1; } };
+    palm(9.0, -8.7, 1.5); palm(13.6, -8.7, 1.6); palm(13.5, -3.6, 1.1); palm(-13.5, -3.6, 1.1); palm(-9.0, -8.7, 1.5); }
   // lights: chandeliers, fans, tube lights, fairy lights, garlands on the walls
   hall.fans = []; hall.chands = [];
   for (const [x, z] of [[-7, -2], [0, -2], [7, -2], [-7, 5], [0, 5], [7, 5], [-4, 10], [4, 10]]) { const c = group(x, 6.4, z, g); cyl(0.02, 0.02, 0.5, iron, 0, -0.25, 0, c, 6); const ch = group(0, -0.7, 0, c); const r1 = add(new THREE.TorusGeometry(0.55, 0.03, 6, 28), brass, 0, 0, 0, ch); r1.rotation.x = Math.PI / 2; const r2 = add(new THREE.TorusGeometry(0.32, 0.03, 6, 20), brass, 0, 0.3, 0, ch); r2.rotation.x = Math.PI / 2; cyl(0.03, 0.03, 0.5, brass, 0, 0.15, 0, ch, 6);
@@ -252,7 +260,7 @@ export const gate = {}, hall = {};
   for (let i = 0; i < 5; i++) cup(ic, 0.7 + (i % 2) * 0.0, 1.03 + i * 0.1, 0.25, '#fff4e0', 1).children[0].visible = true;
   // the entrance doors behind the camera, with an EXIT sign
   const dr = hall.doors = group(0, 0, 11.7, g); box(4.2, 3.8, 0.14, mat('#ffe8b8', 0.35, 0, {emissive: '#ffd890', emissiveIntensity: 1.1}), 0, 1.9, 0, dr); for (const dx of [-2.1, 0, 2.1]) box(0.14, 3.9, 0.2, gold, dx, 1.95, -0.02, dr, 0.02); box(4.5, 0.2, 0.3, gold, 0, 3.9, -0.02, dr, 0.02);
-  const exT = canvasTex(256, 96, (c) => { c.fillStyle = '#0a5a2a'; c.fillRect(0, 0, 256, 96); c.strokeStyle = '#eaffea'; c.lineWidth = 6; c.strokeRect(5, 5, 246, 86); c.fillStyle = '#eaffea'; c.font = '700 64px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT', 128, 52); }); add(new THREE.PlaneGeometry(1.0, 0.38), new THREE.MeshBasicMaterial({map: exT, toneMapped: false, fog: false}), 0, 4.45, -0.12, dr, false); glowSprite(0, 4.45, -0.3, 2.0, dr, '#6aff9a');
+  const exT = canvasTex(256, 96, (c) => { c.fillStyle = '#0a5a2a'; c.fillRect(0, 0, 256, 96); c.strokeStyle = '#eaffea'; c.lineWidth = 6; c.strokeRect(5, 5, 246, 86); c.fillStyle = '#eaffea'; c.font = '700 64px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT', 128, 52); }); { const ex = add(new THREE.PlaneGeometry(1.5, 0.56), new THREE.MeshBasicMaterial({map: exT, toneMapped: false, fog: false}), 0, 4.45, -0.14, dr, false); ex.rotation.y = Math.PI; }   // faces the room (-z) glowSprite(0, 4.45, -0.3, 0.9, dr, '#6aff9a');
 }
 
 /* ---------- light ---------- */
