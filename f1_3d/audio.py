@@ -1,6 +1,11 @@
 # Sound made by code (no recordings). Writes sfx.wav (mono 44.1 kHz) timed to the picture. The owner's voice is mixed in later.
-import numpy as np, wave, sys
-SR = 44100; D = 64; n = SR * D; t = np.arange(n) / SR; rng = np.random.default_rng(7)
+import numpy as np, wave, sys, json, os
+SR = 44100; W = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'warp.json'))); D = int(np.ceil(W['duration'])); n = SR * D; tv = np.arange(n) / SR
+# the picture runs on 'story' time; the voice sets the final time, so convert once and use story time everywhere below
+t = np.zeros(n)
+for v0, v1, s0, k in W['rows']:
+    m = (tv >= v0) & (tv < v1); t[m] = s0 + (tv[m] - v0) * k
+rng = np.random.default_rng(7)
 def env(a, b, up=0.3, down=0.3):  # smooth 0..1 window between seconds a and b
     return np.clip((t - a) / up, 0, 1) * np.clip((b - t) / down, 0, 1)
 def lp(x, k):  # moving-average low-pass

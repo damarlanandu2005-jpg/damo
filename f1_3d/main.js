@@ -191,17 +191,19 @@ function view(t) {
   const k = window.CAMO ?? camAt(t); camera.position.set(k[0], k[1], k[2]); camera.fov = k[6]; camera.updateProjectionMatrix(); camera.lookAt(k[3], k[4], k[5]);
   light({x: k[3], z: k[5]}); actors(only ? -1 : t); fx(t); renderer.render(scene, camera);
 }
+import WARP from './warp.json';
+const warp = (v) => { for (const [v0, v1, s0, k] of WARP.rows) if (v < v1) return s0 + (Math.max(v, v0) - v0) * k; const r = WARP.rows[WARP.rows.length - 1]; return r[2] + (v - r[0]) * r[3]; };
 const BLUR = [[12.0, 22.0, 6, 0.03], [22.8, 34.0, 6, 0.03], [34.0, 41.5, 6, 0.03], [48.4, 57.3, 6, 0.03]];
 function frame(t) {
   const bl = !window.NOBLUR && !window.CAMO && BLUR.find(([a, b]) => t >= a && t < b);
   if (bl) { const [, , n, sh] = bl, tmp = document.createElement('canvas'); tmp.width = out.width; tmp.height = out.height; const tc = tmp.getContext('2d'); const s0 = (SH.find((q) => t >= q[0] && t < q[1]) ?? [0])[0]; for (let j = 0; j < n; j++) { view(Math.max(s0, t - sh * j / (n - 1))); tc.globalAlpha = 1 / (j + 1); tc.drawImage(renderer.domElement, 0, 0); } oc.globalAlpha = 1; oc.drawImage(tmp, 0, 0); }
   else { view(t); oc.globalAlpha = 1; oc.drawImage(renderer.domElement, 0, 0); }
   const w = out.width, h = out.height, v = oc.createRadialGradient(w / 2, h * 0.5, h * 0.32, w / 2, h * 0.5, h * 0.74); v.addColorStop(0, 'rgba(10,20,30,0)'); v.addColorStop(1, 'rgba(10,20,30,.2)'); oc.fillStyle = v; oc.fillRect(0, 0, w, h);
-  const fa = t > 22.1 && t < 22.8 ? span(t, 22.1, 22.8) : t >= 22.8 && t < 23.5 ? 1 - span(t, 22.8, 23.5) : 0; if (fa > 0) { oc.fillStyle = `rgba(255,255,255,${fa})`; oc.fillRect(0, 0, w, h); }
+  const fa = 0; if (fa > 0) { oc.fillStyle = `rgba(255,255,255,${fa})`; oc.fillRect(0, 0, w, h); }
   if (t < 0.5) { oc.fillStyle = `rgba(0,0,0,${1 - t / 0.5})`; oc.fillRect(0, 0, w, h); }
   if (t > 62.6) { const a = clamp((t - 62.6) / 0.6), pw = w * 0.42, ph = h * 0.05, px = w * 0.2, py = h * 0.07; oc.globalAlpha = a; oc.fillStyle = '#e02a2a'; oc.beginPath(); oc.roundRect(px, py, pw, ph, ph / 2); oc.fill(); oc.fillStyle = '#fff'; oc.font = `bold ${ph * 0.46}px sans-serif`; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText('Subscribe for more', px + pw / 2, py + ph / 2); oc.globalAlpha = 1; }
   return out.toDataURL('image/jpeg', 0.92);
 }
-window.frame = frame; window.FPS = FPS; window.TOTAL = Math.round(DURATION * FPS); window.WORLD = WORLD; window.P = P; window.nearest = nearest; window.L = L; window.THREE = THREE; window.CAR = CAR; window.SIMR = SIMR; window.endPos = endPos; window.TF = TF;
+window.frame = (v) => frame(warp(v)); window.FPS = FPS; window.TOTAL = Math.round(WARP.duration * FPS); window.WORLD = WORLD; window.P = P; window.nearest = nearest; window.L = L; window.THREE = THREE; window.CAR = CAR; window.SIMR = SIMR; window.endPos = endPos; window.TF = TF;
 window.done = true; console.log('LOG tFinish', TF.toFixed(2), 'tm', JSON.stringify(SIMR.tm));
 window.DBG = () => CAR.slice(0, 5).map((c) => [c.g.position.x, c.g.position.y, c.g.position.z, c.g.visible]);
