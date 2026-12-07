@@ -46390,10 +46390,10 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.35) discard; gl_FragColor
   };
   var SCHED = [
     { t: TC, i: 0, kick: { yaw: 0.08, vy: 3.2, w: [0.3, 0.2, -17] }, parts: [[0.25, PARTS.fw, [0, 3, 2]], [0.5, PARTS.wFR, [3, 2, 0]], [0.8, PARTS.rw, [0, 4, -3]], [1, PARTS.wRL, [-3, 1, 0]]] },
-    { t: TC + 0.45, i: 1, kick: { yaw: -0.12, vy: 4.5, w: [0.5, -0.3, 12] }, parts: [[0.2, PARTS.wFL, [-2, 2, 0]], [0.4, PARTS.fw, [0, 2, 3]]] },
+    { t: TC + 0.45, i: 1, kick: { yaw: -0.12, vy: 1.5, w: [0.5, -0.3, 8] }, parts: [[0.2, PARTS.wFL, [-2, 2, 0]], [0.4, PARTS.fw, [0, 2, 3]]] },
     { t: TC + 0.85, i: 2, kick: { yaw: 0.35, vy: 1.5, w: [0, 7, 2] }, parts: [[0.3, PARTS.rw, [2, 3, 0]]] },
-    { t: TC + 1.25, i: 3, kick: { yaw: -0.05, vy: 5.5, w: [-9, 0.4, 3] }, parts: [[0.3, PARTS.wRR, [2, 3, 0]]] },
-    { t: TC + 1.7, i: 4, kick: { yaw: 0.5, vy: 3.5, w: [0.4, 5, -9] }, parts: [[0.3, PARTS.fw, [0, 1, 2]]] }
+    { t: TC + 1.25, i: 3, kick: { yaw: -0.05, vy: 1, w: [-4, 0.4, 2] }, parts: [[0.3, PARTS.wRR, [2, 3, 0]]] },
+    { t: TC + 1.7, i: 4, kick: { yaw: 0.5, vy: 2, w: [0.4, 5, -9] }, parts: [[0.3, PARTS.fw, [0, 1, 2]]] }
   ];
   var SIMR = runSim(20, { sched: SCHED });
   var TF = SIMR.tFinish;
@@ -46508,7 +46508,6 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.35) discard; gl_FragColor
     const p = cp(i), f = fwd(i);
     return K(...pos, p.x + f.x * lead, p.y + dy, p.z + f.z * lead, fov2);
   };
-  var E = (i) => endPos(i);
   var SH = [
     [0, 2.3, move(0, 2.3, [...Hh(-40, 14, 7), ...Hh(-40, 38, 7), 52], [...Hh(-40, 17, 17), ...Hh(-40, 38, 8), 52], "out")],
     [2.3, 3.8, move(2.3, 3.8, [...Hh(-30, 17, 17), ...Hh(-20, 0, 3), 55], [...Hh(-98, 3, 3.4), ...Hh(-20, 1, 2.2), 56], "out")],
@@ -46542,8 +46541,8 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.35) discard; gl_FragColor
     [36.2, 38, move(36.2, 38, [...Hh(SC - 60, -26, 12), ...Hh(SC - 5, 12, 1.5), 44], [...Hh(SC - 55, -27, 12), ...Hh(SC + 5, 12, 1.5), 42], "lin")],
     [38, 39.5, move(38, 39.5, [...Hh(SC - 150, 6, 20), ...Hh(SC - 30, 4, 0.5), 40], [...Hh(SC - 140, 7, 18), ...Hh(SC - 25, 4, 0.5), 38], "lin")],
     [39.5, 41.5, (t) => {
-      const a = E(0), b = E(1);
-      return K(...Hh(SC + 5, -18, 2.4), (a[0] + b[0]) / 2, 1, (a[2] + b[2]) / 2, 55);
+      const a = cp(0), b = cp(1), m = [(a.x + b.x) / 2, (a.z + b.z) / 2], n2 = nearest(m[0], m[1], SC + 90);
+      return K(...Hh(n2.s - 20, n2.lat - 24, 4.5), m[0], 0.8, m[1], 46);
     }],
     [41.5, 43, move(41.5, 43, [...Hh(SC + 10, 33, 7.5), ...Hh(SC + 10, 41, 6.4), 40], [...Hh(SC + 14, 33, 7.5), ...Hh(SC + 14, 41, 6.4), 36], "lin")],
     [43, 44.6, watch(Hh(SC - 18, -7, 1.3), PIP, 24, 0.6)],
@@ -46921,6 +46920,7 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.35) discard; gl_FragColor
   window.TF = TF;
   window.done = true;
   console.log("LOG tFinish", TF.toFixed(2), "tm", JSON.stringify(SIMR.tm));
+  window.DBG = () => CAR.slice(0, 5).map((c) => [c.g.position.x, c.g.position.y, c.g.position.z, c.g.visible]);
 })();
 /*! Bundled license information:
 

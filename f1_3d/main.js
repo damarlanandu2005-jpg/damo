@@ -25,10 +25,10 @@ const at = (s, lat, y = 0) => { const p = P(s, lat); return [p.x, p.z, y]; };
 /* ================= the final lap, simulated once ================= */
 const SCHED = [
   {t: TC, i: 0, kick: {yaw: 0.08, vy: 3.2, w: [0.3, 0.2, -17]}, parts: [[0.25, PARTS.fw, [0, 3, 2]], [0.5, PARTS.wFR, [3, 2, 0]], [0.8, PARTS.rw, [0, 4, -3]], [1.0, PARTS.wRL, [-3, 1, 0]]]},
-  {t: TC + 0.45, i: 1, kick: {yaw: -0.12, vy: 4.5, w: [0.5, -0.3, 12]}, parts: [[0.2, PARTS.wFL, [-2, 2, 0]], [0.4, PARTS.fw, [0, 2, 3]]]},
+  {t: TC + 0.45, i: 1, kick: {yaw: -0.12, vy: 1.5, w: [0.5, -0.3, 8]}, parts: [[0.2, PARTS.wFL, [-2, 2, 0]], [0.4, PARTS.fw, [0, 2, 3]]]},
   {t: TC + 0.85, i: 2, kick: {yaw: 0.35, vy: 1.5, w: [0, 7, 2]}, parts: [[0.3, PARTS.rw, [2, 3, 0]]]},
-  {t: TC + 1.25, i: 3, kick: {yaw: -0.05, vy: 5.5, w: [-9, 0.4, 3]}, parts: [[0.3, PARTS.wRR, [2, 3, 0]]]},
-  {t: TC + 1.7, i: 4, kick: {yaw: 0.5, vy: 3.5, w: [0.4, 5, -9]}, parts: [[0.3, PARTS.fw, [0, 1, 2]]]},
+  {t: TC + 1.25, i: 3, kick: {yaw: -0.05, vy: 1.0, w: [-4, 0.4, 2]}, parts: [[0.3, PARTS.wRR, [2, 3, 0]]]},
+  {t: TC + 1.7, i: 4, kick: {yaw: 0.5, vy: 2.0, w: [0.4, 5, -9]}, parts: [[0.3, PARTS.fw, [0, 1, 2]]]},
 ];
 const SIMR = runSim(20, {sched: SCHED}); const TF = SIMR.tFinish;
 const lastS = SIMR.tab[SIMR.tab.length - 1]; const endPos = (i) => lastS[i];
@@ -90,7 +90,7 @@ const SH = [
   [34.0, 36.2, watch(Hh(SC - 16, -22, 4.5), REX, 34, 1.2)],
   [36.2, 38.0, move(36.2, 38.0, [...Hh(SC - 60, -26, 12), ...Hh(SC - 5, 12, 1.5), 44], [...Hh(SC - 55, -27, 12), ...Hh(SC + 5, 12, 1.5), 42], "lin")],
   [38.0, 39.5, move(38.0, 39.5, [...Hh(SC - 150, 6, 20), ...Hh(SC - 30, 4, 0.5), 40], [...Hh(SC - 140, 7, 18), ...Hh(SC - 25, 4, 0.5), 38], 'lin')],
-  [39.5, 41.5, (t) => { const a = E(0), b = E(1); return K(...Hh(SC + 5, -18, 2.4), (a[0] + b[0]) / 2, 1.0, (a[2] + b[2]) / 2, 55); }],
+  [39.5, 41.5, (t) => { const a = cp(0), b = cp(1), m = [(a.x + b.x) / 2, (a.z + b.z) / 2], n = nearest(m[0], m[1], SC + 90); return K(...Hh(n.s - 20, n.lat - 24, 4.5), m[0], 0.8, m[1], 46); }],
   [41.5, 43.0, move(41.5, 43.0, [...Hh(SC + 10, 33, 7.5), ...Hh(SC + 10, 41, 6.4), 40], [...Hh(SC + 14, 33, 7.5), ...Hh(SC + 14, 41, 6.4), 36], 'lin')],
   [43.0, 44.6, watch(Hh(SC - 18, -7, 1.3), PIP, 24, 0.6)],
   [44.6, 46.2, carCam(PIP, [0.6, 1.0, 1.5], [0, 0.86, 0.05], 34)],
@@ -204,3 +204,4 @@ function frame(t) {
 }
 window.frame = frame; window.FPS = FPS; window.TOTAL = Math.round(DURATION * FPS); window.WORLD = WORLD; window.P = P; window.nearest = nearest; window.L = L; window.THREE = THREE; window.CAR = CAR; window.SIMR = SIMR; window.endPos = endPos; window.TF = TF;
 window.done = true; console.log('LOG tFinish', TF.toFixed(2), 'tm', JSON.stringify(SIMR.tm));
+window.DBG = () => CAR.slice(0, 5).map((c) => [c.g.position.x, c.g.position.y, c.g.position.z, c.g.visible]);
