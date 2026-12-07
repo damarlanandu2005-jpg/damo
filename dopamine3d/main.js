@@ -120,7 +120,7 @@ shot(S(10), 'stage', 'stage', [k(S(10), [0.4, 2.2, 9.6], [0.35, 1.25, 0], 58), k
 shot(S(13), 'beach', 'beach', [k(S(13), [1.8, 2.2, 6.4], [0.0, 1.0, 0], 44), k(S(14), [1.4, 2.0, 5.6], [0.0, 1.4, 0], 44), k(S(15), [1.2, 2.2, 6.2], [0.0, 1.5, 0], 44), k(S(16), [1.6, 2.4, 6.8], [0.2, 1.2, 0], 46), k(CUE.web + 0.2, [3.4, 1.4, 4.0], [3.0, 0.4, 1.0], 40), k(S(17), [3.6, 1.1, 3.4], [3.2, 0.3, 1.0], 38)]);
 // 6. 9:15 AM: guilt, the clown nose, the loop
 shot(S(17), 'room', 'day', [k(S(17), [-0.6, 1.6, 3.4], [bx + 0.15, 0.9, bz + 0.3], 44), k(S(18), [-1.1, 1.4, 2.6], [bx + 0.15, 0.95, bz + 0.3], 42), k(S(19), [-1.3, 1.35, 2.3], [bx + 0.15, 0.95, bz + 0.3], 40)]);
-shot(S(19), 'room', 'night', [k(S(19), [-1.0, 1.0, 2.8], [bx + 0.15, 1.0, bz + 0.3], 46), k(S(20), [-1.2, 0.95, 2.5], [bx + 0.15, 1.0, bz + 0.3], 46)]);
+shot(S(19), 'room', 'night', [k(S(19), [-1.0, 1.3, 3.0], [bx + 0.15, 1.3, bz + 0.3], 46), k(S(20), [-1.2, 1.25, 2.7], [bx + 0.15, 1.3, bz + 0.3], 46)]);
 // 7. the fix: fake motivation, the phone ten feet away
 shot(S(20), 'room', 'night', [k(S(20), [-0.7, 1.4, 3.6], [bx + 0.15, 0.95, bz + 0.3], 46), k(S(21), [-0.9, 1.3, 3.2], [bx + 0.15, 0.95, bz + 0.3], 46)]);
 shot(S(21), 'room', 'dawn', [k(S(21), [-1.0, 4.6, 8.0], [-1.1, 0.4, -1.1], 66), k(S(23), [-0.9, 4.3, 7.4], [-1.0, 0.4, -1.1], 66)]);
@@ -279,9 +279,9 @@ function room(t, env) {
   } else {   // 8. caught at midnight
     const fr = t > CUE.freeze, turn = span(t, CUE.freeze + 0.2, CUE.freeze + 0.9), pt = span(t, CUE.point - 0.2, CUE.point + 0.2), laugh = t > CUE.caught;
     phoneLight(1);
-    inBed(t, {sit: 1, hA: pt > 0 ? [lerp(0.15, 0.24, pt), lerp(0.85, 0.5, pt)] : [0.15, fr ? 0.85 : 0.85 + Math.sin(t * 2.2) * 0.01], hB: [-0.38, 0.42], tilt: laugh ? Math.sin(t * 8) * 0.04 : 0,
+    inBed(t, {sit: 1, hA: pt > 0 ? [lerp(0.15, 0.36, pt), lerp(0.85, 0.42, pt)] : [0.15, fr ? 0.85 : 0.85 + Math.sin(t * 2.2) * 0.01], hB: [-0.38, 0.42], tilt: laugh ? Math.sin(t * 8) * 0.04 : 0,
       face: laugh ? face('laugh', {}) : turn > 0.5 ? face('sneak', {px: -0.6}) : face('neutral', {eye: 'half', mouth: 'flat', py: -1}),
-      over: (c, h, head) => { if (pt <= 0) phone(c, h.A[0] + 0.03, h.A[1] + 0.06, 0.2, 1); else { c.save(); c.translate(...h.A); c.scale(1 + pt * 1.4, 1 + pt * 1.4); c.fillStyle = INK; c.beginPath(); c.arc(0, 0, 0.06, 0, TAU); c.fill(); c.fillStyle = '#fbf8f2'; c.beginPath(); c.arc(-0.01, 0.0, 0.024, 0, TAU); c.fill(); c.strokeStyle = INK; c.lineWidth = 0.012; c.stroke(); c.restore(); phone(c, h.B[0], h.B[1] + 0.05, -0.4, 1); } }});
+      over: (c, h, head) => { if (pt <= 0) phone(c, h.A[0] + 0.03, h.A[1] + 0.06, 0.2, 1); else { c.save(); c.translate(...h.A); c.scale(1 + pt * 1.4, 1 + pt * 1.4); c.fillStyle = INK; c.beginPath(); c.arc(0, 0, 0.055, 0, TAU); c.fill(); for (const a of [-1.3, -0.6, 0.1, 0.8]) line(c, '#ffd23a', 0.014, () => { c.moveTo(Math.cos(a) * 0.08, Math.sin(a) * 0.08); c.lineTo(Math.cos(a) * 0.13, Math.sin(a) * 0.13); }); c.restore(); phone(c, h.B[0], h.B[1] + 0.05, -0.4, 1); } }});
   }
 }
 function stage(t, env) {
@@ -454,7 +454,7 @@ function meter(t) {   // Planning = 100% free dopamine
   o2.restore();
 }
 function wheel(t) {   // the loop: 2 AM fire -> 5 AM snooze -> 9 AM guilt -> tomorrow for sure -> back to 2 AM
-  const u = pop(t, S(19) + 0.05, 0.35), R = 205, cx = CXs, cy = H * 0.3;
+  const u = pop(t, S(19) + 0.05, 0.35), R = 170, cx = CXs, cy = H * 0.265;
   const spin = -TAU * 1.25 * ease(clamp((t - S(19) - 0.2) / 1.6));
   const segs = [['2 AM Fire', 'fire', '#ff6a2a'], ['5 AM Snooze', 'skull', '#6a5ad0'], ['9 AM Guilt', 'laugh', '#2a8ad0'], ['రేపటినుంచి పక్కా', 'clown', '#2fa05a']];
   o2.save(); o2.translate(cx, cy); o2.scale(u, u);

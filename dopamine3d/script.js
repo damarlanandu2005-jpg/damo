@@ -26,7 +26,7 @@ export const SUBS = [
 export const CUE = {
   bgm1: at(2, 0.55), sitUp: at(2, 0.6),
   tick1: at(4, 0.05), tick2: at(4, 0.55), tick3: at(5, 0.05), tick4: at(5, 0.5), bow: at(6, 0.6),
-  alarm: at(7, 0.55), snooze: at(9, 0.42), ff: at(9, 0.75),
+  alarm: at(7, 0.55), snooze: at(9, 0.42), ff: at(9, 0.55),
   lift: at(11, 0.05), toss: at(11, 0.45), land: at(11, 0.66), promises: at(12, 0.3),
   coins: at(15, 0.05), web: at(16, 0.1),
   nose: at(18, 0.4), bgm2: at(19, 0.05),
