@@ -80,14 +80,14 @@ const SH = [
   [13.4, 15.2, chase(3, 9, 2.3, 20, 60)],
   [15.2, 17.2, (t) => { const p = cp(2), h = hdOf(2); return K(p.x - Math.sin(h) * 22, 38, p.z - Math.cos(h) * 22, p.x + Math.sin(h) * 20, 0, p.z + Math.cos(h) * 20, 48); }],
   [17.2, 19.0, carCam(REX, [0, 1.25, -1.0], [0, 0.7, 12], 58)],
-  [19.0, 21.0, move(19.0, 21.0, [...Hh(-40, 9, 21), ...Hh(-40, 25, 20.4), 30], [...Hh(-40, 10, 21.6), ...Hh(-40, 25, 20.4), 25], 'lin')],
-  [21.0, 22.8, move(21.0, 22.8, [...Hh(-24, -5, 1.5), ...Hh(-12, -14.5, 1.9), 34], [...Hh(-22, -5, 1.6), ...Hh(-12, -14.5, 1.95), 30], 'lin')],
+  [19.0, 21.0, chase(0, 14, 5, 25, 52)],
+  [21.0, 22.8, move(21.0, 22.8, [...Hh(-2, -7, 2.0), ...Hh(-12, -14.6, 2.1), 36], [...Hh(-4, -7, 2.0), ...Hh(-12, -14.6, 2.15), 30], 'lin')],
   [22.8, 26.0, chase(2, 9, 2.4, 20, 58)],
   [26.0, 28.6, (t) => { const p = cp(8), h = hdOf(8); return K(p.x - Math.sin(h) * 30, 55, p.z - Math.cos(h) * 30, p.x + Math.sin(h) * 40, 0, p.z + Math.cos(h) * 40, 46); }],
   [28.6, 30.8, carCam(PIP, [0.6, 1.0, 1.5], [0, 0.86, 0.05], 34)],
   [30.8, 32.2, chase(PIP, -9, 1.6, -10, 52, 3)],
   [32.2, 34.0, carCam(REX, [0, 1.25, -1.0], [0, 0.7, 12], 58)],
-  [34.0, 36.2, watch(Hh(SC - 16, -22, 4.5), REX, 34, 1.2)],
+  [34.0, 36.2, watch(Hh(SC - 14, -14, 3.4), REX, 36, 1.2)],
   [36.2, 38.0, move(36.2, 38.0, [...Hh(SC - 60, -26, 12), ...Hh(SC - 5, 12, 1.5), 44], [...Hh(SC - 55, -27, 12), ...Hh(SC + 5, 12, 1.5), 42], "lin")],
   [38.0, 39.5, move(38.0, 39.5, [...Hh(SC - 150, 6, 20), ...Hh(SC - 30, 4, 0.5), 40], [...Hh(SC - 140, 7, 18), ...Hh(SC - 25, 4, 0.5), 38], 'lin')],
   [39.5, 41.5, (t) => { const a = cp(0), b = cp(1), m = [(a.x + b.x) / 2, (a.z + b.z) / 2], n = nearest(m[0], m[1], SC + 90); return K(...Hh(n.s - 20, n.lat - 24, 4.5), m[0], 0.8, m[1], 46); }],
@@ -111,7 +111,7 @@ window.SHOTS = SH.map((s) => s[0]);
 const FA = {neutral: FACE.neutral, flat: FACE.flat, calm: FACE.calm, smug: FACE.smug, shock: FACE.shock, angry: FACE.angry, shout: FACE.shout, scared: FACE.scared, sad: FACE.sad, proud: FACE.proud, laugh: FACE.laugh, cry: FACE.cry, wink: FACE.wink, grit: face('angry', {eye: 'half', mouth: 'flat', brow: 0.8})};
 const talk = (name, a, b) => (t) => face(name, {talk: t >= a && t < b ? 0.45 + 0.45 * Math.sin(t * 17) : 0});
 const PPL = []; const seg = (id, t0, t1, a, o = {}) => PPL.push({id, t0, t1, a, ...o});
-[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 18, 19].forEach((ci, k) => { const s = gridS(ci) - 4.6, lat = gridLat(ci) + (ci % 2 ? 2.6 : -2.6); seg('CR' + ci, 0, 11.6, at(s, lat), {pose: k % 3 === 0 ? 'clap' : 'idle', face: k % 2 ? 'calm' : 'neutral', spec: CARS[ci], sc: 1.28}); });
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 18].forEach((ci, k) => { const s = gridS(ci) - 4.6, lat = gridLat(ci) + (ci % 2 ? 2.6 : -2.6); seg('CR' + ci, 0, 11.6, at(s, lat), {pose: k % 3 === 0 ? 'clap' : 'idle', face: k % 2 ? 'calm' : 'neutral', spec: CARS[ci], sc: 1.28}); });
 for (const [k, s, lat] of [[1, 6, 9.8], [2, 2, -9.6], [3, -22, 9.8], [4, -50, -9.6]]) seg('PH' + k, 0, 11.6, at(s, lat), {pose: 'cam', face: 'neutral'});
 seg('GP', 0, 8.8, at(-84, -14.6), {pose: 'idle', face: 'calm'}); seg('GP', 8.8, 11.6, at(-84, -14.6), {pose: 'thumbs', face: 'proud'}); seg('GP', 11.6, 20.9, at(-12, -14.6), {pose: 'up', face: 'laugh'}); seg('GP', 20.9, 23.5, at(-12, -14.6), {pose: 'board', face: 'calm', sign: 'LAST LAP'});
 seg('REX', 6.6, 8.2, [0, 0, 0], {onCar: [REX, 0, 0.34, 0.0], pose: 'drive', face: 'smug', sc: 0.46}); seg('REX', 10.0, 11.6, [0, 0, 0], {onCar: [REX, 0, 0.34, 0.0], pose: 'drive', face: 'grit', sc: 0.46});
@@ -191,10 +191,10 @@ function view(t) {
   const k = window.CAMO ?? camAt(t); camera.position.set(k[0], k[1], k[2]); camera.fov = k[6]; camera.updateProjectionMatrix(); camera.lookAt(k[3], k[4], k[5]);
   light({x: k[3], z: k[5]}); actors(only ? -1 : t); fx(t); renderer.render(scene, camera);
 }
-const BLUR = [[12.0, 22.0, 3, 0.03], [22.8, 34.0, 3, 0.03], [34.0, 41.5, 3, 0.03], [48.4, 57.3, 3, 0.03]];
+const BLUR = [[12.0, 22.0, 6, 0.03], [22.8, 34.0, 6, 0.03], [34.0, 41.5, 6, 0.03], [48.4, 57.3, 6, 0.03]];
 function frame(t) {
   const bl = !window.NOBLUR && !window.CAMO && BLUR.find(([a, b]) => t >= a && t < b);
-  if (bl) { const [, , n, sh] = bl, tmp = document.createElement('canvas'); tmp.width = out.width; tmp.height = out.height; const tc = tmp.getContext('2d'); for (let j = 0; j < n; j++) { view(Math.max(0, t - sh * j / (n - 1))); tc.globalAlpha = 1 / (j + 1); tc.drawImage(renderer.domElement, 0, 0); } oc.globalAlpha = 1; oc.drawImage(tmp, 0, 0); }
+  if (bl) { const [, , n, sh] = bl, tmp = document.createElement('canvas'); tmp.width = out.width; tmp.height = out.height; const tc = tmp.getContext('2d'); const s0 = (SH.find((q) => t >= q[0] && t < q[1]) ?? [0])[0]; for (let j = 0; j < n; j++) { view(Math.max(s0, t - sh * j / (n - 1))); tc.globalAlpha = 1 / (j + 1); tc.drawImage(renderer.domElement, 0, 0); } oc.globalAlpha = 1; oc.drawImage(tmp, 0, 0); }
   else { view(t); oc.globalAlpha = 1; oc.drawImage(renderer.domElement, 0, 0); }
   const w = out.width, h = out.height, v = oc.createRadialGradient(w / 2, h * 0.5, h * 0.32, w / 2, h * 0.5, h * 0.74); v.addColorStop(0, 'rgba(10,20,30,0)'); v.addColorStop(1, 'rgba(10,20,30,.2)'); oc.fillStyle = v; oc.fillRect(0, 0, w, h);
   const fa = t > 22.1 && t < 22.8 ? span(t, 22.1, 22.8) : t >= 22.8 && t < 23.5 ? 1 - span(t, 22.8, 23.5) : 0; if (fa > 0) { oc.fillStyle = `rgba(255,255,255,${fa})`; oc.fillRect(0, 0, w, h); }
