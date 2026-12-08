@@ -271,7 +271,7 @@ function roomScene(t, env) {
       const wob = Math.sin(t * 30), gone = glassesGone(t);
       let pose;
       if (n === 10) pose = rest({yaw: 0.3, hA: [0.24, 0.7], eA: -1, hB: [-0.22, 0.48], face: face(t > CUE.talk10[0] + 1 ? 'shock' : 'angry', {px: 1, py: 1}), over: (c, h) => book(c, h.A[0], h.A[1] + 0.06, 0.2)});
-      else if (n === 13) pose = rest({yaw: 0.1, lean: Math.sin(t * 3) * 0.05, hA: [0.27, 1.13], eA: -1, hB: [-0.27, 1.13], eB: 1, fA: [0.11 + wob * 0.04, 0.02], fB: [-0.11 - wob * 0.04, 0.02], face: face('scared', {talk: tal(CUE.talk13), mouth: inT(t, CUE.talk13) ? 'laugh' : 'wail'})});
+      else if (n === 13) pose = rest({yaw: 0.1, lean: Math.sin(t * 3) * 0.05, hA: [0.27, 1.13], eA: -1, hB: [-0.27, 1.13], eB: 1, fA: [0.11 + wob * 0.04, 0.02], fB: [-0.11 - wob * 0.04, 0.02], face: face('scared', {talk: tal(CUE.talk13), mouth: inT(t, CUE.talk13) ? 'laugh' : 'frown'})});
       else if (jump > 0) pose = rest({hip: [0, 0.5], hA: [0.34, 1.3], eA: -1, hB: [-0.34, 1.3], eB: 1, fA: [0.14, 0.16], fB: [-0.14, 0.16], kA: 1, kB: -1, face: face('scared', {eye: 'wide', up: 1})});
       else pose = rest({yaw: n === 11 && t < CUE.gajja ? 0.3 : 0, lean: jelly ? wob * 0.06 : 0, hA: jelly ? [0.3, 0.9] : [0.24, 0.7], eA: -1, hB: jelly ? [-0.3, 0.9] : [-0.22, 0.48], eB: jelly ? 1 : -1, fA: [0.11 + (jelly ? wob * 0.07 : 0), 0.02], fB: [-0.11 + (jelly ? -wob * 0.07 : 0), 0.02], kA: jelly && wob > 0 ? -1 : 1,
         face: face(t > CUE.gajja ? 'scared' : 'neutral', {px: t > CUE.gajja ? 0 : 1, py: t < CUE.gajja ? 1 : 0, sweat: 1}), over: (c, h) => { if (t < CUE.jump) book(c, h.A[0], h.A[1] + 0.06, 0.2); }});
@@ -280,15 +280,15 @@ function roomScene(t, env) {
       if (n === 12 && t > CUE.jump && t < CUE.jump + 0.35) SHAKE = 0.012;
     } else {
       const lean = span(t, CUE.lean - 0.3, CUE.lean + 0.2), grab = span(t, CUE.grab - 0.3, CUE.grab + 0.15), give = span(t, CUE.give - 0.3, CUE.give + 0.1), sh = span(t, CUE.shades - 0.3, CUE.shades + 0.15);
-      const sx = n === 14 ? lerp(SUX, 0.25, lean) : n >= 16 ? lerp(0.25, 0.38, grab) : 0.25, frozen = t > CUE.freeze - 0.15 && t < S(16) + 0.3;
+      const sx = n === 14 ? lerp(SUX, 0.25, lean) : n >= 16 ? lerp(0.25, 0.45, grab) : 0.25, frozen = t > CUE.freeze - 0.15 && t < S(16) + 0.3;
       const sF = n === 14 ? face('sneak', {px: -1, brow: 0.7, mouth: 'flat', talk: tal(CUE.talk14)}) : n === 15 ? face('sneak', {px: -1, brow: 0.8, mouth: 'flat', talk: tal(CUE.talk15)}) : n === 16 ? face(t > CUE.grab ? 'shock' : 'sneak', {px: -1}) : face('smug', {px: -1});
       suresh(t, sx, SUZ, {yaw: -0.3, lean: n === 14 || n === 15 ? -0.12 * (n === 15 ? 1 : lean) : 0, face: sF,
         hA: n === 15 && t < CUE.house ? [0.24, 1.0] : n >= 18 && t > CUE.shades - 0.3 && t < CUE.shades + 0.3 ? [0.18, 1.12] : n >= 18 && give > 0.5 ? [0.28, 0.66] : [0.22, 0.44], eA: -1,
         hB: n >= 16 && grab > 0.5 ? [-0.32, 0.6] : [-0.22, 0.44], eB: 1, cash: n === 18 && give > 0.9, cashA: 0.4, glow: 0.4, shades: n === 18 ? sh : 0});
       const oPose = n <= 15 ? rest({yaw: 0.2, hA: [0.27, 1.13], eA: -1, hB: [-0.27, 1.13], eB: 1, lean: frozen ? 0 : Math.sin(t * 3) * 0.04, face: frozen ? face('shock', {eye: 'wide', up: 1}) : face('scared', {px: 1, mouth: 'frown'})})
         : rest({yaw: 0.45, lean: 0.18, hip: [0, 0.4], hA: grab > 0 ? [lerp(0.27, 0.62, grab), lerp(1.13, 0.6, grab)] : [0.27, 1.13], eA: 1, hB: grab > 0 ? [lerp(-0.27, 0.5, grab), lerp(1.13, 0.56, grab)] : [-0.27, 1.13], eB: 1, fA: [0.16, 0.02], fB: [-0.2, 0.02], kA: 1, kB: 1,
-          face: face('sad', {px: 1, brow: -1, sweat: 1, mouth: 'wail', talk: tal(n === 16 ? CUE.talk16 : CUE.talk17)}), over: (c, h) => { if (n === 18 && give < 0.9) cash(c, h.A[0] + 0.03, h.A[1] + 0.04, 0.2, 0.9, 0.6); }});
-      owner(t, n >= 16 ? lerp(OX, -0.42, grab) : OX, OZ, {...oPose, over: (c, h, head) => { oPose.over?.(c, h, head); if (frozen) { c.save(); c.globalAlpha = 0.85; line(c, '#bfe4ff', 0.02, () => { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.3; c.moveTo(head[0] + Math.cos(a) * 0.38, head[1] + Math.sin(a) * 0.38); c.lineTo(head[0] + Math.cos(a) * 0.5, head[1] + Math.sin(a) * 0.5); } }); c.restore(); } }}, {nospecs: true, tint: frozen ? '#bcd4ff' : undefined});
+          face: face('sad', {px: 1, brow: -1, sweat: 1, mouth: inT(t, n === 16 ? CUE.talk16 : CUE.talk17) ? 'laugh' : 'frown', talk: tal(n === 16 ? CUE.talk16 : CUE.talk17)}), over: (c, h) => { if (n === 18 && give < 0.9) cash(c, h.A[0] + 0.03, h.A[1] + 0.04, 0.2, 0.9, 0.6); }});
+      owner(t, n >= 16 ? lerp(OX, -0.6, grab) : OX, OZ, {...oPose, over: (c, h, head) => { oPose.over?.(c, h, head); if (frozen) { c.save(); c.globalAlpha = 0.85; line(c, '#bfe4ff', 0.02, () => { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + 0.3; c.moveTo(head[0] + Math.cos(a) * 0.38, head[1] + Math.sin(a) * 0.38); c.lineTo(head[0] + Math.cos(a) * 0.5, head[1] + Math.sin(a) * 0.5); } }); c.restore(); } }}, {nospecs: true, tint: frozen ? '#bcd4ff' : undefined});
     }
   }
 }
@@ -305,10 +305,10 @@ function houseScene(t) {
         shape(c, '#ffd23a', () => c.ellipse(lerp(h.A[0], h.B[0], drop), lerp(h.A[1] + 0.03, h.B[1] + 0.02, drop), 0.032, 0.032, 0, 0, TAU), 0.01); }}));
   } else {   // the ghost flies to the owner's house
     const u = ease(clamp((t - CUE.house - 0.1) / (CUE.freeze - CUE.house - 0.4)));
-    const p = ghostPath(u); place('ghostH', p[0], p[1], p[2], (c) => ghost(c, t, 1), {ppu: 260, s: 0.9, blob: false, tint: '#ffffff'}).m.opacity = 0.85;
+    const p = ghostPath(u); place('ghostH', p[0], p[1], p[2], (c) => ghost(c, t, 1), {ppu: 260, s: 1.3, blob: false, tint: '#ffffff'}).m.opacity = 0.85;
   }
 }
-const ghostPath = (u) => [lerp(-3.6, 0.2, u), lerp(3.4, 0.9, u) + Math.sin(u * 7) * 0.25, lerp(3.0, -1.6, u)];
+const ghostPath = (u) => [lerp(-2.0, 0.2, u), lerp(3.0, 0.9, u) + Math.sin(u * 7) * 0.25, lerp(3.0, -1.6, u)];
 
 /* ================= 2D overlays: headers, badges, captions (Baloo Tammudu 2) ================= */
 const out = document.createElement('canvas'); out.width = W * SCALE; out.height = H * SCALE; document.body.append(out);
@@ -396,7 +396,7 @@ function overlays(t) {
   if (n === 11 && t > CUE.tap && t < CUE.gajja) row(['Secret Phone Tap ', {i: 'speaker'}], CXs, H * 0.21, 50, {scale: pop(t, CUE.tap), bg: 'rgba(14,12,28,.88)', edge: '#3affd8'});
   if (t > CUE.gajja && t < CUE.strobe[0]) { row([{i: 'speaker'}, ' Hidden Bluetooth Speaker'], CXs, H * 0.21, 48, {scale: pop(t, CUE.gajja + 0.1), bg: 'rgba(14,12,28,.88)', edge: '#3affd8'});
     const [px, py] = project(V([ROOM.spk[0], ROOM.spk[1] + 0.05, ROOM.spk[2]])); o2.save(); for (let i = 0; i < 4; i++) { const u = ((t - CUE.gajja) * 1.2 + i / 4) % 1; o2.globalAlpha = 1 - u; o2.lineWidth = 8; o2.strokeStyle = '#3affd8'; o2.beginPath(); o2.arc(px, py, 40 + u * 260, 0, TAU); o2.stroke(); } o2.restore();
-    o2.save(); o2.font = font(80); o2.textAlign = 'center'; o2.textBaseline = 'middle'; o2.lineJoin = 'round'; o2.lineWidth = 14; o2.strokeStyle = '#17101a'; for (const [i, d] of [[0, 0.2], [1, 0.75]]) { const u = clamp((t - CUE.gajja - d) / 0.8); if (u <= 0) continue; o2.globalAlpha = clamp(u * 3) * (1 - span(u, 0.8, 1) * 0); const y = py - 220 - u * 120 - i * 110; o2.strokeText('ఘల్... ఘల్...', CXs + (i ? 60 : -40), y); o2.fillStyle = '#ffffff'; o2.fillText('ఘల్... ఘల్...', CXs + (i ? 60 : -40), y); } o2.restore(); }
+    o2.save(); o2.font = font(70); o2.textAlign = 'center'; o2.textBaseline = 'middle'; o2.lineJoin = 'round'; o2.lineWidth = 13; o2.strokeStyle = '#17101a'; for (const [i, d] of [[0, 0.15], [1, 0.6]]) { const u = pop(t, CUE.gajja + d, 0.25); if (u <= 0) continue; o2.save(); o2.translate(CXs + (i ? 90 : -90), H * (0.33 + i * 0.075)); o2.rotate(i ? 0.06 : -0.06); o2.scale(u, u); o2.strokeText('ఘల్... ఘల్...', 0, 0); o2.fillStyle = '#ffffff'; o2.fillText('ఘల్... ఘల్...', 0, 0); o2.restore(); } o2.restore(); }
   if (dark(t)) { o2.fillStyle = 'rgba(10,14,50,.35)'; o2.fillRect(0, 0, W, H); }
   if (n === 12 && t > CUE.jump + 0.2) row(['Heart Rate: 300 BPM ', {i: 'heart'}], CXs, H * 0.21, 50, {scale: pop(t, CUE.jump + 0.2), bg: Math.sin(t * 10) > 0 ? 'rgba(220,30,30,.95)' : 'rgba(150,10,10,.95)', edge: '#ffffff'});
   if (n === 13) { const a = owners(); if (a) { const [px, py] = project(V([OX, 1.25, OZ])); for (const [i, items] of [[0, ['HOUSE VALUE: ₹0 ', {i: 'skull'}]], [1, ['NO TENANTS ', {i: 'no'}]]]) { row(items, clamp(px + (i ? 170 : -170), W * 0.27, W * 0.62), py - 250 + i * 90 + Math.sin(t * 2.5 + i * 2) * 25, 40, {scale: pop(t, S(13) + 0.4 + i * 0.5), rot: Math.sin(t * 3 + i) * 0.08, bg: 'rgba(200,30,30,.94)', edge: '#ffffff'}); } } }
