@@ -249,7 +249,7 @@ function busScene(t, env) {
     suresh(t, {tilt: 0.32 + hit * 0.14 + shake, up: rise, face: t < CUE.tang ? face('sleep', {eye: 'line', brow: 0.6, mouth: 'flat'}) : face('sad', {eye: 'line', brow: -0.9, mouth: 'frown', tears: n >= 6 ? 1 : 0}),
       hA: n >= 6 ? [0.29 + grip, 0.36] : [0.16, 0.38], hB: n >= 6 ? [-0.29 - grip, 0.36] : [-0.16, 0.38], eB: -1, flash: t > CUE.tang - 0.05 && t < CUE.tang + 0.35 ? 1 - span(t, CUE.tang + 0.1, CUE.tang + 0.35) : 0,
       stars: t > CUE.tang + 0.1 ? 1 - span(t, S(6) + 2, S(6) + 3) : 0, lump: after, drip: n >= 6 ? 1 : 0, tint: '#dcdce6'});
-    aunty(t, AX, AZ, rest({yaw: 0.35, hB: [-0.3, 0.6], hA: [0.05, 0.62], eA: -1, face: face(t > CUE.tang ? 'shock' : 'angry', {px: 1, eye: t > CUE.tang && t < CUE.tang + 1.5 ? 'wide' : 'half'}), over: (c, h) => bag(c, h.B)}), {up: rise});
+    aunty(t, AX, AZ, rest({yaw: 0.35, hB: [-0.3, 0.6], hA: [0.05, 0.62], eA: -1, face: t > CUE.tang && t < CUE.tang + 1.2 ? face('shock', {px: 1, eye: 'wide'}) : face('angry', {px: 1, eye: 'half'}), over: (c, h) => bag(c, h.B)}), {up: rise});
   } else if (n <= 10) {   // the conductor, one eye, the fifty rupees
     const walkIn = span(t, S(8) - 0.2, at(8, 0.42)), x = lerp(-2.4, KX, walkIn), z = lerp(0.0, KZ, walkIn), saying = t > at(8, 0.52) && t < at(8, 0.95);
     const tap = t > CUE.tap - 0.3 && t < at(9, 0.5) ? 1 : 0, eye = n === 9 ? span(t, CUE.eye - 0.1, CUE.eye + 0.2) : n === 10 ? 1 - span(t, CUE.shut - 0.1, CUE.shut + 0.1) : 0;
@@ -380,7 +380,7 @@ function meter(t, label, t0, dur) {   // a bar that fills to 100%
   o2.restore();
 }
 function tang(t) {   // the TANG burst near his head, by the window
-  const u = pop(t, CUE.tang - 0.05, 0.22), x = CXs + 170, y = H * 0.36;
+  const u = pop(t, CUE.tang - 0.05, 0.22), x = CXs + 100, y = H * 0.36;
   o2.save(); o2.translate(x, y); o2.scale(u, u); o2.rotate(-0.12);
   o2.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU, r = i % 2 ? 120 : 210; o2.lineTo(Math.cos(a) * r * 1.25, Math.sin(a) * r * 0.8); } o2.closePath(); o2.fillStyle = '#ffd23a'; o2.fill(); o2.lineWidth = 10; o2.strokeStyle = '#17101a'; o2.stroke();
   o2.font = font(140); o2.textAlign = 'center'; o2.textBaseline = 'middle'; o2.lineJoin = 'round'; o2.lineWidth = 22; o2.strokeStyle = '#17101a'; o2.strokeText('TANG!', 0, 10); o2.fillStyle = '#e8342c'; o2.fillText('TANG!', 0, 10); o2.restore();
