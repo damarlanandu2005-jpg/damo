@@ -95,9 +95,9 @@ function makeRoom() {
   const cor = group(D.x, 0, R.back - 1.2, g); box(2.2, 0.05, 2.4, mat('#9a948a', 0.9), 0, 0, 0, cor); box(2.2, 2.8, 0.05, mat('#e8dcc0', 0.9), 0, 1.4, -1.1, cor);
   add(new THREE.PlaneGeometry(0.8, 0.9), new THREE.MeshBasicMaterial({color: '#fff6dc', toneMapped: false}), 0.3, 1.6, -1.07, cor, false);
   // the calendar and the clock (redrawn), clothes on a line, a cricket bat, a small table, the suitcase
-  U.cal = screenTex(256, 320); add(new THREE.PlaneGeometry(0.42, 0.52), new THREE.MeshStandardMaterial({map: U.cal.t, roughness: 0.9}), -0.85, 1.55, R.back + 0.01, g, false);
-  U.clock = screenTex(256, 256); const ck = add(new THREE.CircleGeometry(0.19, 40), new THREE.MeshStandardMaterial({map: U.clock.t, roughness: 0.6}), -0.2, 2.15, R.back + 0.02, g, false);
-  add(new THREE.TorusGeometry(0.19, 0.02, 8, 40), mat('#3a2a22', 0.5), -0.2, 2.15, R.back + 0.02, g);
+  U.cal = screenTex(256, 320); add(new THREE.PlaneGeometry(0.42, 0.52), new THREE.MeshStandardMaterial({map: U.cal.t, roughness: 0.9}), -0.55, 1.55, R.back + 0.01, g, false);
+  U.clock = screenTex(256, 256); const ck = add(new THREE.CircleGeometry(0.19, 40), new THREE.MeshStandardMaterial({map: U.clock.t, roughness: 0.6}), 1.0, 2.05, R.back + 0.02, g, false);
+  add(new THREE.TorusGeometry(0.19, 0.02, 8, 40), mat('#3a2a22', 0.5), 1.0, 2.05, R.back + 0.02, g);
   cyl(0.006, 0.006, 2.6, mat('#3a3a3a', 0.6), -2.2, 2.2, -0.3, g, 6).rotation.x = Math.PI / 2;
   for (const [z, col, h] of [[-1.2, '#3a6ab8', 0.5], [-0.6, '#e8b83a', 0.4], [0.1, '#c8362c', 0.55], [0.6, '#f4efe6', 0.45]]) box(0.03, h, 0.36, mat(col, 0.9), -2.2, 2.2 - h / 2, z, g, 0.01);
   for (const z of [-1.6]) { const bat = box(0.1, 0.85, 0.03, mat('#d8b878', 0.7), -3.05, 0.45, z, g, 0.01); bat.rotation.z = -0.12; }

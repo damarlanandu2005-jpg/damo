@@ -76,8 +76,8 @@ function ghost(c, t, a = 1) {
   line(c, 'rgba(190,196,220,.95)', 0.035, () => { c.moveTo(0.14, 0.98); c.quadraticCurveTo(-0.05, 0.7, -0.3, 0.35); });
   for (const s of [-1, 1]) line(c, '#8a90a8', 0.032, () => { c.moveTo(s * 0.15, 0.9); c.quadraticCurveTo(s * 0.35, 0.85 + Math.sin(t * 3 + s) * 0.05, s * 0.5, 0.95 + Math.sin(t * 3 + s) * 0.08); });
   shape(c, '#f4f4fa', () => c.ellipse(0, 1.18, 0.2, 0.22, 0, 0, TAU), 0.022, '#8a90a8');
-  shape(c, '#14121c', () => { c.moveTo(-0.22, 1.2); c.quadraticCurveTo(-0.24, 1.43, 0, 1.43); c.quadraticCurveTo(0.24, 1.43, 0.22, 1.2); c.lineTo(0.26, 0.62 + Math.sin(t * 2) * 0.03); for (let i = 0; i <= 6; i++) c.lineTo(0.26 - i * 0.087, 0.6 + (i % 2) * 0.08); }, 0.012);
-  c.fillStyle = '#e8342c'; c.beginPath(); c.arc(0.07, 1.15, 0.022, 0, TAU); c.fill();
+  for (const sd of [-1, 1]) shape(c, '#14121c', () => { const g = sd < 0 ? -0.03 : 0.06; c.moveTo(g, 1.42); c.quadraticCurveTo(sd * 0.26, 1.44, sd * 0.24, 1.18); c.lineTo(sd * 0.27, 0.62 + Math.sin(t * 2 + sd) * 0.03); for (let i = 0; i <= 3; i++) c.lineTo(sd * (0.27 - i * 0.07), 0.6 + (i % 2) * 0.07); c.quadraticCurveTo(g + sd * 0.02, 0.9, g, 1.42); }, 0.012);
+  c.fillStyle = '#e8342c'; c.beginPath(); c.arc(0.015, 1.15, 0.022, 0, TAU); c.fill();
   c.restore();
 }
 function notice(c, x, y, a = 0) { c.save(); c.translate(x, y); c.rotate(a); shape(c, '#fffaf0', () => c.rect(-0.13, -0.17, 0.26, 0.34), 0.012); c.scale(1, -1); c.fillStyle = '#d8201c'; c.font = '700 0.08px BT2, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GET', 0, -0.08); c.fillText('OUT!', 0, 0.01); c.fillStyle = '#9a968c'; c.fillRect(-0.09, 0.08, 0.18, 0.012); c.fillRect(-0.09, 0.115, 0.13, 0.012); c.restore(); }
@@ -123,7 +123,7 @@ shot(CUE.flash, 'room', 'gold', [FUT(CUE.flash, 46), FUT(S(4), 42)], 'fade');
 // 3. rewind: the miser and his own big house
 shot(S(4), 'house', 'day', [HS(S(4), 52), HS(S(5), 48)], 'cut');
 // 4. the 1st, 6 AM, the door banging; empty pockets; the suitcase
-shot(S(5), 'room', 'dawn', [k(S(5), [-0.5, 1.75, 0.9], [-0.5, 1.8, -2.2], 42), k(CUE.bang - 0.3, [-0.5, 1.75, 0.6], [-0.5, 1.8, -2.2], 40)]);
+shot(S(5), 'room', 'dawn', [k(S(5), [0.38, 1.7, 3.6], [0.38, 1.75, -2.2], 40), k(CUE.bang - 0.3, [0.38, 1.7, 3.2], [0.38, 1.75, -2.2], 38)]);
 shot(CUE.bang - 0.3, 'room', 'dawn', [k(CUE.bang - 0.3, [-1.2, 1.3, 2.4], [-1.85, 1.1, -2.2], 46), k(S(6), [-1.25, 1.3, 2.1], [-1.85, 1.1, -2.2], 44)], 'cut');
 shot(S(6), 'room', 'dawn', [SC(S(6), 44), SC(S(7), 40)]);
 shot(S(7), 'room', 'dawn', [k(S(7), [-0.15, 1.5, 4.8], [-0.2, 1.0, -1.0], 46), k(S(8), [-0.1, 1.45, 4.4], [-0.15, 1.0, -1.0], 44)]);
@@ -265,7 +265,7 @@ function roomScene(t, env) {
       suresh(t, SUX, SUZ, {...KNEEL, lean: n <= 11 ? tremble : 0, yaw: -0.2, face: n === 10 ? face('scared', {px: -1, py: 1, talk: tal(CUE.talk10)}) : d ? face('sneak', {}) : n >= 12 ? face('sneak', {px: -1}) : face('scared', {px: -1, py: 1}),
         hB: n === 10 ? [lerp(-0.24, -0.44, pt), lerp(0.42, 1.3, pt)] : [-0.24, 0.42], eB: n === 10 ? 1 : -1, hA: ph ? [0.3, 0.36] : n === 10 ? [0.16, 0.62 + Math.sin(t * 30) * 0.02] : [0.24, 0.42], eA: 1, phone: ph, tap: n === 11 ? bump(t, CUE.tap - 0.05, 0.5) : 0, shiver: n === 10,
         over: (c, h) => { if (n === 10 && pt > 0.5) line(c, INK, 0.03, () => { c.moveTo(h.B[0], h.B[1]); c.lineTo(h.B[0] - 0.05, h.B[1] + 0.09); }); }});
-      if (n === 10 && t > CUE.talk10[0] + 2.7) place('ghost', 0.0, 1.2, -0.9, (c) => { c.save(); c.setLineDash([0.06, 0.05]); shape(c, 'rgba(210,225,255,.28)', () => c.ellipse(0, 0.95, 0.62, 0.66, 0, 0, TAU), 0.02, 'rgba(255,255,255,.8)'); c.restore(); ghost(c, t, 0.85); }, {ppu: 260, s: 0.92, blob: false, tint: '#ffffff'}).m.opacity = clamp((t - CUE.talk10[0] - 2.7) * 3) * (0.7 + 0.2 * Math.sin(t * 9) * Math.sin(t * 2.3));
+      if (n === 10 && t > CUE.talk10[0] + 2.7) place('ghost', 0.0, 0.98, -0.9, (c) => { c.save(); c.setLineDash([0.06, 0.05]); shape(c, 'rgba(210,225,255,.28)', () => c.ellipse(0, 0.95, 0.62, 0.66, 0, 0, TAU), 0.02, 'rgba(255,255,255,.8)'); c.restore(); ghost(c, t, 1); }, {ppu: 260, s: 0.92, blob: false, tint: '#ffffff'}).m.opacity = clamp((t - CUE.talk10[0] - 2.7) * 3) * (0.93 + 0.07 * Math.sin(t * 9) * Math.sin(t * 2.3));
       // the owner
       const jump = n >= 12 ? bump(t, CUE.jump, 0.6) : 0, jelly = n === 11 && t > CUE.strobe[0] || n === 12 && t > CUE.jump + 0.6;
       const wob = Math.sin(t * 30), gone = glassesGone(t);
@@ -459,7 +459,7 @@ function captions(t) {
 // thumbnail text (THUMB=1 node render.mjs frames <t> 1): the hook only, never who pays whom
 function thumbText() {
   const big = (txt, y, size, fill) => { o2.font = font(size); o2.textAlign = 'center'; o2.textBaseline = 'middle'; const sc = Math.min(1, W * 0.86 / o2.measureText(txt).width); o2.save(); o2.translate(CXs, y); o2.scale(sc, sc); o2.lineJoin = 'round'; o2.lineWidth = size * 0.2; o2.strokeStyle = '#120c1c'; o2.strokeText(txt, 0, 0); o2.fillStyle = fill; o2.fillText(txt, 0, 0); o2.restore(); };
-  big('6 నెలలు రెంట్ కట్టలేదు!', H * 0.11, 120, '#ffffff'); big('ఫ్యాన్ మీద దెయ్యం?!', H * 0.2, 150, '#ffd23a'); big('Suresh Master Plan', H * 0.8, 120, '#ff5a46');
+  big('6 నెలలు రెంట్ కట్టలేదు!', H * 0.11, 120, '#ffffff'); big('ఫ్యాన్ మీద దెయ్యం?!', H * 0.2, 150, '#ffd23a'); big('Suresh Master Plan', H * 0.87, 120, '#ff5a46');
 }
 /* ================= one frame ================= */
 const vig = o2.createRadialGradient(out.width / 2, out.height * 0.5, out.width * 0.45, out.width / 2, out.height * 0.5, out.height * 0.66);
