@@ -73,7 +73,7 @@ function hats(c, sp, yaw) {
     shape(c, sp.band, () => { c.moveTo(-0.208, 0.215); c.quadraticCurveTo(0, 0.185, 0.206, 0.205); c.lineTo(0.208, 0.268); c.quadraticCurveTo(0, 0.25, -0.213, 0.278); }, 0.016);
   } else if (sp.hat === 'cap') {
     shape(c, sp.capC ?? '#2f55b8', () => { c.moveTo(-0.26, 0.15); c.bezierCurveTo(-0.24, 0.39, 0.24, 0.39, 0.26, 0.15); c.quadraticCurveTo(0, 0.2, -0.26, 0.15); }, 0.028);
-    shape(c, sp.brimC ?? '#14213f', () => { c.moveTo(-0.27, 0.145); c.quadraticCurveTo(0, 0.2, 0.27, 0.145); c.quadraticCurveTo(0.12 + yaw * 0.2, 0.08, -0.27, 0.145); }, 0.022);
+    if (VIEW === 'side') shape(c, sp.brimC ?? '#14213f', () => { c.moveTo(0.2, 0.2); c.lineTo(0.42, 0.13); c.lineTo(0.4, 0.1); c.lineTo(0.18, 0.14); }, 0.022); else if (VIEW !== 'back') shape(c, sp.brimC ?? '#14213f', () => { c.moveTo(-0.27, 0.145); c.quadraticCurveTo(0, 0.2, 0.27, 0.145); c.quadraticCurveTo(0.12 + yaw * 0.2, 0.08, -0.27, 0.145); }, 0.022);
     if (!sp.capC) dot(c, 0, 0.245, 0.03, '#ffd24a');
   } else if (sp.hat === 'wig') {
     for (const [x, y, r] of [[-0.22, 0.18, 0.1], [-0.09, 0.25, 0.115], [0.07, 0.26, 0.115], [0.2, 0.2, 0.105], [-0.3, 0.05, 0.085], [0.3, 0.06, 0.085], [-0.32, -0.08, 0.07], [0.32, -0.07, 0.07]]) { oval(c, x, y, r, r * 0.9, '#efeae0', 0, 0.022); line(c, 'rgba(110,100,120,.6)', 0.012, () => c.arc(x, y, r * 0.5, 0.4, 4.2)); }
@@ -96,12 +96,22 @@ function ik(a, b, l1, l2, bend) { let dx = b[0] - a[0], dy = b[1] - a[1], d = Ma
 const limb = (c, a, j, b, w = 0.042) => line(c, INK, w, () => { c.moveTo(...a); c.quadraticCurveTo(lerp(j[0], (a[0] + b[0]) / 2, -0.12), lerp(j[1], (a[1] + b[1]) / 2, -0.12), b[0], b[1]); });
 
 /* ---------- body: painted bean with a curved hip ---------- */
-function bodyPath(c) { c.beginPath(); c.moveTo(-0.115, 0.47); c.bezierCurveTo(-0.19, 0.42, -0.225, 0.22, -0.22, 0.08); c.bezierCurveTo(-0.215, -0.1, 0.205, -0.11, 0.215, 0.08); c.bezierCurveTo(0.22, 0.24, 0.18, 0.42, 0.11, 0.47); c.closePath(); }
+let VIEW = 'front';
+function bodyPath(c, sp = {}) { const bl = sp.belly ?? 0, w = sp.wd ?? 1, sd = VIEW === 'side'; const wl = sd ? 0.62 * w : w + bl * 0.14, wr = sd ? 0.62 * w + bl * 0.3 : w + bl * 0.14, k = sd ? 0.62 * w : w;
+  c.beginPath(); c.moveTo(-0.115 * k, 0.47); c.bezierCurveTo(-0.19 * k, 0.42, -0.225 * wl, 0.22, -0.22 * wl, 0.08); c.bezierCurveTo(-0.215 * wl, -0.1, 0.205 * wr, -0.11, 0.215 * wr, 0.08); c.bezierCurveTo(0.22 * wr, 0.24, 0.18 * k, 0.42, 0.11 * k, 0.47); c.closePath(); }
 function body(c, sp) {
-  c.save(); bodyPath(c); c.clip();
+  c.save(); bodyPath(c, sp); c.clip();
   c.fillStyle = sp.c1; c.fillRect(-0.3, -0.2, 0.6, 0.75);
-  const k = sp.top;
-  if (k === 'overalls') {
+  const k = VIEW === 'front' ? sp.top : (VIEW === 'side' ? 'sideplain' : 'backplain');
+  if (k === 'sideplain' || k === 'backplain') {
+    if (sp.check) { for (let x = -0.27; x < 0.3; x += 0.09) line(c, sp.check, 0.011, () => { c.moveTo(x, -0.12); c.lineTo(x, 0.5); }); for (let y = -0.1; y < 0.5; y += 0.09) line(c, sp.check, 0.011, () => { c.moveTo(-0.3, y); c.lineTo(0.3, y); }); }
+    if (sp.top === 'overalls' || sp.top === 'apron' || sp.top === 'waistcoat') { c.fillStyle = sp.c2; c.fillRect(-0.3, -0.2, 0.6, 0.33); }
+    if (sp.top === 'saree') { c.fillStyle = sp.blouse ?? '#d8a22a'; c.fillRect(-0.3, 0.2, 0.6, 0.4); c.fillStyle = sp.c1; c.fillRect(-0.3, -0.2, 0.6, 0.38); line(c, sp.c2, 0.03, () => { c.moveTo(-0.3, 0.0); c.lineTo(0.3, 0.0); }); }
+    if (sp.top === 'uniform' || sp.top === 'badge') { c.fillStyle = sp.c2; c.fillRect(-0.3, -0.03, 0.6, 0.07); }
+    if (sp.top === 'silk' || sp.top === 'kurta') line(c, sp.c2, 0.03, () => { c.moveTo(-0.3, 0.0); c.lineTo(0.3, 0.0); });
+    if (VIEW === 'back') line(c, 'rgba(23,16,26,.35)', 0.012, () => { c.moveTo(0, 0.44); c.lineTo(0, -0.1); });
+    if (sp.shawl && VIEW === 'back') { c.fillStyle = sp.shawl; c.fillRect(-0.3, 0.22, 0.6, 0.3); }
+  } else if (k === 'overalls') {
     shape(c, sp.c2, () => { c.moveTo(-0.3, -0.2); c.lineTo(-0.3, 0.13); c.lineTo(-0.12, 0.15); c.lineTo(-0.11, 0.31); c.lineTo(0.12, 0.31); c.lineTo(0.12, 0.15); c.lineTo(0.3, 0.13); c.lineTo(0.3, -0.2); }, 0.016);
     for (const s of [-1, 1]) { line(c, sp.c2, 0.045, () => { c.moveTo(s * 0.105, 0.3); c.lineTo(s * 0.15, 0.5); }); dot(c, s * 0.088, 0.275, 0.019, '#ffd24a'); }
     shape(c, '#c8443a', () => c.rect(0.05, 0.02, 0.095, 0.085), 0.013); line(c, '#ffe9c9', 0.007, () => c.rect(0.062, 0.032, 0.071, 0.061));
@@ -154,41 +164,53 @@ function body(c, sp) {
   let g = c.createLinearGradient(-0.22, 0.3, 0.22, 0.1); g.addColorStop(0, 'rgba(255,245,215,.28)'); g.addColorStop(0.45, 'rgba(255,245,215,0)'); g.addColorStop(0.7, 'rgba(30,0,50,0)'); g.addColorStop(1, 'rgba(30,0,50,.36)'); c.fillStyle = g; c.fillRect(-0.3, -0.2, 0.6, 0.75);
   g = c.createLinearGradient(0, 0.06, 0, -0.1); g.addColorStop(0, 'rgba(30,0,50,0)'); g.addColorStop(1, 'rgba(30,0,50,.3)'); c.fillStyle = g; c.fillRect(-0.3, -0.2, 0.6, 0.3);
   c.restore();
-  bodyPath(c); c.strokeStyle = INK; c.lineWidth = 0.03; c.stroke();
+  bodyPath(c, sp); c.strokeStyle = INK; c.lineWidth = 0.03; c.stroke();
 }
 
 /* ---------- the whole person. origin = ground between the feet, y up ---------- */
 export const rest = (o = {}) => ({hip: [0, 0.46], lean: 0, tilt: 0, yaw: 0, hA: [0.27, 0.46], hB: [-0.27, 0.46], fA: [0.11, 0.02], fB: [-0.11, 0.02], eA: 1, eB: -1, kA: 1, kB: -1, face: FACE.neutral, ...o});
 export function drawStick(c, sp, p) {
-  const hip = p.hip, rot = (x, y) => [hip[0] + x * Math.cos(-p.lean) - y * Math.sin(-p.lean), hip[1] + x * Math.sin(-p.lean) + y * Math.cos(-p.lean)];
-  const shA = rot(0.14, 0.36), shB = rot(-0.14, 0.36), neck = rot(0, 0.47), head = [neck[0] + Math.sin(p.lean + p.tilt) * 0.2, neck[1] + Math.cos(p.lean + p.tilt) * 0.2];
-  const legs = [[rot(0.085, 0.0), p.fA, p.kA], [rot(-0.085, 0.0), p.fB, p.kB]];
-  for (const [h, f, k] of legs) { const [knee, foot] = ik(h, f, 0.25, 0.25, k); limb(c, h, knee, foot, 0.044); const dir = Math.abs(p.yaw) > 0.25 ? Math.sign(p.yaw) : (f === p.fA ? 1 : -1); line(c, INK, 0.058, () => { c.moveTo(foot[0] - dir * 0.012, foot[1]); c.lineTo(foot[0] + dir * 0.075, foot[1]); }); }
+  const view = p.view || 'front', side = view === 'side', back = view === 'back'; VIEW = view;
+  const hs = sp.hs ?? 1, hip = p.hip, rot = (x, y) => [hip[0] + x * Math.cos(-p.lean) - y * Math.sin(-p.lean), hip[1] + x * Math.sin(-p.lean) + y * Math.cos(-p.lean)];
+  const sx = side ? 0.2 : (Math.abs(p.yaw) > 0.25 ? 1 - Math.abs(p.yaw) * 0.42 : 1), shA = rot(0.14 * sx, 0.36), shB = rot(-0.14 * sx, 0.36), neck = rot(0, 0.47), hd = 0.2 + (hs - 1) * 0.28;
+  const head = [neck[0] + Math.sin(p.lean + p.tilt) * hd + (side ? 0.02 : 0), neck[1] + Math.cos(p.lean + p.tilt) * hd];
+  const legs = [[rot(0.085 * sx, 0.0), p.fA, p.kA], [rot(-0.085 * sx, 0.0), p.fB, p.kB]];
+  for (const [h, f, k] of legs) { const [knee, foot] = ik(h, f, 0.25, 0.25, k); limb(c, h, knee, foot, 0.044); const dir = side ? 1 : (Math.abs(p.yaw) > 0.25 ? Math.sign(p.yaw) : (f === p.fA ? 1 : -1)); const fl = (back || (view === 'front' && !p.yaw)) ? 0.045 : 0.075; line(c, INK, 0.058, () => { c.moveTo(foot[0] - dir * 0.012, foot[1]); c.lineTo(foot[0] + dir * fl, foot[1]); }); }
+  const armOf = (name, s0, t, e) => { const [el, h] = ik(s0, t, 0.235, 0.235, e); limb(c, s0, el, h, 0.042); return h; };
+  const hands = {};
+  if (side) hands.B = armOf('B', shB, p.hB, p.eB);      // far arm goes behind the body
   c.save(); c.translate(...hip); c.rotate(-p.lean); body(c, sp); c.restore();
   // head
-  c.save(); c.translate(...head); c.rotate(-p.tilt - p.lean * 0.5);
+  c.save(); c.translate(...head); c.rotate(-p.tilt - p.lean * 0.5); c.scale(hs, hs);
+  const hairC = sp.hair ?? '#17101a';
   if (sp.hat === 'bun') { shape(c, sp.hair, () => c.ellipse(0, 0.02, 0.33, 0.31, 0, 0, TAU), 0.026); hats(c, sp, p.yaw); }
   headPath(c); const g = c.createRadialGradient(-0.08, 0.09, 0.05, 0, 0, 0.34); g.addColorStop(0, '#ffffff'); g.addColorStop(0.72, '#fdfaf6'); g.addColorStop(1, '#dcd3e4'); c.fillStyle = g; c.fill();
   c.save(); headPath(c); c.clip();
-  if (sp.hair) { const s = p.yaw * 0.04;
+  if (back) { c.fillStyle = hairC; c.fillRect(-0.4, -0.4, 0.8, 0.8); line(c, 'rgba(255,230,190,.35)', 0.024, () => { c.moveTo(-0.2, 0.17); c.quadraticCurveTo(-0.05, 0.25, 0.1, 0.23); }); line(c, 'rgba(0,0,0,.25)', 0.012, () => { c.moveTo(0, 0.2); c.lineTo(0.01, -0.1); }); }
+  else if (sp.hair) { const s = p.yaw * 0.04;
     shape(c, sp.hair, () => { if (sp.hat === 'bun') { c.moveTo(-0.34, 0.0); c.quadraticCurveTo(-0.2, 0.24, 0.02, 0.15); c.quadraticCurveTo(0.2, 0.24, 0.34, 0.0); c.lineTo(0.34, 0.34); c.lineTo(-0.34, 0.34); } else { c.moveTo(-0.34 + s, -0.04); c.lineTo(-0.235 + s, -0.02); c.lineTo(-0.22 + s, 0.1); c.lineTo(-0.08 + s, 0.18); c.quadraticCurveTo(0.08, 0.13, 0.17, 0.2); c.lineTo(0.34, 0.16); c.lineTo(0.34, 0.34); c.lineTo(-0.34, 0.34); } }, 0.016);
+    if (side) { c.fillStyle = sp.hair; c.beginPath(); c.ellipse(-0.27, 0.0, 0.2, 0.36, 0, 0, TAU); c.fill(); c.beginPath(); c.moveTo(-0.4, 0.12); c.lineTo(-0.06, 0.1); c.quadraticCurveTo(0.2, 0.12, 0.33, 0.22); c.lineTo(0.33, 0.4); c.lineTo(-0.4, 0.4); c.fill(); }
     line(c, 'rgba(255,230,190,.45)', 0.024, () => { c.moveTo(-0.2, 0.17); c.quadraticCurveTo(-0.05, 0.25, 0.1, 0.23); }); }
   c.restore();
   headPath(c); c.strokeStyle = INK; c.lineWidth = 0.036; c.stroke();
-  const fx = p.yaw * 0.11;
-  c.save(); c.translate(0, -0.012); drawFace(c, p.face, fx); c.restore();
-  if (sp.bindi) dot(c, fx, 0.128, 0.022, '#c8201c');
-  if (sp.tilak) { line(c, '#d8332f', 0.022, () => { c.moveTo(fx, 0.12); c.lineTo(fx, 0.2); }); line(c, '#ffd24a', 0.012, () => { c.moveTo(fx - 0.035, 0.145); c.lineTo(fx - 0.035, 0.19); c.moveTo(fx + 0.035, 0.145); c.lineTo(fx + 0.035, 0.19); }); }
-  if (sp.glass) { line(c, '#e5b13a', 0.017, () => c.arc(fx + 0.088, 0.0, 0.07, 0, TAU)); line(c, '#e5b13a', 0.008, () => { c.moveTo(fx + 0.15, -0.035); c.quadraticCurveTo(fx + 0.22, -0.2, fx + 0.12, -0.27); }); }
-  if (sp.specs) { for (const sd of [-1, 1]) line(c, '#5a3a1a', 0.015, () => c.arc(fx + sd * 0.09, 0.0, 0.068, 0, TAU)); line(c, '#5a3a1a', 0.012, () => { c.moveTo(fx - 0.022, 0.012); c.quadraticCurveTo(fx, 0.035, fx + 0.022, 0.012); }); }
-  if (sp.stache) shape(c, sp.stache, () => { const m = -0.068; c.moveTo(fx, m + 0.022); c.bezierCurveTo(fx - 0.05, m + 0.045, fx - 0.1, m - 0.02, fx - 0.15, m + 0.02); c.bezierCurveTo(fx - 0.12, m - 0.055, fx - 0.04, m - 0.045, fx, m - 0.012); c.bezierCurveTo(fx + 0.04, m - 0.045, fx + 0.12, m - 0.055, fx + 0.15, m + 0.02); c.bezierCurveTo(fx + 0.1, m - 0.02, fx + 0.05, m + 0.045, fx, m + 0.022); }, 0.012);
-  if (sp.mask) { shape(c, sp.mask, () => { c.moveTo(-0.31, -0.035); c.quadraticCurveTo(fx, 0.0 - 0.075, 0.31, -0.035); c.quadraticCurveTo(0.24, -0.23, fx, -0.36); c.quadraticCurveTo(-0.24, -0.23, -0.31, -0.035); }, 0.026); for (let i = 0; i < 5; i++) dot(c, fx - 0.12 + i * 0.06, -0.17 - (i % 2) * 0.05, 0.012, '#fff0d0'); }
+  const fx = side ? 0.15 : p.yaw * 0.11;
+  if (!back) {
+    c.save(); if (side) { c.translate(fx, 0); c.scale(0.5, 1); c.translate(-fx, 0); }
+    c.save(); c.translate(0, -0.012); drawFace(c, p.face, fx); c.restore();
+    if (sp.bindi) dot(c, fx, 0.128, 0.022, '#c8201c');
+    if (sp.tilak) { line(c, '#d8332f', 0.022, () => { c.moveTo(fx, 0.12); c.lineTo(fx, 0.2); }); line(c, '#ffd24a', 0.012, () => { c.moveTo(fx - 0.035, 0.145); c.lineTo(fx - 0.035, 0.19); c.moveTo(fx + 0.035, 0.145); c.lineTo(fx + 0.035, 0.19); }); }
+    if (sp.glass) { line(c, '#e5b13a', 0.017, () => c.arc(fx + 0.088, 0.0, 0.07, 0, TAU)); line(c, '#e5b13a', 0.008, () => { c.moveTo(fx + 0.15, -0.035); c.quadraticCurveTo(fx + 0.22, -0.2, fx + 0.12, -0.27); }); }
+    if (sp.specs) { for (const sd of [-1, 1]) line(c, '#5a3a1a', 0.015, () => c.arc(fx + sd * 0.09, 0.0, 0.068, 0, TAU)); line(c, '#5a3a1a', 0.012, () => { c.moveTo(fx - 0.022, 0.012); c.quadraticCurveTo(fx, 0.035, fx + 0.022, 0.012); }); }
+    if (sp.stache) shape(c, sp.stache, () => { const m = -0.068; c.moveTo(fx, m + 0.022); c.bezierCurveTo(fx - 0.05, m + 0.045, fx - 0.1, m - 0.02, fx - 0.15, m + 0.02); c.bezierCurveTo(fx - 0.12, m - 0.055, fx - 0.04, m - 0.045, fx, m - 0.012); c.bezierCurveTo(fx + 0.04, m - 0.045, fx + 0.12, m - 0.055, fx + 0.15, m + 0.02); c.bezierCurveTo(fx + 0.1, m - 0.02, fx + 0.05, m + 0.045, fx, m + 0.022); }, 0.012);
+    if (sp.mask) { shape(c, sp.mask, () => { c.moveTo(-0.31, -0.035); c.quadraticCurveTo(fx, 0.0 - 0.075, 0.31, -0.035); c.quadraticCurveTo(0.24, -0.23, fx, -0.36); c.quadraticCurveTo(-0.24, -0.23, -0.31, -0.035); }, 0.026); for (let i = 0; i < 5; i++) dot(c, fx - 0.12 + i * 0.06, -0.17 - (i % 2) * 0.05, 0.012, '#fff0d0'); }
+    c.restore();
+  } else if (sp.specs) { line(c, '#5a3a1a', 0.012, () => { c.moveTo(-0.29, 0.0); c.lineTo(0.29, 0.0); }); }
   if (sp.hat !== 'bun') hats(c, sp, p.yaw);
   c.restore();
-  if (sp.neck) shape(c, sp.neck, () => { const [x, y] = rot(0, 0.42); c.moveTo(x - 0.09, y + 0.02); c.lineTo(x + 0.09, y + 0.02); c.lineTo(x + 0.01, y - 0.12); }, 0.016);
+  if (sp.neck && !back) shape(c, sp.neck, () => { const [x, y] = rot(0, 0.42); c.moveTo(x - 0.09, y + 0.02); c.lineTo(x + 0.09, y + 0.02); c.lineTo(x + 0.01, y - 0.12); }, 0.016);
   // arms go over body and head, ending in a dot
-  const hands = {};
-  for (const [name, s, t, e] of [['B', shB, p.hB, p.eB], ['A', shA, p.hA, p.eA]]) { const [el, h] = ik(s, t, 0.235, 0.235, e); limb(c, s, el, h, 0.042); hands[name] = h; }
+  if (!side) hands.B = armOf('B', shB, p.hB, p.eB);
+  hands.A = armOf('A', shA, p.hA, p.eA);
   p.under?.(c, hands, head);
   dot(c, ...hands.B, 0.05); dot(c, ...hands.A, 0.05);
   p.over?.(c, hands, head);
