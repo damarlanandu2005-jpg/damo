@@ -45595,13 +45595,14 @@ void main() {
     give: at(23, 0.35),
     wink: at(24, 0.75)
   };
+  var CLICKS = [...CUE.click5, ...CUE.clicks9, CUE.click10, CUE.click11, CUE.click12, ...CUE.clicks14, at(15, 0.15), at(15, 0.3), at(13, 0.5)].sort((a, b) => a - b);
 
   // main.js
   var FPS = 24;
   var W = 1080;
   var H = 1920;
   var renderer = new three_module_exports.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(W * 0.3, H * 0.3);
+  renderer.setSize(W * 0.5, H * 0.5);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = three_module_exports.PCFSoftShadowMap;
   renderer.toneMapping = three_module_exports.NeutralToneMapping;
@@ -45798,7 +45799,6 @@ void main() {
   };
   var pop3 = (t, t0) => t < t0 ? 0 : 1 + 0.3 * Math.exp(-(t - t0) * 6) * Math.sin((t - t0) * 20);
   var SHAKE = 0;
-  var CLICKS = [...CUE.click5, ...CUE.clicks9, CUE.click10, CUE.click11, CUE.click12, ...CUE.clicks14, at(15, 0.15), at(15, 0.3), at(13, 0.5)].sort((a, b) => a - b);
   var flashAmt = (t) => CLICKS.reduce((m, c) => Math.max(m, t >= c && t < c + 0.35 ? Math.exp(-(t - c) * 14) : 0), 0);
   var lastClick = (t) => CLICKS.filter((c) => c <= t).length;
   var future = (t) => t >= CUE.lakh - 0.35 && t < S(4) || t >= S(24);
@@ -45926,7 +45926,7 @@ void main() {
     return [{ ...P[0], face: f.g ?? face("calm") }, { ...P[1], face: f.b ?? face("calm") }];
   }
   var GUESTS = ["auntyR", "manA", "auntyG", "nani", "manB", "auntyB", "boy", "uncle"];
-  var GSEAT = [0, 1, 2, 3, 9, 10, 11, 12];
+  var GSEAT = [0, 1, 2, 4, 11, 13, 14, 16];
   function guests(t, mood, o = {}) {
     GUESTS.forEach((g, i) => {
       const [x, z] = WU.chairs[GSEAT[i]], laugh = mood === "laugh", clap = mood === "clap";
@@ -45954,7 +45954,7 @@ void main() {
   var CP = (t, f = 42) => k(t, [0.3, 1.75, 1.8], [0, 1.4, -2.4], f);
   var DR = (t, f = 46) => k(t, [1.15, 1.7, 3.6], [1.95, 1.15, -0.65], f);
   shot(0, "studio", "dark", [k(0, [C3[0] + 0.55, 1.25, C3[2] + 1.1], C3, 34), k(S(2), [C3[0] + 0.35, 1.15, C3[2] + 0.7], C3, 30)], "fade");
-  shot(S(2), "studio", "dark", [k(S(2), [C3[0] + 0.55, 1.15, C3[2] - 0.05], [C3[0], C3[1], C3[2]], 28), k(S(3), [C3[0] + 0.4, 1.1, C3[2] - 0.02], [C3[0], C3[1], C3[2]], 24)], "cut");
+  shot(S(2), "studio", "dark", [k(S(2), [C3[0] + 0.85, 1.22, C3[2] + 0.1], [C3[0], C3[1], C3[2]], 34), k(S(3), [C3[0] + 0.7, 1.18, C3[2] + 0.06], [C3[0], C3[1], C3[2]], 31)], "cut");
   shot(S(3), "studio", "dark", [k(S(3), [C3[0] + 0.5, 1.2, C3[2] + 0.6], C3, 30), k(CUE.lakh - 0.35, [C3[0] + 0.5, 1.2, C3[2] + 0.5], C3, 28)], "cut");
   shot(CUE.lakh - 0.35, "studio", "gold", [PHS(CUE.lakh - 0.35, 44), PHS(S(4), 40)], "fade");
   shot(S(4), "studio", "studio", [STW(S(4), 48), STW(S(5), 46)]);
@@ -45978,7 +45978,7 @@ void main() {
   shot(S(19), "wedding", "hall", [PW(S(19), 40), PW(S(20), 36)]);
   shot(S(20), "wedding", "hall", [DR(S(20), 42), DR(S(21), 38)]);
   shot(S(21), "wedding", "hall", [WW(S(21), 50), WW(CUE.reveal, 46)]);
-  shot(CUE.reveal, "wedding", "hall", [k(CUE.reveal, [1.2, 1.6, 2.6], [2.3, 1.3, -0.5], 40), k(S(22), [1.25, 1.58, 2.3], [2.3, 1.3, -0.5], 36)], "cut");
+  shot(CUE.reveal, "wedding", "hall", [k(CUE.reveal, [1.1, 1.7, 3.6], [2.1, 1.25, -0.6], 44), k(S(22), [1.15, 1.68, 3.3], [2.1, 1.25, -0.6], 42)], "cut");
   shot(S(22), "wedding", "hall", [DR(S(22), 42), DR(S(23), 38)]);
   shot(S(23), "wedding", "hall", [DR(S(23), 40), DR(S(24), 36)]);
   shot(S(24), "studio", "gold", [PHS(S(24), 44), PHS(DURATION, 38)], "fade");
@@ -46105,8 +46105,8 @@ void main() {
     }
   }
   var out = document.createElement("canvas");
-  out.width = W * 0.3;
-  out.height = H * 0.3;
+  out.width = W * 0.5;
+  out.height = H * 0.5;
   document.body.append(out);
   var o2 = out.getContext("2d");
   var CXs = W * 0.445;
@@ -46692,7 +46692,7 @@ void main() {
       window.__stampY = 0.3;
       stamp(t, CUE.reveal + 0.4, ["FILM", "DIRECTOR"], "#c8201c", "clap");
     }
-    if (n === 22) bubble(t, "\u0C28\u0C3E \u0C38\u0C3F\u0C28\u0C3F\u0C2E\u0C3E\u0C15\u0C3F \u0C2A\u0C4B\u0C1C\u0C4D\n\u0C21\u0C48\u0C30\u0C46\u0C15\u0C4D\u0C1F\u0C30\u0C4D\u200C\u0C17\u0C3E \u0C30\u0C3E!", CUE.talk22[0] + 0.2, H * 0.29, { tail: -1 });
+    if (n === 22) bubble(t, "\u0C28\u0C3E \u0C38\u0C3F\u0C28\u0C3F\u0C2E\u0C3E\u0C15\u0C3F \u0C2A\u0C4B\u0C1C\u0C4D\n\u0C21\u0C48\u0C30\u0C46\u0C15\u0C4D\u0C1F\u0C30\u0C4D\u200C\u0C17\u0C3E \u0C30\u0C3E!", CUE.talk22[0] + 0.2, H * 0.29, { tail: 1 });
     if (n === 23 && t > CUE.give) row(["Advance: \u20B91,00,000 ", { i: "cash" }], CXs, H * 0.21, 52, { scale: pop(t, CUE.give), bg: "rgba(30,150,70,.94)", edge: "#ffd23a" });
     if (n === 24) {
       row([{ i: "card" }, " Memory: 0 GB"], CXs, H * 0.21, 48, { scale: pop(t, S(24) + 0.6), bg: "rgba(200,30,30,.94)", edge: "#ffffff" });
@@ -46738,21 +46738,22 @@ void main() {
       rrect(-w / 2, -sz * 0.9 - hh / 2, w, sz * 1.8 + hh, sz * 0.8);
       o2.fill();
     } else {
-      rrect(-w / 2, -sz * 0.95, w, sz * 1.9, sz * 0.6);
+      rrect(-w / 2, -sz * 0.95 - hh / 2, w, sz * 1.9 + hh, sz * 0.6);
       o2.fillStyle = "#fffaf0";
       o2.fill();
       o2.lineWidth = 6;
       o2.strokeStyle = "#17101a";
       o2.stroke();
       const s = o.tail ?? 1;
+      const ty = sz * 0.9 + hh / 2;
       o2.beginPath();
-      o2.moveTo(s * w * 0.12, sz * 0.9);
-      o2.lineTo(s * w * 0.22, sz * 2);
-      o2.lineTo(s * w * 0.02, sz * 0.9);
+      o2.moveTo(s * w * 0.12, ty);
+      o2.lineTo(s * w * 0.22, ty + sz * 1.1);
+      o2.lineTo(s * w * 0.02, ty);
       o2.fillStyle = "#fffaf0";
       o2.fill();
       o2.stroke();
-      o2.fillRect(Math.min(s * w * 0.12, s * w * 0.02) + 4, sz * 0.8, w * 0.1 - 8, 14);
+      o2.fillRect(Math.min(s * w * 0.12, s * w * 0.02) + 4, ty - sz * 0.1, w * 0.1 - 8, 14);
     }
     o2.font = font(sz);
     o2.textAlign = "center";
@@ -46967,7 +46968,7 @@ void main() {
       o2.fillStyle = `rgba(255,255,255,${white})`;
       o2.fillRect(0, 0, w, h);
     }
-    o2.setTransform(0.3, 0, 0, 0.3, 0, 0);
+    o2.setTransform(0.5, 0, 0, 0.5, 0, 0);
     if (window.THUMB) thumbText();
     else overlays(t);
     o2.setTransform(1, 0, 0, 1, 0, 0);

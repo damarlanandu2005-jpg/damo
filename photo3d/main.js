@@ -194,7 +194,7 @@ const CP = (t, f = 42) => k(t, [0.3, 1.75, 1.8], [0.0, 1.4, -2.4], f);          
 const DR = (t, f = 46) => k(t, [1.15, 1.7, 3.6], [1.95, 1.15, -0.65], f);               // him and the director
 // 1-3: the camera on the counter, the empty slot, the flash-forward
 shot(0, 'studio', 'dark', [k(0, [C3[0] + 0.55, 1.25, C3[2] + 1.1], C3, 34), k(S(2), [C3[0] + 0.35, 1.15, C3[2] + 0.7], C3, 30)], 'fade');
-shot(S(2), 'studio', 'dark', [k(S(2), [C3[0] + 0.55, 1.15, C3[2] - 0.05], [C3[0], C3[1], C3[2]], 28), k(S(3), [C3[0] + 0.4, 1.1, C3[2] - 0.02], [C3[0], C3[1], C3[2]], 24)], 'cut');
+shot(S(2), 'studio', 'dark', [k(S(2), [C3[0] + 0.85, 1.22, C3[2] + 0.1], [C3[0], C3[1], C3[2]], 34), k(S(3), [C3[0] + 0.7, 1.18, C3[2] + 0.06], [C3[0], C3[1], C3[2]], 31)], 'cut');
 shot(S(3), 'studio', 'dark', [k(S(3), [C3[0] + 0.5, 1.2, C3[2] + 0.6], C3, 30), k(CUE.lakh - 0.35, [C3[0] + 0.5, 1.2, C3[2] + 0.5], C3, 28)], 'cut');
 shot(CUE.lakh - 0.35, 'studio', 'gold', [PHS(CUE.lakh - 0.35, 44), PHS(S(4), 40)], 'fade');
 // 4-7: who he is; clicking with no card; where do they go?
@@ -218,7 +218,7 @@ shot(S(17), 'wedding', 'hall', [PW(S(17), 42), PW(S(18), 36)]);
 shot(S(18), 'wedding', 'hall', [DR(S(18), 42), DR(S(19), 40)], 'cut');
 shot(S(19), 'wedding', 'hall', [PW(S(19), 40), PW(S(20), 36)]);
 shot(S(20), 'wedding', 'hall', [DR(S(20), 42), DR(S(21), 38)]);
-shot(S(21), 'wedding', 'hall', [WW(S(21), 50), WW(CUE.reveal, 46)]); shot(CUE.reveal, 'wedding', 'hall', [k(CUE.reveal, [1.2, 1.6, 2.6], [2.3, 1.3, -0.5], 40), k(S(22), [1.25, 1.58, 2.3], [2.3, 1.3, -0.5], 36)], 'cut');
+shot(S(21), 'wedding', 'hall', [WW(S(21), 50), WW(CUE.reveal, 46)]); shot(CUE.reveal, 'wedding', 'hall', [k(CUE.reveal, [1.1, 1.7, 3.6], [2.1, 1.25, -0.6], 44), k(S(22), [1.15, 1.68, 3.3], [2.1, 1.25, -0.6], 42)], 'cut');
 shot(S(22), 'wedding', 'hall', [DR(S(22), 42), DR(S(23), 38)]);
 shot(S(23), 'wedding', 'hall', [DR(S(23), 40), DR(S(24), 36)]);
 shot(S(24), 'studio', 'gold', [PHS(S(24), 44), PHS(DURATION, 38)], 'fade');
@@ -416,7 +416,7 @@ function overlays(t) {
   if (n === 20) bubble(t, 'ఫోటోలు కెమెరాలో కాదు...\nమీ గుండెల్లో సేవ్ అవుతాయి!', CUE.talk20[0] + 0.1, H * 0.29, {tail: 1});
   if (n === 21 && t < CUE.reveal + 0.3) { burst(t, CUE.laugh + 0.2, 'హ్హ హ్హ హ్హ!', CXs - 100, H * 0.3, '#e8342c', 84); burst(t, CUE.laugh + 0.9, 'హ్హ హ్హ!', CXs + 120, H * 0.4, '#e8342c', 84); burst(t, CUE.laugh + 1.6, 'హ్హ హ్హ హ్హ!', CXs - 60, H * 0.34, '#e8342c', 84); }
   if (n === 21 && t > CUE.reveal + 0.4) { window.__stampY = 0.3; stamp(t, CUE.reveal + 0.4, ['FILM', 'DIRECTOR'], '#c8201c', 'clap'); }
-  if (n === 22) bubble(t, 'నా సినిమాకి పోజ్\nడైరెక్టర్‌గా రా!', CUE.talk22[0] + 0.2, H * 0.29, {tail: -1});
+  if (n === 22) bubble(t, 'నా సినిమాకి పోజ్\nడైరెక్టర్‌గా రా!', CUE.talk22[0] + 0.2, H * 0.29, {tail: 1});
   if (n === 23 && t > CUE.give) row(['Advance: ₹1,00,000 ', {i: 'cash'}], CXs, H * 0.21, 52, {scale: pop(t, CUE.give), bg: 'rgba(30,150,70,.94)', edge: '#ffd23a'});
   if (n === 24) { row([{i: 'card'}, ' Memory: 0 GB'], CXs, H * 0.21, 48, {scale: pop(t, S(24) + 0.6), bg: 'rgba(200,30,30,.94)', edge: '#ffffff'}); row([{i: 'cash'}, ' Bank: ₹1,00,000'], CXs, H * 0.285, 48, {scale: pop(t, at(24, 0.45)), bg: 'rgba(30,150,70,.94)', edge: '#ffd23a'}); }
   const fl = flashAmt(t); if (fl > 0.02) { o2.fillStyle = `rgba(255,255,250,${fl * 0.45})`; o2.fillRect(0, 0, W, H); }
@@ -428,8 +428,8 @@ function bubble(t, txt, t0, y, o = {}) {   // a speech bubble (or a thought clou
   o2.save(); o2.font = font(sz); const w = Math.max(...ls.map((l) => o2.measureText(l).width)) + sz * 1.3, hh = (nl - 1) * sz * 1.15; o2.translate(CXs, y); o2.scale(u, u);
   if (o.thought) { for (const [x, yy, r] of [[w * 0.18, sz * 1.25, sz * 0.32], [w * 0.26, sz * 1.8, sz * 0.2]]) { o2.beginPath(); o2.arc(x, yy, r, 0, TAU); o2.fillStyle = '#fffaf0'; o2.fill(); o2.lineWidth = 6; o2.strokeStyle = '#17101a'; o2.stroke(); }
     o2.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, x = Math.cos(a) * w * 0.47, yy = Math.sin(a) * (sz * 0.85 + hh / 2); o2.moveTo(x + sz * 0.45, yy); o2.arc(x, yy, sz * 0.45, 0, TAU); } o2.lineWidth = 12; o2.strokeStyle = '#17101a'; o2.stroke(); o2.fillStyle = '#fffaf0'; o2.fill(); rrect(-w / 2, -sz * 0.9 - hh / 2, w, sz * 1.8 + hh, sz * 0.8); o2.fill(); }
-  else { rrect(-w / 2, -sz * 0.95, w, sz * 1.9, sz * 0.6); o2.fillStyle = '#fffaf0'; o2.fill(); o2.lineWidth = 6; o2.strokeStyle = '#17101a'; o2.stroke(); const s = o.tail ?? 1;
-    o2.beginPath(); o2.moveTo(s * w * 0.12, sz * 0.9); o2.lineTo(s * w * 0.22, sz * 2.0); o2.lineTo(s * w * 0.02, sz * 0.9); o2.fillStyle = '#fffaf0'; o2.fill(); o2.stroke(); o2.fillRect(Math.min(s * w * 0.12, s * w * 0.02) + 4, sz * 0.8, w * 0.1 - 8, 14); }
+  else { rrect(-w / 2, -sz * 0.95 - hh / 2, w, sz * 1.9 + hh, sz * 0.6); o2.fillStyle = '#fffaf0'; o2.fill(); o2.lineWidth = 6; o2.strokeStyle = '#17101a'; o2.stroke(); const s = o.tail ?? 1;
+    const ty = sz * 0.9 + hh / 2; o2.beginPath(); o2.moveTo(s * w * 0.12, ty); o2.lineTo(s * w * 0.22, ty + sz * 1.1); o2.lineTo(s * w * 0.02, ty); o2.fillStyle = '#fffaf0'; o2.fill(); o2.stroke(); o2.fillRect(Math.min(s * w * 0.12, s * w * 0.02) + 4, ty - sz * 0.1, w * 0.1 - 8, 14); }
   o2.font = font(sz); o2.textAlign = 'center'; o2.textBaseline = 'middle'; o2.fillStyle = o.color ?? '#c8201c'; ls.forEach((l, i) => o2.fillText(l, 0, sz * 0.06 - hh / 2 + i * sz * 1.15)); o2.restore();
 }
 function meter(t, label, t0, dur, mult = 1) {   // a bar that fills to 100%
