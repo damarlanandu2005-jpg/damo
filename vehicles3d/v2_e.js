@@ -34,7 +34,7 @@ function makeMetro(into) {
   for (let i = 0; i < 9; i++) human(g, -26 + i * 6.2 + rr(i, 1) * 2, FL, (rr(i, 2) - 0.5) * 1.2, {pose: 'stand', yaw: rr(i, 3) * 6, kind: i % 3 === 0 ? 'woman' : 'man', id: i + 2, item: i % 2 ? 'phone' : 'bag'});
   // trees and buildings
   for (let x = -80; x <= 80; x += 7) { const z = 6 + rr(x, 3) * 3; cyl(0.1, 0.14, 1.8, mc('#6a4a2a'), x + 2, 0.9, z, g, 6); ball(1.1, mc(['#3a8a3a', '#4aa04a'][Math.abs(Math.floor(x)) % 2], 0.9), x + 2, 2.5, z, g, false); }
-  for (let i = 0; i < 12; i++) { const h = 8 + rr(i, 5) * 14; box(6 + rr(i, 6) * 3, h, 6, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), -70 + i * 13, h / 2, -26, g, 0.1, false); }
+  if (!into) for (let i = 0; i < 12; i++) { const h = 8 + rr(i, 5) * 14; box(6 + rr(i, 6) * 3, h, 6, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), -70 + i * 13, h / 2, -26, g, 0.1, false); }
   // the train: 3 cars, the front car with a cab, on the +z track
   const L = 15.2; let x = 8; for (let k = 0; k < 3; k++) { const cg = railCar(g, x, {kind: 'metro', L, floor: FL, rail: RAIL, z: 2.6, solidEnds: [...(k === 0 ? [1] : []), ...(k === 2 ? [-1] : [])]}); fittings(cg); if (k < 2) gangway(group(0, 0, 2.6, g), x - (L + 1.3) / 2, 1.3, FL, 'metro'); if (k === 0) cabBlock(group(0, 0, 2.6, g), x + L / 2 + 3.6, FL, 3.1, '#e6eaf0', 'MIYAPUR', [[0.4, 0.62, '#c8342c'], [0.28, 0.36, '#1f6a3a']]); x -= L + 1.3; }
   return g;

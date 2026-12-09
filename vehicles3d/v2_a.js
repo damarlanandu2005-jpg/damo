@@ -1,5 +1,6 @@
 /* ================= v2: vehicles with see-through windows, interiors and people ================= */
 const ctex = (w, h, draw) => { const t = canvasTex(w, h, draw); LABELS.push([t, (c) => draw(c, w, h)]); return t; };
+const stShape = shape, stLine = line, stFace = face;
 const mm = (c, r = 0.7, m = 0) => mat(c, r, m);
 const M = {};   // cached materials
 const mc = (c, r = 0.7, m = 0) => M[c + r + m] ?? (M[c + r + m] = mat(c, r, m));
@@ -19,42 +20,46 @@ const cylZ = (r, len, m, x, y, z, p, seg = 16) => { const o = cyl(r, r, len, m, 
 function groundPlane(g, w, d, color, y = 0) { const o = add(new THREE.PlaneGeometry(w, d), mat(color, 0.95), 0, y, 0, g, false); o.rotation.x = -Math.PI / 2; return o; }
 function wheel(g, x, y, z, r = 0.45, w = 0.16) { cylZ(r, w, mc('#2a2824', 0.5, 0.6), x, y, z, g, 24); cylZ(r * 0.5, w + 0.03, mc('#b8bcc4', 0.3, 0.8), x, y, z, g, 14); cylZ(r * 1.04, 0.03, mc('#3a3834', 0.5, 0.7), x, y, z + (z > 0 ? -w / 2 : w / 2), g, 24); }
 
-/* ---------- people: round white heads, small bodies. kind: man, woman, kid, khaki (uniform), tt, porter ---------- */
-const OUT = {
-  man: [['#3a6ab0', '#2a2a40'], ['#c8483a', '#3a3a3a'], ['#4a9a5a', '#2a3a6a'], ['#e0a83a', '#4a3a2a'], ['#7a4a9a', '#2a2a2a'], ['#d8d4c8', '#3a4a6a']],
-  woman: [['#d83a7a', '#d83a7a'], ['#2a9a8a', '#2a9a8a'], ['#e0a030', '#e0a030'], ['#8a3ab0', '#8a3ab0']],
+/* ---------- people: our drawn stickmen (stick.js): big hand-drawn head, bean body, thin limbs, dot hands. Cards that turn to the camera (see main.js), lying ones lie flat ---------- */
+const SH = {  // cast variants per kind
+  man: [{c1: '#3a6ab0'}, {c1: '#c8483a'}, {c1: '#4a9a5a'}, {c1: '#e0a83a'}, {c1: '#7a4a9a'}, {c1: '#d8d4c8'}].map((v, i) => ({hair: i % 3 === 0 ? '#17101a' : '#2a1c22', ...(i % 2 ? {top: 'badge', c2: '#e8e0d0'} : {}), ...v})),
+  woman: [{c1: '#d83a7a', c2: '#ffd24a'}, {c1: '#2a9a8a', c2: '#f0e0a0'}, {c1: '#e0a030', c2: '#8a2a2a'}, {c1: '#8a3ab0', c2: '#f4d870'}].map((v) => ({hat: 'bun', hair: '#1c1218', top: 'dress', ...v})),
+  kid: [{c1: '#e8c030', top: 'overalls', c2: '#3a6ab0', hair: '#17101a'}, {c1: '#5ac0a0', top: 'overalls', c2: '#e05a5a', hair: '#17101a'}],
+  khaki: [{hat: 'cap', capC: '#b8a878', brimC: '#6a5a38', c1: '#b8a878', c2: '#8a7a58', top: 'uniform'}],
+  tt: [{hat: 'cap', capC: '#17101a', brimC: '#0a0a10', c1: '#17101a', c2: '#f2f2f2', top: 'coat', hair: '#17101a'}],
+  porter: [{hat: 'cap', capC: '#c8342c', brimC: '#7a1a14', c1: '#c8342c', c2: '#ffd24a', top: 'badge', hair: '#17101a'}],
 };
-let hc = 0;
+const FACES = ['neutral', 'calm', 'flat', 'neutral', 'laugh', 'calm'];
+const CARDS = {};
+const blobT2 = canvasTex(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(10,8,20,.55)'); g.addColorStop(1, 'rgba(10,8,20,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+const itemOver = (item, kind) => (c, h, head) => {
+  const [ax, ay] = h.A, [bx, by] = h.B;
+  if (item === 'phone') { stShape(c, '#17101a', () => c.roundRect(bx - 0.045, by - 0.02, 0.09, 0.15, 0.015), 0.01); stShape(c, '#9ad8ff', () => c.rect(bx - 0.032, by + 0.0, 0.064, 0.11), 0); }
+  if (item === 'cup') { stShape(c, '#c8a070', () => { c.moveTo(bx - 0.05, by + 0.1); c.lineTo(bx + 0.05, by + 0.1); c.lineTo(bx + 0.035, by - 0.03); c.lineTo(bx - 0.035, by - 0.03); }, 0.012); stLine(c, '#fff', 0.02, () => { c.moveTo(bx - 0.03, by + 0.13); c.quadraticCurveTo(bx, by + 0.18, bx + 0.03, by + 0.13); }); }
+  if (item === 'bag') { stShape(c, '#8a4a2a', () => c.roundRect(ax - 0.1, ay - 0.2, 0.2, 0.17, 0.03), 0.014); stLine(c, '#17101a', 0.014, () => { c.moveTo(ax - 0.05, ay - 0.02); c.quadraticCurveTo(ax, ay + 0.06, ax + 0.05, ay - 0.02); }); }
+  if (item === 'satchel') { stLine(c, '#5a3a1a', 0.03, () => { c.moveTo(-0.14, 0.82); c.lineTo(0.18, 0.2); }); stShape(c, '#5a3a1a', () => c.roundRect(0.1, 0.08, 0.22, 0.17, 0.03), 0.014); }
+  if (item === 'headload') { const [hx, hy] = head; stShape(c, '#3a6a8a', () => c.roundRect(hx - 0.2, hy + 0.27, 0.4, 0.2, 0.03), 0.016); stShape(c, '#a87a3a', () => c.roundRect(hx - 0.14, hy + 0.47, 0.28, 0.17, 0.03), 0.016); stLine(c, '#17101a', 0.012, () => { c.moveTo(hx - 0.2, hy + 0.36); c.lineTo(hx + 0.2, hy + 0.36); }); }
+};
 function human(parent, x, y, z, o = {}) {
-  const k = o.kind ?? 'man', pose = o.pose ?? 'stand', g = group(x, y, z, parent), id = o.id ?? hc++;
-  const [shirtC, pantsC] = o.colors ?? (k === 'khaki' ? ['#b8a878', '#8a7a58'] : k === 'tt' ? ['#f2f2f2', '#17101a'] : k === 'kid' ? ['#e8c030', '#3a6ab0'] : OUT[k === 'woman' ? 'woman' : 'man'][Math.abs(Math.floor(id)) % (k === 'woman' ? 4 : 6)]);
-  g.rotation.y = o.yaw ?? 0;
-  const body = group(0, 0, 0, g); const sc = k === 'kid' ? 0.68 : 1; body.scale.setScalar(sc);
-  const skin = mc('#f4efe6', 0.6), shirt = mc(shirtC, 0.8), pants = mc(pantsC, 0.8), ink = mc('#17101a', 0.6);
-  const head = (hy) => { ball(0.17, skin, 0, hy + 0.02, 0, body, true); for (const ex of [-0.045, 0.045]) ball(0.021, ink, ex * 1.3, hy + 0.04, 0.155, body, false);
-    if (k === 'man' || k === 'porter') { if (Math.floor(id) % 3 === 0) box(0.1, 0.02, 0.03, ink, 0, hy - 0.04, 0.12, body, 0.005, false); ball(0.135, mc(Math.floor(id) % 2 ? '#2a2420' : '#1a1a1a'), 0, hy + 0.04, -0.015, body, false).scale.set(1, 0.6, 1); }
-    if (k === 'woman') { ball(0.14, mc('#1a1414'), 0, hy + 0.03, -0.02, body, false).scale.set(1, 0.7, 1); ball(0.07, mc('#1a1414'), 0, hy - 0.02, -0.14, body, false); }
-    if (k === 'khaki' || k === 'tt') { box(0.3, 0.07, 0.3, mc(k === 'tt' ? '#17101a' : '#c8b888'), 0, hy + 0.12, 0, body, 0.02, false); }
-    if (k === 'kid') ball(0.135, mc('#1a1414'), 0, hy + 0.045, -0.01, body, false).scale.set(1, 0.55, 1);
-  };
-  if (pose === 'stand' || pose === 'lie') {
-    if (k === 'woman' && pose !== 'lie') { const sk = cyl(0.12, 0.32, 0.85, shirt, 0, 0.45, 0, body, 14); }
-    else for (const lx of [-0.08, 0.08]) cyl(0.065, 0.065, 0.82, pants, lx, 0.41, 0, body, 8);
-    box(0.36, 0.55, 0.21, shirt, 0, 1.07, 0, body, 0.06);
-    for (const ax of [-1, 1]) { const a = cyl(0.045, 0.04, 0.5, shirt, ax * 0.22, 1.1, 0, body, 8); a.rotation.z = -ax * 0.12; ball(0.045, skin, ax * 0.25, 0.84, 0, body, false); }
-    head(1.5);
-    if (o.arm) { const a = cyl(0.045, 0.04, 0.5, shirt, 0.2, 1.38, 0.1, body, 8); a.rotation.x = -1.4; a.rotation.z = -0.1; }
-  } else {   // sit
-    const sy = o.seatY ?? 0.45;
-    for (const lx of [-0.08, 0.08]) { cylZ(0.065, 0.4, pants, lx, sy + 0.07, 0.2, body, 8).rotation.set(Math.PI / 2, 0, 0); cyl(0.06, 0.06, 0.46, pants, lx, sy - 0.2, 0.4, body, 8); }
-    box(0.36, 0.52, 0.2, shirt, 0, sy + 0.4, 0, body, 0.06);
-    for (const ax of [-1, 1]) { const a = cyl(0.045, 0.04, 0.44, shirt, ax * 0.22, sy + 0.4, 0.12, body, 8); a.rotation.x = -0.9; }
-    head(sy + 0.88);
+  const k = o.kind ?? 'man', pose = o.pose ?? 'stand', g = group(x, y, z, parent), id = Math.abs(Math.floor(o.id ?? hc++));
+  const list = SH[k] ?? SH.man, v = id % list.length, item = k === 'porter' && pose === 'stand' && o.item !== 'none' && !o.item ? 'headload' : o.item;
+  const fname = pose === 'lie' ? 'sleep' : FACES[(id * 7 + 3) % FACES.length], key = [k, v, pose, item, fname, pose === 'sit' ? (o.seatY ?? 0.45) : 0, o.arm ? 1 : 0].join('|');
+  const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1);
+  if (!CARDS[key]) {
+    const ppu = 170, w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = w * ppu; const c = cv.getContext('2d');
+    c.translate(cv.width / 2, cv.height - 0.12 * ppu); c.scale(ppu, -ppu); c.lineJoin = c.lineCap = 'round';
+    const sy = (o.seatY ?? 0.45) / s;
+    const P = pose === 'sit' ? rest({hip: [0, sy], fA: [0.3, 0.03], fB: [-0.3, 0.03], hA: [0.3, sy + 0.05], hB: [-0.3, sy + 0.05], face: stFace(fname)})
+      : pose === 'lie' ? rest({hA: [0.2, 0.28], hB: [-0.2, 0.28], face: stFace(fname)})
+      : rest({face: stFace(fname), hB: item === 'phone' || item === 'cup' ? [0.22, 0.95] : o.arm ? [-0.3, 1.05] : [-0.27, 0.46], hA: item === 'bag' ? [0.27, 0.3] : item === 'headload' ? [0.28, 1.15] : [0.27, 0.46], eA: item === 'headload' ? 1 : 1});
+    P.over = item ? itemOver(item, k) : undefined; if (item === 'headload') P.hB = [-0.28, 1.15];
+    drawStick(c, SH[k]?.[v] ?? SH.man[v], P);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    CARDS[key] = new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false, color: '#f0eef4'});
   }
-  if (o.item === 'phone') { box(0.06, 0.1, 0.01, emis('#9ad8ff'), 0.04, (pose === 'sit' ? (o.seatY ?? 0.45) + 0.55 : 1.15), 0.28, body, 0.005, false); }
-  if (o.item === 'cup') cyl(0.04, 0.03, 0.08, mc('#c8a070'), 0.12, pose === 'sit' ? (o.seatY ?? 0.45) + 0.45 : 1.15, 0.26, body, 8);
-  if (o.item === 'bag') box(0.3, 0.26, 0.14, mc('#8a4a2a'), 0.0, 0.14, 0.26, g, 0.04);
-  if (o.item === 'satchel') box(0.3, 0.24, 0.12, mc('#5a3a1a'), 0.2, 0.85, 0.12, body, 0.04);
-  if (pose === 'lie') { g.rotation.x = -Math.PI / 2; g.position.y += 0.0; }
+  const piv = group(0, 0, 0, g); piv.userData.card = pose !== 'lie';
+  const card = add(new THREE.PlaneGeometry(2.4, 2.4), CARDS[key], 0, (2.4 / 2 - 0.12) * s, 0, piv, false); card.scale.setScalar(s);
+  if (pose === 'stand') { const bl = add(new THREE.PlaneGeometry(0.7, 0.45), new THREE.MeshBasicMaterial({map: blobT2, transparent: true, depthWrite: false}), 0, 0.015, 0, g, false); bl.rotation.x = -Math.PI / 2; }
+  if (pose === 'lie') { card.position.set(0, (2.4 / 2 - 0.12) * s, 0); }
   return g;
 }
