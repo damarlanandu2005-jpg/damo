@@ -20,10 +20,11 @@ function makeMetro(into) {
   if (!into) groundPlane(g, 220, 90, '#6d6a62', 0);
   const road = add(new THREE.PlaneGeometry(200, 14), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#62626a'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#e8e4dc'; for (let i = 0; i < 4; i++) c.fillRect(i * 64 + 8, 30, 36, 4); }, [32, 1])}), 0, 0.02, 14, g, false); road.rotation.x = -Math.PI / 2;
   for (let x = -90; x <= 90; x += 22) { cyl(0.95, 1.15, DY - 1.0, conc, x, (DY - 1.0) / 2, 0, g, 24); box(2.8, 1.5, 9.8, conc, x, DY - 0.75, 0, g, 0.3); }
-  box(200, 1.1, 9.4, conc, 0, DY - 0.05, 0, g, 0.1);
+  box(200, 0.6, 9.4, conc, 0, DY - 0.35, 0, g, 0.1);
   for (const s of [1, -1]) { box(200, 0.9, 0.18, mc('#d8d4cc'), 0, DY + 1.0, s * 4.7, g, 0.02); box(200, 0.14, 0.2, mc('#c8342c'), 0, DY + 1.5, s * 4.7, g, 0.02, false); }
-  box(200, 0.3, 9.0, mc('#4a4a50'), 0, DY + 0.65, 0, g, 0.02);
+  box(200, 0.5, 9.0, mc('#4a4a50'), 0, DY + 0.05, 0, g, 0.02);
   for (const tz of [-2.6, 2.6]) { for (const z of [-0.72, 0.72]) box(200, 0.1, 0.08, mc('#9a9ca4', 0.3, 0.8), 0, RAIL - 0.05, tz + z, g, 0.01, false); for (let x = -98; x <= 98; x += 0.7) box(0.2, 0.08, 2.0, mc('#2a2a2e'), x, RAIL - 0.12, tz, g, 0.01, false); }
+  decorMetro(g, DY);
   // station: an island platform, glass canopy, name boards, benches, signs
   box(60, 0.95, 2.2, mc('#c8c4bc'), 0, FL - 0.55, 0, g, 0.03); box(60, 0.04, 0.3, mc('#f0c830'), 0, FL - 0.06, 0.95, g, 0.005, false); box(60, 0.04, 0.3, mc('#f0c830'), 0, FL - 0.06, -0.95, g, 0.005, false);
   box(60, 0.2, 8.0, mat('#9ac8e8', 0.2, 0.3, {transparent: true, opacity: 0.55}), 0, DY + 6.2, 0, g, 0.03);

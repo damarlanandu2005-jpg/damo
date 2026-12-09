@@ -68,3 +68,15 @@ function ext5(g) {
   for (let i = 0; i < 9; i++) kite(g, -90 + i * 24 + rr(i, 1) * 8, 26 + rr(i, 2) * 18, 70 + rr(i, 3) * 40, ['#e8302a', '#f0c030', '#2a5ac8', '#2aa04a', '#e870a0', '#f08a2a'][i % 6], rr(i, 4) * 3);
   roadPaint(g, -78, 78, 36, 52);
 }
+function decorMetro(g, DY) {   // viaduct furniture: OHE masts + catenary, cable tray, walkway line, signals, pier numbers & M logo, lamp poles, slab track bands
+  const RAIL = DY + 0.4, steel = mc('#8a8e98', 0.5, 0.6), ins = mc('#d8d0c0', 0.5);
+  for (const tz of [-2.6, 2.6]) box(200, 0.04, 1.9, mc('#9a9ea8', 0.9), 0, RAIL - 0.1, tz, g, 0.005, false);   // lighter slab strip under each track
+  for (let x = -90; x <= 90; x += 30) { cyl(0.12, 0.14, 7.2, steel, x, DY + 4.4, 0, g, 8); box(0.7, 0.3, 0.7, steel, x, DY + 0.9, 0, g, 0.02, false);
+    for (const tz of [-2.6, 2.6]) { box(0.1, 0.1, 2.6, steel, x, DY + 6.4, tz * 0.55, g, 0.01, false); for (let k = 0; k < 3; k++) cyl(0.06, 0.06, 0.05, ins, x, DY + 6.2 - k * 0.12, tz, g, 6); box(0.04, 0.4, 0.04, steel, x, DY + 5.9, tz, g, 0.005, false); }
+    signBoard(g, 'DANGER 25 kV', x + 0.15, DY + 2.2, 0, 0.9, 0.4, '#c8342c', '#fff', Math.PI / 2, 12); }
+  for (const tz of [-2.6, 2.6]) { box(200, 0.03, 0.03, mc('#d8a050', 0.4, 0.8), 0, DY + 5.9, tz, g, 0.003, false); box(200, 0.02, 0.02, mc('#17101a'), 0, DY + 6.2, tz, g, 0.002, false); }
+  for (const s of [-1, 1]) { box(200, 0.18, 0.5, mc('#6a6e78', 0.7), 0, DY + 0.85, s * 4.2, g, 0.02, false); box(200, 0.04, 0.12, mc('#f0c830'), 0, DY + 0.96, s * 3.95, g, 0.005, false); }   // cable tray + walkway edge line
+  for (let x = -86; x <= 86; x += 30) for (const sg of [-1, 1]) { const sp = group(x + 12, DY + 0.9, sg * 4.55, g); cyl(0.05, 0.05, 2.4, steel, 0, 1.2, 0, sp, 6); box(0.28, 0.7, 0.22, mc('#17101a'), 0, 2.4, 0, sp, 0.03, false); for (const [i, c] of [[0, '#2aff6a'], [1, '#ff3a2a']]) ball(0.07, new THREE.MeshBasicMaterial({color: c, toneMapped: false}), 0, 2.6 - i * 0.22, 0.13 * sg, sp, false); }
+  for (let x = -90; x <= 90; x += 22) { const i = Math.round((x + 90) / 22); signBoard(g, `P ${100 + i}`, x, 5, 1.2, 0.8, 0.4, '#f4f0e4', '#c8342c', 0, 14); signBoard(g, `P ${100 + i}`, x, 5, -1.2, 0.8, 0.4, '#f4f0e4', '#c8342c', Math.PI, 14); const lg = add(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({color: '#c8342c', toneMapped: false}), x, 7.6, 1.17, g, false); signBoard(g, 'M', x, 7.6, 1.2, 0.8, 0.8, '#c8342c', '#fff', 0, 40); signBoard(g, 'M', x, 7.6, -1.2, 0.8, 0.8, '#c8342c', '#fff', Math.PI, 40); }
+  for (let x = -80; x <= 80; x += 20) for (const sg of [-1, 1]) { cyl(0.06, 0.06, 4.4, steel, x, DY + 2.5, sg * 4.72, g, 6); const arm = box(0.9, 0.06, 0.06, steel, x, DY + 4.7, sg * 4.35, g, 0.005, false); arm.rotation.y = Math.PI / 2; box(0.5, 0.1, 0.25, mc('#f4f0e4', 0.5), x, DY + 4.64, sg * 4.0, g, 0.03, false); }
+}
