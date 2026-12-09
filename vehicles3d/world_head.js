@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import teUrl from '@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-telugu-700-normal.woff2';
 import laUrl from '@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-latin-700-normal.woff2';
-import {drawStick, rest, face, shape, line} from './stick.js';
+import {drawStick, rest, face, shape, line, ease} from './stick.js';
 export {THREE};
 let seed = 91; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 export const rr = (i, k) => { const s = Math.sin(i * 91.3 + k * 17.7) * 43758.5; return s - Math.floor(s); };

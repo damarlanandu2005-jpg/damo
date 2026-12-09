@@ -15,7 +15,7 @@ const oval = (c, x, y, rx, ry, fill, rot = 0, lw = 0, ink = INK) => { c.beginPat
 const F = (o) => ({eye: 'open', brow: 0, up: 0, mouth: 'smile', talk: 0, tears: 0, sweat: 0, px: 0, py: 0, ...o});
 export const FACE = {
   talkA: F({talk: 0.9}), talkB: F({talk: 0.3}), eatA: F({talk: 0.55, eye: 'happy', up: 0.3}),
-  neutral: F({}), flat: F({mouth: 'flat'}), calm: F({eye: 'line', mouth: 'smile'}), smug: F({eye: 'half', brow: -0.3, mouth: 'smirk'}),
+  neutral: F({}), flat: F({mouth: 'flat'}), calm: F({eye: 'open', mouth: 'smile'}), smug: F({eye: 'half', brow: -0.3, mouth: 'smirk'}),
   laugh: F({eye: 'happy', up: 0.6, mouth: 'laugh'}), cry: F({eye: 'happy', up: 0.8, mouth: 'laugh', tears: 1}),
   angry: F({brow: 1, mouth: 'frown'}), shout: F({brow: 1, mouth: 'laugh'}), shock: F({eye: 'wide', up: 1, mouth: 'o'}),
   scared: F({eye: 'wide', up: 0.8, brow: -0.9, mouth: 'wail', sweat: 1}), sad: F({brow: -0.8, mouth: 'frown'}),
@@ -80,8 +80,13 @@ function hats(c, sp, yaw) {
   } else if (sp.hat === 'bonnet') {
     shape(c, sp.hatC, () => { c.moveTo(-0.31, -0.02); c.bezierCurveTo(-0.38, 0.38, 0.36, 0.42, 0.32, -0.02); c.lineTo(0.27, 0.07); c.bezierCurveTo(0.2, 0.29, -0.2, 0.29, -0.27, 0.07); }, 0.028);
     line(c, sp.band, 0.026, () => { c.moveTo(-0.28, 0.12); c.bezierCurveTo(-0.18, 0.32, 0.18, 0.32, 0.28, 0.12); });
+  } else if (sp.hat === 'chef') {      // tall white catering cap
+    for (const [x, y, r] of [[-0.15, 0.4, 0.12], [0.15, 0.4, 0.12], [-0.07, 0.5, 0.13], [0.07, 0.5, 0.13], [0, 0.36, 0.13]]) oval(c, x, y, r, r * 0.92, '#fffdf8', 0, 0.024);
+    shape(c, '#fffdf8', () => c.roundRect(-0.215, 0.16, 0.43, 0.17, 0.035), 0.026);
+    line(c, 'rgba(120,120,150,.4)', 0.012, () => { c.moveTo(-0.07, 0.34); c.lineTo(-0.075, 0.5); c.moveTo(0.07, 0.34); c.lineTo(0.075, 0.5); });
   } else if (sp.hat === 'bun') {
     oval(c, 0, 0.34, 0.11, 0.095, sp.hair, 0, 0.026);
+    if (sp.jasmine) for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; oval(c, Math.cos(a) * 0.12, 0.34 + Math.sin(a) * 0.1, 0.03, 0.028, '#fffbe8', 0, 0.01); }
   }
   c.restore();
 }
@@ -123,6 +128,25 @@ function body(c, sp) {
     shape(c, '#fffaf0', () => { c.moveTo(-0.05, 0.48); c.lineTo(0.05, 0.48); c.lineTo(0.065, 0.28); c.lineTo(0.005, 0.37); c.lineTo(-0.065, 0.28); }, 0.014);
   } else if (k === 'apron') {
     shape(c, sp.c2, () => { c.moveTo(-0.15, 0.3); c.lineTo(0.15, 0.3); c.lineTo(0.2, -0.2); c.lineTo(-0.2, -0.2); }, 0.016); line(c, sp.c2, 0.03, () => { c.moveTo(-0.13, 0.3); c.lineTo(-0.09, 0.5); c.moveTo(0.13, 0.3); c.lineTo(0.09, 0.5); }); line(c, 'rgba(60,20,10,.4)', 0.012, () => { c.moveTo(-0.08, 0.1); c.lineTo(0.08, 0.1); });
+  } else if (k === 'shirt') {          // collar shirt: placket, buttons, pocket, optional check
+    if (sp.check) { for (let x = -0.27; x < 0.3; x += 0.09) line(c, sp.check, 0.011, () => { c.moveTo(x, -0.12); c.lineTo(x, 0.5); }); for (let y = -0.1; y < 0.5; y += 0.09) line(c, sp.check, 0.011, () => { c.moveTo(-0.3, y); c.lineTo(0.3, y); }); }
+    line(c, INK, 0.012, () => { c.moveTo(0, 0.42); c.lineTo(0, -0.1); }); for (const y of [0.3, 0.2, 0.1, 0.0]) dot(c, 0.0, y, 0.014, '#fff4e0');
+    for (const sd of [-1, 1]) shape(c, sp.c2 ?? '#fff', () => { c.moveTo(0, 0.3); c.lineTo(sd * 0.14, 0.45); c.lineTo(sd * 0.03, 0.45); c.closePath(); }, 0.014);
+    shape(c, 'rgba(255,255,255,.2)', () => c.rect(0.07, 0.12, 0.095, 0.1), 0.011);
+  } else if (k === 'silk') {           // pattu shirt: gold-border placket and hem, gold chain, shawl over one shoulder
+    line(c, sp.c2, 0.075, () => { c.moveTo(0, 0.42); c.lineTo(0, -0.12); }); line(c, INK, 0.008, () => { c.moveTo(-0.037, 0.4); c.lineTo(-0.037, -0.1); c.moveTo(0.037, 0.4); c.lineTo(0.037, -0.1); });
+    for (const y of [0.28, 0.17, 0.06]) dot(c, 0.0, y, 0.016, '#fff2c0');
+    for (let i = 0; i < 6; i++) line(c, 'rgba(255,225,140,.42)', 0.013, () => { c.moveTo(-0.28 + i * 0.1, 0.4 - (i % 2) * 0.1); c.lineTo(-0.28 + i * 0.1 + 0.05, 0.3 - (i % 2) * 0.1); });
+    if (sp.shawl) { shape(c, sp.shawl, () => { c.moveTo(-0.24, 0.45); c.lineTo(-0.09, 0.47); c.lineTo(0.26, -0.04); c.lineTo(0.12, -0.12); c.closePath(); }, 0.014); line(c, sp.c2, 0.014, () => { c.moveTo(-0.215, 0.43); c.lineTo(0.145, -0.1); }); }
+    if (sp.chain) line(c, '#ffcb30', 0.016, () => { c.moveTo(-0.13, 0.42); c.quadraticCurveTo(0, 0.2, 0.13, 0.42); });
+  } else if (k === 'kurta') {          // long kurta, mandarin collar, three buttons
+    line(c, INK, 0.011, () => { c.moveTo(0, 0.4); c.lineTo(0, 0.0); }); shape(c, sp.c2, () => c.rect(-0.1, 0.4, 0.2, 0.06), 0.013); for (const y of [0.3, 0.2, 0.1]) dot(c, 0.0, y, 0.017, sp.c2);
+    line(c, 'rgba(255,255,255,.28)', 0.014, () => { c.moveTo(-0.215, 0.1); c.lineTo(-0.2, -0.1); });
+  } else if (k === 'saree') {          // blouse, pallu across the chest with a gold edge, pleats below
+    c.fillStyle = sp.blouse ?? '#d8a22a'; c.fillRect(-0.3, 0.22, 0.6, 0.35);
+    shape(c, sp.c1, () => { c.moveTo(-0.24, 0.5); c.lineTo(-0.05, 0.5); c.lineTo(0.27, -0.12); c.lineTo(0.06, -0.12); c.closePath(); }, 0.016);
+    line(c, sp.c2, 0.026, () => { c.moveTo(-0.05, 0.47); c.lineTo(0.255, -0.1); }); for (let i = 0; i < 4; i++) line(c, 'rgba(255,255,255,.3)', 0.008, () => { c.moveTo(-0.15 + i * 0.05, 0.2 - i * 0.07); c.lineTo(-0.1 + i * 0.05, -0.1); });
+    line(c, sp.c2, 0.03, () => { c.moveTo(-0.3, -0.04); c.lineTo(0.3, -0.04); });
   } else if (k === 'dress') {
     c.fillStyle = sp.c2; c.fillRect(-0.3, 0.1, 0.6, 0.05); for (let i = 0; i < 14; i++) dot(c, ((i * 0.37) % 0.4) - 0.2, ((i * 0.23) % 0.45) - 0.03, 0.017, '#fff4d8');
   }
@@ -153,6 +177,8 @@ export function drawStick(c, sp, p) {
   headPath(c); c.strokeStyle = INK; c.lineWidth = 0.036; c.stroke();
   const fx = p.yaw * 0.11;
   c.save(); c.translate(0, -0.012); drawFace(c, p.face, fx); c.restore();
+  if (sp.bindi) dot(c, fx, 0.128, 0.022, '#c8201c');
+  if (sp.tilak) { line(c, '#d8332f', 0.022, () => { c.moveTo(fx, 0.12); c.lineTo(fx, 0.2); }); line(c, '#ffd24a', 0.012, () => { c.moveTo(fx - 0.035, 0.145); c.lineTo(fx - 0.035, 0.19); c.moveTo(fx + 0.035, 0.145); c.lineTo(fx + 0.035, 0.19); }); }
   if (sp.glass) { line(c, '#e5b13a', 0.017, () => c.arc(fx + 0.088, 0.0, 0.07, 0, TAU)); line(c, '#e5b13a', 0.008, () => { c.moveTo(fx + 0.15, -0.035); c.quadraticCurveTo(fx + 0.22, -0.2, fx + 0.12, -0.27); }); }
   if (sp.specs) { for (const sd of [-1, 1]) line(c, '#5a3a1a', 0.015, () => c.arc(fx + sd * 0.09, 0.0, 0.068, 0, TAU)); line(c, '#5a3a1a', 0.012, () => { c.moveTo(fx - 0.022, 0.012); c.quadraticCurveTo(fx, 0.035, fx + 0.022, 0.012); }); }
   if (sp.stache) shape(c, sp.stache, () => { const m = -0.068; c.moveTo(fx, m + 0.022); c.bezierCurveTo(fx - 0.05, m + 0.045, fx - 0.1, m - 0.02, fx - 0.15, m + 0.02); c.bezierCurveTo(fx - 0.12, m - 0.055, fx - 0.04, m - 0.045, fx, m - 0.012); c.bezierCurveTo(fx + 0.04, m - 0.045, fx + 0.12, m - 0.055, fx + 0.15, m + 0.02); c.bezierCurveTo(fx + 0.1, m - 0.02, fx + 0.05, m + 0.045, fx, m + 0.022); }, 0.012);
@@ -169,19 +195,24 @@ export function drawStick(c, sp, p) {
   return {hands, head};
 }
 
-/* ---------- the cast: our own costumes, London 1814 ---------- */
+/* ---------- the cast: a Telugu naming-ceremony (barasala) hall, our own costumes ---------- */
 export const CAST = {
-  crick: {hair: '#8a4a22', top: 'waistcoat', c1: '#f3ead6', c2: '#2f6a5a', specs: true},
-  boss: {hat: 'top', hatC: '#2a2436', band: '#c8332c', hair: '#8d8794', top: 'coat', c1: '#7a2036', c2: '#e0a02a', stache: '#8d8794'},
-  worker: {hat: 'cap', capC: '#8a6038', brimC: '#4a2c18', hair: '#3a2418', top: 'apron', c1: '#c9a56a', c2: '#6a4430'},
-  mother: {hat: 'bonnet', hatC: '#e8d9b8', band: '#7a3a52', hair: '#5a2a18', top: 'dress', c1: '#4f6f9a', c2: '#2c3f60'},
-  woman: {hat: 'bun', hair: '#9a3d20', top: 'dress', c1: '#a8485a', c2: '#642436'},
-  girl: {hat: 'bonnet', hatC: '#d86a5a', band: '#fff0d0', hair: '#c4891f', top: 'dress', c1: '#d8a23c', c2: '#8a5a1a'},
-  man: {hat: 'brim', hatC: '#4a3a34', band: '#8a6a4a', hair: '#2e1d18', top: 'waistcoat', c1: '#d8cbb0', c2: '#5a4a6a'},
-  boy: {hat: 'cap', capC: '#5a7a48', brimC: '#2c4224', hair: '#c4891f', top: 'overalls', c1: '#d8cbb0', c2: '#6a5236'},
-  judge: {hat: 'wig', top: 'robe', c1: '#241c2c', c2: '#a8232c', specs: true},
-  mp: {hat: 'wig', top: 'coat', c1: '#23406a', c2: '#d8b23a'},
-  mp2: {hat: 'top', hatC: '#1d4a3a', band: '#e0a02a', hair: '#3a2418', top: 'coat', c1: '#2e5a3a', c2: '#c8442c', stache: '#3a2418'},
+  suresh: {hair: '#1c1418', top: 'shirt', c1: '#2f8fc4', c2: '#ffffff', check: 'rgba(255,255,255,.35)', hat: 'none'},
+  uncle: {hair: '#8d8794', top: 'silk', c1: '#7a1f3a', c2: '#e8b83a', shawl: '#f1e3c4', chain: true, stache: '#6a6670', tilak: true},
+  caterer: {hat: 'chef', hair: '#2a1c18', top: 'apron', c1: '#f4efe6', c2: '#c8362c', stache: '#2a1c18'},
+  server: {hat: 'cap', capC: '#f4efe6', brimC: '#cfc8b8', hair: '#2a1c18', top: 'shirt', c1: '#f4efe6', c2: '#d8d0bc'},
+  host: {hair: '#2a1c18', top: 'kurta', c1: '#e9d8a0', c2: '#a8352c', stache: '#2a1c18', tilak: true},
+  auntyR: {hat: 'bun', jasmine: true, hair: '#2a1c18', top: 'saree', c1: '#c8362c', c2: '#ffcb30', blouse: '#2f7a4a', bindi: true},
+  auntyG: {hat: 'bun', jasmine: true, hair: '#2a1c18', top: 'saree', c1: '#2e8a58', c2: '#ffcb30', blouse: '#c8362c', bindi: true},
+  auntyB: {hat: 'bun', jasmine: true, hair: '#4a3a3a', top: 'saree', c1: '#3a58b8', c2: '#f0d8a0', blouse: '#e8a22a', bindi: true},
+  auntyP: {hat: 'bun', jasmine: true, hair: '#2a1c18', top: 'saree', c1: '#b8368a', c2: '#ffe08a', blouse: '#f4efe6', bindi: true},
+  nani: {hat: 'bun', hair: '#d8d4dc', top: 'saree', c1: '#f2eee6', c2: '#a8352c', blouse: '#f2eee6', bindi: true, specs: true},
+  manA: {hair: '#2a1c18', top: 'kurta', c1: '#e8a85a', c2: '#7a3a1a', stache: '#2a1c18'},
+  manB: {hair: '#4a4048', top: 'shirt', c1: '#d8d4c0', c2: '#ffffff', specs: true},
+  manC: {hat: 'cap', capC: '#8a3a3a', brimC: '#4a1c1c', hair: '#2a1c18', top: 'shirt', c1: '#3a8a6a', c2: '#e8f0e8', check: 'rgba(0,0,0,.18)'},
+  boy: {hair: '#1c1418', top: 'shirt', c1: '#e8b83a', c2: '#fff4d0'},
+  girl: {hat: 'bun', hair: '#2a1c18', top: 'dress', c1: '#d8508a', c2: '#fff0d8', bindi: true},
+  greeter: {hair: '#2a1c18', top: 'shirt', c1: '#c8d4e8', c2: '#ffffff', stache: '#2a1c18', specs: true},
 };
 
 /* ---------- the dog and a bee, same drawn style ---------- */
