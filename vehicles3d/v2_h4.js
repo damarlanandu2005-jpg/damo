@@ -14,6 +14,7 @@ function shopRow(g, x0, z, n, facing) {   // shops with shutters, awnings, bilin
     const aw = box(5.8, 0.12, 1.4, mc(['#c8342c', '#2a9a5a', '#e0a030', '#2a5ac8'][i % 4], 0.7), x, 3.4, z - facing * 4.1, g, 0.02, false); aw.rotation.x = facing * 0.18;
     const nm = names[i % names.length]; signBoard(g, `${nm[0]}\n${nm[1]}`, x, 3.95, z - facing * 3.62, 4.6, 0.9, '#f4f0e4', '#7a1a14', facing > 0 ? Math.PI : 0, 26);
     for (let k = 0; k < 3; k++) box(0.8, 0.5, 0.6, mc(['#e0a030', '#c8342c', '#3a8a3a'][(i + k) % 3], 0.8), x - 1.6 + k * 1.6, 0.3, z - facing * 4.4, g, 0.06, false);
+    decorShop(g, x, z, facing, h, i);
     human(g, x + (rr(i, 6) - 0.5) * 3, 0.1, z - facing * 5.2, {kind: ['man', 'woman', 'man', 'kid'][i % 4], id: 200 + i, item: i % 2 ? 'bag' : 'phone'}); }
 }
 function vendorCart(g, x, z, kind) {
@@ -69,6 +70,8 @@ function ext4(g) {
   [['#e8302a', 0], ['#2a9a5a', 1], ['#e0a030', 2], ['#2a5ac8', 3], ['#c8342c', 4]].forEach(([c, k], i) => vendorCart(g, -70 + i * 15, 55.6, k));
   hoarding(g, -50, 71, 'MOBILES · మొబైల్స్\nBIG SALE', '#c8342c'); hoarding(g, -10, 71, 'CITY HOSPITAL\nసిటీ హాస్పిటల్', '#2a9a5a'); hoarding(g, 26, 22, 'JEWELLERS\nనగల ప్రదర్శన', '#6a3a9a');
   // a cross road with a flyover beyond the metro, and the landmarks in their own districts
+  for (let x = -76; x <= 76; x += 14) { treeModel(g, x + 4, 33.4, [0, 3, 0, 4][Math.round(x / 14) & 3], 0.6, x); }
+  for (let i = 0; i < 14; i++) { treeModel(g, -20 + i * 11, 100 + rr(i, 1) * 6, [0, 1, 2, 3, 4][i % 5], 1.1, i); grassPatch(g, -20 + i * 11 + 3, 104, 3, 40, i + 3); stones(g, -20 + i * 11 - 4, 105, 5, i + 9, 1); }
   flyover(g, -125, 45, 112, 7.2);
-  charminar(g, -130, 80, 0.9); golconda(g, 170, 20); lakeSide(g, 90, 150); hitec(g, -40, 140);
+  charminar(g, -130, 80, 0.9); golconda(g, 170, 20); lakeSide(g, 90, 200); hitec(g, -40, 140);
 }

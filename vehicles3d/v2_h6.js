@@ -30,3 +30,24 @@ function decorChai(st) {
 }
 function decorBench(b) { for (let i = 0; i < 4; i++) box(1.8, 0.02, 0.1, mc('#4a2a16'), 0, 0.485, -0.17 + i * 0.12, b, 0.005, false); for (const dx of [-0.88, 0.88]) box(0.06, 0.04, 0.45, mc('#3a3a40', 0.5, 0.6), dx, 0.72, -0.05, b, 0.01, false); for (let i = 0; i < 3; i++) box(1.8, 0.02, 0.1, mc('#4a2a16'), 0, 0.62 + i * 0.12, -0.25, b, 0.005, false); }
 function decorTrolley(t) { box(0.06, 0.04, 0.9, mc('#8a8e98', 0.4, 0.7), 0.95, 1.3, 0, t, 0.01, false); for (let i = 0; i < 5; i++) box(1.8, 0.03, 0.04, mc('#2a2a30'), 0, 0.51, -0.3 + i * 0.15, t, 0.005, false); box(0.3, 0.16, 0.02, mc('#c8342c'), 0.9, 1.0, 0.41, t, 0.005, false); }
+function decorFront(sb) {   // forecourt-side facade of the station building: plinth, string courses, arched windows with frames/sills/shutters, pilasters, ACs, lamps, notice boards, flags
+  const cream = mc('#efe0bc', 0.9), red = mc('#a8483a'), dark = mc('#2a3a4a', 0.3, 0.2), glassM = mat('#7aa0c0', 0.15, 0.3);
+  box(44.4, 0.7, 0.5, mc('#a8a498', 0.95), 0, 0.35, 5.2, sb, 0.04, false); box(44.3, 0.35, 0.4, cream, 0, 4.2, 5.15, sb, 0.04, false); box(44.3, 0.3, 0.4, cream, 0, 8.1, 5.15, sb, 0.04, false);   // plinth + string courses + cornice
+  for (let i = -11; i <= 11; i++) { if (Math.abs(i * 2) < 8) continue; const x = i * 1.9;
+    for (const [y, h] of [[2.4, 2.6], [6.1, 2.4]]) { box(1.2, h, 0.12, dark, x, y, 5.06, sb, 0.03, false); box(1.0, h - 0.3, 0.05, glassM, x, y, 5.12, sb, 0.01, false); box(0.05, h - 0.3, 0.06, cream, x, y, 5.15, sb, 0.005, false); box(1.5, 0.14, 0.3, cream, x, y - h / 2 - 0.05, 5.15, sb, 0.02, false); box(1.4, 0.18, 0.2, cream, x, y + h / 2 + 0.05, 5.12, sb, 0.02, false);   // window, mullion, sill, lintel
+      if (y > 5) { box(0.4, h - 0.2, 0.05, mc('#3a7a5a', 0.7), x - 0.8, y, 5.1, sb, 0.01, false); box(0.4, h - 0.2, 0.05, mc('#3a7a5a', 0.7), x + 0.8, y, 5.1, sb, 0.01, false); } }
+    if (i % 3 === 0) { box(0.7, 0.55, 0.5, mc('#e8e8e4', 0.6), x + 0.2, 7.4, 5.3, sb, 0.06, false); box(0.5, 0.05, 0.02, mc('#6a6e78'), x + 0.2, 7.45, 5.56, sb, 0.005, false); } }
+  for (const x of [-21.5, -14, -8.5, 8.5, 14, 21.5]) { box(0.7, 8, 0.4, cream, x, 4.1, 5.15, sb, 0.05, false); box(0.9, 0.3, 0.5, red, x, 8.2, 5.2, sb, 0.04, false); }   // pilasters
+  for (const x of [-16, -11, 11, 16]) { cyl(0.05, 0.05, 0.6, mc('#3a3a40', 0.5, 0.6), x, 3.5, 5.35, sb, 6); ball(0.16, new THREE.MeshBasicMaterial({color: '#ffe9a0', toneMapped: false}), x, 3.2, 5.4, sb, false); }
+  signBoard(sb, 'NOTICE · సూచన', -17, 2.0, 5.2, 1.8, 1.2, '#f4f0e4', '#17101a', 0, 18); signBoard(sb, 'ENQUIRY · విచారణ', 17, 2.0, 5.2, 2.2, 0.8, '#1f4f9c', '#fff', 0, 20);
+  cyl(0.05, 0.05, 4, mc('#6c7078', 0.5, 0.6), -4.5, 11, 3.2, sb, 6); { const fl = box(1.6, 1.0, 0.03, mc('#e88a2a', 0.8), -3.7, 12.6, 3.2, sb, 0.005, false); box(1.6, 0.34, 0.035, mc('#f4f0e4'), -3.7, 12.6, 3.2, sb, 0.005, false); box(1.6, 0.34, 0.03, mc('#2a9a5a'), -3.7, 12.26, 3.2, sb, 0.005, false); }   // flag
+}
+function decorShop(g, x, z, facing, h, i) {   // shutter slats, shop window, price board, lamp, AC, balcony rail, upper-floor window frames
+  const zf = z - facing * 3.58, sd = -facing;
+  for (let k = 0; k < 9; k++) box(5.0, 0.04, 0.03, mc('#6a6e78', 0.6, 0.4), x, 0.35 + k * 0.28, zf, g, 0.005, false);   // shutter slats
+  box(0.3, 2.9, 0.06, mc('#4a4e58', 0.5, 0.6), x - 2.65, 1.45, zf, g, 0.01, false); box(0.3, 2.9, 0.06, mc('#4a4e58', 0.5, 0.6), x + 2.65, 1.45, zf, g, 0.01, false);
+  box(0.9, 0.7, 0.4, mc('#e8e8e4', 0.6), x + 2.0, 6.2, zf - facing * 0.25, g, 0.06, false); box(5.6, 0.1, 0.6, mc('#9a968e'), x, 6.3, zf - facing * 0.3, g, 0.02, false);   // AC + sill band
+  for (let k = 0; k < 7; k++) box(0.04, 0.5, 0.04, mc('#6a6e78'), x - 2.5 + k * 0.83, 6.65, zf - facing * 0.55, g, 0.005, false); box(5.6, 0.05, 0.05, mc('#6a6e78'), x, 6.9, zf - facing * 0.55, g, 0.005, false);   // balcony rail
+  const lamp = ball(0.14, new THREE.MeshBasicMaterial({color: '#fff3c0', toneMapped: false}), x - 1.8, 4.1, zf - facing * 0.3, g, false); cyl(0.03, 0.03, 0.4, mc('#3a3a40'), x - 1.8, 3.9, zf - facing * 0.15, g, 6);
+  box(0.8, 0.9, 0.03, mc('#f4f0e4'), x + 1.9, 1.6, zf - facing * 0.04, g, 0.005, false);
+}

@@ -8,7 +8,7 @@ function signBoard(g, text, x, y, z, w, h, bg, fg, ry = 0, fs = 44) {
 }
 function stTrack(g, z, x0 = -100, x1 = 100, bed = true) {
   const L = x1 - x0, cx = (x0 + x1) / 2;
-  if (bed) { const b = add(new THREE.PlaneGeometry(L, 3.8), mat('#ffffff', 1, 0, {map: gravelT}), cx, 0.14, z, g, false); b.rotation.x = -Math.PI / 2; }
+  if (bed) { const gt = gravelT.clone(); gt.needsUpdate = true; gt.repeat.set(L / 2.2, 1.6); const b = add(new THREE.PlaneGeometry(L, 3.8), mat('#ffffff', 1, 0, {map: gt}), cx, 0.14, z, g, false); b.rotation.x = -Math.PI / 2; }
   for (const dz of [-0.72, 0.72]) box(L, 0.12, 0.09, mc('#8a8c94', 0.35, 0.7), cx, 0.2, z + dz, g, 0.01, false);
   { const sl = [], fa = []; for (let x = x0 + 1; x <= x1 - 1; x += 0.7) { sl.push([x, 0.17, z, 0]); for (const dz of [-0.72, 0.72]) fa.push([x, 0.255, z + dz, 0]); } inst(g, new THREE.BoxGeometry(0.2, 0.1, 2.5), mc('#6a6a66'), sl); inst(g, new THREE.BoxGeometry(0.16, 0.03, 0.2), mc('#3a3a3e', 0.5, 0.6), fa); }
 }
@@ -169,14 +169,15 @@ function makeStation() {
   signBoard(sb, 'HYDERABAD\nహైదరాబాద్', 0, 10.6, 2.06, 9, 3.4, '#1f4f9c', '#fff', 0, 70);
   for (const x of [-18, -12, -6, 6, 12, 18]) { box(2.2, 3.0, 0.2, mc('#2a3a4a', 0.3, 0.2), x, 5.2, -5.02, sb, 0.04, false); box(2.5, 0.25, 0.4, mc('#a8483a'), x, 6.8, -5.1, sb, 0.04, false); }
   box(5, 4.5, 0.3, mc('#17202c', 0.3, 0.2), 0, 2.5, -5.05, sb, 0.04, false);   // the entrance (to the platform)
-  signBoard(sb, 'ENTRY · EXIT\nప్రవేశం · నిష్క్రమణ', 0, 5.4, -5.35, 5, 1.0, '#1f9a4a', '#fff', Math.PI, 34);
+  signBoard(sb, 'ENTRY · EXIT\nప్రవేశం · నిష్క్రమణ', 0, 5.4, -5.35, 5, 1.0, '#1f9a4a', '#fff', Math.PI, 34); decorFront(sb);
   // ---- forecourt, road and bus stand
   const fc = add(new THREE.PlaneGeometry(240, 12), mat('#b6b0a4', 0.9), 0, 0.02, 31, g, false); fc.rotation.x = -Math.PI / 2;
   const bus = group(0, 0, 44, g); makeBus(bus);
   // ---- metro viaduct beyond the road
   const mt = group(0, 0, 84, g); makeMetro(mt);
   // ---- some trees and the city behind the goods line
-  for (let i = 0; i < 24; i++) { const x = -105 + i * 9 + rr(i, 1) * 3, z = -54 - rr(i, 2) * 8; cyl(0.2, 0.28, 3.4, mc('#6a4a2a'), x, 1.7, z, g, 6); ball(2.0 + rr(i, 3), mc(['#3a8a3a', '#4aa04a', '#5a9a3a'][i % 3], 0.9), x, 4.2, z, g, false); }
+  for (let i = 0; i < 24; i++) { const x = -105 + i * 9 + rr(i, 1) * 3, z = -54 - rr(i, 2) * 8; treeModel(g, x, z, [0, 1, 0, 2, 4, 3][i % 6], 0.75 + rr(i, 3) * 0.4, i); }
+  for (let i = 0; i < 20; i++) grassPatch(g, -100 + i * 10 + rr(i, 8) * 4, -50 - rr(i, 9) * 4, 2 + rr(i, 3) * 2, 40, i); for (let i = 0; i < 12; i++) stones(g, -95 + i * 16 + rr(i, 6) * 5, -48 - rr(i, 7) * 5, 4 + i % 4, i);
   for (let i = 0; i < 18; i++) { const x = -105 + i * 12 + rr(i, 4) * 3, h = 8 + rr(i, 5) * 14; cityBlock(g, x, -78 - rr(i, 7) * 6, 6 + rr(i, 6) * 4, h, 6, ['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4], i); }
   const exDoors = []; { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; for (let i = 0; i < 4; i++) { exDoors.push(x0 - 7.0, x0 + 7.0); x0 -= 16.8; } }
   boarding(a, exDoors, [-2.35, 2.35], 3); boarding(b, exDoors, [-2.35, 2.35], 9);

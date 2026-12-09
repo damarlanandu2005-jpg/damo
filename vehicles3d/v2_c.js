@@ -56,7 +56,7 @@ function makeLoco(parent, x, o = {}) {
 /* ---------- a track with a platform, masts and wire ---------- */
 function trackSet(g, o = {}) {
   groundPlane(g, 220, 120, '#9a9a72', 0);
-  const bed = add(new THREE.PlaneGeometry(200, 3.8), mat('#ffffff', 1, 0, {map: gravelT}), 0, 0.14, 0, g, false); bed.rotation.x = -Math.PI / 2;
+  const gt2 = gravelT.clone(); gt2.needsUpdate = true; gt2.repeat.set(90, 1.6); const bed = add(new THREE.PlaneGeometry(200, 3.8), mat('#ffffff', 1, 0, {map: gt2}), 0, 0.14, 0, g, false); bed.rotation.x = -Math.PI / 2;
   for (const z of [-0.72, 0.72]) box(200, 0.12, 0.09, mc('#8a8c94', 0.35, 0.7), 0, 0.2, z, g, 0.01, false);
   for (let x = -98; x <= 98; x += 0.62) box(0.2, 0.1, 2.5, mc('#6a6a66'), x, 0.17, 0, g, 0.01, false);
   if (o.platform !== false) { box(200, 1.1, 5.2, mc('#b4b0a8'), 0, 0.55, 4.55, g, 0.02); box(200, 0.03, 0.4, mc('#f0c830'), 0, 1.115, 2.1, g, 0.005, false); }
