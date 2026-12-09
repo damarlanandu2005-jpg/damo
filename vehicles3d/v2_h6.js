@@ -61,3 +61,27 @@ function platformEnds(g, z0, z1, x0, x1) {   // sloped end ramps, cross-fencing,
     signBoard(g, 'END OF PLATFORM\nప్లాట్‌ఫాం ముగింపు', x + sg * 0.8, PT + 2.4, zc, 2.4, 0.9, '#c8342c', '#fff', sg > 0 ? -Math.PI / 2 : Math.PI / 2, 18);
   }
 }
+function decorCanopy(g, y, z0, z1, x0, x1) {   // under-roof ribs, gutter, hanging tube lights, ceiling fans, pillar bases, number plates, hazard bands
+  const w = z1 - z0, zc = (z0 + z1) / 2, L = x1 - x0, cx = (x0 + x1) / 2, rib = [], lamp = [], steel = mc('#7c8088', 0.5, 0.5);
+  for (let x = x0 + 1; x < x1; x += 1.6) rib.push([x, y - 0.14, zc, 0]); inst(g, new THREE.BoxGeometry(0.08, 0.1, w - 0.2), mc('#aeb2ba', 0.6, 0.4), rib);
+  for (let x = x0 + 3; x < x1; x += 6) for (const dz of [-w * 0.28, w * 0.28]) lamp.push([x, y - 0.3, zc + dz, 0]); inst(g, new THREE.BoxGeometry(1.2, 0.06, 0.12), new THREE.MeshBasicMaterial({color: '#f4f8ff', toneMapped: false}), lamp);
+  for (let x = x0 + 3; x < x1; x += 6) for (const dz of [-w * 0.28, w * 0.28]) { cyl(0.012, 0.012, 0.2, steel, x - 0.4, y - 0.18, zc + dz, g, 4); cyl(0.012, 0.012, 0.2, steel, x + 0.4, y - 0.18, zc + dz, g, 4); }
+  for (let x = x0 + 10; x < x1; x += 12) { cyl(0.025, 0.025, 0.6, steel, x, y - 0.4, zc, g, 5); cyl(0.12, 0.12, 0.12, mc('#e8e8e0', 0.5), x, y - 0.75, zc, g, 10); for (let k = 0; k < 3; k++) { const bl = box(0.9, 0.025, 0.16, mc('#f0f0e8', 0.6), x + Math.cos(k * 2.09) * 0.5, y - 0.78, zc + Math.sin(k * 2.09) * 0.5, g, 0.005, false); bl.rotation.y = -k * 2.09; } }
+  box(L, 0.16, 0.2, mc('#6a6e78', 0.5, 0.6), cx, y - 0.2, z0 + 0.02, g, 0.02, false); box(L, 0.16, 0.2, mc('#6a6e78', 0.5, 0.6), cx, y - 0.2, z1 - 0.02, g, 0.02, false);   // gutters
+  for (let x = x0 + 4; x <= x1 - 3; x += 12) { cyl(0.28, 0.3, 0.9, mc('#e8c82a', 0.6), x, PT + 0.5, zc, g, 4).rotation.y = Math.PI / 4; box(0.36, 0.5, 0.36, mc('#e8c82a', 0.6), x, 0.75 + PT, zc, g, 0.02, false); signBoard(g, String(Math.round((x - x0) / 12) + 1), x, 2.7 + PT, zc + 0.19, 0.3, 0.3, '#1f4f9c', '#fff', 0, 20); signBoard(g, String(Math.round((x - x0) / 12) + 1), x, 2.7 + PT, zc - 0.19, 0.3, 0.3, '#1f4f9c', '#fff', Math.PI, 20); box(0.5, 0.1, 0.5, steel, x, y - 0.25, zc, g, 0.02, false); }
+}
+function decorGantry(g, x, z0, z1) {   // lattice masts, base plates, bracing, insulator strings, danger boards
+  const steel = mc('#8a8c94', 0.5, 0.6);
+  for (const z of [z0, z1]) { box(0.8, 0.2, 0.8, mc('#6a6e78', 0.6, 0.5), x, 0.1, z, g, 0.02, false); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.05, 0.05, 0.05, steel, x + sx * 0.3, 0.25, z + sz * 0.3, g, 0.005, false);
+    for (let k = 0; k < 8; k++) { const d = box(0.04, 1.2, 0.04, steel, x + 0.18, 0.7 + k * 1.05, z, g, 0.005, false); d.rotation.z = (k % 2 ? 0.28 : -0.28); } signBoard(g, 'DANGER\n25000 V', x + 0.2, 3.2, z, 0.5, 0.5, '#c8342c', '#fff', Math.PI / 2, 12); }
+  for (const tz of [-27, -19, -10, 0]) { for (let k = 0; k < 5; k++) cyl(0.07, 0.07, 0.06, mc('#d8d0c0', 0.5), x, 8.1 - k * 0.18, tz, g, 8); box(0.2, 0.08, 0.5, steel, x, 6.9, tz, g, 0.01, false); }
+}
+function decorTank(x, z, g) {   // elevated water tank: bands, ladder, inlet pipe, valve, sign
+  const st = mc('#6a6e78', 0.5, 0.6);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.14, 3.4, 0.14, st, x + sx * 0.9, PT + 1.6, z + sz * 0.9, g, 0.01, false);
+  for (const yy of [1.2, 2.4]) box(2.0, 0.08, 2.0, st, x, PT + yy, z, g, 0.01, false);
+  for (const yy of [3.3, 4.3, 5.3]) cyl(1.45, 1.45, 0.07, mc('#4a4e58', 0.5, 0.6), x, yy + PT, z, g, 24);
+  cyl(1.0, 1.0, 0.35, mc('#9aa8b8', 0.5, 0.4), x, 5.95 + PT, z, g, 24); box(0.4, 0.2, 0.4, mc('#8a8e98', 0.5, 0.5), x, 6.3 + PT, z, g, 0.02, false);
+  for (let k = 0; k < 14; k++) box(0.5, 0.04, 0.04, mc('#8a8e98', 0.4, 0.7), x + 1.5, PT + 0.4 + k * 0.4, z, g, 0.005, false); for (const dz of [-0.25, 0.25]) box(0.04, 5.8, 0.04, mc('#8a8e98', 0.4, 0.7), x + 1.5, PT + 2.9, z + dz, g, 0.005, false);
+  cyl(0.1, 0.1, 5.2, mc('#2a6aa8', 0.5, 0.4), x - 1.2, PT + 2.6, z, g, 10); signBoard(g, 'WATER TANK\n10000 L', x + 0.0, 4.6 + PT, z - 1.48, 1.6, 0.6, '#1f6ab8', '#fff', Math.PI, 18);
+}

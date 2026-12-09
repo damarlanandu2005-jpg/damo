@@ -27,6 +27,7 @@ function stCanopy(g0, z0, z1, x0, x1, y = 5.3) {
   const zm = zc; for (let x = x0 + 4; x <= x1 - 3; x += 12) { box(0.34, y, 0.34, mc('#7c8088', 0.5, 0.5), x, y / 2 + PT * 0 + 0.0, zm, g, 0.03); box(0.5, 0.5, 0.5, mc('#6c7078', 0.5, 0.5), x, PT + 0.25, zm, g, 0.03);
     box(0.9, 0.05, 0.02, mc('#e8e8e8'), x, y - 0.65, zm - 0.2, g, 0.005, false); // tube light
     cyl(0.5, 0.5, 0.03, mc('#f4f4ec', 0.4), x + 6, y - 0.4, zm, g, 24).rotation.x = Math.PI / 2; }
+  decorCanopy(g, y, z0, z1, x0, x1);
 }
 function bench(g, x, z, ry = 0) { const b = group(x, PT, z, g); b.rotation.y = ry; box(1.8, 0.07, 0.5, mc('#5a3a22'), 0, 0.45, 0, b, 0.02); box(1.8, 0.4, 0.06, mc('#5a3a22'), 0, 0.72, -0.24, b, 0.02); for (const dx of [-0.8, 0.8]) box(0.08, 0.45, 0.4, mc('#3a3a40', 0.5, 0.6), dx, 0.22, 0, b, 0.01, false);
   const id = Math.floor(Math.abs(x * 7 + z * 3)); for (let k = 0; k < 2; k++) if (rr(id, k) < 0.6) human(g, x + (k - 0.5) * 0.7, PT, z + 0.1, {pose: 'sit', kind: ['man', 'woman', 'man', 'kid'][(id + k) % 4], id: id + k, item: ['phone', undefined, 'bag', 'cup'][(id + k) % 4], seatY: 0.5}); decorBench(b); return b; }
@@ -66,6 +67,7 @@ function stGantry(g, x, z0, z1) {   // overhead wire gantry across all tracks
   for (const z of [z0, z1]) box(0.3, 9, 0.3, steel, x, 4.5, z, g, 0.02, false);
   box(0.2, 0.25, z1 - z0, steel, x, 8.7, (z0 + z1) / 2, g, 0.02, false);
   for (const tz of [-27, -19, -10, 0]) box(0.05, 2.4, 0.05, steel, x, 7.4, tz, g, 0.005, false);
+  decorGantry(g, x, z0, z1);
 }
 
 function chaiStall(g, x, z, y = PT) {
@@ -153,7 +155,7 @@ function makeStation() {
   for (let x = -90; x <= 90; x += 7) waterPoint(g, x, -5, 0);
   waterHose(g, 4, -5, -1.7, 3.5);              // a hose filling a coach of the main-line express
   waterHose(g, -24, -5, -8.3, 3.6);            // and one filling the opposite express
-  box(2.2, 3.0, 2.2, mc('#7c8088', 0.6, 0.4), -97, 1.5 + PT, -5, g, 0.1); cyl(1.4, 1.4, 2.4, mc('#9aa8b8', 0.5, 0.4), -97, 4.4 + PT, -5, g, 20);   // water tank on its stand at the platform end
+  box(2.2, 3.0, 2.2, mc('#7c8088', 0.6, 0.4), -97, 1.5 + PT, -5, g, 0.1); cyl(1.4, 1.4, 2.4, mc('#9aa8b8', 0.5, 0.4), -97, 4.4 + PT, -5, g, 20); decorTank(-97, -5, g);   // water tank on its stand at the platform end
   signBoard(g, 'DRINKING WATER · తాగునీరు', -60, 4.5, -5.2, 2.6, 0.5, '#1f9a4a', '#fff', 0, 30);
   signBoard(g, 'DRINKING WATER · తాగునీరు', -60, 4.5, -4.8, 2.6, 0.5, '#1f9a4a', '#fff', Math.PI, 30);
   for (const [px, pz, t] of [[-70, -14.5, '1'], [-10, -14.5, '1'], [-70, -5, '2'], [-10, -5, '2'], [-70, 8, '3'], [-10, 8, '3']]) { signBoard(g, `PLATFORM ${t}\nప్లాట్‌ఫారం ${t}`, px, 4.3, pz - 0.3, 2.6, 0.9, '#1f4f9c', '#fff', Math.PI, 30); signBoard(g, `PLATFORM ${t}\nప్లాట్‌ఫారం ${t}`, px, 4.3, pz + 0.3, 2.6, 0.9, '#1f4f9c', '#fff', 0, 30); }
