@@ -1,4 +1,4 @@
-cat world_head.js v2_a.js v2_b.js v2_c.js v2_d.js v2_e.js v2_f.js v2_h1.js v2_h2.js v2_h3.js v2_h4.js v2_h5.js v2_h6.js v2_g.js > world.js
+cat world_head.js v2_a.js v2_b.js v2_c.js v2_d.js v2_e.js v2_f.js v2_h1.js v2_h2.js v2_h3.js v2_h4.js v2_h5.js v2_h6.js v2_h7.js v2_g.js > world.js
 cat >> world.js <<'EOT'
 SETS.express = makeExpress();
 
