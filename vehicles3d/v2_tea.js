@@ -18,39 +18,16 @@ function glass3d(parent) {
 }
 function teaStall(g, tx, tz) {
   const T = group(tx, 0, tz, g), PER = 15, wood = mc('#6a4a2a', 0.8), steel = mc('#b8bcc4', 0.3, 0.8);
-  // structure
-  box(3.8, 0.72, 1.2, mc('#2a5a9a', 0.6), 0, 0.36, 0, T, 0.05); box(4.0, 0.1, 1.4, mc('#8a5a2a', 0.7), 0, 0.75, 0, T, 0.03, false);
-  for (const sx of [-1.9, 1.9]) for (const sz of [-1.0, 0.45]) cyl(0.05, 0.05, 2.7, wood, sx, 1.35, sz, T, 6);
-  const roof = box(4.6, 0.08, 2.6, mc('#9a3a2a', 0.7), 0, 2.72, -0.3, T, 0.03); roof.rotation.x = 0.08; box(4.6, 0.14, 0.06, mc('#f0e0b0'), 0, 2.6, 0.98, T, 0.01, false);
-  for (let i = 0; i < 9; i++) box(0.5, 0.14, 0.04, mc(i % 2 ? '#f0e0b0' : '#9a3a2a'), -2.0 + i * 0.5, 2.55, 1.0, T, 0.01, false);   // valance
-  signBoard(T, 'చాయ్ · CHAI', 0, 2.3, 1.0, 3.0, 0.5, '#f4f0e0', '#9a3a2a', 0, 30);
-  signBoard(T, 'టీ ₹10 · కాఫీ ₹15 · బిస్కెట్', 0, 0.36, 0.62, 3.2, 0.3, '#17101a', '#ffd070', 0, 18);
-  // back shelf: jars, mithai boxes, radio, flask, spare can
-  box(3.6, 0.05, 0.4, wood, 0, 1.75, -1.15, T, 0.01, false); box(3.6, 0.05, 0.4, wood, 0, 2.2, -1.15, T, 0.01, false);
-  for (let k = 0; k < 4; k++) { cyl(0.13, 0.13, 0.3, mat(['#e8d8a0', '#c8342c', '#2a9a5a', '#e0a030'][k], 0.4, 0.1, {transparent: true, opacity: 0.8}), -1.5 + k * 0.38, 1.93, -1.15, T, 14); cyl(0.135, 0.135, 0.04, steel, -1.5 + k * 0.38, 2.1, -1.15, T, 14); }
-  for (let k = 0; k < 3; k++) { box(0.5, 0.14, 0.34, mc(['#e0a030', '#c8342c', '#2a8a5a'][k], 0.6), 0.3 + k * 0.1, 1.82 + k * 0.15, -1.15, T, 0.02, false); }
-  box(0.5, 0.26, 0.2, mc('#2a2a30', 0.6), 1.1, 1.9, -1.15, T, 0.03); cyl(0.08, 0.08, 0.02, mc('#6a6a74', 0.4, 0.6), 1.0, 1.9, -1.04, T, 12).rotation.x = Math.PI / 2; cyl(0.01, 0.01, 0.4, steel, 1.3, 2.15, -1.15, T, 5).rotation.z = 0.7; ball(0.02, new THREE.MeshBasicMaterial({color: '#ff3a2a', toneMapped: false}), 1.22, 1.95, -1.04, T, false);
-  cyl(0.1, 0.1, 0.36, mc('#c8342c', 0.4, 0.3), 1.5, 2.4, -1.15, T, 14); cyl(0.14, 0.14, 0.3, steel, 1.65, 1.9, -1.15, T, 14);   // flask + can
-  for (let i = 0; i < 5; i++) { const b = box(0.1, 0.34, 0.1, mc('#e8c840', 0.7), -1.6 + i * 0.07, 2.35 - Math.abs(i - 2) * 0.03, 0.9, T, 0.04, false); b.rotation.z = (i - 2) * 0.12; }   // bananas
-  for (let i = 0; i < 6; i++) { box(0.22, 0.3, 0.03, mc(['#c8342c', '#2a5ac8', '#e0a030'][i % 3], 0.6), 1.2 + i * 0.12, 2.3 - (i % 2) * 0.06, 0.95, T, 0.01, false); }   // hanging snack packets
-  const bulb = ball(0.07, new THREE.MeshBasicMaterial({color: '#fff3c0', toneMapped: false}), 0, 2.55, 0.1, T, false); const pl = new THREE.PointLight('#ffd890', 4, 5); pl.position.set(0, 2.4, 0.1); T.add(pl);
-  // stove with flames and a big steaming vessel
-  box(1.0, 0.18, 0.7, mc('#17101a', 0.7), -1.05, 0.89, -0.3, T, 0.03); for (const dx of [-0.25, 0.25]) { const fl = cyl(0.0, 0.09, 0.14, new THREE.MeshBasicMaterial({color: '#5ab8ff', toneMapped: false, transparent: true, opacity: 0.85}), -1.05 + dx, 1.02, -0.3, T, 8); fl.userData.mv = {ax: 'y', p0: 1.02, v: 0.9, lo: 1.01, hi: 1.03, mode: 'wrap'}; }
-  cyl(0.3, 0.32, 0.5, mc('#a8acb4', 0.3, 0.85), -1.3, 1.24, -0.3, T, 18); cyl(0.2, 0.3, 0.06, mc('#a8acb4', 0.3, 0.85), -1.3, 1.52, -0.3, T, 18); puffGroup(T, -1.3, 1.62, -0.3, 6, {rise: 0.9, s0: 0.2, per: 3.6});
-  // glass rack with clean glasses and saucers, a tray of sugar and spoons
-  for (let i = 0; i < 6; i++) { const gg = glass3d(T); gg.position.set(0.5 + (i % 3) * 0.12 + 0.55, 0.8, -0.05 - Math.floor(i / 3) * 0.12 + 0.35); gg.getObjectByName('tea').visible = false; gg.getObjectByName('foam').visible = false; }
-  box(0.4, 0.04, 0.3, steel, 1.6, 0.81, 0.3, T, 0.01, false); cyl(0.07, 0.07, 0.1, mc('#f4f0e4', 0.5), 1.6, 0.88, 0.3, T, 12);
+  oldStall(T); const pl = new THREE.PointLight('#ffc070', 5, 6); pl.position.set(-0.35, 1.9, 0.3); T.add(pl); puffGroup(T, 0.66, 1.1, -0.16, 5, {rise: 0.7, s0: 0.18, per: 3.4});
   // the working kettle and glass (3D, moved by the tea man's hands)
   const K = kettle3d(T), G = glass3d(T), stream = cyl(0.008, 0.008, 1, mat('#b9772e', 0.3, 0.1, {transparent: true, opacity: 0.85}), 0, 0, 0, T, 6); stream.visible = false;
-  const KS = new THREE.Vector3(-0.7, 0.8, -0.3), GP = new THREE.Vector3(1.28, 0.8, -0.2), HP = new THREE.Vector3(1.75, 1.04, 0.45);   // kettle rest, working glass, handoff point (stall-local)
+  const KS = new THREE.Vector3(0.12, 0.72, -0.12), GP = new THREE.Vector3(0.43, 0.72, 0.02), HP = new THREE.Vector3(0.95, 0.98, 0.75);   // kettle rest, working glass, handoff point (stall-local)
   K.position.copy(KS).add(new THREE.Vector3(0, 0.02, 0)); K.rotation.y = Math.PI; G.position.copy(GP);
-  // benches and stools
-  box(2.0, 0.08, 0.5, wood, -1.4, 0.5, 1.9, T, 0.02); for (const sx of [-1, 1]) box(0.08, 0.5, 0.4, mc('#4a4a50'), -1.4 + sx * 0.9, 0.25, 1.9, T, 0.01, false);
   // ---- characters
   const W = (v) => T.localToWorld(v.clone()), L = (w) => T.worldToLocal(w.clone());
   const phase = (t) => ((t % PER) + PER) % PER;
   const kettleAt = (ph, mk) => { // desired kettle centre (T-local), tilt, which phase
-    const rest = KS.clone().setY(0.8 + 0.02), above = new THREE.Vector3(0.95, 1.0, -0.2);
+    const rest = KS.clone().setY(KS.y + 0.02), above = new THREE.Vector3(0.1, 1.0, 0.02);
     if (ph < 1.2) return {p: rest, th: 0, held: ph > 0.7};
     if (ph < 2.6) return {p: rest.clone().lerp(above, ease((ph - 1.2) / 1.4)), th: 0, held: true};
     if (ph < 3.4) return {p: above, th: 0.8 * ease((ph - 2.6) / 0.8), held: true};
@@ -90,7 +67,7 @@ function teaStall(g, tx, tz) {
     else if (ph >= 10.8 && ph < 14.6) { const wp = H2.world(H2.hand[H2.cwhich ?? 0]); gp = L(wp).add(new THREE.Vector3(0, -0.05, 0)); gr = H2.gtilt ?? 0; }
     gw.position.copy(gp); gw.rotation.z = gr;
   };
-  man = hero(T, {kind: 'worker', id: 31, pos: () => [0, 0, -0.78], pose: manPose, props: manProps, ppu: 300});
+  man = hero(T, {kind: 'worker', id: 31, pos: () => [-0.45, 0, -0.2], pose: manPose, props: manProps, ppu: 300});
   // customer: waits, takes the glass, drinks twice, smiles
   const custPose = (t, H) => {
     const ph = phase(t); H.sg = 1; const wHP = W(HP); const which = H.sideOf(wHP); H.cwhich = which; const idle = which === 0 ? [0.27, 0.46] : [-0.27, 0.46];
@@ -103,10 +80,10 @@ function teaStall(g, tx, tz) {
     else { hand = [idle[0] * 0.8, 0.62]; fc = face('laugh', {talk: sin(t * 12) > 0 ? 0.5 : 0}); }
     H.gtilt = which === 0 ? -tilt : tilt; const hands = [[0.27, 0.46], [-0.27, 0.46]]; hands[which] = hand; return rest({hip: [0, 0.46 + sin(t * 2.2 + 1) * 0.01], lean: tilt * 0.03, tilt: -tilt * 0.05, hA: hands[0], hB: hands[1], face: fc});
   };
-  const CUST = hero(T, {kind: 'man', id: 33, pos: () => [2.05, 0, 1.15], pose: custPose, ppu: 300});
+  const CUST = hero(T, {kind: 'man', id: 33, pos: () => [1.0, 0, 1.3], pose: custPose, ppu: 300});
   // a second customer who chats while waiting, a reader on the bench
-  hero(T, {kind: 'woman', id: 34, pos: () => [3.5, 0, 1.2], ppu: 260, pose: (t, H) => { H.sg = -1; const gx = gesture(t, 0.5); return rest({hA: [0.27, 0.46], hB: [gx[0], gx[1] * 0.8], face: talkFace(t, 5.0, 'calm'), lean: 0.02}); }});
-  hero(T, {kind: 'man', id: 36, pos: () => [-3.1, 0, 1.2], ppu: 260, pose: (t, H) => { H.sg = 1; const n = sin(t * 1.4) * 0.05; return rest({hA: [0.27, 0.46], hB: [-0.27, 0.46], tilt: n, face: face('calm')}); }});
-  actor(T, {kind: 'man', id: 35, seatY: 0.5, keys: [{t: 0, p: [-1.4, 0.0, 1.9], pose: 'sit', item: 'cup'}, {t: 600, p: [-1.4, 0.0, 1.9], pose: 'sit', item: 'cup'}]});
+  hero(T, {kind: 'woman', id: 34, pos: () => [2.5, 0, 1.2], ppu: 260, pose: (t, H) => { H.sg = -1; const gx = gesture(t, 0.5); return rest({hA: [0.27, 0.46], hB: [gx[0], gx[1] * 0.8], face: talkFace(t, 5.0, 'calm'), lean: 0.02}); }});
+  hero(T, {kind: 'man', id: 36, pos: () => [-3.0, 0, 1.0], ppu: 260, pose: (t, H) => { H.sg = 1; const n = sin(t * 1.4) * 0.05; return rest({hA: [0.27, 0.46], hB: [-0.27, 0.46], tilt: n, face: face('calm')}); }});
+  actor(T, {kind: 'man', id: 35, seatY: 0.5, keys: [{t: 0, p: [-2.2, 0.0, 1.2], pose: 'sit', item: 'cup'}, {t: 600, p: [-2.2, 0.0, 1.2], pose: 'sit', item: 'cup'}]});
   return T;
 }
