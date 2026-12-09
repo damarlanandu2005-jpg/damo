@@ -13,20 +13,23 @@ function stTrack(g, z, x0 = -100, x1 = 100, bed = true) {
   for (let x = x0 + 1; x <= x1 - 1; x += 0.7) add(new THREE.BoxGeometry(0.2, 0.1, 2.5), mc('#6a6a66'), x, 0.17, z, g, false);
 }
 function stPlatform(g, z0, z1, x0, x1, o = {}) {
+  { const t = canvasTex(64, 64, (c) => { c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 64, 64); c.strokeStyle = 'rgba(60,56,50,.35)'; c.lineWidth = 2; c.strokeRect(1, 1, 62, 62); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / 2, (z1 - z0) / 2); const f = add(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat('#ffffff', 0.9, 0, {map: t}), (x0 + x1) / 2, PT + 0.004, (z0 + z1) / 2, g, false); f.rotation.x = -Math.PI / 2; }
   const zc = (z0 + z1) / 2, w = z1 - z0, L = x1 - x0, cx = (x0 + x1) / 2;
   box(L, PT, w, mc('#b4b0a8'), cx, PT / 2, zc, g, 0.02);
   box(L, 0.04, 0.38, mc('#f0c830'), cx, PT + 0.012, z0 + 0.3, g, 0.005, false);
   if (!o.oneSided) box(L, 0.04, 0.38, mc('#f0c830'), cx, PT + 0.012, z1 - 0.3, g, 0.005, false);
   box(L, 0.5, 0.06, mc('#8e8a82'), cx, 0.8, z0 - 0.02, g, 0.01, false); if (!o.oneSided) box(L, 0.5, 0.06, mc('#8e8a82'), cx, 0.8, z1 + 0.02, g, 0.01, false);
 }
-function stCanopy(g, z0, z1, x0, x1, y = 5.3) {
+function stCanopy(g0, z0, z1, x0, x1, y = 5.3) {
+  const g = group(0, 0, 0, g0); g.userData.roof = 'st';
   const w = z1 - z0, L = x1 - x0, zc = (z0 + z1) / 2, cx = (x0 + x1) / 2;
   box(L, 0.18, w, mc('#c9ccd2', 0.5, 0.3), cx, y, zc, g, 0.03); box(L, 0.4, 0.12, mc('#2a6aa8'), cx, y - 0.1, z0, g, 0.02, false); box(L, 0.4, 0.12, mc('#2a6aa8'), cx, y - 0.1, z1, g, 0.02, false);
   const zm = zc; for (let x = x0 + 4; x <= x1 - 3; x += 12) { box(0.34, y, 0.34, mc('#7c8088', 0.5, 0.5), x, y / 2 + PT * 0 + 0.0, zm, g, 0.03); box(0.5, 0.5, 0.5, mc('#6c7078', 0.5, 0.5), x, PT + 0.25, zm, g, 0.03);
     box(0.9, 0.05, 0.02, mc('#e8e8e8'), x, y - 0.65, zm - 0.2, g, 0.005, false); // tube light
     cyl(0.5, 0.5, 0.03, mc('#f4f4ec', 0.4), x + 6, y - 0.4, zm, g, 24).rotation.x = Math.PI / 2; }
 }
-function bench(g, x, z, ry = 0) { const b = group(x, PT, z, g); b.rotation.y = ry; box(1.8, 0.07, 0.5, mc('#5a3a22'), 0, 0.45, 0, b, 0.02); box(1.8, 0.4, 0.06, mc('#5a3a22'), 0, 0.72, -0.24, b, 0.02); for (const dx of [-0.8, 0.8]) box(0.08, 0.45, 0.4, mc('#3a3a40', 0.5, 0.6), dx, 0.22, 0, b, 0.01, false); return b; }
+function bench(g, x, z, ry = 0) { const b = group(x, PT, z, g); b.rotation.y = ry; box(1.8, 0.07, 0.5, mc('#5a3a22'), 0, 0.45, 0, b, 0.02); box(1.8, 0.4, 0.06, mc('#5a3a22'), 0, 0.72, -0.24, b, 0.02); for (const dx of [-0.8, 0.8]) box(0.08, 0.45, 0.4, mc('#3a3a40', 0.5, 0.6), dx, 0.22, 0, b, 0.01, false);
+  const id = Math.floor(Math.abs(x * 7 + z * 3)); for (let k = 0; k < 2; k++) if (rr(id, k) < 0.6) human(g, x + (k - 0.5) * 0.7, PT, z + 0.1, {pose: 'sit', kind: ['man', 'woman', 'man', 'kid'][(id + k) % 4], id: id + k, item: ['phone', undefined, 'bag', 'cup'][(id + k) % 4], seatY: 0.5}); return b; }
 function waterPoint(g, x, z, dir) {   // a riser pipe with arms and taps to both tracks
   cyl(0.28, 0.28, 0.5, mc('#2a6aa8', 0.5, 0.3), x + 0.5, PT + 0.25, z, g, 14); { const rl = cyl(0.36, 0.36, 0.16, mc('#c8342c', 0.5), x - 0.55, PT + 0.5, z, g, 20); rl.rotation.z = Math.PI / 2; const tr = add(new THREE.TorusGeometry(0.24, 0.06, 8, 18), mc('#1f6ab8', 0.6), x - 0.66, PT + 0.5, z, g, false); tr.rotation.y = Math.PI / 2; } signBoard(g, 'WATER · నీరు', x, PT + 2.1, z - 0.02, 0.9, 0.3, '#1f6ab8', '#fff', Math.PI, 20); signBoard(g, 'WATER · నీరు', x, PT + 2.1, z + 0.02, 0.9, 0.3, '#1f6ab8', '#fff', 0, 20);
   cyl(0.07, 0.07, 1.5, mc('#8a8e98', 0.35, 0.8), x, PT + 0.75, z, g, 10); box(0.5, 0.35, 0.5, mc('#9a9ea6', 0.5, 0.6), x, PT + 0.17, z, g, 0.03);
@@ -51,9 +54,11 @@ function foot(g, x, z0, z1) {   // foot over bridge across all the tracks, with 
   for (const s of [-1, 1]) { box(0.1, 2.7, L, steel, x + s * (w / 2), y + 1.3, zc, g, 0.02); }
   for (let z = z0 + 1; z <= z1 - 1; z += 6) for (const s of [-1, 1]) box(0.14, 2.7, 0.14, steel, x + s * (w / 2), y + 1.3, z, g, 0.02, false);
   for (const z of [-30, -22, -15, -7, 3, 11]) if (z > z0 && z < z1) box(2.6, y, 0.5, steel, x, y / 2, z, g, 0.05, false);   // columns (between tracks, on platforms)
-  // stairs: from the deck down the +x side to every platform
-  for (const pz of [-14.5, -5, 8]) { const n = 34, run = 11; for (let i = 0; i < n; i++) { const t = i / n; add(new THREE.BoxGeometry(run / n * 1.05, 0.12, 2.2), mc('#a8a49c'), x + 1.6 + t * run, y - 0.12 - t * (y - PT - 0.05), pz, g, false); }
-    for (const s2 of [-1.1, 1.1]) { const r = box(Math.hypot(run, y - PT), 0.08, 0.08, steel, x + 1.6 + run / 2, (y + PT) / 2 + 0.9, pz + s2, g, 0.01, false); r.rotation.z = -Math.atan2(y - PT, run); } }
+  for (const pz of [-14.5, -5, 8]) { const run = 11, ang = Math.atan2(y - PT, run), len = Math.hypot(run, y - PT), n = 34;
+    for (let i = 0; i < n; i++) { const t = i / n; add(new THREE.BoxGeometry(run / n * 1.0, 0.14, 2.2), mc(i % 2 ? '#a8a49c' : '#9a968e'), x + 1.6 + t * run, y - 0.12 - t * (y - PT - 0.05), pz, g, false); }
+    for (const s2 of [-1.15, 1.15]) { const pn = box(len, 0.9, 0.08, mc('#c9ccd2', 0.5, 0.3), x + 1.6 + run / 2, (y + PT) / 2 + 0.35, pz + s2, g, 0.02, false); pn.rotation.z = -ang; const rl = box(len, 0.06, 0.1, steel, x + 1.6 + run / 2, (y + PT) / 2 + 0.85, pz + s2, g, 0.01, false); rl.rotation.z = -ang; }
+    for (let k = 0; k <= 4; k++) for (const s2 of [-1.15, 1.15]) { const t = k / 4; box(0.08, 1.3, 0.08, steel, x + 1.6 + t * run, y - t * (y - PT) - 0.1, pz + s2, g, 0.01, false); }
+    box(2.8, 0.06, 2.8, mc('#c9ccd2', 0.5, 0.3), x + 1.9, y + 1.3, pz, g, 0.02, false); }
   signBoard(g, 'PLATFORM 1 · 2\nప్లాట్‌ఫారం 1 · 2', x - 3, y + 1.0, z0 + 6, 3.2, 0.8, '#1f4f9c', '#fff', 0, 34);
 }
 function stGantry(g, x, z0, z1) {   // overhead wire gantry across all tracks
@@ -127,6 +132,13 @@ function stDetails(g) {
   goodsYard(g, 50, -38);
   for (let x = -95; x <= 70; x += 12) { box(0.45, 0.7, 0.45, mc('#2f8a4a', 0.6), x + 3, PT + 0.35, -3.2, g, 0.05); box(0.45, 0.7, 0.45, mc('#2f8a4a', 0.6), x + 3, PT + 0.35, 3.5, g, 0.05); }   // dustbins
 }
+const winTex = (col) => { const t = canvasTex(64, 64, (c) => { c.fillStyle = col; c.fillRect(0, 0, 64, 64); c.fillStyle = '#3a4e68'; for (const [x, y] of [[8, 10], [36, 10], [8, 38], [36, 38]]) c.fillRect(x, y, 20, 18); c.fillStyle = 'rgba(255,255,255,.3)'; for (const [x, y] of [[8, 10], [36, 10], [8, 38], [36, 38]]) c.fillRect(x, y, 20, 4); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+function cityBlock(g, x, z, w, h, d, col, i) { const t = winTex(col); t.repeat.set(Math.max(1, Math.round(w / 3.2)), Math.max(1, Math.round(h / 3.2))); const o = add(new THREE.BoxGeometry(w, h, d), mat('#ffffff', 0.9, 0, {map: t}), x, h / 2, z, g, false); box(w + 0.4, 0.5, d + 0.4, mc('#8a8680'), x, h + 0.25, z, g, 0.05, false); if (i % 3 === 0) signBoard(g, ['హోటల్ · HOTEL', 'మెడికల్ · MEDICAL', 'స్వీట్స్ · SWEETS'][i % 3 === 0 ? (i / 3) % 3 : 0], x, 4, z + d / 2 + 0.05, 5, 1.1, '#c8342c', '#fff', 0, 28); }
+function boarding(tr, doorXs, zs, seed) {
+  doorXs.forEach((dx, i) => zs.forEach((zz, j) => { const id = seed + i * 7 + j * 3, sg = Math.sign(zz), n = 2 + ((id) % 2);
+    for (let k = 0; k < n; k++) human(tr, dx + (k - 1) * 0.6 + rr(id, k) * 0.3, PT, zz + sg * (0.2 + k * 0.5 + rr(id, k + 5) * 0.4), {kind: ['man', 'woman', 'kid', 'man'][(id + k) % 4], id: id + k * 5, item: ['bag', 'phone', undefined, 'satchel'][(id + k) % 4]});
+    if (i % 3 === 0) human(tr, dx + 1.2, PT, zz + sg * 0.5, {kind: 'tt', id: id + 2, item: 'none'}); }));
+}
 function makeStation() {
   const g = group(2000, 0, 0);
   const X0 = -110, X1 = 110;
@@ -154,7 +166,7 @@ function makeStation() {
   signBoard(g, 'DRINKING WATER · తాగునీరు', -60, 4.5, -4.8, 2.6, 0.5, '#1f9a4a', '#fff', Math.PI, 30);
   for (const [px, pz, t] of [[-70, -14.5, '1'], [-10, -14.5, '1'], [-70, -5, '2'], [-10, -5, '2'], [-70, 8, '3'], [-10, 8, '3']]) { signBoard(g, `PLATFORM ${t}\nప్లాట్‌ఫారం ${t}`, px, 4.3, pz - 0.3, 2.6, 0.9, '#1f4f9c', '#fff', Math.PI, 30); signBoard(g, `PLATFORM ${t}\nప్లాట్‌ఫారం ${t}`, px, 4.3, pz + 0.3, 2.6, 0.9, '#1f4f9c', '#fff', 0, 30); }
   for (let x = -85; x <= 70; x += 15) { bench(g, x, -14.5, 0); bench(g, x + 5, 8, 0); }
-  for (let x = -80; x <= 60; x += 20) { box(1.4, 0.9, 0.12, mc('#2a2a30'), x, PT + 1.6, 11, g, 0.02, false); }
+  for (let x = -80; x <= 60; x += 20) { box(0.08, 1.9, 0.08, mc('#6c7078'), x - 0.6, PT + 0.95, 11, g, 0.01, false); box(0.08, 1.9, 0.08, mc('#6c7078'), x + 0.6, PT + 0.95, 11, g, 0.01, false); const ad = ['SWEETS · స్వీట్స్', 'MOBILES · మొబైల్స్', 'HOTEL · హోటల్'][Math.abs(x / 20 | 0) % 3]; signBoard(g, ad, x, PT + 1.6, 10.9, 1.4, 0.9, '#d8503a', '#fff', Math.PI, 22); signBoard(g, ad, x, PT + 1.6, 11.1, 1.4, 0.9, '#d8503a', '#fff', 0, 22); }
   // ---- foot over bridge
   foot(g, -14, -34, 16);
   // ---- station building along the back of platform 3
@@ -173,7 +185,13 @@ function makeStation() {
   const mt = group(0, 0, 84, g); makeMetro(mt);
   // ---- some trees and the city behind the goods line
   for (let i = 0; i < 24; i++) { const x = -105 + i * 9 + rr(i, 1) * 3, z = -54 - rr(i, 2) * 8; cyl(0.2, 0.28, 3.4, mc('#6a4a2a'), x, 1.7, z, g, 6); ball(2.0 + rr(i, 3), mc(['#3a8a3a', '#4aa04a', '#5a9a3a'][i % 3], 0.9), x, 4.2, z, g, false); }
-  for (let i = 0; i < 18; i++) { const x = -105 + i * 12 + rr(i, 4) * 3, h = 8 + rr(i, 5) * 14; box(6 + rr(i, 6) * 4, h, 6, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), x, h / 2, -78 - rr(i, 7) * 6, g, 0.1, false); }
+  for (let i = 0; i < 18; i++) { const x = -105 + i * 12 + rr(i, 4) * 3, h = 8 + rr(i, 5) * 14; cityBlock(g, x, -78 - rr(i, 7) * 6, 6 + rr(i, 6) * 4, h, 6, ['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4], i); }
+  const exDoors = []; { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; for (let i = 0; i < 4; i++) { exDoors.push(x0 - 7.0, x0 + 7.0); x0 -= 16.8; } }
+  boarding(a, exDoors, [-2.35, 2.35], 3); boarding(b, exDoors, [-2.35, 2.35], 9);
+  boarding(m, [-6.15, -2.65, 2.65, 6.15].flatMap((d) => [6 + d, 6 - 16.8 + d]), [2.35], 21);
+  { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; const nm = ['AC 3 TIER · B2', 'SLEEPER · S5', 'GENERAL', 'GENERAL'];
+    for (let i = 0; i < 4; i++) { for (const [tr, ln] of [[a, '12724 TELANGANA EXP'], [b, '12760 CHARMINAR EXP']]) for (const sg of [-1, 1]) signBoard(tr, `${ln}\nSECUNDERABAD → NEW DELHI`, x0 - 2, 3.0, sg * 1.66, 2.4, 0.5, '#f4f0e4', '#17101a', sg < 0 ? Math.PI : 0, 20); x0 -= 16.8; } }
+  for (let i = 0; i < 16; i++) { const px = -90 + rr(i, 1) * 150, pz = [-14.5, -5, 8][i % 3] + (rr(i, 2) - 0.5) * 3; const pg = group(px, PT, pz, g); ball(0.12, mc('#8a8e98', 0.9), 0, 0.14, 0, pg, false).scale.set(1.3, 0.9, 0.8); ball(0.06, mc('#6a6e78', 0.9), 0.14, 0.24, 0, pg, false); box(0.05, 0.02, 0.02, mc('#e0a030'), 0.21, 0.23, 0, pg, 0.005, false); pg.rotation.y = rr(i, 3) * 6.28; }
   stDetails(g);
   // ---- people
   people(g, -17, -12, -75, 60, 26, 1); people(g, -8, -2, -75, 60, 30, 2); people(g, 2, 14, -75, 60, 34, 3);
