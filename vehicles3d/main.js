@@ -10,4 +10,5 @@ document.body.appendChild(renderer.domElement);
 fontReady.then(() => { redrawLabels(); window.done = true; });
 // v = {x: set offset, cam, look, fov}  (cam and look relative to the set)
 window.shot = (v) => { const x = v.x ?? 0; camera.position.set(x + v.cam[0], v.cam[1], v.cam[2]); camera.lookAt(x + v.look[0], v.look[1], v.look[2]); camera.fov = v.fov ?? 40; camera.updateProjectionMatrix();
-  sun.position.set(x + v.look[0] + 14, 22, v.look[2] + 12); sun.target.position.set(x + v.look[0], 0, v.look[2]); sun.target.updateMatrixWorld(); renderer.render(scene, camera); return renderer.domElement.toDataURL('image/jpeg', 0.92); };
+  sun.position.set(x + v.look[0] + 14, 22, v.look[2] + 12); sun.target.position.set(x + v.look[0], 0, v.look[2]); sun.target.updateMatrixWorld(); if (v.cut) scene.traverse((o) => { if (o.userData.roof || (v.cut === o.userData.wall)) { o.userData.hid = true; o.visible = false; } });
+  renderer.render(scene, camera); scene.traverse((o) => { if (o.userData.hid) { o.visible = true; o.userData.hid = false; } }); return renderer.domElement.toDataURL('image/jpeg', 0.92); };

@@ -120,7 +120,7 @@ function human(parent, x, y, z, o = {}) {
     if (k === 'kid') ball(0.135, mc('#1a1414'), 0, hy + 0.045, -0.01, body, false).scale.set(1, 0.55, 1);
   };
   if (pose === 'stand' || pose === 'lie') {
-    if (k === 'woman') { const sk = cyl(0.12, 0.32, 0.85, shirt, 0, 0.45, 0, body, 14); }
+    if (k === 'woman' && pose !== 'lie') { const sk = cyl(0.12, 0.32, 0.85, shirt, 0, 0.45, 0, body, 14); }
     else for (const lx of [-0.08, 0.08]) cyl(0.065, 0.065, 0.82, pants, lx, 0.41, 0, body, 8);
     box(0.36, 0.55, 0.21, shirt, 0, 1.07, 0, body, 0.06);
     for (const ax of [-1, 1]) { const a = cyl(0.045, 0.04, 0.5, shirt, ax * 0.22, 1.1, 0, body, 8); a.rotation.z = -ax * 0.12; ball(0.045, skin, ax * 0.25, 0.84, 0, body, false); }
@@ -182,14 +182,24 @@ function railCar(parent, x, o = {}) {
     for (const dx of doors) { const dw = kind === 'metro' ? 1.3 : 0.95; c.strokeStyle = '#f0c830'; c.lineWidth = 8; c.strokeRect((dx - dw / 2) * u, Y(2.4), dw * u, 2.4 * u); }
   };
   const wm = wallMat(L, H + 0.1, draw, kind === 'ac');
-  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(L, H + 0.1), wm, 0, H / 2 - 0.05, s * W / 2, cg, false); if (s < 0) p.rotation.y = Math.PI; }
+  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(L, H + 0.1), wm, 0, H / 2 - 0.05, s * W / 2, cg, false); p.userData.wall = s; if (s < 0) p.rotation.y = Math.PI; }
   // tinted glass for sealed windows (AC, metro, EMU)
-  if (kind === 'ac' || kind === 'metro' || kind === 'emu') for (const s of [1, -1]) for (const wx of winX) add(new THREE.PlaneGeometry(winW, wh), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: kind === 'ac' ? 0.55 : 0.22, roughness: 0.1, metalness: 0.5}), wx - L / 2, wy + wh / 2 - 0.0, s * (W / 2 - 0.015), cg, false);
+  if (kind === 'ac' || kind === 'metro' || kind === 'emu') for (const s of [1, -1]) for (const wx of winX) add(new THREE.PlaneGeometry(winW, wh), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: kind === 'ac' ? 0.55 : 0.22, roughness: 0.1, metalness: 0.5}), wx - L / 2, wy + wh / 2 - 0.0, s * (W / 2 - 0.015), cg, false).userData.wall = s;
   box(L, 0.18, W - 0.02, mc('#4a4a52', 0.8), 0, -0.09, 0, cg, 0.02);                          // floor
-  box(L - 0.1, 0.07, W - 0.14, mc('#eee8dc', 0.9), 0, H + 0.03, 0, cg, 0.02, false);          // ceiling
-  for (let i = 0; i < 6; i++) box(0.9, 0.03, 0.18, emis('#fff6d8'), -L / 2 + 1.5 + i * ((L - 3) / 5), H - 0.01, 0, cg, 0.01, false);   // lights
-  for (const e of [1, -1]) box(0.12, H + 0.1, W - 0.04, mc(base, 0.6), e * (L / 2 - 0.06), H / 2 - 0.05, 0, cg, 0.02);
-  const roof = cylX(W / 2 + 0.02, L, mc(kind === 'ac' || kind === 'metro' || kind === 'emu' ? '#c8ccd4' : '#b8bcc4', 0.6), 0, H, 0, cg, 28); roof.scale.set(0.27, 1, 1);
+  box(L - 0.1, 0.07, W - 0.14, mc('#eee8dc', 0.9), 0, H + 0.03, 0, cg, 0.02, false).userData.roof = true;          // ceiling
+  for (let i = 0; i < 6; i++) box(0.9, 0.03, 0.18, emis('#fff6d8'), -L / 2 + 1.5 + i * ((L - 3) / 5), H - 0.01, 0, cg, 0.01, false).userData.roof = true;   // lights
+  const solid = o.solidEnds ?? [], ow = kind === 'metro' || kind === 'emu' ? 2.2 : 0.95, oh = 2.1, Wi = W - 0.04;
+  for (const e of [1, -1]) { const ex = e * (L / 2 - 0.06);
+    if (solid.includes(e)) { box(0.12, H + 0.1, Wi, mc(base, 0.6), ex, H / 2 - 0.05, 0, cg, 0.02); continue; }
+    for (const sg of [1, -1]) box(0.12, H + 0.1, (Wi - ow) / 2, mc(base, 0.6), ex, H / 2 - 0.05, sg * (ow / 2 + (Wi - ow) / 4), cg, 0.02);
+    box(0.12, H - oh, ow, mc(base, 0.6), ex, (oh + H) / 2, 0, cg, 0.02);
+    box(0.5, 0.06, ow + 0.1, mc('#3a3a42', 0.7), e * (L / 2 + 0.0), 0.0, 0, cg, 0.01, false); }   // the doorway through the end wall, with a floor plate
+  if (kind === 'gs' || kind === 'sl' || kind === 'ac' || kind === 'pantry') {   // a toilet cubicle at one end, with its door facing the aisle
+    box(1.3, 2.3, 1.3, mc('#d8d4c8', 0.8), -L / 2 + 1.2, 1.15, W / 2 - 0.85, cg, 0.04); add(new THREE.PlaneGeometry(0.8, 1.9), new THREE.MeshBasicMaterial({map: label('TOILET\nటాయిలెట్', 256, 480, '#2a55a4', '#ffffff', 52, {r: 10}), toneMapped: false}), -L / 2 + 1.2, 1.1, W / 2 - 0.85 - 0.66, cg, false).rotation.y = Math.PI; box(0.1, 0.1, 0.03, emis('#3ad06a'), -L / 2 + 1.55, 1.7, W / 2 - 0.85 - 0.67, cg, 0.01, false); }
+  for (const dx of doors) for (const s of [1, -1]) box(0.14, 0.14, 0.08, mc('#c8342c', 0.5), dx - L / 2 + 0.62, 1.9, s * (W / 2 - 0.1), cg, 0.02, false);   // alarm chain box beside each door
+  if (kind === 'metro') for (const dx of doors) for (const s of [1, -1]) box(0.5, 0.08, 0.05, emis('#ff3a2a'), dx - L / 2, H - 0.15, s * (W / 2 - 0.05), cg, 0.01, false);   // door-closing light
+  if (kind === 'gs' || kind === 'sl' || kind === 'pantry') for (let i = 0; i < 4; i++) { const fx = -L / 2 + 2.5 + i * 3.4; for (const r of [0, 1.57]) { const bl = box(1.1, 0.02, 0.14, mc('#9a9ca4', 0.4, 0.5), fx, H - 0.1, 0, cg, 0.005, false); bl.rotation.y = r; bl.userData.roof = true; } cyl(0.06, 0.06, 0.12, mc('#6a6a72'), fx, H - 0.04, 0, cg, 8).userData.roof = true; }   // ceiling fans
+  const roof = cylX(W / 2 + 0.02, L, mc(kind === 'ac' || kind === 'metro' || kind === 'emu' ? '#c8ccd4' : '#b8bcc4', 0.6), 0, H, 0, cg, 28); roof.scale.set(0.27, 1, 1); roof.userData.roof = true;
   // furnishing and people
   const furnish = {gs: furnishGS, sl: furnishSL, ac: furnishAC, emu: furnishEMU, metro: furnishMetro, pantry: furnishGS}[kind]; furnish(cg, L, W, H, winX, doors);
   cg.userData = {L, W, H, kind, winX, doors, floor: o.floor ?? FLOOR, rail: o.rail ?? 0.25};
@@ -205,35 +215,35 @@ function furnishGS(cg, L, W, H, winX, doors) {
   for (const dx of doors) for (let k = 0; k < 2; k++) human(cg, dx - L / 2 + (k - 0.5) * 0.4, 0, 0.5 * (k ? 1 : -1) + 0.2, {pose: 'stand', yaw: Math.PI / 2 * (k ? 1 : -1), kind: 'man', id: 40 + k + (dx > 5 ? 3 : 0), item: 'phone'});
   for (const i of [-4.5, -1.5, 1.8, 4.8]) { cyl(0.04, 0.04, H, mc('#c8ccd4', 0.3, 0.8), i, H / 2, 0, cg, 8); }
 }
+function berths(cg, L, W, H, ac) {
+  const n = 6, x0 = -L / 2 + 2.9, pitch = 2.1, blank = ['#e8e4dc', '#c8d8e8', '#e0c8c8'], col = ac ? '#c8c4bc' : '#2a55a4', upc = ac ? '#bdb9b0' : '#3a68b8';
+  const lay = (x, y, z, k, id, ph) => { const h = human(cg, 0, 0, 0, {pose: 'lie', kind: k, id, item: ph ? 'phone' : undefined}); h.rotation.order = 'YXZ'; h.rotation.set(-Math.PI / 2, 0, Math.PI / 2); h.position.set(x + 0.85, y + 0.1, z); return h; };
+  for (let i = 0; i < n; i++) { const xb = x0 + i * pitch;
+    for (const s of [1, -1]) { const zz = s * (W / 2 - 0.45), zw = s * (W / 2 - 0.12), q = i * 2 + (s > 0 ? 1 : 0);
+      box(1.9, 0.1, 0.6, mc(col, 0.85), xb, 0.42, zz, cg, 0.03); box(1.9, 0.5, 0.06, mc(col, 0.85), xb, 0.72, zw, cg, 0.03);
+      box(1.9, 0.08, 0.62, mc(upc, 0.85), xb, 1.95, zz, cg, 0.02);
+      const down = q % 3 === 0;
+      if (down) box(1.9, 0.08, 0.62, mc(col, 0.85), xb, 1.2, zz, cg, 0.02); else box(1.9, 0.05, 0.5, mc(col, 0.85), xb, 1.5, zw, cg, 0.02).rotation.x = s * 1.5;   // middle berth: down, or folded against the wall
+      box(0.05, 0.9, 0.5, mc('#8a8c94', 0.5, 0.5), xb + pitch / 2 - 0.12, 1.0, zz, cg, 0.01, false); for (let r = 0; r < 4; r++) box(0.04, 0.03, 0.3, mc('#c8ccd4', 0.4, 0.7), xb + pitch / 2 - 0.15, 0.7 + r * 0.38, zz, cg, 0.005, false);   // ladder
+      if (ac) { if (rr(q, 1) < 0.8) { lay(xb, 0.5, zz, rr(q, 2) < 0.4 ? 'woman' : 'man', q, rr(q, 3) < 0.5); box(1.1, 0.14, 0.55, mc(blank[q % 3], 0.95), xb - 0.1, 0.62, zz, cg, 0.06, false); }
+        if (down && rr(q, 4) < 0.8) lay(xb, 1.28, zz, 'man', q + 40, true); if (rr(q, 5) < 0.7) { lay(xb, 2.03, zz, rr(q, 6) < 0.4 ? 'woman' : 'man', q + 7, rr(q, 8) < 0.4); box(1.1, 0.14, 0.55, mc(blank[(q + 1) % 3], 0.95), xb - 0.1, 2.15, zz, cg, 0.06, false); }
+        box(0.02, 1.0, 0.5, mc('#7a1f2a', 0.9), xb - 0.9, 1.4, zz + s * 0.0, cg, 0.01, false); }
+      else { if (q % 2) lay(xb, 0.5, zz, 'man', q, true); else for (const k of [-0.45, 0.45]) human(cg, xb + k, 0, zz - s * 0.02, {pose: 'sit', yaw: s > 0 ? Math.PI : 0, kind: rr(q, k + 3) < 0.35 ? 'woman' : 'man', id: q * 3 + k * 5, item: rr(q, k * 8) < 0.5 ? 'phone' : rr(q, k * 3) < 0.4 ? 'cup' : undefined});
+        if (down) lay(xb, 1.28, zz, 'man', q + 40, rr(q, 6) < 0.5); if (q % 3) lay(xb, 2.03, zz, rr(q, 6) < 0.4 ? 'woman' : 'man', q + 7, true); }
+      box(0.3, 0.2, 0.4, mc(['#8a4a2a', '#2a6a8a', '#c8a050'][q % 3], 0.9), xb, 0.15, zz - s * 0.12, cg, 0.05); }   // bag under the lower berth
+  }
+}
 function furnishSL(cg, L, W, H, winX, doors) {
-  winX.forEach((wx, i) => { const x = wx - L / 2;
-    for (const z of [1, -1]) { const zz = z * (W / 2 - 0.45);
-      box(1.3, 0.1, 0.6, mc('#2a55a4', 0.8), x, 0.42, zz, cg, 0.03);                        // lower berth seat
-      box(1.3, 0.5, 0.08, mc('#2a55a4', 0.8), x, 0.7, z * (W / 2 - 0.12), cg, 0.03);
-      if (i % 2 === 0) { box(1.3, 0.08, 0.62, mc('#3a68b8', 0.8), x, 1.95, zz, cg, 0.02); }   // upper berth
-      if (i % 2 === 0) { const hl = human(cg, x - 0.3, 1.95, zz, {pose: 'lie', yaw: 0, kind: i % 4 ? 'man' : 'woman', id: i * 3 + (z > 0), item: 'phone'}); hl.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hl.position.set(x - 0.35 + 0.0, 2.03, zz); hl.rotation.order = 'YXZ'; }
-      for (const k of [-0.25, 0.25]) if (rr(i + k, z * 2) < 0.8) human(cg, x + k, 0, zz - z * 0.0, {pose: 'sit', yaw: z > 0 ? Math.PI : 0, kind: rr(i, k + z) < 0.35 ? 'woman' : 'man', id: i + k * 4 + (z > 0 ? 5 : 0), item: rr(i, k * 3) < 0.4 ? 'phone' : rr(i, k * 9) < 0.4 ? 'cup' : undefined});
-    }
-    box(0.05, 1.9, 0.62, mc('#3a68b8', 0.8), x + 0.62, 1.0, W / 2 - 0.5, cg, 0.01, false); box(0.05, 1.9, 0.62, mc('#3a68b8', 0.8), x + 0.62, 1.0, -(W / 2 - 0.5), cg, 0.01, false);   // bay partitions
-  });
-  // side berths along the corridor and a couple of passengers walking the aisle with chai
-  for (const k of [0, 1]) human(cg, -3 + k * 5, 0, 0, {pose: 'stand', yaw: Math.PI / 2, kind: k ? 'porter' : 'man', id: 22 + k, item: 'cup'});
-  for (const k of [0, 1, 2]) box(0.5, 0.18, 0.3, mc(['#8a4a2a', '#2a6a8a', '#c8a050'][k], 0.9), -4 + k * 3.8, 0.1, W / 2 - 0.9, cg, 0.05);   // bags under the seats
-  cyl(0.14, 0.12, 0.35, mc('#c8ccd4', 0.3, 0.8), -3 + 0.35, 0.85, 0.22, cg, 12);                                                // the chai vendor's kettle
-  const tb = box(0.8, 0.6, 0.5, mc('#c8342c', 0.7), 1.5, 0.35, -0.2, cg, 0.05); human(cg, 1.5 + 0.9, 0, -0.2, {pose: 'stand', yaw: -Math.PI / 2, kind: 'porter', id: 7, item: 'cup'});   // pantry trolley and the boy pushing it
+  berths(cg, L, W, H, false);
+  for (const k of [0, 1]) human(cg, -3 + k * 6, 0, 0, {pose: 'stand', yaw: Math.PI / 2, kind: k ? 'porter' : 'man', id: 22 + k, item: 'cup'});
+  cyl(0.14, 0.12, 0.35, mc('#c8ccd4', 0.3, 0.8), -3 + 0.35, 0.85, 0.22, cg, 12);   // the chai vendor's kettle
+  box(0.8, 0.6, 0.5, mc('#c8342c', 0.7), 3.0, 0.35, 0.0, cg, 0.05); human(cg, 3.9, 0, 0.0, {pose: 'stand', yaw: -Math.PI / 2, kind: 'porter', id: 7, item: 'cup'});   // pantry trolley and the boy pushing it
 }
 function furnishAC(cg, L, W, H, winX, doors) {
-  const blank = ['#e8e4dc', '#c8d8e8', '#e0c8c8'];
-  winX.forEach((wx, i) => { const x = wx - L / 2;
-    for (const z of [1, -1]) { const zz = z * (W / 2 - 0.45);
-      box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 0.42, zz, cg, 0.03); box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 1.15, zz, cg, 0.03); box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 1.88, zz, cg, 0.03);   // three tiers
-      for (const [ty, ch] of [[0.5, 0.45], [1.23, 0.12], [1.96, 0.12]]) if (rr(i + ty, z) < 0.75) { const hl = human(cg, 0, 0, 0, {pose: 'lie', kind: rr(i, ty) < 0.4 ? 'woman' : 'man', id: i + ty * 5 + (z > 0)}); hl.rotation.order = 'YXZ'; hl.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hl.position.set(x - 0.35, ty + 0.15, zz); box(1.1, 0.14, 0.55, mc(blank[(i + Math.round(ty * 3)) % 3], 0.95), x + 0.05, ty + 0.2, zz, cg, 0.06, false); }
-    }
-    for (const z of [1, -1]) box(0.9, 1.0, 0.04, mc('#7a1f2a', 0.9), x, 1.5, z * (W / 2 - 0.03), cg, 0.01, false);   // curtain
-  });
-  const tt = human(cg, 1.0, 0, 0.1, {pose: 'stand', yaw: Math.PI / 2, kind: 'tt', id: 3, item: 'satchel'}); box(0.3, 0.02, 0.22, mc('#fff4d0'), 1.0 + 0.0, 1.2, 0.32, cg, 0.005, false);   // the ticket checker with his chart
-  human(cg, 1.7, 0, 0.1, {pose: 'stand', yaw: -Math.PI / 2, kind: 'man', id: 4, item: 'phone', arm: true});                  // a passenger showing the e-ticket
-  for (const k of [-0.3, 0.3]) box(1.6, 0.08, 0.6, mc('#7a1f2a', 0.8), 2 + k * 6, 0.05, 0, cg, 0.02);
+  berths(cg, L, W, H, true);
+  human(cg, 1.2, 0, 0.05, {pose: 'stand', yaw: Math.PI / 2, kind: 'tt', id: 3, item: 'satchel'}); box(0.3, 0.02, 0.22, mc('#fff4d0'), 1.2, 1.2, 0.25, cg, 0.005, false);   // the ticket checker with his chart
+  human(cg, 1.9, 0, 0.05, {pose: 'stand', yaw: -Math.PI / 2, kind: 'man', id: 4, item: 'phone', arm: true});                                  // a passenger showing the e-ticket
+  box(1.6, 0.05, 0.6, mc('#7a1f2a', 0.8), 5, 0.04, 0, cg, 0.02);
 }
 function furnishEMU(cg, L, W, H, winX, doors) {
   for (const z of [1, -1]) { for (let i = 0; i < 5; i++) { const x = -L / 2 + 2.2 + i * 2.6; box(2.0, 0.1, 0.5, mc('#2a55a4', 0.8), x, 0.42, z * (W / 2 - 0.35), cg, 0.03); box(2.0, 0.45, 0.07, mc('#2a55a4', 0.8), x, 0.7, z * (W / 2 - 0.08), cg, 0.03);
@@ -259,11 +269,19 @@ function fittings(cg, o = {}) {
     for (const tx of [-3.2, 3.2]) box(1.4, 0.5, 0.7, mc('#2a2a30', 0.6), tx, -0.55, s * 0.85, cg, 0.06);   // under-slung tanks
   }
   box(L - 2.5, 0.18, W - 0.5, mc('#17356a', 0.6), 0, -0.3, 0, cg, 0.04);
-  for (const e of [1, -1]) { box(1.1, 2.6, W - 0.3, mc('#17101a', 0.9), e * (L / 2 + 0.45), H / 2 - 0.1, 0, cg, 0.1); cylX(0.12, 0.6, mc('#2a2a30', 0.5, 0.6), e * (L / 2 + 0.3), -0.05, 0, cg, 12); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, 0.7, cg, 0.02); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, -0.7, cg, 0.02); }
-  if (kind === 'ac') for (const ax of [-3.5, 3.5]) box(2.4, 0.38, 1.3, mc('#e8ecf2', 0.5, 0.3), ax, H + 0.5, 0, cg, 0.08);
-  else if (kind !== 'metro') for (let i = 0; i < 5; i++) cyl(0.11, 0.14, 0.2, mc('#9a9ca4', 0.5, 0.5), -5.5 + i * 2.7, H + 0.43, 0, cg, 12);
+  for (const e of [1, -1]) { cylX(0.12, 0.6, mc('#2a2a30', 0.5, 0.6), e * (L / 2 + 0.3), -0.05, 0, cg, 12); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, 0.7, cg, 0.02); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, -0.7, cg, 0.02); }
+  if (kind === 'ac') for (const ax of [-3.5, 3.5]) box(2.4, 0.38, 1.3, mc('#e8ecf2', 0.5, 0.3), ax, H + 0.5, 0, cg, 0.08).userData.roof = true;
+  else if (kind !== 'metro') for (let i = 0; i < 5; i++) cyl(0.11, 0.14, 0.2, mc('#9a9ca4', 0.5, 0.5), -5.5 + i * 2.7, H + 0.43, 0, cg, 12).userData.roof = true;
   for (const s of [1, -1]) box(L - 3, 0.06, 0.05, mc('#c8ccd4', 0.3, 0.8), 0, 1.45, s * (W / 2 + 0.03), cg, 0.005, false);   // grab rail
   const bo = {wb: 1.0, r: 0.45, floor: cg.userData.floor, rail: cg.userData.rail}; bogie(cg, -L / 2 + 2.6, bo); bogie(cg, L / 2 - 2.6, bo);
+}
+/* ---------- the rubber vestibule (gangway) joining two coaches ---------- */
+function gangway(parent, x, gap, floor, kind) {
+  const w = kind === 'metro' || kind === 'emu' ? 2.2 : 1.0, g = group(x, floor, 0, parent);
+  box(gap + 0.2, 0.08, w + 0.3, mc('#3a3a42', 0.7), 0, -0.04, 0, g, 0.02);
+  for (const s of [1, -1]) box(gap + 0.1, 2.2, 0.12, mc('#1a1a1e', 0.9), 0, 1.05, s * (w / 2 + 0.12), g, 0.02);
+  box(gap + 0.1, 0.12, w + 0.36, mc('#1a1a1e', 0.9), 0, 2.15, 0, g, 0.02);
+  for (let i = 0; i < 5; i++) for (const s of [1, -1]) box(0.03, 2.2, 0.16, mc('#3a3a3e', 0.9), -gap / 2 + 0.1 + i * (gap - 0.2) / 4, 1.05, s * (w / 2 + 0.12), g, 0.005, false);
 }
 /* ---------- electric loco: blue, with a driver and assistant visible in the cab ---------- */
 function makeLoco(parent, x, o = {}) {
@@ -314,7 +332,8 @@ function makeExpress() {
   const g = group(0, 0, 0); trackSet(g);
   makeLoco(g, 8.4);
   const gap = 0.9, Lc = 15.5; let x = 8.4 - 17 / 2 - 1.0 - Lc / 2;
-  for (const k of ['ac', 'sl', 'gs', 'gs']) { const cg = railCar(g, x, {kind: k, L: Lc}); fittings(cg); x -= Lc + 1.3; }
+  const kinds = ['ac', 'sl', 'gs', 'gs'];
+  kinds.forEach((k, i) => { const cg = railCar(g, x, {kind: k, L: Lc, solidEnds: [...(i === 0 ? [1] : []), ...(i === kinds.length - 1 ? [-1] : [])]}); fittings(cg); if (i < kinds.length - 1) gangway(g, x - (Lc + 1.3) / 2, 1.3, FLOOR, k); x -= Lc + 1.3; });
   return g;
 }
 /* ---------- a cab window with a driver visible behind glass (metro, local train) ---------- */
@@ -375,7 +394,7 @@ function cabBlock(parent, xFace, floor, W, col, label2, bands) {
 function makeMMTS() {
   const g = group(800, 0, 0); trackSet(g);
   const L = 15.5, cars = 3; let x = 6;
-  for (let k = 0; k < cars; k++) { const front = k === 0; const cg = railCar(g, x - (front ? 1.8 : 0) * 0, {kind: 'emu', L: 15.5, doors: [1.6, 5.1, L - 5.1, L - 1.6]}); fittings(cg); if (front) cabBlock(g, x + L / 2 + 3.6, FLOOR, 3.1, '#eef0f4', 'SECUNDERABAD', [[0.25, 0.75, '#f0c830'], [0.85, 0.97, '#1f4f9c']]); x -= L + 1.3; }
+  for (let k = 0; k < cars; k++) { const front = k === 0; const cg = railCar(g, x, {kind: 'emu', L: 15.5, doors: [1.6, 5.1, L - 5.1, L - 1.6], solidEnds: [...(k === 0 ? [1] : []), ...(k === cars - 1 ? [-1] : [])]}); fittings(cg); if (k < cars - 1) gangway(g, x - (L + 1.3) / 2, 1.3, FLOOR, 'emu'); if (front) cabBlock(g, x + L / 2 + 3.6, FLOOR, 3.1, '#eef0f4', 'SECUNDERABAD', [[0.25, 0.75, '#f0c830'], [0.85, 0.97, '#1f4f9c']]); x -= L + 1.3; }
   return g;
 }
 SETS.mmts = makeMMTS();
@@ -401,7 +420,7 @@ function makeMetro() {
   for (let x = -80; x <= 80; x += 7) { const z = 6 + rr(x, 3) * 3; cyl(0.1, 0.14, 1.8, mc('#6a4a2a'), x + 2, 0.9, z, g, 6); ball(1.1, mc(['#3a8a3a', '#4aa04a'][Math.abs(Math.floor(x)) % 2], 0.9), x + 2, 2.5, z, g, false); }
   for (let i = 0; i < 12; i++) { const h = 8 + rr(i, 5) * 14; box(6 + rr(i, 6) * 3, h, 6, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), -70 + i * 13, h / 2, -26, g, 0.1, false); }
   // the train: 3 cars, the front car with a cab, on the +z track
-  const L = 15.2; let x = 8; for (let k = 0; k < 3; k++) { const cg = railCar(g, x, {kind: 'metro', L, floor: FL, rail: RAIL, z: 2.6}); fittings(cg); if (k === 0) cabBlock(group(0, 0, 2.6, g), x + L / 2 + 3.6, FL, 3.1, '#e6eaf0', 'MIYAPUR', [[0.4, 0.62, '#c8342c'], [0.28, 0.36, '#1f6a3a']]); x -= L + 1.3; }
+  const L = 15.2; let x = 8; for (let k = 0; k < 3; k++) { const cg = railCar(g, x, {kind: 'metro', L, floor: FL, rail: RAIL, z: 2.6, solidEnds: [...(k === 0 ? [1] : []), ...(k === 2 ? [-1] : [])]}); fittings(cg); if (k < 2) gangway(group(0, 0, 2.6, g), x - (L + 1.3) / 2, 1.3, FL, 'metro'); if (k === 0) cabBlock(group(0, 0, 2.6, g), x + L / 2 + 3.6, FL, 3.1, '#e6eaf0', 'MIYAPUR', [[0.4, 0.62, '#c8342c'], [0.28, 0.36, '#1f6a3a']]); x -= L + 1.3; }
   return g;
 }
 SETS.metro = makeMetro();
@@ -416,8 +435,8 @@ function makeBus() {
   for (const k of [0, 1, 2]) human(g, -9 + k * 1.2, 0.2, -9.7, {pose: 'stand', yaw: 0.4, kind: k === 1 ? 'woman' : 'man', id: k + 11, item: k === 0 ? 'bag' : 'phone'});
   const bg = group(0, FY, 0, g);
   // shell
-  box(BL, 0.2, BW, mc('#4a4a52', 0.8), 0, -0.1, 0, bg, 0.02); box(BL - 0.1, 0.07, BW - 0.1, mc('#eee8dc', 0.9), 0, H + 0.03, 0, bg, 0.02, false);
-  box(BL + 0.1, 0.22, BW + 0.08, mc(cream, 0.5), 0, H + 0.2, 0, bg, 0.1); box(BL, 0.5, BW + 0.04, mc('#2a2a30', 0.6), 0, -0.45, 0, bg, 0.05);
+  box(BL, 0.2, BW, mc('#4a4a52', 0.8), 0, -0.1, 0, bg, 0.02); box(BL - 0.1, 0.07, BW - 0.1, mc('#eee8dc', 0.9), 0, H + 0.03, 0, bg, 0.02, false).userData.roof = true;
+  box(BL + 0.1, 0.22, BW + 0.08, mc(cream, 0.5), 0, H + 0.2, 0, bg, 0.1).userData.roof = true; box(BL, 0.5, BW + 0.04, mc('#2a2a30', 0.6), 0, -0.45, 0, bg, 0.05);
   const win = [-4.5, -2.9, -1.3, 0.3, 1.9], dX = BL / 2 - 1.7;
   const side = (s) => wallMat(BL, H + 0.2, (c, u, w, h) => {
     const Y = (m) => h - m * u, X = (m) => (m + BL / 2) * u;
@@ -428,8 +447,8 @@ function makeBus() {
     if (s < 0) { c.strokeStyle = '#c8ccd4'; c.lineWidth = 8; c.strokeRect(X(dX) - 0.55 * u, Y(2.2), 1.1 * u, 2.2 * u); }
     c.fillStyle = '#ffffff'; c.fillRect(0, Y(0.2), 0, 0);
   }, false, 110);
-  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(BL, H + 0.2), side(s), 0, H / 2 - 0.0, s * BW / 2, bg, false); if (s < 0) p.rotation.y = Math.PI; }
-  for (const s of [1, -1]) for (const x of win) add(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.5}), x, 1.4, s * (BW / 2 - 0.02), bg, false);
+  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(BL, H + 0.2), side(s), 0, H / 2 - 0.0, s * BW / 2, bg, false); p.userData.wall = s; if (s < 0) p.rotation.y = Math.PI; }
+  for (const s of [1, -1]) for (const x of win) add(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.5}), x, 1.4, s * (BW / 2 - 0.02), bg, false).userData.wall = s;
   // front wall: a big windscreen
   const fr = group(BL / 2 - 0.02, 0, 0, bg); fr.rotation.y = Math.PI / 2;
   add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => rrect(c, 0.2 * u, h - 2.15 * u, w - 0.4 * u, 1.35 * u, 14)); c.strokeStyle = '#2a2a30'; c.lineWidth = 9; c.strokeRect(0.2 * u, h - 2.15 * u, w - 0.4 * u, 1.35 * u); c.beginPath(); c.moveTo(w / 2, h - 2.15 * u); c.lineTo(w / 2, h - 0.8 * u); c.stroke(); }, false, 130), 0, H / 2, 0.02, fr, false);
@@ -452,7 +471,8 @@ function makeBus() {
   box(0.5, 0.2, 0.06, mc('#1a1a22', 0.6), 0.5, 2.05, -0.15, fr, 0.02, false); box(0.46, 0.16, 0.02, mc('#c8e0f4', 0.05, 0.9), 0.5, 2.05, -0.12, fr, 0.005, false);
   // tail
   const tl = group(-BL / 2 + 0.02, 0, 0, bg); tl.rotation.y = -Math.PI / 2;
-  add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => rrect(c, 0.5 * u, h - 2.0 * u, w - 1.0 * u, 0.9 * u, 10)); c.strokeStyle = '#2a2a30'; c.lineWidth = 8; c.strokeRect(0.5 * u, h - 2.0 * u, w - 1.0 * u, 0.9 * u); c.fillStyle = '#ffffff'; c.font = `700 ${0.3 * u}px BT2, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TSRTC', w / 2, h - 0.35 * u); }, false, 130), 0, H / 2, 0.02, tl, false);
+  add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => { rrect(c, 0.8 * u, h - 2.05 * u, 1.0 * u, 1.95 * u, 8); }); c.strokeStyle = '#c8ccd4'; c.lineWidth = 8; c.strokeRect(0.8 * u, h - 2.05 * u, 1.0 * u, 1.95 * u); c.fillStyle = '#ffffff'; c.font = `700 ${0.3 * u}px BT2, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TSRTC', w / 2, h - 0.35 * u); }, false, 130), 0, H / 2, 0.02, tl, false);
+  box(0.08, 0.35, 0.06, mc('#c8342c', 0.5), -0.55, 0.95, 0.06, tl, 0.02, false); add(new THREE.PlaneGeometry(0.7, 0.18), new THREE.MeshBasicMaterial({map: ctex(256, 66, (c, w, h) => { c.fillStyle = '#1f9a4a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 32px BT2, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT · నిష్క్రమణ', w / 2, h / 2 + 2); }), toneMapped: false}), -0.5, 2.15, 0.06, tl, false);
   box(BW + 0.1, 0.9, 0.3, mc(red, 0.45), 0, -0.4, 0.1, tl, 0.08); for (const hz of [-1, 1]) { box(0.3, 0.2, 0.08, emis('#ff2a2a'), hz * 1.05, 0.2, 0.15, tl, 0.04, false); box(0.14, 0.1, 0.08, emis('#ffa030'), hz * 1.05, 0.55, 0.15, tl, 0.02, false); }
   for (let i = 0; i < 6; i++) box(0.05, 0.04, 0.3, mc('#c8ccd4', 0.3, 0.8), -0.9, 0.0 + i * 0.4, 0.2, tl, 0.005, false);
   // wheels, arches, mud flaps, steps, handrail
@@ -470,10 +490,16 @@ function makeBus() {
   box(0.4, 0.6, BW - 0.3, mc('#2a2a30', 0.7), BL / 2 - 0.4, 0.6, 0, bg, 0.05); const sw = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), mc('#17101a', 0.6)); sw.position.set(BL / 2 - 0.6, 1.0, 0.95); sw.rotation.y = Math.PI / 2; sw.rotation.x = 0.4; sw.castShadow = true; bg.add(sw);
   const cond = human(bg, dX + 0.9, 0, -0.35, {pose: 'stand', yaw: -Math.PI / 2.4, kind: 'khaki', id: 3, item: 'satchel'}); box(0.12, 0.18, 0.1, emis('#9ad8ff'), dX + 0.78, 1.12, -0.6, bg, 0.02, false);
   const brd = human(g, dX, 0.62, -BW / 2 - 0.5, {pose: 'stand', yaw: Math.PI, kind: 'woman', id: 3, item: 'bag'}); brd.scale.setScalar(0.95);
+  // exits: folding front door leaves, an EXIT sign, a cab partition, a fire extinguisher and a roof hatch
+  for (const dxs of [-0.5, 0.5]) { const lf = box(0.5, 2.0, 0.04, mc('#c8ccd4', 0.4, 0.6), dX + dxs * 0.8, 1.0, -BW / 2 + 0.25, bg, 0.01, false); lf.rotation.y = dxs * 2.2; }
+  box(0.5, 0.12, 0.04, emis('#3ad06a'), dX, 2.28, -BW / 2 + 0.08, bg, 0.01, false);
+  box(0.06, 1.3, 1.25, mc('#2a2a30', 0.7), BL / 2 - 1.9, 0.75, 0.6, bg, 0.02); cyl(0.07, 0.07, 0.35, mc('#c8342c', 0.6), BL / 2 - 1.5, 0.28, 1.15, bg, 10);
+  const roofStart = bg.children.length; box(0.9, 0.12, 0.9, mc('#c8ccd4', 0.4, 0.5), 1.8, H + 0.36, 0, bg, 0.03);   // roof emergency hatch
   // luggage on the roof, tied down
   box(BL - 1.5, 0.05, BW - 0.3, mc('#6a6a72', 0.4, 0.6), -0.2, H + 0.5, 0, bg, 0.01, false); for (const z of [-1.1, 1.1]) box(BL - 1.5, 0.12, 0.05, mc('#6a6a72', 0.4, 0.6), -0.2, H + 0.6, z, bg, 0.01, false);
   for (let i = 0; i < 6; i++) box(0.8 + rr(i, 2) * 0.7, 0.4 + rr(i, 3) * 0.4, 0.8 + rr(i, 4) * 0.5, mc(['#8a4a2a', '#2a6a8a', '#7a3a7a', '#c8a050', '#4a7a3a', '#c8342c'][i], 0.9), -4.5 + i * 1.7, H + 0.75, (rr(i, 5) - 0.5) * 0.8, bg, 0.08);
   box(BL - 2, 0.03, 0.03, mc('#c8a050', 0.9), -0.2, H + 0.78, 0.5, bg, 0.005, false);
+  for (let i = roofStart; i < bg.children.length; i++) bg.children[i].userData.roof = true;
   return g;
 }
 SETS.bus = makeBus();

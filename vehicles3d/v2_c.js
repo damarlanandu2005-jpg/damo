@@ -7,11 +7,19 @@ function fittings(cg, o = {}) {
     for (const tx of [-3.2, 3.2]) box(1.4, 0.5, 0.7, mc('#2a2a30', 0.6), tx, -0.55, s * 0.85, cg, 0.06);   // under-slung tanks
   }
   box(L - 2.5, 0.18, W - 0.5, mc('#17356a', 0.6), 0, -0.3, 0, cg, 0.04);
-  for (const e of [1, -1]) { box(1.1, 2.6, W - 0.3, mc('#17101a', 0.9), e * (L / 2 + 0.45), H / 2 - 0.1, 0, cg, 0.1); cylX(0.12, 0.6, mc('#2a2a30', 0.5, 0.6), e * (L / 2 + 0.3), -0.05, 0, cg, 12); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, 0.7, cg, 0.02); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, -0.7, cg, 0.02); }
-  if (kind === 'ac') for (const ax of [-3.5, 3.5]) box(2.4, 0.38, 1.3, mc('#e8ecf2', 0.5, 0.3), ax, H + 0.5, 0, cg, 0.08);
-  else if (kind !== 'metro') for (let i = 0; i < 5; i++) cyl(0.11, 0.14, 0.2, mc('#9a9ca4', 0.5, 0.5), -5.5 + i * 2.7, H + 0.43, 0, cg, 12);
+  for (const e of [1, -1]) { cylX(0.12, 0.6, mc('#2a2a30', 0.5, 0.6), e * (L / 2 + 0.3), -0.05, 0, cg, 12); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, 0.7, cg, 0.02); box(0.12, 0.3, 0.3, mc('#b8bcc4', 0.3, 0.8), e * (L / 2 + 0.1), -0.2, -0.7, cg, 0.02); }
+  if (kind === 'ac') for (const ax of [-3.5, 3.5]) box(2.4, 0.38, 1.3, mc('#e8ecf2', 0.5, 0.3), ax, H + 0.5, 0, cg, 0.08).userData.roof = true;
+  else if (kind !== 'metro') for (let i = 0; i < 5; i++) cyl(0.11, 0.14, 0.2, mc('#9a9ca4', 0.5, 0.5), -5.5 + i * 2.7, H + 0.43, 0, cg, 12).userData.roof = true;
   for (const s of [1, -1]) box(L - 3, 0.06, 0.05, mc('#c8ccd4', 0.3, 0.8), 0, 1.45, s * (W / 2 + 0.03), cg, 0.005, false);   // grab rail
   const bo = {wb: 1.0, r: 0.45, floor: cg.userData.floor, rail: cg.userData.rail}; bogie(cg, -L / 2 + 2.6, bo); bogie(cg, L / 2 - 2.6, bo);
+}
+/* ---------- the rubber vestibule (gangway) joining two coaches ---------- */
+function gangway(parent, x, gap, floor, kind) {
+  const w = kind === 'metro' || kind === 'emu' ? 2.2 : 1.0, g = group(x, floor, 0, parent);
+  box(gap + 0.2, 0.08, w + 0.3, mc('#3a3a42', 0.7), 0, -0.04, 0, g, 0.02);
+  for (const s of [1, -1]) box(gap + 0.1, 2.2, 0.12, mc('#1a1a1e', 0.9), 0, 1.05, s * (w / 2 + 0.12), g, 0.02);
+  box(gap + 0.1, 0.12, w + 0.36, mc('#1a1a1e', 0.9), 0, 2.15, 0, g, 0.02);
+  for (let i = 0; i < 5; i++) for (const s of [1, -1]) box(0.03, 2.2, 0.16, mc('#3a3a3e', 0.9), -gap / 2 + 0.1 + i * (gap - 0.2) / 4, 1.05, s * (w / 2 + 0.12), g, 0.005, false);
 }
 /* ---------- electric loco: blue, with a driver and assistant visible in the cab ---------- */
 function makeLoco(parent, x, o = {}) {
@@ -62,6 +70,7 @@ function makeExpress() {
   const g = group(0, 0, 0); trackSet(g);
   makeLoco(g, 8.4);
   const gap = 0.9, Lc = 15.5; let x = 8.4 - 17 / 2 - 1.0 - Lc / 2;
-  for (const k of ['ac', 'sl', 'gs', 'gs']) { const cg = railCar(g, x, {kind: k, L: Lc}); fittings(cg); x -= Lc + 1.3; }
+  const kinds = ['ac', 'sl', 'gs', 'gs'];
+  kinds.forEach((k, i) => { const cg = railCar(g, x, {kind: k, L: Lc, solidEnds: [...(i === 0 ? [1] : []), ...(i === kinds.length - 1 ? [-1] : [])]}); fittings(cg); if (i < kinds.length - 1) gangway(g, x - (Lc + 1.3) / 2, 1.3, FLOOR, k); x -= Lc + 1.3; });
   return g;
 }

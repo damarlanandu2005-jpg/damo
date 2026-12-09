@@ -9,8 +9,8 @@ function makeBus() {
   for (const k of [0, 1, 2]) human(g, -9 + k * 1.2, 0.2, -9.7, {pose: 'stand', yaw: 0.4, kind: k === 1 ? 'woman' : 'man', id: k + 11, item: k === 0 ? 'bag' : 'phone'});
   const bg = group(0, FY, 0, g);
   // shell
-  box(BL, 0.2, BW, mc('#4a4a52', 0.8), 0, -0.1, 0, bg, 0.02); box(BL - 0.1, 0.07, BW - 0.1, mc('#eee8dc', 0.9), 0, H + 0.03, 0, bg, 0.02, false);
-  box(BL + 0.1, 0.22, BW + 0.08, mc(cream, 0.5), 0, H + 0.2, 0, bg, 0.1); box(BL, 0.5, BW + 0.04, mc('#2a2a30', 0.6), 0, -0.45, 0, bg, 0.05);
+  box(BL, 0.2, BW, mc('#4a4a52', 0.8), 0, -0.1, 0, bg, 0.02); box(BL - 0.1, 0.07, BW - 0.1, mc('#eee8dc', 0.9), 0, H + 0.03, 0, bg, 0.02, false).userData.roof = true;
+  box(BL + 0.1, 0.22, BW + 0.08, mc(cream, 0.5), 0, H + 0.2, 0, bg, 0.1).userData.roof = true; box(BL, 0.5, BW + 0.04, mc('#2a2a30', 0.6), 0, -0.45, 0, bg, 0.05);
   const win = [-4.5, -2.9, -1.3, 0.3, 1.9], dX = BL / 2 - 1.7;
   const side = (s) => wallMat(BL, H + 0.2, (c, u, w, h) => {
     const Y = (m) => h - m * u, X = (m) => (m + BL / 2) * u;
@@ -21,8 +21,8 @@ function makeBus() {
     if (s < 0) { c.strokeStyle = '#c8ccd4'; c.lineWidth = 8; c.strokeRect(X(dX) - 0.55 * u, Y(2.2), 1.1 * u, 2.2 * u); }
     c.fillStyle = '#ffffff'; c.fillRect(0, Y(0.2), 0, 0);
   }, false, 110);
-  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(BL, H + 0.2), side(s), 0, H / 2 - 0.0, s * BW / 2, bg, false); if (s < 0) p.rotation.y = Math.PI; }
-  for (const s of [1, -1]) for (const x of win) add(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.5}), x, 1.4, s * (BW / 2 - 0.02), bg, false);
+  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(BL, H + 0.2), side(s), 0, H / 2 - 0.0, s * BW / 2, bg, false); p.userData.wall = s; if (s < 0) p.rotation.y = Math.PI; }
+  for (const s of [1, -1]) for (const x of win) add(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.5}), x, 1.4, s * (BW / 2 - 0.02), bg, false).userData.wall = s;
   // front wall: a big windscreen
   const fr = group(BL / 2 - 0.02, 0, 0, bg); fr.rotation.y = Math.PI / 2;
   add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => rrect(c, 0.2 * u, h - 2.15 * u, w - 0.4 * u, 1.35 * u, 14)); c.strokeStyle = '#2a2a30'; c.lineWidth = 9; c.strokeRect(0.2 * u, h - 2.15 * u, w - 0.4 * u, 1.35 * u); c.beginPath(); c.moveTo(w / 2, h - 2.15 * u); c.lineTo(w / 2, h - 0.8 * u); c.stroke(); }, false, 130), 0, H / 2, 0.02, fr, false);
@@ -45,7 +45,8 @@ function makeBus() {
   box(0.5, 0.2, 0.06, mc('#1a1a22', 0.6), 0.5, 2.05, -0.15, fr, 0.02, false); box(0.46, 0.16, 0.02, mc('#c8e0f4', 0.05, 0.9), 0.5, 2.05, -0.12, fr, 0.005, false);
   // tail
   const tl = group(-BL / 2 + 0.02, 0, 0, bg); tl.rotation.y = -Math.PI / 2;
-  add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => rrect(c, 0.5 * u, h - 2.0 * u, w - 1.0 * u, 0.9 * u, 10)); c.strokeStyle = '#2a2a30'; c.lineWidth = 8; c.strokeRect(0.5 * u, h - 2.0 * u, w - 1.0 * u, 0.9 * u); c.fillStyle = '#ffffff'; c.font = `700 ${0.3 * u}px BT2, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TSRTC', w / 2, h - 0.35 * u); }, false, 130), 0, H / 2, 0.02, tl, false);
+  add(new THREE.PlaneGeometry(BW, H + 0.2), wallMat(BW, H + 0.2, (c, u, w, h) => { c.fillStyle = red; c.fillRect(0, 0, w, h); c.fillStyle = cream; c.fillRect(0, h - 0.7 * u, w, 0.1 * u); cut(c, () => { rrect(c, 0.8 * u, h - 2.05 * u, 1.0 * u, 1.95 * u, 8); }); c.strokeStyle = '#c8ccd4'; c.lineWidth = 8; c.strokeRect(0.8 * u, h - 2.05 * u, 1.0 * u, 1.95 * u); c.fillStyle = '#ffffff'; c.font = `700 ${0.3 * u}px BT2, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TSRTC', w / 2, h - 0.35 * u); }, false, 130), 0, H / 2, 0.02, tl, false);
+  box(0.08, 0.35, 0.06, mc('#c8342c', 0.5), -0.55, 0.95, 0.06, tl, 0.02, false); add(new THREE.PlaneGeometry(0.7, 0.18), new THREE.MeshBasicMaterial({map: ctex(256, 66, (c, w, h) => { c.fillStyle = '#1f9a4a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 32px BT2, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT · నిష్క్రమణ', w / 2, h / 2 + 2); }), toneMapped: false}), -0.5, 2.15, 0.06, tl, false);
   box(BW + 0.1, 0.9, 0.3, mc(red, 0.45), 0, -0.4, 0.1, tl, 0.08); for (const hz of [-1, 1]) { box(0.3, 0.2, 0.08, emis('#ff2a2a'), hz * 1.05, 0.2, 0.15, tl, 0.04, false); box(0.14, 0.1, 0.08, emis('#ffa030'), hz * 1.05, 0.55, 0.15, tl, 0.02, false); }
   for (let i = 0; i < 6; i++) box(0.05, 0.04, 0.3, mc('#c8ccd4', 0.3, 0.8), -0.9, 0.0 + i * 0.4, 0.2, tl, 0.005, false);
   // wheels, arches, mud flaps, steps, handrail
@@ -63,10 +64,16 @@ function makeBus() {
   box(0.4, 0.6, BW - 0.3, mc('#2a2a30', 0.7), BL / 2 - 0.4, 0.6, 0, bg, 0.05); const sw = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 24), mc('#17101a', 0.6)); sw.position.set(BL / 2 - 0.6, 1.0, 0.95); sw.rotation.y = Math.PI / 2; sw.rotation.x = 0.4; sw.castShadow = true; bg.add(sw);
   const cond = human(bg, dX + 0.9, 0, -0.35, {pose: 'stand', yaw: -Math.PI / 2.4, kind: 'khaki', id: 3, item: 'satchel'}); box(0.12, 0.18, 0.1, emis('#9ad8ff'), dX + 0.78, 1.12, -0.6, bg, 0.02, false);
   const brd = human(g, dX, 0.62, -BW / 2 - 0.5, {pose: 'stand', yaw: Math.PI, kind: 'woman', id: 3, item: 'bag'}); brd.scale.setScalar(0.95);
+  // exits: folding front door leaves, an EXIT sign, a cab partition, a fire extinguisher and a roof hatch
+  for (const dxs of [-0.5, 0.5]) { const lf = box(0.5, 2.0, 0.04, mc('#c8ccd4', 0.4, 0.6), dX + dxs * 0.8, 1.0, -BW / 2 + 0.25, bg, 0.01, false); lf.rotation.y = dxs * 2.2; }
+  box(0.5, 0.12, 0.04, emis('#3ad06a'), dX, 2.28, -BW / 2 + 0.08, bg, 0.01, false);
+  box(0.06, 1.3, 1.25, mc('#2a2a30', 0.7), BL / 2 - 1.9, 0.75, 0.6, bg, 0.02); cyl(0.07, 0.07, 0.35, mc('#c8342c', 0.6), BL / 2 - 1.5, 0.28, 1.15, bg, 10);
+  const roofStart = bg.children.length; box(0.9, 0.12, 0.9, mc('#c8ccd4', 0.4, 0.5), 1.8, H + 0.36, 0, bg, 0.03);   // roof emergency hatch
   // luggage on the roof, tied down
   box(BL - 1.5, 0.05, BW - 0.3, mc('#6a6a72', 0.4, 0.6), -0.2, H + 0.5, 0, bg, 0.01, false); for (const z of [-1.1, 1.1]) box(BL - 1.5, 0.12, 0.05, mc('#6a6a72', 0.4, 0.6), -0.2, H + 0.6, z, bg, 0.01, false);
   for (let i = 0; i < 6; i++) box(0.8 + rr(i, 2) * 0.7, 0.4 + rr(i, 3) * 0.4, 0.8 + rr(i, 4) * 0.5, mc(['#8a4a2a', '#2a6a8a', '#7a3a7a', '#c8a050', '#4a7a3a', '#c8342c'][i], 0.9), -4.5 + i * 1.7, H + 0.75, (rr(i, 5) - 0.5) * 0.8, bg, 0.08);
   box(BL - 2, 0.03, 0.03, mc('#c8a050', 0.9), -0.2, H + 0.78, 0.5, bg, 0.005, false);
+  for (let i = roofStart; i < bg.children.length; i++) bg.children[i].userData.roof = true;
   return g;
 }
 SETS.bus = makeBus();

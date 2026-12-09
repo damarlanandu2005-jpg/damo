@@ -1,0 +1,7 @@
+cat world_head.js v2_a.js v2_b.js v2_c.js v2_d.js v2_e.js v2_f.js > world.js
+cat >> world.js <<'EOT'
+SETS.express = makeExpress();
+export const hemi = new THREE.HemisphereLight('#bcd0ee', '#5a5850', 1.1); scene.add(hemi);
+export const sun = new THREE.DirectionalLight('#fff0d8', 2.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+Object.assign(sun.shadow.camera, {left: -26, right: 26, top: 18, bottom: -18, near: 1, far: 120}); scene.add(sun, sun.target);
+EOT

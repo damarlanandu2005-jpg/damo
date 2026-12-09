@@ -10,7 +10,7 @@ function cabBlock(parent, xFace, floor, W, col, label2, bands) {
 function makeMMTS() {
   const g = group(800, 0, 0); trackSet(g);
   const L = 15.5, cars = 3; let x = 6;
-  for (let k = 0; k < cars; k++) { const front = k === 0; const cg = railCar(g, x - (front ? 1.8 : 0) * 0, {kind: 'emu', L: 15.5, doors: [1.6, 5.1, L - 5.1, L - 1.6]}); fittings(cg); if (front) cabBlock(g, x + L / 2 + 3.6, FLOOR, 3.1, '#eef0f4', 'SECUNDERABAD', [[0.25, 0.75, '#f0c830'], [0.85, 0.97, '#1f4f9c']]); x -= L + 1.3; }
+  for (let k = 0; k < cars; k++) { const front = k === 0; const cg = railCar(g, x, {kind: 'emu', L: 15.5, doors: [1.6, 5.1, L - 5.1, L - 1.6], solidEnds: [...(k === 0 ? [1] : []), ...(k === cars - 1 ? [-1] : [])]}); fittings(cg); if (k < cars - 1) gangway(g, x - (L + 1.3) / 2, 1.3, FLOOR, 'emu'); if (front) cabBlock(g, x + L / 2 + 3.6, FLOOR, 3.1, '#eef0f4', 'SECUNDERABAD', [[0.25, 0.75, '#f0c830'], [0.85, 0.97, '#1f4f9c']]); x -= L + 1.3; }
   return g;
 }
 SETS.mmts = makeMMTS();
@@ -36,7 +36,7 @@ function makeMetro() {
   for (let x = -80; x <= 80; x += 7) { const z = 6 + rr(x, 3) * 3; cyl(0.1, 0.14, 1.8, mc('#6a4a2a'), x + 2, 0.9, z, g, 6); ball(1.1, mc(['#3a8a3a', '#4aa04a'][Math.abs(Math.floor(x)) % 2], 0.9), x + 2, 2.5, z, g, false); }
   for (let i = 0; i < 12; i++) { const h = 8 + rr(i, 5) * 14; box(6 + rr(i, 6) * 3, h, 6, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), -70 + i * 13, h / 2, -26, g, 0.1, false); }
   // the train: 3 cars, the front car with a cab, on the +z track
-  const L = 15.2; let x = 8; for (let k = 0; k < 3; k++) { const cg = railCar(g, x, {kind: 'metro', L, floor: FL, rail: RAIL, z: 2.6}); fittings(cg); if (k === 0) cabBlock(group(0, 0, 2.6, g), x + L / 2 + 3.6, FL, 3.1, '#e6eaf0', 'MIYAPUR', [[0.4, 0.62, '#c8342c'], [0.28, 0.36, '#1f6a3a']]); x -= L + 1.3; }
+  const L = 15.2; let x = 8; for (let k = 0; k < 3; k++) { const cg = railCar(g, x, {kind: 'metro', L, floor: FL, rail: RAIL, z: 2.6, solidEnds: [...(k === 0 ? [1] : []), ...(k === 2 ? [-1] : [])]}); fittings(cg); if (k < 2) gangway(group(0, 0, 2.6, g), x - (L + 1.3) / 2, 1.3, FL, 'metro'); if (k === 0) cabBlock(group(0, 0, 2.6, g), x + L / 2 + 3.6, FL, 3.1, '#e6eaf0', 'MIYAPUR', [[0.4, 0.62, '#c8342c'], [0.28, 0.36, '#1f6a3a']]); x -= L + 1.3; }
   return g;
 }
 SETS.metro = makeMetro();

@@ -38,7 +38,7 @@ function human(parent, x, y, z, o = {}) {
     if (k === 'kid') ball(0.135, mc('#1a1414'), 0, hy + 0.045, -0.01, body, false).scale.set(1, 0.55, 1);
   };
   if (pose === 'stand' || pose === 'lie') {
-    if (k === 'woman') { const sk = cyl(0.12, 0.32, 0.85, shirt, 0, 0.45, 0, body, 14); }
+    if (k === 'woman' && pose !== 'lie') { const sk = cyl(0.12, 0.32, 0.85, shirt, 0, 0.45, 0, body, 14); }
     else for (const lx of [-0.08, 0.08]) cyl(0.065, 0.065, 0.82, pants, lx, 0.41, 0, body, 8);
     box(0.36, 0.55, 0.21, shirt, 0, 1.07, 0, body, 0.06);
     for (const ax of [-1, 1]) { const a = cyl(0.045, 0.04, 0.5, shirt, ax * 0.22, 1.1, 0, body, 8); a.rotation.z = -ax * 0.12; ball(0.045, skin, ax * 0.25, 0.84, 0, body, false); }

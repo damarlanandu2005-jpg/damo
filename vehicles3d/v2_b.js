@@ -40,14 +40,24 @@ function railCar(parent, x, o = {}) {
     for (const dx of doors) { const dw = kind === 'metro' ? 1.3 : 0.95; c.strokeStyle = '#f0c830'; c.lineWidth = 8; c.strokeRect((dx - dw / 2) * u, Y(2.4), dw * u, 2.4 * u); }
   };
   const wm = wallMat(L, H + 0.1, draw, kind === 'ac');
-  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(L, H + 0.1), wm, 0, H / 2 - 0.05, s * W / 2, cg, false); if (s < 0) p.rotation.y = Math.PI; }
+  for (const s of [1, -1]) { const p = add(new THREE.PlaneGeometry(L, H + 0.1), wm, 0, H / 2 - 0.05, s * W / 2, cg, false); p.userData.wall = s; if (s < 0) p.rotation.y = Math.PI; }
   // tinted glass for sealed windows (AC, metro, EMU)
-  if (kind === 'ac' || kind === 'metro' || kind === 'emu') for (const s of [1, -1]) for (const wx of winX) add(new THREE.PlaneGeometry(winW, wh), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: kind === 'ac' ? 0.55 : 0.22, roughness: 0.1, metalness: 0.5}), wx - L / 2, wy + wh / 2 - 0.0, s * (W / 2 - 0.015), cg, false);
+  if (kind === 'ac' || kind === 'metro' || kind === 'emu') for (const s of [1, -1]) for (const wx of winX) add(new THREE.PlaneGeometry(winW, wh), new THREE.MeshStandardMaterial({color: '#304860', transparent: true, opacity: kind === 'ac' ? 0.55 : 0.22, roughness: 0.1, metalness: 0.5}), wx - L / 2, wy + wh / 2 - 0.0, s * (W / 2 - 0.015), cg, false).userData.wall = s;
   box(L, 0.18, W - 0.02, mc('#4a4a52', 0.8), 0, -0.09, 0, cg, 0.02);                          // floor
-  box(L - 0.1, 0.07, W - 0.14, mc('#eee8dc', 0.9), 0, H + 0.03, 0, cg, 0.02, false);          // ceiling
-  for (let i = 0; i < 6; i++) box(0.9, 0.03, 0.18, emis('#fff6d8'), -L / 2 + 1.5 + i * ((L - 3) / 5), H - 0.01, 0, cg, 0.01, false);   // lights
-  for (const e of [1, -1]) box(0.12, H + 0.1, W - 0.04, mc(base, 0.6), e * (L / 2 - 0.06), H / 2 - 0.05, 0, cg, 0.02);
-  const roof = cylX(W / 2 + 0.02, L, mc(kind === 'ac' || kind === 'metro' || kind === 'emu' ? '#c8ccd4' : '#b8bcc4', 0.6), 0, H, 0, cg, 28); roof.scale.set(0.27, 1, 1);
+  box(L - 0.1, 0.07, W - 0.14, mc('#eee8dc', 0.9), 0, H + 0.03, 0, cg, 0.02, false).userData.roof = true;          // ceiling
+  for (let i = 0; i < 6; i++) box(0.9, 0.03, 0.18, emis('#fff6d8'), -L / 2 + 1.5 + i * ((L - 3) / 5), H - 0.01, 0, cg, 0.01, false).userData.roof = true;   // lights
+  const solid = o.solidEnds ?? [], ow = kind === 'metro' || kind === 'emu' ? 2.2 : 0.95, oh = 2.1, Wi = W - 0.04;
+  for (const e of [1, -1]) { const ex = e * (L / 2 - 0.06);
+    if (solid.includes(e)) { box(0.12, H + 0.1, Wi, mc(base, 0.6), ex, H / 2 - 0.05, 0, cg, 0.02); continue; }
+    for (const sg of [1, -1]) box(0.12, H + 0.1, (Wi - ow) / 2, mc(base, 0.6), ex, H / 2 - 0.05, sg * (ow / 2 + (Wi - ow) / 4), cg, 0.02);
+    box(0.12, H - oh, ow, mc(base, 0.6), ex, (oh + H) / 2, 0, cg, 0.02);
+    box(0.5, 0.06, ow + 0.1, mc('#3a3a42', 0.7), e * (L / 2 + 0.0), 0.0, 0, cg, 0.01, false); }   // the doorway through the end wall, with a floor plate
+  if (kind === 'gs' || kind === 'sl' || kind === 'ac' || kind === 'pantry') {   // a toilet cubicle at one end, with its door facing the aisle
+    box(1.3, 2.3, 1.3, mc('#d8d4c8', 0.8), -L / 2 + 1.2, 1.15, W / 2 - 0.85, cg, 0.04); add(new THREE.PlaneGeometry(0.8, 1.9), new THREE.MeshBasicMaterial({map: label('TOILET\nటాయిలెట్', 256, 480, '#2a55a4', '#ffffff', 52, {r: 10}), toneMapped: false}), -L / 2 + 1.2, 1.1, W / 2 - 0.85 - 0.66, cg, false).rotation.y = Math.PI; box(0.1, 0.1, 0.03, emis('#3ad06a'), -L / 2 + 1.55, 1.7, W / 2 - 0.85 - 0.67, cg, 0.01, false); }
+  for (const dx of doors) for (const s of [1, -1]) box(0.14, 0.14, 0.08, mc('#c8342c', 0.5), dx - L / 2 + 0.62, 1.9, s * (W / 2 - 0.1), cg, 0.02, false);   // alarm chain box beside each door
+  if (kind === 'metro') for (const dx of doors) for (const s of [1, -1]) box(0.5, 0.08, 0.05, emis('#ff3a2a'), dx - L / 2, H - 0.15, s * (W / 2 - 0.05), cg, 0.01, false);   // door-closing light
+  if (kind === 'gs' || kind === 'sl' || kind === 'pantry') for (let i = 0; i < 4; i++) { const fx = -L / 2 + 2.5 + i * 3.4; for (const r of [0, 1.57]) { const bl = box(1.1, 0.02, 0.14, mc('#9a9ca4', 0.4, 0.5), fx, H - 0.1, 0, cg, 0.005, false); bl.rotation.y = r; bl.userData.roof = true; } cyl(0.06, 0.06, 0.12, mc('#6a6a72'), fx, H - 0.04, 0, cg, 8).userData.roof = true; }   // ceiling fans
+  const roof = cylX(W / 2 + 0.02, L, mc(kind === 'ac' || kind === 'metro' || kind === 'emu' ? '#c8ccd4' : '#b8bcc4', 0.6), 0, H, 0, cg, 28); roof.scale.set(0.27, 1, 1); roof.userData.roof = true;
   // furnishing and people
   const furnish = {gs: furnishGS, sl: furnishSL, ac: furnishAC, emu: furnishEMU, metro: furnishMetro, pantry: furnishGS}[kind]; furnish(cg, L, W, H, winX, doors);
   cg.userData = {L, W, H, kind, winX, doors, floor: o.floor ?? FLOOR, rail: o.rail ?? 0.25};
@@ -63,35 +73,35 @@ function furnishGS(cg, L, W, H, winX, doors) {
   for (const dx of doors) for (let k = 0; k < 2; k++) human(cg, dx - L / 2 + (k - 0.5) * 0.4, 0, 0.5 * (k ? 1 : -1) + 0.2, {pose: 'stand', yaw: Math.PI / 2 * (k ? 1 : -1), kind: 'man', id: 40 + k + (dx > 5 ? 3 : 0), item: 'phone'});
   for (const i of [-4.5, -1.5, 1.8, 4.8]) { cyl(0.04, 0.04, H, mc('#c8ccd4', 0.3, 0.8), i, H / 2, 0, cg, 8); }
 }
+function berths(cg, L, W, H, ac) {
+  const n = 6, x0 = -L / 2 + 2.9, pitch = 2.1, blank = ['#e8e4dc', '#c8d8e8', '#e0c8c8'], col = ac ? '#c8c4bc' : '#2a55a4', upc = ac ? '#bdb9b0' : '#3a68b8';
+  const lay = (x, y, z, k, id, ph) => { const h = human(cg, 0, 0, 0, {pose: 'lie', kind: k, id, item: ph ? 'phone' : undefined}); h.rotation.order = 'YXZ'; h.rotation.set(-Math.PI / 2, 0, Math.PI / 2); h.position.set(x + 0.85, y + 0.1, z); return h; };
+  for (let i = 0; i < n; i++) { const xb = x0 + i * pitch;
+    for (const s of [1, -1]) { const zz = s * (W / 2 - 0.45), zw = s * (W / 2 - 0.12), q = i * 2 + (s > 0 ? 1 : 0);
+      box(1.9, 0.1, 0.6, mc(col, 0.85), xb, 0.42, zz, cg, 0.03); box(1.9, 0.5, 0.06, mc(col, 0.85), xb, 0.72, zw, cg, 0.03);
+      box(1.9, 0.08, 0.62, mc(upc, 0.85), xb, 1.95, zz, cg, 0.02);
+      const down = q % 3 === 0;
+      if (down) box(1.9, 0.08, 0.62, mc(col, 0.85), xb, 1.2, zz, cg, 0.02); else box(1.9, 0.05, 0.5, mc(col, 0.85), xb, 1.5, zw, cg, 0.02).rotation.x = s * 1.5;   // middle berth: down, or folded against the wall
+      box(0.05, 0.9, 0.5, mc('#8a8c94', 0.5, 0.5), xb + pitch / 2 - 0.12, 1.0, zz, cg, 0.01, false); for (let r = 0; r < 4; r++) box(0.04, 0.03, 0.3, mc('#c8ccd4', 0.4, 0.7), xb + pitch / 2 - 0.15, 0.7 + r * 0.38, zz, cg, 0.005, false);   // ladder
+      if (ac) { if (rr(q, 1) < 0.8) { lay(xb, 0.5, zz, rr(q, 2) < 0.4 ? 'woman' : 'man', q, rr(q, 3) < 0.5); box(1.1, 0.14, 0.55, mc(blank[q % 3], 0.95), xb - 0.1, 0.62, zz, cg, 0.06, false); }
+        if (down && rr(q, 4) < 0.8) lay(xb, 1.28, zz, 'man', q + 40, true); if (rr(q, 5) < 0.7) { lay(xb, 2.03, zz, rr(q, 6) < 0.4 ? 'woman' : 'man', q + 7, rr(q, 8) < 0.4); box(1.1, 0.14, 0.55, mc(blank[(q + 1) % 3], 0.95), xb - 0.1, 2.15, zz, cg, 0.06, false); }
+        box(0.02, 1.0, 0.5, mc('#7a1f2a', 0.9), xb - 0.9, 1.4, zz + s * 0.0, cg, 0.01, false); }
+      else { if (q % 2) lay(xb, 0.5, zz, 'man', q, true); else for (const k of [-0.45, 0.45]) human(cg, xb + k, 0, zz - s * 0.02, {pose: 'sit', yaw: s > 0 ? Math.PI : 0, kind: rr(q, k + 3) < 0.35 ? 'woman' : 'man', id: q * 3 + k * 5, item: rr(q, k * 8) < 0.5 ? 'phone' : rr(q, k * 3) < 0.4 ? 'cup' : undefined});
+        if (down) lay(xb, 1.28, zz, 'man', q + 40, rr(q, 6) < 0.5); if (q % 3) lay(xb, 2.03, zz, rr(q, 6) < 0.4 ? 'woman' : 'man', q + 7, true); }
+      box(0.3, 0.2, 0.4, mc(['#8a4a2a', '#2a6a8a', '#c8a050'][q % 3], 0.9), xb, 0.15, zz - s * 0.12, cg, 0.05); }   // bag under the lower berth
+  }
+}
 function furnishSL(cg, L, W, H, winX, doors) {
-  winX.forEach((wx, i) => { const x = wx - L / 2;
-    for (const z of [1, -1]) { const zz = z * (W / 2 - 0.45);
-      box(1.3, 0.1, 0.6, mc('#2a55a4', 0.8), x, 0.42, zz, cg, 0.03);                        // lower berth seat
-      box(1.3, 0.5, 0.08, mc('#2a55a4', 0.8), x, 0.7, z * (W / 2 - 0.12), cg, 0.03);
-      if (i % 2 === 0) { box(1.3, 0.08, 0.62, mc('#3a68b8', 0.8), x, 1.95, zz, cg, 0.02); }   // upper berth
-      if (i % 2 === 0) { const hl = human(cg, x - 0.3, 1.95, zz, {pose: 'lie', yaw: 0, kind: i % 4 ? 'man' : 'woman', id: i * 3 + (z > 0), item: 'phone'}); hl.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hl.position.set(x - 0.35 + 0.0, 2.03, zz); hl.rotation.order = 'YXZ'; }
-      for (const k of [-0.25, 0.25]) if (rr(i + k, z * 2) < 0.8) human(cg, x + k, 0, zz - z * 0.0, {pose: 'sit', yaw: z > 0 ? Math.PI : 0, kind: rr(i, k + z) < 0.35 ? 'woman' : 'man', id: i + k * 4 + (z > 0 ? 5 : 0), item: rr(i, k * 3) < 0.4 ? 'phone' : rr(i, k * 9) < 0.4 ? 'cup' : undefined});
-    }
-    box(0.05, 1.9, 0.62, mc('#3a68b8', 0.8), x + 0.62, 1.0, W / 2 - 0.5, cg, 0.01, false); box(0.05, 1.9, 0.62, mc('#3a68b8', 0.8), x + 0.62, 1.0, -(W / 2 - 0.5), cg, 0.01, false);   // bay partitions
-  });
-  // side berths along the corridor and a couple of passengers walking the aisle with chai
-  for (const k of [0, 1]) human(cg, -3 + k * 5, 0, 0, {pose: 'stand', yaw: Math.PI / 2, kind: k ? 'porter' : 'man', id: 22 + k, item: 'cup'});
-  for (const k of [0, 1, 2]) box(0.5, 0.18, 0.3, mc(['#8a4a2a', '#2a6a8a', '#c8a050'][k], 0.9), -4 + k * 3.8, 0.1, W / 2 - 0.9, cg, 0.05);   // bags under the seats
-  cyl(0.14, 0.12, 0.35, mc('#c8ccd4', 0.3, 0.8), -3 + 0.35, 0.85, 0.22, cg, 12);                                                // the chai vendor's kettle
-  const tb = box(0.8, 0.6, 0.5, mc('#c8342c', 0.7), 1.5, 0.35, -0.2, cg, 0.05); human(cg, 1.5 + 0.9, 0, -0.2, {pose: 'stand', yaw: -Math.PI / 2, kind: 'porter', id: 7, item: 'cup'});   // pantry trolley and the boy pushing it
+  berths(cg, L, W, H, false);
+  for (const k of [0, 1]) human(cg, -3 + k * 6, 0, 0, {pose: 'stand', yaw: Math.PI / 2, kind: k ? 'porter' : 'man', id: 22 + k, item: 'cup'});
+  cyl(0.14, 0.12, 0.35, mc('#c8ccd4', 0.3, 0.8), -3 + 0.35, 0.85, 0.22, cg, 12);   // the chai vendor's kettle
+  box(0.8, 0.6, 0.5, mc('#c8342c', 0.7), 3.0, 0.35, 0.0, cg, 0.05); human(cg, 3.9, 0, 0.0, {pose: 'stand', yaw: -Math.PI / 2, kind: 'porter', id: 7, item: 'cup'});   // pantry trolley and the boy pushing it
 }
 function furnishAC(cg, L, W, H, winX, doors) {
-  const blank = ['#e8e4dc', '#c8d8e8', '#e0c8c8'];
-  winX.forEach((wx, i) => { const x = wx - L / 2;
-    for (const z of [1, -1]) { const zz = z * (W / 2 - 0.45);
-      box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 0.42, zz, cg, 0.03); box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 1.15, zz, cg, 0.03); box(1.3, 0.12, 0.6, mc('#c8c4bc', 0.9), x, 1.88, zz, cg, 0.03);   // three tiers
-      for (const [ty, ch] of [[0.5, 0.45], [1.23, 0.12], [1.96, 0.12]]) if (rr(i + ty, z) < 0.75) { const hl = human(cg, 0, 0, 0, {pose: 'lie', kind: rr(i, ty) < 0.4 ? 'woman' : 'man', id: i + ty * 5 + (z > 0)}); hl.rotation.order = 'YXZ'; hl.rotation.set(-Math.PI / 2, 0, Math.PI / 2); hl.position.set(x - 0.35, ty + 0.15, zz); box(1.1, 0.14, 0.55, mc(blank[(i + Math.round(ty * 3)) % 3], 0.95), x + 0.05, ty + 0.2, zz, cg, 0.06, false); }
-    }
-    for (const z of [1, -1]) box(0.9, 1.0, 0.04, mc('#7a1f2a', 0.9), x, 1.5, z * (W / 2 - 0.03), cg, 0.01, false);   // curtain
-  });
-  const tt = human(cg, 1.0, 0, 0.1, {pose: 'stand', yaw: Math.PI / 2, kind: 'tt', id: 3, item: 'satchel'}); box(0.3, 0.02, 0.22, mc('#fff4d0'), 1.0 + 0.0, 1.2, 0.32, cg, 0.005, false);   // the ticket checker with his chart
-  human(cg, 1.7, 0, 0.1, {pose: 'stand', yaw: -Math.PI / 2, kind: 'man', id: 4, item: 'phone', arm: true});                  // a passenger showing the e-ticket
-  for (const k of [-0.3, 0.3]) box(1.6, 0.08, 0.6, mc('#7a1f2a', 0.8), 2 + k * 6, 0.05, 0, cg, 0.02);
+  berths(cg, L, W, H, true);
+  human(cg, 1.2, 0, 0.05, {pose: 'stand', yaw: Math.PI / 2, kind: 'tt', id: 3, item: 'satchel'}); box(0.3, 0.02, 0.22, mc('#fff4d0'), 1.2, 1.2, 0.25, cg, 0.005, false);   // the ticket checker with his chart
+  human(cg, 1.9, 0, 0.05, {pose: 'stand', yaw: -Math.PI / 2, kind: 'man', id: 4, item: 'phone', arm: true});                                  // a passenger showing the e-ticket
+  box(1.6, 0.05, 0.6, mc('#7a1f2a', 0.8), 5, 0.04, 0, cg, 0.02);
 }
 function furnishEMU(cg, L, W, H, winX, doors) {
   for (const z of [1, -1]) { for (let i = 0; i < 5; i++) { const x = -L / 2 + 2.2 + i * 2.6; box(2.0, 0.1, 0.5, mc('#2a55a4', 0.8), x, 0.42, z * (W / 2 - 0.35), cg, 0.03); box(2.0, 0.45, 0.07, mc('#2a55a4', 0.8), x, 0.7, z * (W / 2 - 0.08), cg, 0.03);
