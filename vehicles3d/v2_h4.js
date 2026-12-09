@@ -1,14 +1,6 @@
 /* ===== ROUND 4: Hyderabad city (roads, flyover, signals, traffic, shops, vendors, hoardings, streetlights, landmarks) ===== */
-function car(g, x, z, ry, col) {
-  const c = group(x, 0, z, g); c.rotation.y = ry; box(4.2, 0.85, 1.8, mc(col, 0.4, 0.2), 0, 0.75, 0, c, 0.2); box(2.3, 0.8, 1.6, mc(col, 0.4, 0.2), -0.2, 1.55, 0, c, 0.25);
-  for (const sg of [-1, 1]) box(1.9, 0.5, 0.04, mc('#26384e', 0.2, 0.3), -0.2, 1.6, sg * 0.82, c, 0.01, false); box(0.04, 0.5, 1.4, mc('#26384e', 0.2, 0.3), 0.97, 1.6, 0, c, 0.01, false);
-  for (const sg of [-1, 1]) { ball(0.12, emis('#fff3c0'), 2.1, 0.8, sg * 0.6, c, false); ball(0.1, emis('#c82a22'), -2.1, 0.8, sg * 0.6, c, false); for (const wx of [-1.3, 1.3]) cylZ(0.38, 0.25, mc('#17101a', 0.6), wx, 0.38, sg * 0.85, c, 14); }
-  human(c, -0.1, 0.5, 0.45, {kind: 'man', id: Math.floor(x) + 3, pose: 'sit', seatY: 0.7, scale: 0.7}); return c;
-}
-function bike(g, x, z, ry) {
-  const b = group(x, 0, z, g); b.rotation.y = ry; for (const wx of [-0.7, 0.7]) cylZ(0.34, 0.1, mc('#17101a', 0.6), wx, 0.34, 0, b, 14); box(1.5, 0.12, 0.2, mc('#c8342c', 0.5), 0, 0.75, 0, b, 0.04); box(0.6, 0.3, 0.3, mc('#2a2a30', 0.5), 0.1, 0.9, 0, b, 0.05); box(0.1, 0.1, 0.8, mc('#8a8e98', 0.4, 0.7), 0.65, 1.1, 0, b, 0.02, false); ball(0.1, emis('#fff3c0'), 0.8, 0.95, 0, b, false);
-  human(b, -0.1, 0.2, 0, {kind: ['man', 'woman', 'man'][Math.abs(Math.floor(x)) % 3], id: Math.floor(x) + 9, pose: 'sit', seatY: 0.75, scale: 0.75}); return b;
-}
+function car(g, x, z, ry, col) { return carModel(g, x, z, ry, ['hatch', 'sedan', 'suv', 'van'][Math.abs(Math.floor(x * 0.37 + z)) % 4], col); }
+function bike(g, x, z, ry) { return bikeModel(g, x, z, ry, ['#c8342c', '#2a5ac8', '#17101a', '#e0a030'][Math.abs(Math.floor(x * 0.7)) % 4], Math.abs(Math.floor(x)) % 3 === 0); }
 function trafficSignal(g, x, z, state, ry = 0) {
   const t = group(x, 0, z, g); t.rotation.y = ry; cyl(0.1, 0.12, 6, mc('#3a3a42', 0.5, 0.5), 0, 3, 0, t, 8); box(0.12, 0.12, 3.2, mc('#3a3a42', 0.5, 0.5), 0, 5.8, 1.6, t, 0.02, false);
   for (const zz of [0.0, 3.0]) { box(0.45, 1.2, 0.35, mc('#17101a'), 0, 5.2, zz, t, 0.06, false); for (const [i, c, on] of [[0, '#ff3a2a', 'red'], [1, '#ffcc2a', 'yellow'], [2, '#2aff6a', 'green']]) ball(0.13, new THREE.MeshBasicMaterial({color: state === on ? c : '#2a1a1a', toneMapped: false}), 0.0, 5.55 - i * 0.35, zz - 0.2, t, false); }

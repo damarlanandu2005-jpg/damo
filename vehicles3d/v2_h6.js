@@ -1,0 +1,32 @@
+/* ===== DETAIL PASS for station props (rounds 2-5): called from the original builders ===== */
+const bin = (g, x, y, z, col = '#2a6a3a') => { cyl(0.22, 0.18, 0.55, mc(col, 0.6), x, y + 0.28, z, g, 12); cyl(0.24, 0.24, 0.05, mc('#17101a', 0.6), x, y + 0.58, z, g, 12); box(0.12, 0.1, 0.02, mc('#f4f0e4'), x, y + 0.4, z - 0.2, g, 0.005, false); };
+const handle = (g, x, y, z) => { cyl(0.025, 0.025, 0.22, mc('#c8ccd4', 0.3, 0.9), x, y, z, g, 6); };
+const grille = (g, x, y, z, w, h, n = 6) => { for (let i = 0; i < n; i++) box(0.02, h, 0.02, mc('#8a8e98', 0.4, 0.7), x - w / 2 + (i + 0.5) * w / n, y, z, g, 0.003, false); box(w, 0.03, 0.03, mc('#8a8e98', 0.4, 0.7), x, y + h / 2, z, g, 0.003, false); box(w, 0.03, 0.03, mc('#8a8e98', 0.4, 0.7), x, y - h / 2, z, g, 0.003, false); };
+function decorTicket(tc) {
+  for (const [i, wx] of [-2.2, 0, 2.2].entries()) { grille(tc, wx, 1.9, -0.7, 1.3, 0.9, 7); signBoard(tc, String(i + 1), wx, 2.55, -0.64, 0.34, 0.26, '#c8342c', '#fff', Math.PI, 24); box(0.5, 0.12, 0.04, emis('#ff3a2a'), wx + 0.45, 2.55, -0.64, tc, 0.01, false); box(0.5, 0.35, 0.05, mc('#17101a'), wx - 0.4, 1.15, -0.66, tc, 0.02, false); }
+  signBoard(tc, 'FARE CHART\nకిరాయి పట్టిక', 3.0, 2.0, -0.64, 0.9, 1.0, '#f4f0e4', '#17101a', Math.PI, 14); signBoard(tc, 'NO ENTRY\nఎంట్రీ లేదు', -3.0, 2.0, -0.64, 0.9, 0.7, '#c8342c', '#fff', Math.PI, 14); bin(tc, 3.3, 0, -1.8);
+}
+function decorToilet(t) {
+  for (const dx of [-1.4, 1.4]) { handle(t, dx + 0.35, 1.1, -1.62); grille(t, dx, 2.55, -1.56, 0.9, 0.18, 5); box(0.28, 0.28, 0.03, mc(dx < 0 ? '#fff' : '#c8342c'), dx, 1.9, -1.63, t, 0.01, false); }
+  box(0.8, 0.12, 0.45, mc('#e8e8ec', 0.3), 0, 0.85, -1.8, t, 0.04); cyl(0.04, 0.04, 0.5, mc('#c8ccd4', 0.3, 0.8), 0, 0.55, -1.95, t, 8); cyl(0.03, 0.03, 0.2, mc('#c8ccd4', 0.3, 0.8), 0, 1.05, -1.8, t, 8); bin(t, 2.3, 0, -1.9);
+  for (let i = 0; i < 3; i++) cyl(0.03, 0.03, 3.0, mc('#8a8e98', 0.4, 0.8), 2.65 + i * 0.001, 1.5, 0.5 + i * 0.3, t, 6);   // pipes on side
+}
+function decorWaterBooth(b) {
+  box(2.4, 0.08, 0.5, mc('#8a8e98', 0.3, 0.8), 0, 0.8, -0.7, b, 0.02, false); for (let i = 0; i < 4; i++) { cyl(0.05, 0.05, 0.1, mc('#c8342c', 0.5), -0.9 + i * 0.6, 1.0, -0.62, b, 8); box(0.34, 0.04, 0.12, mc('#c8ccd4', 0.3, 0.8), -0.9 + i * 0.6, 0.76, -0.62, b, 0.01, false); }
+  cyl(0.08, 0.08, 0.2, mc('#c8ccd4', 0.3, 0.8), 1.0, 1.55, -0.55, b, 8); bin(b, -1.5, 0, -0.9, '#2a5ac8'); grille(b, 0.5, 1.9, -0.55, 1.0, 0.3, 8);
+}
+function decorWaiting(w) {
+  for (const dx of [-1.6, 1.6]) { cyl(0.04, 0.04, 0.3, mc('#8a8e98', 0.4, 0.7), dx, 2.9, 0, w, 6); for (let k = 0; k < 3; k++) { const bl = box(0.6, 0.03, 0.12, mc('#e8e8e0', 0.6), dx + Math.cos(k * 2.1) * 0.3, 2.74, Math.sin(k * 2.1) * 0.3, w, 0.005, false); bl.rotation.y = -k * 2.1; } }
+  clockFace(w, 0, 2.5, 1.38, Math.PI); signBoard(w, 'NOTICE\nసూచన', -2.6, 1.9, 1.38, 1.0, 1.0, '#f4f0e4', '#17101a', Math.PI, 14); for (const wx of [-1.7, 0, 1.7]) box(0.04, 1.6, 0.04, mc('#8a8e98', 0.4, 0.7), wx, 1.7, -1.56, w, 0.005, false); bin(w, -3.0, 0.2, -1.2); box(1.0, 0.9, 0.5, mc('#8a4a2a', 0.8), 2.9, 0.55, 0.9, w, 0.06); box(0.9, 0.04, 0.04, mc('#17101a'), 2.9, 1.02, 0.9, w, 0.005, false);
+}
+function decorParcel(p) {
+  box(1.4, 0.25, 1.4, mc('#3a3a42', 0.5), 4.2, 0.12, 0.2, p, 0.03); cyl(0.5, 0.5, 0.1, mc('#c8ccd4', 0.4, 0.7), 4.2, 0.32, 0.2, p, 16); box(0.3, 0.7, 0.3, mc('#3a3a42', 0.5), 4.2, 0.7, 0.9, p, 0.03); box(0.5, 0.3, 0.05, mc('#2a2a30'), 4.2, 1.2, 0.9, p, 0.02, false);   // weighing scale
+  for (let i = 0; i < 3; i++) { const s = cyl(0.3, 0.35, 0.55, mc(['#c8b898', '#b8a888', '#d8c8a8'][i], 0.95), -1.2 - i * 0.5, 0.28, 0.4 + i * 0.1, p, 10); ball(0.17, mc('#c8b898', 0.95), -1.2 - i * 0.5, 0.58, 0.4 + i * 0.1, p, false); }   // sacks
+  for (let i = 0; i < 4; i++) box(0.04, 0.02, 1.0, mc('#8a4a2a'), (i % 3) * 1.1, 1.4 + Math.floor(i / 3) * 0.1, 0.1, p, 0.005, false); signBoard(p, 'WEIGHT\nబరువు', 4.2, 1.75, 0.95, 0.8, 0.5, '#f4f0e4', '#17101a', Math.PI, 14);
+}
+function decorChai(st) {
+  cyl(0.2, 0.2, 0.55, mc('#c8342c', 0.5), 1.05, 0.28, -0.1, st, 12); cyl(0.07, 0.07, 0.1, mc('#17101a'), 1.05, 0.58, -0.1, st, 8); ball(0.12, new THREE.MeshBasicMaterial({color: '#ffb02a', toneMapped: false}), -0.8, 1.34, 0.1, st, false);
+  signBoard(st, 'CHAI 10\nBISCUIT 5', 1.05, 1.7, -0.5, 0.9, 0.55, '#f4f0e4', '#7a1a14', Math.PI, 18); for (let i = 0; i < 5; i++) box(0.14, 0.2, 0.02, mc(['#e8302a', '#f0c030', '#2a9a5a'][i % 3], 0.6), -1.1 + i * 0.25, 2.3, -0.55, st, 0.005, false); bin(st, -1.7, 0, 0.5);
+}
+function decorBench(b) { for (let i = 0; i < 4; i++) box(1.8, 0.02, 0.1, mc('#4a2a16'), 0, 0.485, -0.17 + i * 0.12, b, 0.005, false); for (const dx of [-0.88, 0.88]) box(0.06, 0.04, 0.45, mc('#3a3a40', 0.5, 0.6), dx, 0.72, -0.05, b, 0.01, false); for (let i = 0; i < 3; i++) box(1.8, 0.02, 0.1, mc('#4a2a16'), 0, 0.62 + i * 0.12, -0.25, b, 0.005, false); }
+function decorTrolley(t) { box(0.06, 0.04, 0.9, mc('#8a8e98', 0.4, 0.7), 0.95, 1.3, 0, t, 0.01, false); for (let i = 0; i < 5; i++) box(1.8, 0.03, 0.04, mc('#2a2a30'), 0, 0.51, -0.3 + i * 0.15, t, 0.005, false); box(0.3, 0.16, 0.02, mc('#c8342c'), 0.9, 1.0, 0.41, t, 0.005, false); }

@@ -29,7 +29,7 @@ function stCanopy(g0, z0, z1, x0, x1, y = 5.3) {
     cyl(0.5, 0.5, 0.03, mc('#f4f4ec', 0.4), x + 6, y - 0.4, zm, g, 24).rotation.x = Math.PI / 2; }
 }
 function bench(g, x, z, ry = 0) { const b = group(x, PT, z, g); b.rotation.y = ry; box(1.8, 0.07, 0.5, mc('#5a3a22'), 0, 0.45, 0, b, 0.02); box(1.8, 0.4, 0.06, mc('#5a3a22'), 0, 0.72, -0.24, b, 0.02); for (const dx of [-0.8, 0.8]) box(0.08, 0.45, 0.4, mc('#3a3a40', 0.5, 0.6), dx, 0.22, 0, b, 0.01, false);
-  const id = Math.floor(Math.abs(x * 7 + z * 3)); for (let k = 0; k < 2; k++) if (rr(id, k) < 0.6) human(g, x + (k - 0.5) * 0.7, PT, z + 0.1, {pose: 'sit', kind: ['man', 'woman', 'man', 'kid'][(id + k) % 4], id: id + k, item: ['phone', undefined, 'bag', 'cup'][(id + k) % 4], seatY: 0.5}); return b; }
+  const id = Math.floor(Math.abs(x * 7 + z * 3)); for (let k = 0; k < 2; k++) if (rr(id, k) < 0.6) human(g, x + (k - 0.5) * 0.7, PT, z + 0.1, {pose: 'sit', kind: ['man', 'woman', 'man', 'kid'][(id + k) % 4], id: id + k, item: ['phone', undefined, 'bag', 'cup'][(id + k) % 4], seatY: 0.5}); decorBench(b); return b; }
 function waterPoint(g, x, z, dir) {   // a riser pipe with arms and taps to both tracks
   cyl(0.28, 0.28, 0.5, mc('#2a6aa8', 0.5, 0.3), x + 0.5, PT + 0.25, z, g, 14); { const rl = cyl(0.36, 0.36, 0.16, mc('#c8342c', 0.5), x - 0.55, PT + 0.5, z, g, 20); rl.rotation.z = Math.PI / 2; const tr = add(new THREE.TorusGeometry(0.24, 0.06, 8, 18), mc('#1f6ab8', 0.6), x - 0.66, PT + 0.5, z, g, false); tr.rotation.y = Math.PI / 2; } signBoard(g, 'WATER · నీరు', x, PT + 2.1, z - 0.02, 0.9, 0.3, '#1f6ab8', '#fff', Math.PI, 20); signBoard(g, 'WATER · నీరు', x, PT + 2.1, z + 0.02, 0.9, 0.3, '#1f6ab8', '#fff', 0, 20);
   cyl(0.07, 0.07, 1.5, mc('#8a8e98', 0.35, 0.8), x, PT + 0.75, z, g, 10); box(0.5, 0.35, 0.5, mc('#9a9ea6', 0.5, 0.6), x, PT + 0.17, z, g, 0.03);
@@ -78,7 +78,7 @@ function chaiStall(g, x, z, y = PT) {
   for (let i = 0; i < 4; i++) { cyl(0.13, 0.13, 0.28, mc(['#e8c8a0', '#d8503a', '#4a8ac8', '#e8e0c0'][i], 0.5), 0.2 + i * 0.3, 1.2, 0.2, st, 10); box(0.28, 0.02, 0.28, mc('#fff'), 0.2 + i * 0.3, 1.36, 0.2, st, 0.005, false); }
   for (let i = 0; i < 6; i++) cyl(0.045, 0.045, 0.1, mc('#e8e0c8'), 0.7 + (i % 3) * 0.2, 1.1, -0.1 - Math.floor(i / 3) * 0.2, st, 8);
   human(st, 0.2, 0, 0.75, {kind: 'man', id: 3, item: 'cup', yaw: 0});   // the chai seller behind the counter
-  human(st, -1.2, 0, -1.4, {kind: 'man', id: 5, item: 'cup'}); human(st, 0.1, 0, -1.5, {kind: 'woman', id: 2, item: 'cup'}); human(st, 1.2, 0, -1.45, {kind: 'kid', id: 1});
+  human(st, -1.2, 0, -1.4, {kind: 'man', id: 5, item: 'cup'}); human(st, 0.1, 0, -1.5, {kind: 'woman', id: 2, item: 'cup'}); human(st, 1.2, 0, -1.45, {kind: 'kid', id: 1}); decorChai(st);
 }
 function ticketCounter(g, x, z) {
   const tc = group(x, PT, z, g);
@@ -87,12 +87,13 @@ function ticketCounter(g, x, z) {
   signBoard(tc, 'TICKETS · టికెట్లు', 0, 3.3, -0.77, 4.2, 0.55, '#1f4f9c', '#fff', Math.PI, 34);
   for (let i = 0; i < 5; i++) { cyl(0.04, 0.04, 0.9, mc('#c8a040', 0.3, 0.8), -2.9 + i * 0.0, 0.45, -1.3 - i * 1.0, tc, 8); box(0.02, 0.05, 0.9, mc('#c8342c'), -2.9, 0.8, -1.3 - i * 1.0 - 0.5, tc, 0.005, false); }
   for (let i = 0; i < 6; i++) human(tc, -2.2 + (i % 2) * 0.5, 0, -1.3 - i * 0.95, {kind: i % 3 === 2 ? 'woman' : 'man', id: i + 11, item: i % 2 ? 'phone' : 'bag'});
+  decorTicket(tc);
 }
 function trolley(g, x, z) {
   const t = group(x, PT, z, g); box(1.8, 0.1, 0.8, mc('#3a3a42'), 0, 0.45, 0, t, 0.02); box(0.06, 0.8, 0.8, mc('#3a3a42'), 0.9, 0.85, 0, t, 0.02);
   for (const [dx, dz] of [[-0.7, 0.35], [-0.7, -0.35], [0.7, 0.35], [0.7, -0.35]]) cylZ(0.18, 0.06, mc('#222'), dx, 0.2, dz, t, 12);
   for (let i = 0; i < 4; i++) box(0.5 + (i % 2) * 0.2, 0.35, 0.4, mc(['#2a4a8a', '#8a2a2a', '#3a6a3a', '#8a6a2a'][i], 0.7), -0.5 + i * 0.35, 0.7, (i % 2) * 0.1, t, 0.05);
-  human(t, 1.5, 0, 0, {kind: 'porter', id: 4, pose: 'stand', item: 'none'});
+  human(t, 1.5, 0, 0, {kind: 'porter', id: 4, pose: 'stand', item: 'none'}); decorTrolley(t);
 }
 function signal(g, x, z) {
   cyl(0.08, 0.1, 6.5, mc('#6c7078', 0.5, 0.6), x, 3.25, z, g, 8); box(0.5, 1.6, 0.4, mc('#17101a'), x, 6.2, z, g, 0.06);
@@ -108,15 +109,7 @@ function goodsYard(g, x, z) {
   human(gy, 7, 0.2, 1.6, {kind: 'khaki', id: 3}); human(gy, 11, 0.2, 0.8, {kind: 'porter', id: 8, item: 'none'});
 }
 
-function autoRick(g, x, z, ry = 0) {
-  const a = group(x, 0, z, g); a.rotation.y = ry; const Y = '#f0c830', K = '#17101a';
-  box(1.5, 0.7, 1.1, mc(Y, 0.5), -0.1, 0.65, 0, a, 0.1); box(0.9, 0.9, 1.1, mc(K, 0.6), -0.45, 1.3, 0, a, 0.1); box(1.5, 0.08, 1.2, mc(K, 0.6), -0.2, 1.8, 0, a, 0.03);
-  for (const dz of [-0.55, 0.55]) box(0.05, 0.9, 0.05, mc(K, 0.6), 0.55, 1.35, dz, a, 0.01, false);
-  box(0.5, 0.45, 0.9, mc(Y, 0.5), 0.8, 0.8, 0, a, 0.12); ball(0.14, emis('#fff8c0'), 1.06, 0.85, 0, a, false);
-  for (const [dx, dz] of [[-0.7, -0.6], [-0.7, 0.6], [0.95, 0]]) cylZ(0.26, 0.14, mc('#222', 0.7), dx, 0.26, dz, a, 14);
-  human(a, 0.2, 0.2, 0, {kind: 'khaki', id: 7, pose: 'sit', seatY: 0.45});
-  human(a, -0.45, 0.28, 0.0, {kind: 'woman', id: 3, pose: 'sit', seatY: 0.4});
-}
+function autoRick(g, x, z, ry = 0) { return autoModel(g, x, z, ry); }
 function forecourt(g) {
   autoRick(g, -20, 27.5, 0.2); autoRick(g, -12, 28, -0.1); autoRick(g, 6, 27.8, 0.15); autoRick(g, 14, 28.4, 0); autoRick(g, 40, 28, 0.1);
   signBoard(g, 'BUS STAND · బస్ స్టాండ్', 0, 6.5, 34, 6, 1.0, '#1f4f9c', '#fff', Math.PI, 30); cyl(0.1, 0.1, 6, mc('#6c7078', 0.5, 0.6), -2.8, 3, 34, g, 8); cyl(0.1, 0.1, 6, mc('#6c7078', 0.5, 0.6), 2.8, 3, 34, g, 8);
@@ -191,7 +184,7 @@ function makeStation() {
   { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; const nm = ['AC 3 TIER · B2', 'SLEEPER · S5', 'GENERAL', 'GENERAL'];
     for (let i = 0; i < 4; i++) { for (const [tr, ln] of [[a, '12724 TELANGANA EXP'], [b, '12760 CHARMINAR EXP']]) for (const sg of [-1, 1]) signBoard(tr, `${ln}\nSECUNDERABAD → NEW DELHI`, x0 - 2, 3.0, sg * 1.66, 2.4, 0.5, '#f4f0e4', '#17101a', sg < 0 ? Math.PI : 0, 20); x0 -= 16.8; } }
   for (let i = 0; i < 16; i++) { const px = -90 + rr(i, 1) * 150, pz = [-14.5, -5, 8][i % 3] + (rr(i, 2) - 0.5) * 3; const pg = group(px, PT, pz, g); ball(0.12, mc('#8a8e98', 0.9), 0, 0.14, 0, pg, false).scale.set(1.3, 0.9, 0.8); ball(0.06, mc('#6a6e78', 0.9), 0.14, 0.24, 0, pg, false); box(0.05, 0.02, 0.02, mc('#e0a030'), 0.21, 0.23, 0, pg, 0.005, false); pg.rotation.y = rr(i, 3) * 6.28; }
-  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g);
+  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g); objectLab(g, 400, 400); propLab(g, 400, 450);
   // ---- people
   people(g, -17, -12, -75, 60, 26, 1); people(g, -8, -2, -75, 60, 30, 2); people(g, 2, 14, -75, 60, 34, 3);
   return g;

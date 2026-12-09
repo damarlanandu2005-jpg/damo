@@ -4,24 +4,24 @@ function waterBooth(g, x, z) {
   for (let i = 0; i < 4; i++) { cyl(0.04, 0.04, 0.25, mc('#c8ccd4', 0.3, 0.8), -0.9 + i * 0.6, 1.1, -0.55, b, 8).rotation.x = 1.2; box(0.5, 0.1, 0.3, mc('#b8bcc4', 0.3, 0.8), -0.9 + i * 0.6, 0.85, -0.6, b, 0.02, false); }
   signBoard(b, 'DRINKING WATER\nతాగునీరు', 0, 2.9, -0.62, 2.4, 0.7, '#1f6ab8', '#fff', Math.PI, 28);
   for (let i = 0; i < 3; i++) cyl(0.07, 0.07, 0.24, new THREE.MeshStandardMaterial({color: '#a8d8f0', transparent: true, opacity: 0.8}), 1.1 + i * 0.0, 1.1 + i * 0.28, -0.55, b, 8);
-  human(b, -0.4, 0, -1.7, {kind: 'woman', id: 31, item: 'cup'}); human(b, 0.6, 0, -1.6, {kind: 'kid', id: 33});
+  human(b, -0.4, 0, -1.7, {kind: 'woman', id: 31, item: 'cup'}); human(b, 0.6, 0, -1.6, {kind: 'kid', id: 33}); decorWaterBooth(b);
 }
 function toiletBlock(g, x, z) {
   const t = group(x, PT, z, g); box(5.5, 3.0, 3, mc('#c9c4b8'), 0, 1.5, 0, t, 0.06); box(5.8, 0.2, 3.3, mc('#8a8e98'), 0, 3.1, 0, t, 0.03);
   for (const dx of [-1.4, 1.4]) { box(1.1, 2.3, 0.1, mc(dx < 0 ? '#2a6aa8' : '#c8342c', 0.6), dx, 1.15, -1.55, t, 0.03, false); human(t, dx, 0, -2.3, {kind: dx < 0 ? 'man' : 'woman', id: 40 + dx}); }
-  signBoard(t, 'TOILETS · మరుగుదొడ్లు', 0, 2.9, -1.58, 3.2, 0.5, '#1f4f9c', '#fff', Math.PI, 26); signBoard(t, 'GENTS', -1.4, 2.4, -1.6, 0.9, 0.3, '#fff', '#17101a', Math.PI, 20); signBoard(t, 'LADIES', 1.4, 2.4, -1.6, 0.9, 0.3, '#fff', '#c8342c', Math.PI, 20);
+  signBoard(t, 'TOILETS · మరుగుదొడ్లు', 0, 2.9, -1.58, 3.2, 0.5, '#1f4f9c', '#fff', Math.PI, 26); signBoard(t, 'GENTS', -1.4, 2.4, -1.6, 0.9, 0.3, '#fff', '#17101a', Math.PI, 20); signBoard(t, 'LADIES', 1.4, 2.4, -1.6, 0.9, 0.3, '#fff', '#c8342c', Math.PI, 20); decorToilet(t);
 }
 function waitingRoom(g, x, z) {
   const w = group(x, PT, z, g); box(7, 0.2, 3.2, mc('#8e8a82'), 0, 0.1, 0, w, 0.02); for (const dx of [-3.4, 3.4]) box(0.2, 3, 3.2, mc('#c9c4b8'), dx, 1.5, 0, w, 0.03); box(7.2, 0.2, 3.4, mc('#8a8e98'), 0, 3.1, 0, w, 0.03); box(7, 3, 0.2, mc('#c9c4b8'), 0, 1.5, 1.5, w, 0.03);
   box(7, 1.6, 0.06, new THREE.MeshStandardMaterial({color: '#9ac8e8', transparent: true, opacity: 0.45, roughness: 0.2}), 0, 1.7, -1.55, w, 0.01, false);
   signBoard(w, 'WAITING ROOM · నిరీక్షణ గది', 0, 2.75, -1.62, 4.4, 0.5, '#1f4f9c', '#fff', Math.PI, 26);
   for (let i = 0; i < 3; i++) { box(1.6, 0.08, 0.5, mc('#5a3a22'), -2.2 + i * 2.2, 0.55, 0.9, w, 0.02); human(w, -2.4 + i * 2.2, 0.0, 0.95, {pose: 'sit', kind: ['woman', 'man', 'kid'][i], id: 50 + i, seatY: 0.55, item: ['phone', undefined, undefined][i]}); }
-  box(0.8, 0.5, 0.5, mc('#8a4a2a'), 1.8, 0.45, 0.2, w, 0.05); box(0.6, 0.4, 0.4, mc('#2a4a8a'), 2.4, 0.4, 0.4, w, 0.05);
+  box(0.8, 0.5, 0.5, mc('#8a4a2a'), 1.8, 0.45, 0.2, w, 0.05); box(0.6, 0.4, 0.4, mc('#2a4a8a'), 2.4, 0.4, 0.4, w, 0.05); decorWaiting(w);
 }
 function parcelOffice(g, x, z) {
   const p = group(x, PT, z, g); for (let i = 0; i < 9; i++) box(0.9 + (i % 3) * 0.2, 0.6, 0.7, mc(['#c8a878', '#d8c098', '#a88858'][i % 3], 0.9), (i % 3) * 1.1, 0.3 + Math.floor(i / 3) * 0.6, Math.floor(i / 3) * 0.1, p, 0.05);
   signBoard(p, 'PARCEL OFFICE\nపార్శిల్ కార్యాలయం', 1.1, 2.6, 0.3, 2.6, 0.7, '#7a4a1a', '#fff', Math.PI, 22); cyl(0.05, 0.05, 2.5, mc('#6c7078'), -0.4, 1.25, 0.6, p, 8); cyl(0.05, 0.05, 2.5, mc('#6c7078'), 2.6, 1.25, 0.6, p, 8);
-  human(p, 3.4, 0, -0.8, {kind: 'porter', id: 60, item: 'none'});
+  human(p, 3.4, 0, -0.8, {kind: 'porter', id: 60, item: 'none'}); decorParcel(p);
 }
 function trusses(g) {
   const gr = group(0, 0, 0, g), steel = mc('#6c7078', 0.5, 0.6); gr.userData.roof = 'st';
