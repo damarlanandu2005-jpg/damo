@@ -25,12 +25,12 @@ function metroExtras(mt) {
   box(34, 0.5, 0.2, mc('#2a5ac8'), 0, FLC + 3.1, -4.5, mt, 0.03, false); box(34, 0.5, 0.2, mc('#2a5ac8'), 0, FLC + 3.1, 4.5, mt, 0.03, false);
   for (let z = -3.6; z <= 3.6; z += 1.44) ticketGate(mt, 6, z);
   box(0.12, 2.3, 4, mc('#8a8e98', 0.6), 9, FLC + 1.1, -2.2, mt, 0.03); box(0.12, 2.3, 4, mc('#8a8e98', 0.6), 9, FLC + 1.1, 2.2, mt, 0.03);   // security scanner arches
-  box(0.9, 2.2, 0.12, mc('#17101a'), 10, 7.4, 0, mt, 0.02, false); box(1.8, 0.6, 1.0, mc('#4a4a52', 0.5), 11.2, 6.6, 0.0, mt, 0.05); signBoard(mt, 'SECURITY CHECK · తనిఖీ', 10.5, 8.2, 0, 3.0, 0.5, '#c8342c', '#fff', -Math.PI / 2, 24);
+  for (const dz of [-0.55, 0.55]) box(0.1, 2.2, 0.12, mc('#4a4e58', 0.5, 0.5), 10, 7.4, dz, mt, 0.02, false); box(0.9, 0.12, 1.3, mc('#4a4e58', 0.5, 0.5), 10, 8.5, 0, mt, 0.02, false); box(0.04, 1.8, 0.9, new THREE.MeshStandardMaterial({color: '#7ab0d0', transparent: true, opacity: 0.18}), 10, 7.4, 0, mt, 0.005, false); ball(0.08, new THREE.MeshBasicMaterial({color: '#2aff6a', toneMapped: false}), 10, 8.35, 0.4, mt, false); box(1.8, 0.6, 1.0, mc('#4a4a52', 0.5), 11.2, 6.6, 0.0, mt, 0.05); signBoard(mt, 'SECURITY CHECK · తనిఖీ', 10.5, 8.2, 0, 3.0, 0.5, '#c8342c', '#fff', -Math.PI / 2, 24);
   for (let k = 0; k < 4; k++) box(0.6, 1.8, 0.5, mc('#2a5ac8', 0.5), -4 - k * 1.2, 7.1, -4.1, mt, 0.05);   // ticket vending machines
   signBoard(mt, 'TICKETS · టికెట్లు', -6.5, 8.6, -4.35, 3.6, 0.55, '#1f4f9c', '#fff', Math.PI, 28);
   box(3, 0.9, 1.0, mc('#d8d4cc'), -12.5, 6.7, 3.2, mt, 0.04); signBoard(mt, 'CUSTOMER CARE · సహాయం', -12.5, 8.4, 3.55, 3, 0.5, '#1f9a4a', '#fff', Math.PI, 24);
   routeMap(mt, 0, 8.2, 4.38, Math.PI); routeMap(mt, -14, 8.2, -4.38, 0);
-  for (const x of [-12, -6, 0, 6, 12]) { const d = ball(0.18, mc('#2a2a30', 0.4), x, FLC + 3.15, 0, mt, false); }
+  for (const x of [-12, -6, 0, 6, 12]) { cyl(0.03, 0.03, 0.35, mc('#6a6e78', 0.5, 0.6), x, FLC + 3.3, 0, mt, 6); box(0.3, 0.16, 0.16, mc('#e8e8e4', 0.5), x, FLC + 3.1, 0, mt, 0.04, false); ball(0.07, new THREE.MeshBasicMaterial({color: '#ff3a2a', toneMapped: false}), x + 0.17, FLC + 3.1, 0, mt, false); }
   for (let i = 0; i < 12; i++) human(mt, -13 + rr(i, 1) * 24, FLC, -3 + rr(i, 2) * 6, {kind: ['man', 'woman', 'man', 'kid'][i % 4], id: 90 + i, item: ['phone', 'bag', undefined][i % 3]});
   human(mt, 8.2, FLC, -3, {kind: 'khaki', id: 3, item: 'none'}); human(mt, 11.5, FLC, 2.6, {kind: 'khaki', id: 4, item: 'none'});
   // street entrance: stairs + escalator + a glass lift on the +x side, up to the concourse
@@ -83,6 +83,6 @@ function busTerminal(g, x0, z0) {   // MGBS-style: building with counters along 
 }
 function ext3(g) {
   const mt = group(0, 0, 84, g); metroExtras(mt);
-  { const ap = add(new THREE.PlaneGeometry(90, 26), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#8a8a94'; c.fillRect(0, 0, 256, 64); c.fillStyle = 'rgba(230,226,216,.8)'; for (let i = 0; i < 3; i++) c.fillRect(i * 90 + 10, 31, 50, 3); }, [2, 1])}), 75, 0.03, 68, g, false); ap.rotation.x = -Math.PI / 2; const cn = add(new THREE.PlaneGeometry(8, 26), mat('#8a8a94', 0.95), 22, 0.031, 66, g, false); cn.rotation.x = -Math.PI / 2; }
+  { const ap = add(new THREE.PlaneGeometry(90, 26), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#a89c8c'; c.fillRect(0, 0, 256, 64); c.fillStyle = 'rgba(230,226,216,.8)'; for (let i = 0; i < 3; i++) c.fillRect(i * 90 + 10, 31, 50, 3); }, [2, 1])}), 75, 0.03, 68, g, false); ap.rotation.x = -Math.PI / 2; const cn = add(new THREE.PlaneGeometry(8, 26), mat('#a89c8c', 0.95), 22, 0.031, 66, g, false); cn.rotation.x = -Math.PI / 2; }
   busTerminal(g, 30, 56);
 }
