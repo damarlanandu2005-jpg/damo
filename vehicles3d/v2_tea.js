@@ -20,14 +20,14 @@ function teaStall(g, tx, tz) {
   const T = group(tx, 0, tz, g), PER = 15, wood = mc('#6a4a2a', 0.8), steel = mc('#b8bcc4', 0.3, 0.8);
   oldStall(T); const pl = new THREE.PointLight('#ffc070', 5, 6); pl.position.set(-0.35, 1.9, 0.3); T.add(pl); puffGroup(T, 0.66, 1.1, -0.16, 5, {rise: 0.7, s0: 0.18, per: 3.4});
   // the working kettle and glass (3D, moved by the tea man's hands)
-  const K = kettle3d(T), G = glass3d(T), stream = cyl(0.008, 0.008, 1, mat('#b9772e', 0.3, 0.1, {transparent: true, opacity: 0.85}), 0, 0, 0, T, 6); stream.visible = false;
+  const K = kettle3d(T), G = glass3d(T), stream = cyl(0.018, 0.014, 1, mat('#c98a3c', 0.25, 0.1, {transparent: true, opacity: 0.9}), 0, 0, 0, T, 8); stream.visible = false;
   const KS = new THREE.Vector3(0.12, 0.72, -0.12), GP = new THREE.Vector3(0.43, 0.72, 0.02), HP = new THREE.Vector3(0.95, 0.98, 0.75);   // kettle rest, working glass, handoff point (stall-local)
   K.position.copy(KS).add(new THREE.Vector3(0, 0.02, 0)); K.rotation.y = Math.PI; G.position.copy(GP);
   // ---- characters
   const W = (v) => T.localToWorld(v.clone()), L = (w) => T.worldToLocal(w.clone());
   const phase = (t) => ((t % PER) + PER) % PER;
   const kettleAt = (ph, mk) => { // desired kettle centre (T-local), tilt, which phase
-    const rest = KS.clone().setY(KS.y + 0.02), above = new THREE.Vector3(0.1, 1.0, 0.02);
+    const rest = KS.clone().setY(KS.y + 0.02), above = new THREE.Vector3(GP.x - 0.37, 1.0, GP.z);
     if (ph < 1.2) return {p: rest, th: 0, held: ph > 0.7};
     if (ph < 2.6) return {p: rest.clone().lerp(above, ease((ph - 1.2) / 1.4)), th: 0, held: true};
     if (ph < 3.4) return {p: above, th: 0.8 * ease((ph - 2.6) / 0.8), held: true};
@@ -55,7 +55,7 @@ function teaStall(g, tx, tz) {
     // spout tip world->local for the stream
     const tip = new THREE.Vector3(-0.32, 0.2, 0); K.updateMatrixWorld(true); const tipL = L(K.localToWorld(tip.clone()));
     const pouring = ph > 3.5 && ph < 6.0; stream.visible = pouring; const gTop = GP.y + 0.095 + 0.0;
-    if (pouring) { const h = Math.max(0.02, tipL.y - gTop); stream.scale.set(1, h, 1); stream.position.set(GP.x + (tipL.x - GP.x) * 0.5, gTop + h / 2, GP.z); }
+    if (pouring) { const h = Math.max(0.02, tipL.y - gTop); stream.scale.set(1, h, 1); stream.position.set(tipL.x, gTop + h / 2, tipL.z); }
     const fill = ph < 3.5 ? 0 : ph < 6.2 ? (ph - 3.5) / 2.5 : 1; const showTea = fill > 0.02 && ph < 14.6, tea = G.getObjectByName('tea'), foam = G.getObjectByName('foam');
     tea.visible = showTea; foam.visible = showTea && fill > 0.5; tea.scale.y = Math.max(0.05, Math.min(1, fill * 0.95)); tea.position.y = 0.01 + 0.0425 * tea.scale.y; foam.position.y = tea.position.y + 0.0425 * tea.scale.y + 0.004;
     G.visible = ph < 14.6;
@@ -67,7 +67,7 @@ function teaStall(g, tx, tz) {
     else if (ph >= 10.8 && ph < 14.6) { const wp = H2.world(H2.hand[H2.cwhich ?? 0]); gp = L(wp).add(new THREE.Vector3(0, -0.05, 0)); gr = H2.gtilt ?? 0; }
     gw.position.copy(gp); gw.rotation.z = gr;
   };
-  man = hero(T, {kind: 'worker', id: 31, pos: () => [-0.45, 0, -0.2], pose: manPose, props: manProps, ppu: 300});
+  man = hero(T, {kind: 'worker', id: 31, pos: () => [-0.8, 0, -0.2], pose: manPose, props: manProps, ppu: 300});
   // customer: waits, takes the glass, drinks twice, smiles
   const custPose = (t, H) => {
     const ph = phase(t); H.sg = 1; const wHP = W(HP); const which = H.sideOf(wHP); H.cwhich = which; const idle = which === 0 ? [0.27, 0.46] : [-0.27, 0.46];

@@ -26,6 +26,7 @@ function poolPose(T, H, view, t, moving, odo) {
 }
 window.POOL_UPDATE = (t, cam) => {
   if (!POOL_READY) poolInit();
+  if (window.NO_POOL) { for (const H of POOL) H.g.visible = false; return; }
   const cand = [];
   for (const T of TARGETS) { if (!effVis(T)) { if (T.userData._tw) { T.userData._tw = false; } continue; } T.getWorldPosition(_pp); const d = Math.hypot(_pp.x - cam.position.x, _pp.z - cam.position.z); if (d < 16 && Math.abs(_pp.y - cam.position.y) < 12) cand.push([d, T]); }
   cand.sort((a, b) => a[0] - b[0]);

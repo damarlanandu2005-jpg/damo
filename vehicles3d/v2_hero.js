@@ -2,7 +2,7 @@
 const HEROES = []; window.HEROES = HEROES;
 const _v = new THREE.Vector3(), _w = new THREE.Vector3();
 function hero(parent, o) {   // o: {kind,id,scale,ppu,pos:(t)=>[x,y,z], pose:(t,H)=>P, props?:(t,H)=>void, vis?:(t)=>bool}
-  const k = o.kind ?? 'man', list = SH[k] ?? SH.man, spec = list[(o.id ?? 0) % list.length], s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1), ppu = o.ppu ?? 300, w = 2.4;
+  const k = o.kind ?? 'man', list = SH[k] ?? SH.man, spec = o.spec ?? list[(o.id ?? 0) % list.length], s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1), ppu = o.ppu ?? 300, w = 2.4;
   const g = group(0, 0, 0, parent), piv = group(0, 0, 0, g); piv.userData.card = true;
   const cv = document.createElement('canvas'); cv.width = cv.height = w * ppu; const c = cv.getContext('2d');
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
