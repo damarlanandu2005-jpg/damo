@@ -27,6 +27,7 @@ const SH = {  // cast variants per kind
   kid: [{c1: '#e8c030', top: 'overalls', c2: '#3a6ab0', hair: '#17101a'}, {c1: '#5ac0a0', top: 'overalls', c2: '#e05a5a', hair: '#17101a'}, {top: 'uniform', c1: '#f4f0e4', c2: '#2a3a7a', hair: '#17101a'}, {hat: 'bonnet', hatC: '#2a3a7a', top: 'dress', c1: '#f4f0e4', c2: '#2a3a7a', hair: '#17101a'}, {top: 'overalls', c1: '#e05a5a', c2: '#3a6ab0', hair: '#2a1c22'}],
   khaki: [{hat: 'cap', capC: '#b8a878', brimC: '#6a5a38', c1: '#b8a878', c2: '#8a7a58', top: 'uniform'}],
   tt: [{hat: 'cap', capC: '#17101a', brimC: '#0a0a10', c1: '#17101a', c2: '#f2f2f2', top: 'coat', hair: '#17101a'}],
+  worker: [{hat: 'cap', capC: '#2a8a4a', brimC: '#17101a', c1: '#2a8a4a', c2: '#e8e0d0', top: 'badge', hair: '#17101a'}],
   porter: [{hat: 'cap', capC: '#c8342c', brimC: '#7a1a14', c1: '#c8342c', c2: '#ffd24a', top: 'badge', hair: '#17101a'}],
 };
 const FACES = ['neutral', 'calm', 'flat', 'neutral', 'laugh', 'calm'];
@@ -38,6 +39,12 @@ const itemOver = (item, kind) => (c, h, head) => {
   if (item === 'cup') { stShape(c, '#c8a070', () => { c.moveTo(bx - 0.05, by + 0.1); c.lineTo(bx + 0.05, by + 0.1); c.lineTo(bx + 0.035, by - 0.03); c.lineTo(bx - 0.035, by - 0.03); }, 0.012); stLine(c, '#fff', 0.02, () => { c.moveTo(bx - 0.03, by + 0.13); c.quadraticCurveTo(bx, by + 0.18, bx + 0.03, by + 0.13); }); }
   if (item === 'bag') { stShape(c, '#8a4a2a', () => c.roundRect(ax - 0.1, ay - 0.2, 0.2, 0.17, 0.03), 0.014); stLine(c, '#17101a', 0.014, () => { c.moveTo(ax - 0.05, ay - 0.02); c.quadraticCurveTo(ax, ay + 0.06, ax + 0.05, ay - 0.02); }); }
   if (item === 'satchel') { stLine(c, '#5a3a1a', 0.03, () => { c.moveTo(-0.14, 0.82); c.lineTo(0.18, 0.2); }); stShape(c, '#5a3a1a', () => c.roundRect(0.1, 0.08, 0.22, 0.17, 0.03), 0.014); }
+  if (item === 'newspaper') { stShape(c, '#f4f0e0', () => c.roundRect(-0.28, 0.5, 0.56, 0.42, 0.01), 0.012); for (let i = 0; i < 4; i++) stLine(c, '#8a867a', 0.012, () => { c.moveTo(-0.22, 0.58 + i * 0.09); c.lineTo(0.22, 0.58 + i * 0.09); }); stShape(c, '#c8c4b8', () => c.rect(-0.22, 0.82, 0.2, 0.06), 0.004); }
+  if (item === 'trolleybag') { stLine(c, '#8a8e98', 0.02, () => { c.moveTo(ax, ay); c.lineTo(ax + 0.2, 0.12); }); stShape(c, '#2a4a8a', () => c.roundRect(ax + 0.12, 0.0, 0.34, 0.5, 0.04), 0.016); stLine(c, '#f0f0f0', 0.012, () => { c.moveTo(ax + 0.3, 0.05); c.lineTo(ax + 0.3, 0.45); }); }
+  if (item === 'flag') { stLine(c, '#6a4a2a', 0.022, () => { c.moveTo(bx, by - 0.1); c.lineTo(bx - 0.02, by + 0.62); }); stShape(c, '#2aa04a', () => { c.moveTo(bx - 0.02, by + 0.62); c.lineTo(bx - 0.4, by + 0.58); c.lineTo(bx - 0.38, by + 0.34); c.lineTo(bx - 0.02, by + 0.38); }, 0.012); }
+  if (item === 'broom') { stLine(c, '#8a6a3a', 0.03, () => { c.moveTo(bx - 0.1, by + 0.7); c.lineTo(bx + 0.08, 0.02); }); stShape(c, '#c8a85a', () => { c.moveTo(bx + 0.0, 0.18); c.lineTo(bx + 0.26, 0.18); c.lineTo(bx + 0.32, 0.0); c.lineTo(bx - 0.04, 0.0); }, 0.012); }
+  if (item === 'cane') { stLine(c, '#5a3a1a', 0.028, () => { c.moveTo(ax, ay + 0.02); c.lineTo(ax + 0.04, 0.0); }); stLine(c, '#5a3a1a', 0.03, () => { c.moveTo(ax, ay + 0.02); c.quadraticCurveTo(ax + 0.04, ay + 0.1, ax - 0.05, ay + 0.1); }); }
+  if (item === 'bottle') { stShape(c, '#9ad8ff', () => c.roundRect(bx - 0.04, by - 0.02, 0.08, 0.22, 0.03), 0.01); stShape(c, '#2a5ac8', () => c.rect(bx - 0.025, by + 0.2, 0.05, 0.04), 0.006); }
   if (item === 'headload') { const [hx, hy] = head; stShape(c, '#3a6a8a', () => c.roundRect(hx - 0.2, hy + 0.27, 0.4, 0.2, 0.03), 0.016); stShape(c, '#a87a3a', () => c.roundRect(hx - 0.14, hy + 0.47, 0.28, 0.17, 0.03), 0.016); stLine(c, '#17101a', 0.012, () => { c.moveTo(hx - 0.2, hy + 0.36); c.lineTo(hx + 0.2, hy + 0.36); }); }
 };
 function human(parent, x, y, z, o = {}) {
@@ -51,6 +58,14 @@ function human(parent, x, y, z, o = {}) {
     const sy = (o.seatY ?? 0.45) / s;
     const P = pose === 'sit' ? rest({hip: [0, sy], fA: [0.3, 0.03], fB: [-0.3, 0.03], hA: [0.3, sy + 0.05], hB: [-0.3, sy + 0.05], face: stFace(fname)})
       : pose === 'lie' ? rest({hA: [0.2, 0.28], hB: [-0.2, 0.28], face: stFace(fname)})
+      : pose === 'walk' ? rest({lean: 0.07, face: stFace(fname), yaw: 0.0, fA: [0.3, 0.05], fB: [-0.22, 0.0], hA: [-0.2, 0.42], hB: [0.34, 0.5]})
+      : pose === 'run' ? rest({lean: 0.2, tilt: 0.05, face: stFace('laugh'), fA: [0.42, 0.14], fB: [-0.36, 0.0], hA: [-0.38, 0.55], hB: [0.4, 0.62], hip: [0, 0.5]})
+      : pose === 'wave' ? rest({face: stFace('laugh'), hB: [-0.42, 1.02], hA: [0.27, 0.46]})
+      : pose === 'point' ? rest({face: stFace(fname), hA: [0.66, 0.66], hB: [-0.27, 0.46]})
+      : pose === 'cheer' ? rest({face: stFace('laugh'), hA: [0.42, 1.04], hB: [-0.42, 1.04], hip: [0, 0.48]})
+      : pose === 'namaste' ? rest({face: stFace('calm'), hA: [0.1, 0.6], hB: [-0.1, 0.6], tilt: 0.05})
+      : pose === 'read' ? rest({face: stFace('calm'), hA: [0.2, 0.62], hB: [-0.2, 0.62], tilt: -0.04})
+      : pose === 'squat' ? rest({hip: [0, 0.3], fA: [0.3, 0.02], fB: [-0.3, 0.02], hA: [0.28, 0.26], hB: [-0.28, 0.26], face: stFace(fname)})
       : rest({face: stFace(fname), hB: item === 'phone' || item === 'cup' ? [0.22, 0.95] : o.arm ? [-0.3, 1.05] : [-0.27, 0.46], hA: item === 'bag' ? [0.27, 0.3] : item === 'headload' ? [0.28, 1.15] : [0.27, 0.46], eA: item === 'headload' ? 1 : 1});
     P.over = item ? itemOver(item, k) : undefined; if (item === 'headload') P.hB = [-0.28, 1.15];
     drawStick(c, SH[k]?.[v] ?? SH.man[v], P);

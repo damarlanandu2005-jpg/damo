@@ -43,11 +43,20 @@ function waterHose(g, x, z0, z1, y1) {   // hose from a riser to a coach filling
   const p = add(new THREE.CircleGeometry(0.7, 20), mat('#7aa8c8', 0.2, 0.2), x + 0.2, PT + 0.012, (z0 + z1) / 2, g, false); p.rotation.x = -Math.PI / 2;
 }
 function people(g, z0, z1, x0, x1, n, seed) {
-  const kinds = ['man', 'man', 'woman', 'man', 'woman', 'kid', 'man', 'porter'], items = ['phone', undefined, 'bag', 'satchel', 'cup', undefined];
-  for (let i = 0; i < n; i++) { const id = seed * 100 + i, x = x0 + rr(id, 1) * (x1 - x0), z = z0 + 0.7 + rr(id, 2) * (z1 - z0 - 1.4), k = kinds[Math.floor(rr(id, 3) * kinds.length)];
-    human(g, x, PT, z, {kind: k, yaw: rr(id, 4) * Math.PI * 2, id, item: items[Math.floor(rr(id, 5) * items.length)]});
-    if (rr(id, 6) < 0.3) { box(0.5, 0.3, 0.3, mc(['#2a4a8a', '#8a2a2a', '#3a6a3a'][i % 3], 0.8), x + 0.4, PT + 0.15, z + 0.1, g, 0.04); }   // luggage beside them
+  const kinds = ['man', 'man', 'woman', 'man', 'woman', 'kid', 'man', 'porter'];
+  const acts = [['stand', 'phone'], ['stand', undefined], ['stand', 'bag'], ['stand', 'satchel'], ['stand', 'cup'], ['walk', 'bag'], ['walk', 'trolleybag'], ['walk', 'bottle'], ['read', 'newspaper'], ['wave', 'none'], ['namaste', 'none'], ['point', 'none'], ['squat', 'cup'], ['stand', 'trolleybag'], ['walk', 'phone'], ['stand', 'bottle']];
+  for (let i = 0; i < n; i++) { const id = seed * 100 + i, x = x0 + rr(id, 1) * (x1 - x0), z = z0 + 0.7 + rr(id, 2) * (z1 - z0 - 1.4); let k = kinds[Math.floor(rr(id, 3) * kinds.length)];
+    let [pose, item] = acts[Math.floor(rr(id, 5) * acts.length)]; if (k === 'porter') { pose = 'stand'; item = undefined; } if (k === 'kid' && (pose === 'read' || item === 'newspaper')) { pose = 'wave'; item = 'none'; }
+    human(g, x, PT, z, {kind: k, yaw: rr(id, 4) * Math.PI * 2, id, pose, item, seatY: pose === 'squat' ? 0.25 : 0.45});
+    if (rr(id, 6) < 0.3) { box(0.5, 0.3, 0.3, mc(['#2a4a8a', '#8a2a2a', '#3a6a3a'][i % 3], 0.8), x + 0.4, PT + 0.15, z + 0.1, g, 0.04); }
   }
+  // staff and special characters
+  const sx = x0 + (x1 - x0) * 0.3, sz = (z0 + z1) / 2;
+  human(g, sx, PT, sz, {kind: 'tt', id: seed + 71, pose: 'stand', item: 'flag'});           // guard with a green flag
+  human(g, x0 + (x1 - x0) * 0.62, PT, z0 + 0.9, {kind: 'worker', id: seed + 72, pose: 'walk', item: 'broom'});   // sweeper
+  human(g, x0 + (x1 - x0) * 0.8, PT, sz, {kind: 'man', id: 11 + seed, pose: 'stand', item: 'cane'});         // old man with a cane
+  human(g, x0 + (x1 - x0) * 0.45, PT, z1 - 0.9, {kind: 'kid', id: seed + 5, pose: 'cheer', item: 'none'});   // kid cheering at the train
+  human(g, x0 + (x1 - x0) * 0.12, PT, sz + 0.3, {kind: 'man', id: seed + 9, pose: 'run', item: 'bag'});      // someone late, running
 }
 function foot(g, x, z0, z1) {   // foot over bridge across all the tracks, with stairs down to each platform
   const y = 7.4, w = 2.6, zc = (z0 + z1) / 2, L = z1 - z0, steel = mc('#6c7078', 0.5, 0.5);
@@ -115,7 +124,7 @@ function autoRick(g, x, z, ry = 0) { return autoModel(g, x, z, ry); }
 function forecourt(g) {
   autoRick(g, -20, 27.5, 0.2); autoRick(g, -12, 28, -0.1); autoRick(g, 6, 27.8, 0.15); autoRick(g, 14, 28.4, 0); autoRick(g, 40, 28, 0.1);
   signBoard(g, 'BUS STAND · బస్ స్టాండ్', 0, 6.5, 34, 6, 1.0, '#1f4f9c', '#fff', Math.PI, 30); cyl(0.1, 0.1, 6, mc('#6c7078', 0.5, 0.6), -2.8, 3, 34, g, 8); cyl(0.1, 0.1, 6, mc('#6c7078', 0.5, 0.6), 2.8, 3, 34, g, 8);
-  for (let i = 0; i < 14; i++) human(g, -30 + rr(i, 1) * 60, 0.02, 24 + rr(i, 2) * 6, {kind: ['man', 'woman', 'man', 'kid', 'porter'][i % 5], id: i + 40, item: i % 3 ? 'bag' : 'phone'});
+  for (let i = 0; i < 22; i++) { const act = [['stand', 'phone'], ['walk', 'bag'], ['walk', 'trolleybag'], ['stand', 'bag'], ['wave', 'none'], ['walk', 'bottle'], ['namaste', 'none'], ['run', 'bag'], ['read', 'newspaper'], ['stand', 'cup']][i % 10], kd = ['man', 'woman', 'man', 'kid', 'porter'][i % 5]; human(g, -34 + rr(i, 1) * 68, 0.02, 24 + rr(i, 2) * 6, {kind: kd, id: i + 40, pose: kd === 'porter' ? 'stand' : (kd === 'kid' && act[0] === 'read' ? 'wave' : act[0]), item: kd === 'porter' ? undefined : (kd === 'kid' && act[0] === 'read' ? 'none' : act[1])}); }
 }
 function stDetails(g) {
   forecourt(g);
@@ -188,7 +197,7 @@ function makeStation() {
   { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; const nm = ['AC 3 TIER · B2', 'SLEEPER · S5', 'GENERAL', 'GENERAL'];
     for (let i = 0; i < 4; i++) { for (const [tr, ln] of [[a, '12724 TELANGANA EXP'], [b, '12760 CHARMINAR EXP']]) for (const sg of [-1, 1]) signBoard(tr, `${ln}\nSECUNDERABAD → NEW DELHI`, x0 - 2, 3.0, sg * 1.66, 2.4, 0.5, '#f4f0e4', '#17101a', sg < 0 ? Math.PI : 0, 20); x0 -= 16.8; } }
   for (let i = 0; i < 16; i++) { const px = -90 + rr(i, 1) * 150, pz = [-14.5, -5, 8][i % 3] + (rr(i, 2) - 0.5) * 3; const pg = group(px, PT, pz, g); ball(0.12, mc('#8a8e98', 0.9), 0, 0.14, 0, pg, false).scale.set(1.3, 0.9, 0.8); ball(0.06, mc('#6a6e78', 0.9), 0.14, 0.24, 0, pg, false); box(0.05, 0.02, 0.02, mc('#e0a030'), 0.21, 0.23, 0, pg, 0.005, false); pg.rotation.y = rr(i, 3) * 6.28; }
-  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g); objectLab(g, 400, 400); propLab(g, 400, 450);
+  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g); objectLab(g, 400, 400); propLab(g, 400, 450); actionLab(g, 400, 500);
   // ---- people
   people(g, -17, -12, -75, 60, 26, 1); people(g, -8, -2, -75, 60, 30, 2); people(g, 2, 14, -75, 60, 34, 3);
   return g;

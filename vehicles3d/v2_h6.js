@@ -113,3 +113,8 @@ function boundary(g) {   // railway boundary wall with pillars and gate, utility
   for (let i = 0; i < 6; i++) { cyl(0.38, 0.38, 0.15, mc('#17101a', 0.95), -60 + i * 0.5, 0.2 + (i % 2) * 0.16, -42.5, g, 12); } for (let i = 0; i < 5; i++) { const b = cyl(0.27, 0.27, 0.8, mc(['#c8342c', '#2a5ac8'][i % 2], 0.5, 0.3), -50 + i * 0.8, 0.45, -42, g, 12); }
   const cb = group(70, 0, -41, g); box(5, 3.2, 4, mc('#d8cfb8', 0.9), 0, 1.6, 0, cb, 0.06); box(5.6, 0.3, 4.6, mc('#a8483a'), 0, 3.35, 0, cb, 0.05, false); box(1.1, 2.1, 0.1, mc('#3a2a20'), -1.4, 1.1, 2.05, cb, 0.02, false); box(1.6, 1.0, 0.1, mc('#7aa0c0', 0.2), 1.1, 1.8, 2.05, cb, 0.02, false); signBoard(cb, 'SIGNAL CABIN\nసిగ్నల్ క్యాబిన్', 0, 2.8, 2.12, 3.4, 0.6, '#1f4f9c', '#fff', 0, 18); human(cb, 2.3, 0, 3.3, {kind: 'khaki', id: 15});
 }
+function actionLab(g, x, z) {   // one of each action, in a row facing the camera
+  const acts = [['stand', 'phone'], ['walk', 'bag'], ['run', 'bag'], ['wave', 'none'], ['point', 'none'], ['cheer', 'none'], ['namaste', 'none'], ['read', 'newspaper'], ['stand', 'trolleybag'], ['stand', 'flag'], ['stand', 'broom'], ['stand', 'cane'], ['stand', 'bottle'], ['squat', 'cup'], ['sit', 'cup'], ['lie', 'none']];
+  const f = box(36, 0.1, 6, mc('#b8b4aa', 0.95), x + 18, 0.05, z, g, 0.02, false);
+  acts.forEach(([p, it], i) => human(g, x + i * 2, 0.1, z, {kind: ['man', 'woman', 'man', 'kid', 'khaki', 'porter', 'woman', 'man'][i % 8], id: 5 + i, pose: p, item: it, seatY: p === 'squat' ? 0.25 : 0.45}));
+}
