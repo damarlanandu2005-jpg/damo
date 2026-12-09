@@ -49,6 +49,7 @@ const itemOver = (item, kind) => (c, h, head) => {
 };
 function human(parent, x, y, z, o = {}) {
   const k = o.kind ?? 'man', pose = o.pose ?? 'stand', g = group(x, y, z, parent), id = Math.abs(Math.floor(o.id ?? hc++));
+  if ((pose === 'walk' || pose === 'run') && !o.still) g.userData.mv = {ax: 'x', p0: x, v: (pose === 'run' ? 3.0 : 1.3) * (id % 2 ? 1 : -1), amp: 5, ph: id * 1.7, mode: 'tri', bob: 1};
   const list = SH[k] ?? SH.man, v = id % list.length, item = k === 'porter' && pose === 'stand' && o.item !== 'none' && !o.item ? 'headload' : o.item;
   const fname = pose === 'lie' ? 'sleep' : FACES[(id * 7 + 3) % FACES.length], key = [k, v, pose, item, fname, pose === 'sit' ? (o.seatY ?? 0.45) : 0, o.arm ? 1 : 0].join('|');
   const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1);

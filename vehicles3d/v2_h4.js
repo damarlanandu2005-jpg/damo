@@ -1,4 +1,5 @@
 /* ===== ROUND 4: Hyderabad city (roads, flyover, signals, traffic, shops, vendors, hoardings, streetlights, landmarks) ===== */
+function drive(o, dir) { o.userData.mv = {ax: 'x', p0: o.position.x, v: dir * (3.5 + rr(Math.floor(o.position.x * 3 + o.position.z), 9) * 3), lo: -95, hi: 95, mode: 'wrap'}; return o; }
 function car(g, x, z, ry, col) { return carModel(g, x, z, ry, ['hatch', 'sedan', 'suv', 'van'][Math.abs(Math.floor(x * 0.37 + z)) % 4], col); }
 function bike(g, x, z, ry) { return bikeModel(g, x, z, ry, ['#c8342c', '#2a5ac8', '#17101a', '#e0a030'][Math.abs(Math.floor(x * 0.7)) % 4], Math.abs(Math.floor(x)) % 3 === 0); }
 function trafficSignal(g, x, z, state, ry = 0) {
@@ -104,9 +105,9 @@ function ext4(g) {
   for (let x = -76; x <= 76; x += 18) { streetLight(g, x, 34.4, 1); streetLight(g, x + 9, 53.6, -1); }
   // traffic on the left-hand lanes (heading +x on the -z side, -x on the +z side)
   const cols = ['#e8e4dc', '#c8342c', '#2a5ac8', '#17101a', '#d8a82a', '#2a9a5a'];
-  for (let i = 0; i < 9; i++) car(g, -75 + i * 17 + rr(i, 1) * 5, 38.5 + (i % 2) * 3.2, 0, cols[i % 6]); for (let i = 0; i < 8; i++) car(g, -70 + i * 18 + rr(i, 2) * 5, 49 + (i % 2) * 2.8, Math.PI, cols[(i + 2) % 6]);
-  for (let i = 0; i < 12; i++) bike(g, -80 + i * 13 + rr(i, 4) * 4, i % 2 ? 40.8 : 36.8, 0); for (let i = 0; i < 10; i++) bike(g, -76 + i * 15 + rr(i, 5) * 4, i % 2 ? 46.5 : 51.5, Math.PI);
-  for (let i = 0; i < 6; i++) autoRick(g, -70 + i * 26, 42.2, 0); for (let i = 0; i < 5; i++) autoRick(g, -60 + i * 28, 47.8, Math.PI);
+  for (let i = 0; i < 9; i++) drive(car(g, -75 + i * 17 + rr(i, 1) * 5, 38.5 + (i % 2) * 3.2, 0, cols[i % 6]), 1); for (let i = 0; i < 8; i++) drive(car(g, -70 + i * 18 + rr(i, 2) * 5, 49 + (i % 2) * 2.8, Math.PI, cols[(i + 2) % 6]), -1);
+  for (let i = 0; i < 12; i++) drive(bike(g, -80 + i * 13 + rr(i, 4) * 4, i % 2 ? 40.8 : 36.8, 0), 1); for (let i = 0; i < 10; i++) drive(bike(g, -76 + i * 15 + rr(i, 5) * 4, i % 2 ? 46.5 : 51.5, Math.PI), -1);
+  for (let i = 0; i < 6; i++) drive(autoRick(g, -70 + i * 26, 42.2, 0), 1); for (let i = 0; i < 5; i++) drive(autoRick(g, -60 + i * 28, 47.8, Math.PI), -1);
   // shops along both sides with vendors on the footpath
   shopRow(g, -78, 63, 9, 1); shopRow(g, -78, 24, 0, -1);
   [['#e8302a', 0], ['#2a9a5a', 1], ['#e0a030', 2], ['#2a5ac8', 3], ['#c8342c', 4]].forEach(([c, k], i) => vendorCart(g, -70 + i * 15, 55.6, k));
