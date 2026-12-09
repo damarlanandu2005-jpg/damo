@@ -51,3 +51,13 @@ function decorShop(g, x, z, facing, h, i) {   // shutter slats, shop window, pri
   const lamp = ball(0.14, new THREE.MeshBasicMaterial({color: '#fff3c0', toneMapped: false}), x - 1.8, 4.1, zf - facing * 0.3, g, false); cyl(0.03, 0.03, 0.4, mc('#3a3a40'), x - 1.8, 3.9, zf - facing * 0.15, g, 6);
   box(0.8, 0.9, 0.03, mc('#f4f0e4'), x + 1.9, 1.6, zf - facing * 0.04, g, 0.005, false);
 }
+function platformEnds(g, z0, z1, x0, x1) {   // sloped end ramps, cross-fencing, end boards, lamps and a hand-rail at both ends of a platform
+  const zc = (z0 + z1) / 2, w = z1 - z0, conc = mc('#a8a8a0', 0.95), yel = mc('#e8c82a', 0.6), rail = mc('#e8e8e4', 0.5, 0.2);
+  for (const [x, sg] of [[x0, -1], [x1, 1]]) {
+    const rp = box(7, 0.35, w - 0.4, conc, x + sg * 3.5, PT / 2 + 0.0, zc, g, 0.04, false); rp.rotation.z = -sg * Math.atan2(PT, 7) * 1.0; rp.position.y = PT / 2 - 0.05;   // sloped ramp down to track level
+    for (let i = 0; i < 4; i++) { box(0.12, 1.1, 0.12, rail, x + sg * (0.3 + i * 1.6), PT + 0.55 - i * 0.14, zc + w / 2 - 0.2, g, 0.01, false); box(0.12, 1.1, 0.12, rail, x + sg * (0.3 + i * 1.6), PT + 0.55 - i * 0.14, zc - w / 2 + 0.2, g, 0.01, false); }
+    for (const dz of [-w / 2 + 0.2, w / 2 - 0.2]) { const r = box(6.2, 0.07, 0.07, rail, x + sg * 3.3, PT + 1.0 - 0.3, zc + dz, g, 0.005, false); r.rotation.z = -sg * 0.1; }
+    box(0.1, 1.2, w, mc('#c8342c', 0.6), x + sg * 7, 0.7, zc, g, 0.02, false); for (let k = 0; k < 4; k++) box(0.12, 1.2, 0.5, yel, x + sg * 7.01, 0.7, zc - w / 2 + 0.7 + k * (w - 1.4) / 3, g, 0.01, false).rotation.y = 0;   // red-yellow end barrier
+    signBoard(g, 'END OF PLATFORM\nప్లాట్‌ఫాం ముగింపు', x + sg * 0.8, PT + 2.4, zc, 2.4, 0.9, '#c8342c', '#fff', sg > 0 ? -Math.PI / 2 : Math.PI / 2, 18);
+  }
+}

@@ -139,7 +139,7 @@ function makeStation() {
   const lines = {goods: -27, mmts: -19, exA: -10, exB: 0};
   for (const z of Object.values(lines)) stTrack(g, z, X0, X1);
   // ---- platforms: 1 (local + express), 2 (express both sides, water fillers), 3 (main + building side)
-  stPlatform(g, -17, -12, X0, X1); stPlatform(g, -8, -2, X0, X1); stPlatform(g, 2, 14, X0, X1, {oneSided: true});
+  stPlatform(g, -17, -12, X0, X1); stPlatform(g, -8, -2, X0, X1); stPlatform(g, 2, 14, X0, X1, {oneSided: true}); platformEnds(g, -17, -12, X0, X1); platformEnds(g, -8, -2, X0, X1); platformEnds(g, 2, 14, X0, X1);
   stCanopy(g, -17, -12, -80, 70); stCanopy(g, -8, -2, -80, 70); stCanopy(g, 2, 14, -80, 70);
   // ---- the trains
   const a = group(0, 0, lines.exB, g); makeExpress(a);                       // express heading +x on the main line
