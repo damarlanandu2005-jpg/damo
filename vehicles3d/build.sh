@@ -1,4 +1,5 @@
-cat world_head.js v2_a.js v2_hero.js v2_b.js v2_c.js v2_d.js v2_e.js v2_f.js v2_h1.js v2_h2.js v2_h3.js v2_h4.js v2_h5.js v2_h6.js v2_h7.js v2_tea_old.js v2_tea.js v2_h8.js v2_h9.js v2_g.js > world.js
+(echo 'const MOT = (() => {'; grep -v '^import' motion.js | sed 's/^export const /const /; s/^export function /function /'; echo 'return {walk, run, idle, sit, talk, wave, eat, drink, carry, BODY}; })();') > motion_inline.js
+cat world_head.js v2_a.js motion_inline.js v2_hero.js v2_b.js v2_c.js v2_d.js v2_e.js v2_f.js v2_h1.js v2_h2.js v2_h3.js v2_h4.js v2_h5.js v2_h6.js v2_h7.js v2_pool.js v2_tea_old.js v2_tea.js v2_h8.js v2_h9.js v2_g.js > world.js
 cat >> world.js <<'EOT'
 SETS.express = makeExpress();
 

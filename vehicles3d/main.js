@@ -19,7 +19,9 @@ function applyMotion(t) { scene.traverse((o) => { const u = o.userData; if (u.pu
   const m = u.mv; if (!m) return; if (m.base === undefined) m.base = o.position.y;
   if (m.mode === 'wrap') { const L = m.hi - m.lo; o.position[m.ax] = m.lo + ((((m.p0 - m.lo) + m.v * t) % L) + L) % L; }
   else { o.position[m.ax] = m.p0 + m.amp * tri((m.ph || 0) + t * Math.abs(m.v) / m.amp) * Math.sign(m.v); }
+  m.dir = m.mode === 'wrap' ? Math.sign(m.v) : Math.sign(m.v) * (tri((m.ph || 0) + t * Math.abs(m.v) / m.amp + 0.02) >= tri((m.ph || 0) + t * Math.abs(m.v) / m.amp) ? 1 : -1);
   if (m.bob) o.position.y = m.base + 0.06 * Math.abs(Math.sin(t * 7 + (m.ph || 0))); }); }
+window.EVALKEYS = evalKeys;
 function mirrorActors() { const right = new THREE.Vector3(); camera.getWorldDirection(right); right.cross(camera.up); const wp = new THREE.Vector3(), wq = new THREE.Quaternion(), d = new THREE.Vector3();
   scene.traverse((o) => { const A = o.userData.actor; if (!A) return; o.parent.getWorldQuaternion(wq); d.set(A.vx || 0, 0, A.vz || 0).applyQuaternion(wq); const sg = A.moving && d.lengthSq() > 1e-6 ? (d.dot(right) < 0 ? -1 : 1) : (A.sg || 1); A.sg = sg;
     for (const key in A.V) A.V[key].traverse((c) => { if (c.userData.card) c.scale.x = sg; }); }); }

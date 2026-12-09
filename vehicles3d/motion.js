@@ -31,9 +31,9 @@ export function idle(view, t, k = BODY.man, o = {}) {
   return rest({...v, lean: k.lean * 0.7, hip: [0, 0.46 + b], hA: [0.27, 0.45 + b], hB: [-0.27, 0.45 + b], face: o.face ?? face('neutral'), ...o.over});
 }
 export function sit(view, t, k = BODY.man, o = {}) {
-  const b = sin(t * 2.2) * 0.008, v = V(view);
-  if (sd(view)) return rest({...v, lean: 0.03, hip: [0, 0.27 + b], fA: [0.34, 0.02], fB: [0.28, 0.02], kA: 1, kB: 1, hA: [0.22, 0.34], hB: [0.2, 0.36], eA: 1, eB: 1, face: o.face ?? face('calm'), ...o.over});
-  return rest({...v, hip: [0, 0.27 + b], fA: [0.21, 0.02], fB: [-0.21, 0.02], kA: 1, kB: -1, hA: [0.2, 0.36], hB: [-0.2, 0.36], face: o.face ?? face('calm'), ...o.over});
+  const b = sin(t * 2.2) * 0.008, v = V(view), hy = o.seatHip ?? 0.27;
+  if (sd(view)) return rest({...v, lean: 0.03, hip: [0, hy + b], fA: [0.34, 0.02], fB: [0.28, 0.02], kA: 1, kB: 1, hA: [0.22, 0.34], hB: [0.2, 0.36], eA: 1, eB: 1, face: o.face ?? face('calm'), ...o.over});
+  return rest({...v, hip: [0, hy + b], fA: [0.21, 0.02], fB: [-0.21, 0.02], kA: 1, kB: -1, hA: [0.2, 0.36], hB: [-0.2, 0.36], face: o.face ?? face('calm'), ...o.over});
 }
 export function talk(view, t, k = BODY.man, o = {}) {
   const v = V(view), g = [0.3 + sin(t * 2.3) * 0.06, 0.74 + sin(t * 3.1) * 0.12], mouth = sin(t * 13) > 0.1 ? 0.35 + 0.5 * Math.abs(sin(t * 7.7)) : 0;

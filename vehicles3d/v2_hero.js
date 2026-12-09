@@ -24,6 +24,7 @@ window.HERO_UPDATE = (t, cam) => {
     const P = o.pose(t, H); H.card.scale.x = H.s * H.sg; H.hip = P.hip ? P.hip[1] : 0.46; H.hand = [P.hA, P.hB];
     const c = H.c, u = H.cv.width / H.w; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, H.cv.width, H.cv.height); c.translate(H.cv.width / 2, H.cv.height - 0.12 * u); c.scale(u, -u); c.lineJoin = c.lineCap = 'round';
     drawStick(c, H.spec, P); H.tx.needsUpdate = true; if (o.props) o.props(t, H); }
+  window.POOL_UPDATE?.(t, cam);
 };
 // ---- pose library (pure functions of time); return rest({...}) for drawStick
 const sin = Math.sin, cos = Math.cos;

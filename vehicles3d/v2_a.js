@@ -55,7 +55,7 @@ function human(parent, x, y, z, o = {}) {
   if ((pose === 'walk' || pose === 'run') && !o.still) g.userData.mv = {ax: 'x', p0: x, v: (pose === 'run' ? 3.0 : 1.3) * (id % 2 ? 1 : -1), amp: 5, ph: id * 1.7, mode: 'tri', bob: 1};
   const list = SH[k] ?? SH.man, v = id % list.length, item = k === 'porter' && pose === 'stand' && o.item !== 'none' && !o.item ? 'headload' : o.item;
   const fname = pose === 'lie' ? 'sleep' : FACES[(id * 7 + 3) % FACES.length], key = [k, v, pose, item, fname, pose === 'sit' ? (o.seatY ?? 0.45) : 0, o.arm ? 1 : 0].join('|');
-  const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1);
+  const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1); g.userData.human = {kind: k, id, pose, item, seatY: o.seatY ?? 0.45, s, still: !!o.still};
   if (!CARDS[key]) {
     const w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = 1;
     const draw = (ppu) => { cv.width = cv.height = w * ppu; const c = cv.getContext('2d'); c.translate(cv.width / 2, cv.height - 0.12 * ppu); c.scale(ppu, -ppu); c.lineJoin = c.lineCap = 'round';
@@ -94,7 +94,7 @@ function actor(parent, o) {
   const k0 = o.keys[0], g = group(k0.p[0], k0.p[1], k0.p[2], parent), V = {};
   for (const k of o.keys) { const names = ALT[k.pose] ? [ALT[k.pose][0], ALT[k.pose][1]] : [k.pose], it = k.item ?? o.item ?? (k.pose.startsWith('eat') ? 'eating' : k.pose.startsWith('pour') ? 'kettle' : undefined);
     names.forEach((nm) => { const key = nm + '|' + it; if (!V[key]) { const h = human(g, 0, 0, 0, {kind: o.kind ?? 'man', id: o.id, pose: nm, item: it, still: true, seatY: o.seatY ?? 0.45, scale: o.scale}); h.visible = false; V[key] = h; } }); k._it = it; }
-  g.userData.actor = {keys: o.keys, V, ph: (o.id || 0) * 0.37, lastp: null}; return g;
+  g.userData.actor = {keys: o.keys, V, ph: (o.id || 0) * 0.37, lastp: null, kind: o.kind ?? 'man', id: Math.abs(Math.floor(o.id ?? 0)), seatY: o.seatY ?? 0.45, scale: o.scale}; return g;
 }
 function tl(o, keys) { o.userData.tl = keys; o.position.set(...keys[0].p); return o; }
 window.ALT = ALT;
