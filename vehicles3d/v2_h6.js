@@ -85,3 +85,31 @@ function decorTank(x, z, g) {   // elevated water tank: bands, ladder, inlet pip
   for (let k = 0; k < 14; k++) box(0.5, 0.04, 0.04, mc('#8a8e98', 0.4, 0.7), x + 1.5, PT + 0.4 + k * 0.4, z, g, 0.005, false); for (const dz of [-0.25, 0.25]) box(0.04, 5.8, 0.04, mc('#8a8e98', 0.4, 0.7), x + 1.5, PT + 2.9, z + dz, g, 0.005, false);
   cyl(0.1, 0.1, 5.2, mc('#2a6aa8', 0.5, 0.4), x - 1.2, PT + 2.6, z, g, 10); signBoard(g, 'WATER TANK\n10000 L', x + 0.0, 4.6 + PT, z - 1.48, 1.6, 0.6, '#1f6ab8', '#fff', Math.PI, 18);
 }
+function decorYard(gy) {   // corrugated containers with door ends, pallets, barrels, forklift
+  const ribs = [];
+  for (let i = 0; i < 8; i++) { const cx = -10 + (i % 4) * 7, cy = 1.5 + Math.floor(i / 4) * 2.6, cz = -2 + Math.floor(i / 4) * 0.2, col = ['#2a5a9a', '#c8342c', '#d8a82a', '#3a8a5a'][i % 4];
+    for (let r = -12; r <= 12; r++) for (const sz of [-1.21, 1.21]) ribs.push([cx + r * 0.24, cy, cz + sz, 0]);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.14, 2.64, 0.14, mc('#5a5e68', 0.5, 0.6), cx + sx * 2.97, cy, cz + sz * 1.17, gy, 0.01, false);   // corner castings
+    for (const dz of [-0.45, 0.45]) { box(0.05, 2.3, 0.06, mc('#c8ccd4', 0.4, 0.8), cx + 3.03, cy, cz + dz, gy, 0.005, false); box(0.12, 0.2, 0.1, mc('#3a3a42', 0.5, 0.6), cx + 3.04, cy - 0.2, cz + dz, gy, 0.01, false); }
+    signBoard(gy, ['INDCON', 'BHARAT', 'SOUTH CEN', 'DECCAN'][i % 4] + ' ' + (100200 + i * 137), cx, cy + 0.6, cz - 1.22, 3.4, 0.4, '#f4f0e4', '#17101a', Math.PI, 16); }
+  inst(gy, new THREE.BoxGeometry(0.06, 2.4, 0.05), mc('#00000033', 1), ribs.map(([x, y, z]) => [x, y, z, 0]));
+  for (let i = 0; i < 4; i++) { box(1.2, 0.14, 1.0, mc('#a88858', 0.9), 12 + i * 1.4, 0.18, -3.4, gy, 0.02, false); for (let k = 0; k < 3; k++) box(1.2, 0.04, 0.2, mc('#8a6a3a', 0.9), 12 + i * 1.4, 0.27, -3.7 + k * 0.35, gy, 0.01, false); }
+  for (let i = 0; i < 5; i++) { cyl(0.32, 0.32, 0.9, mc(['#2a5ac8', '#c8342c', '#3a8a5a'][i % 3], 0.5, 0.3), 15 + (i % 3) * 0.8, 0.55, 3.2 + Math.floor(i / 3) * 0.9, gy, 14); for (const yy of [0.25, 0.85]) cyl(0.34, 0.34, 0.04, mc('#8a8e98', 0.4, 0.7), 15 + (i % 3) * 0.8, yy, 3.2 + Math.floor(i / 3) * 0.9, gy, 14); }
+  const fk = group(-14, 0.2, 3.8, gy); fk.rotation.y = 0.5; const Y = mc('#e8a82a', 0.5);
+  box(2.2, 0.8, 1.1, Y, 0, 0.7, 0, fk, 0.1); box(0.9, 0.3, 0.9, mc('#17101a'), -0.6, 1.2, 0, fk, 0.05, false); box(0.12, 1.9, 0.9, mc('#3a3a42', 0.5, 0.6), 1.2, 1.3, 0, fk, 0.02); box(0.06, 0.1, 0.9, mc('#8a8e98', 0.4, 0.7), 1.4, 0.4, 0, fk, 0.01, false);
+  for (const dz of [-0.4, 0.4]) { box(0.9, 0.06, 0.1, mc('#8a8e98', 0.4, 0.7), 1.7, 0.3, dz, fk, 0.01, false); cylZ(0.28, 0.2, mc('#17101a', 0.9), 0.7, 0.28, dz * 1.4, fk, 12); cylZ(0.22, 0.2, mc('#17101a', 0.9), -0.7, 0.22, dz * 1.4, fk, 12); }
+  for (const sx of [-0.4, 0.3]) box(0.05, 1.1, 0.05, mc('#17101a'), sx, 1.9, 0.45, fk, 0.005, false); box(1.0, 0.05, 1.0, mc('#17101a'), -0.05, 2.45, 0, fk, 0.02, false); human(fk, -0.5, 0.45, 0, {kind: 'khaki', id: 12, pose: 'sit', seatY: 0.45, scale: 0.65});
+}
+function boundary(g) {   // railway boundary wall with pillars and gate, utility poles with wires, dirt track, weeds, scrap, a signal cabin hut
+  const wall = mc('#c8bda0', 0.95), pil = mc('#b0a58a', 0.95);
+  box(230, 2.4, 0.4, wall, 0, 1.2, -47, g, 0.02); for (let x = -112; x <= 112; x += 6) { box(0.7, 2.9, 0.7, pil, x, 1.45, -47, g, 0.04); box(0.9, 0.2, 0.9, pil, x, 2.95, -47, g, 0.03, false); }
+  box(230, 0.12, 0.6, mc('#a89e84', 0.95), 0, 2.46, -47, g, 0.02, false); for (let x = -110; x <= 110; x += 0.5) if ((x * 2) % 3 === 0) box(0.03, 0.5, 0.03, mc('#3a3a40', 0.6, 0.5), x, 2.8, -47, g, 0.005, false);   // spikes
+  box(230, 0.05, 0.05, mc('#3a3a40', 0.6, 0.5), 0, 3.0, -47, g, 0.005, false);
+  box(6.4, 3.2, 0.2, mc('#17101a', 0.6), 30, 1.6, -47.1, g, 0.04); box(6.8, 0.3, 0.5, mc('#c8342c'), 30, 3.3, -47, g, 0.03); signBoard(g, 'RAILWAY PROPERTY · NO ENTRY\nరైల్వే ఆస్తి', 30, 3.9, -47.3, 6, 0.8, '#c8342c', '#fff', Math.PI, 20);
+  const dt = add(new THREE.PlaneGeometry(230, 3.5), mat('#9a8460', 0.98), 0, 0.03, -44, g, false); dt.rotation.x = -Math.PI / 2;
+  for (let x = -100; x <= 100; x += 25) { cyl(0.12, 0.16, 8, mc('#6a5a46', 0.95), x, 4, -45.2, g, 8); box(2.2, 0.12, 0.12, mc('#6a5a46', 0.95), x, 7.5, -45.2, g, 0.01, false); for (const dx of [-0.9, 0, 0.9]) cyl(0.05, 0.05, 0.15, mc('#d8d0c0'), x + dx, 7.65, -45.2, g, 6); }
+  for (const dx of [-0.9, 0, 0.9]) box(200, 0.02, 0.02, mc('#17101a'), 0, 7.7, -45.2, g, 0.002, false).position.x = 0;
+  for (let i = 0; i < 40; i++) grassPatch(g, -108 + i * 5.5 + rr(i, 1) * 3, -45 - rr(i, 2) * 1.5 + 2.5, 0.8 + rr(i, 3), 10, i + 40);
+  for (let i = 0; i < 6; i++) { cyl(0.38, 0.38, 0.15, mc('#17101a', 0.95), -60 + i * 0.5, 0.2 + (i % 2) * 0.16, -42.5, g, 12); } for (let i = 0; i < 5; i++) { const b = cyl(0.27, 0.27, 0.8, mc(['#c8342c', '#2a5ac8'][i % 2], 0.5, 0.3), -50 + i * 0.8, 0.45, -42, g, 12); }
+  const cb = group(70, 0, -41, g); box(5, 3.2, 4, mc('#d8cfb8', 0.9), 0, 1.6, 0, cb, 0.06); box(5.6, 0.3, 4.6, mc('#a8483a'), 0, 3.35, 0, cb, 0.05, false); box(1.1, 2.1, 0.1, mc('#3a2a20'), -1.4, 1.1, 2.05, cb, 0.02, false); box(1.6, 1.0, 0.1, mc('#7aa0c0', 0.2), 1.1, 1.8, 2.05, cb, 0.02, false); signBoard(cb, 'SIGNAL CABIN\nసిగ్నల్ క్యాబిన్', 0, 2.8, 2.12, 3.4, 0.6, '#1f4f9c', '#fff', 0, 18); human(cb, 2.3, 0, 3.3, {kind: 'khaki', id: 15});
+}

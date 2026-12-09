@@ -108,7 +108,7 @@ function goodsYard(g, x, z) {
   for (let i = 0; i < 8; i++) { const c = box(6, 2.6, 2.4, mc(['#2a5a9a', '#c8342c', '#d8a82a', '#3a8a5a'][i % 4], 0.6), -10 + (i % 4) * 7, 1.5 + Math.floor(i / 4) * 2.6, -2 + Math.floor(i / 4) * 0.2, gy, 0.05); for (let r = -2; r <= 2; r++) box(0.05, 2.5, 2.42, mc('#00000033', 1), c.position.x + r * 1.1, c.position.y, c.position.z, gy, 0.01, false); }
   for (let i = 0; i < 18; i++) box(1.0, 0.45, 0.6, mc(['#d8c8a0', '#c8b890'][i % 2], 0.95), 9 + (i % 6) * 1.1, 0.4 + Math.floor(i / 6) * 0.45, 2.5 + (i % 3) * 0.2, gy, 0.15);   // gunny sacks
   for (const dx of [-6, 6]) box(0.5, 6.5, 0.5, mc('#c8a02a'), dx, 3.3, 3.8, gy, 0.05); box(13, 0.6, 0.6, mc('#c8a02a'), 0, 6.6, 3.8, gy, 0.05); box(0.3, 1.5, 0.3, mc('#17101a'), 0, 5.7, 3.8, gy, 0.03);   // a small gantry crane
-  human(gy, 7, 0.2, 1.6, {kind: 'khaki', id: 3}); human(gy, 11, 0.2, 0.8, {kind: 'porter', id: 8, item: 'none'});
+  human(gy, 7, 0.2, 1.6, {kind: 'khaki', id: 3}); human(gy, 11, 0.2, 0.8, {kind: 'porter', id: 8, item: 'none'}); decorYard(gy);
 }
 
 function autoRick(g, x, z, ry = 0) { return autoModel(g, x, z, ry); }
@@ -177,6 +177,7 @@ function makeStation() {
   const bus = group(0, 0, 44, g); makeBus(bus);
   // ---- metro viaduct beyond the road
   const mt = group(0, 0, 84, g); makeMetro(mt);
+  boundary(g);
   // ---- some trees and the city behind the goods line
   for (let i = 0; i < 24; i++) { const x = -105 + i * 9 + rr(i, 1) * 3, z = -54 - rr(i, 2) * 8; treeModel(g, x, z, [0, 1, 0, 2, 4, 3][i % 6], 0.75 + rr(i, 3) * 0.4, i); }
   for (let i = 0; i < 20; i++) grassPatch(g, -100 + i * 10 + rr(i, 8) * 4, -50 - rr(i, 9) * 4, 2 + rr(i, 3) * 2, 40, i); for (let i = 0; i < 12; i++) stones(g, -95 + i * 16 + rr(i, 6) * 5, -48 - rr(i, 7) * 5, 4 + i % 4, i);
