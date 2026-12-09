@@ -83,6 +83,6 @@ function busTerminal(g, x0, z0) {   // MGBS-style: building with counters along 
 }
 function ext3(g) {
   const mt = group(0, 0, 84, g); metroExtras(mt);
-  { const ap = add(new THREE.PlaneGeometry(90, 26), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#5a5a62'; c.fillRect(0, 0, 256, 64); c.fillStyle = 'rgba(230,226,216,.8)'; for (let i = 0; i < 3; i++) c.fillRect(i * 90 + 10, 31, 50, 3); }, [2, 1])}), 75, 0.03, 68, g, false); ap.rotation.x = -Math.PI / 2; const cn = add(new THREE.PlaneGeometry(8, 26), mat('#5a5a62', 0.95), 22, 0.031, 66, g, false); cn.rotation.x = -Math.PI / 2; }
+  { const ap = add(new THREE.PlaneGeometry(90, 26), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#8a8a94'; c.fillRect(0, 0, 256, 64); c.fillStyle = 'rgba(230,226,216,.8)'; for (let i = 0; i < 3; i++) c.fillRect(i * 90 + 10, 31, 50, 3); }, [2, 1])}), 75, 0.03, 68, g, false); ap.rotation.x = -Math.PI / 2; const cn = add(new THREE.PlaneGeometry(8, 26), mat('#8a8a94', 0.95), 22, 0.031, 66, g, false); cn.rotation.x = -Math.PI / 2; }
   busTerminal(g, 30, 56);
 }

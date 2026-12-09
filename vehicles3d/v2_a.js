@@ -46,7 +46,7 @@ function human(parent, x, y, z, o = {}) {
   const fname = pose === 'lie' ? 'sleep' : FACES[(id * 7 + 3) % FACES.length], key = [k, v, pose, item, fname, pose === 'sit' ? (o.seatY ?? 0.45) : 0, o.arm ? 1 : 0].join('|');
   const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1);
   if (!CARDS[key]) {
-    const ppu = 170, w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = w * ppu; const c = cv.getContext('2d');
+    const ppu = 340, w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = w * ppu; const c = cv.getContext('2d');
     c.translate(cv.width / 2, cv.height - 0.12 * ppu); c.scale(ppu, -ppu); c.lineJoin = c.lineCap = 'round';
     const sy = (o.seatY ?? 0.45) / s;
     const P = pose === 'sit' ? rest({hip: [0, sy], fA: [0.3, 0.03], fB: [-0.3, 0.03], hA: [0.3, sy + 0.05], hB: [-0.3, sy + 0.05], face: stFace(fname)})
