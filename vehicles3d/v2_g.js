@@ -10,7 +10,7 @@ function stTrack(g, z, x0 = -100, x1 = 100, bed = true) {
   const L = x1 - x0, cx = (x0 + x1) / 2;
   if (bed) { const b = add(new THREE.PlaneGeometry(L, 3.8), mat('#ffffff', 1, 0, {map: gravelT}), cx, 0.14, z, g, false); b.rotation.x = -Math.PI / 2; }
   for (const dz of [-0.72, 0.72]) box(L, 0.12, 0.09, mc('#8a8c94', 0.35, 0.7), cx, 0.2, z + dz, g, 0.01, false);
-  for (let x = x0 + 1; x <= x1 - 1; x += 0.7) add(new THREE.BoxGeometry(0.2, 0.1, 2.5), mc('#6a6a66'), x, 0.17, z, g, false);
+  { const sl = [], fa = []; for (let x = x0 + 1; x <= x1 - 1; x += 0.7) { sl.push([x, 0.17, z, 0]); for (const dz of [-0.72, 0.72]) fa.push([x, 0.255, z + dz, 0]); } inst(g, new THREE.BoxGeometry(0.2, 0.1, 2.5), mc('#6a6a66'), sl); inst(g, new THREE.BoxGeometry(0.16, 0.03, 0.2), mc('#3a3a3e', 0.5, 0.6), fa); }
 }
 function stPlatform(g, z0, z1, x0, x1, o = {}) {
   { const t = canvasTex(64, 64, (c) => { c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 64, 64); c.strokeStyle = 'rgba(60,56,50,.35)'; c.lineWidth = 2; c.strokeRect(1, 1, 62, 62); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / 2, (z1 - z0) / 2); const f = add(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat('#ffffff', 0.9, 0, {map: t}), (x0 + x1) / 2, PT + 0.004, (z0 + z1) / 2, g, false); f.rotation.x = -Math.PI / 2; }
@@ -68,8 +68,8 @@ function stGantry(g, x, z0, z1) {   // overhead wire gantry across all tracks
   for (const tz of [-27, -19, -10, 0]) box(0.05, 2.4, 0.05, steel, x, 7.4, tz, g, 0.005, false);
 }
 
-function chaiStall(g, x, z) {
-  const st = group(x, PT, z, g);
+function chaiStall(g, x, z, y = PT) {
+  const st = group(x, y, z, g);
   box(2.8, 1.0, 0.9, mc('#2f8a4a'), 0, 0.5, 0, st, 0.05); box(3.0, 0.08, 1.1, mc('#d8a85a'), 0, 1.02, 0, st, 0.02);
   for (const dx of [-1.4, 1.4]) box(0.1, 2.6, 0.1, mc('#5a3a22'), dx, 1.3, -0.45, st, 0.02, false), box(0.1, 2.6, 0.1, mc('#5a3a22'), dx, 1.3, 0.45, st, 0.02, false);
   const aw = box(3.2, 0.1, 1.5, mc('#c8342c'), 0, 2.65, 0, st, 0.02); for (let i = -3; i <= 3; i += 2) box(0.4, 0.11, 1.52, mc('#f4f0e4'), i * 0.4, 2.65, 0, st, 0.01, false);
@@ -126,7 +126,6 @@ function stDetails(g) {
   forecourt(g);
   for (const x of [-52, 14]) chaiStall(g, x, -5);          // two chai stalls on platform 2
   chaiStall(g, -66, 8); ticketCounter(g, -28, 14.8); trolley(g, -45, 5); trolley(g, 18, -14.5);
-  for (const z of [-27, -19, -10, 0]) signal(g, 104, z - 2.4);
   for (const x of [-60, 20]) for (const z of [-14.5, -5, 8]) { liveBoard(g, x, 4.2, z - 0.4, Math.PI); liveBoard(g, x, 4.2, z + 0.4, 0); }
   for (const x of [-30, 40]) for (const z of [-14.5, -5, 8]) { clockFace(g, x, 4.0, z - 0.2, Math.PI); clockFace(g, x, 4.0, z + 0.2, 0); }
   goodsYard(g, 50, -38);
@@ -192,7 +191,7 @@ function makeStation() {
   { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; const nm = ['AC 3 TIER · B2', 'SLEEPER · S5', 'GENERAL', 'GENERAL'];
     for (let i = 0; i < 4; i++) { for (const [tr, ln] of [[a, '12724 TELANGANA EXP'], [b, '12760 CHARMINAR EXP']]) for (const sg of [-1, 1]) signBoard(tr, `${ln}\nSECUNDERABAD → NEW DELHI`, x0 - 2, 3.0, sg * 1.66, 2.4, 0.5, '#f4f0e4', '#17101a', sg < 0 ? Math.PI : 0, 20); x0 -= 16.8; } }
   for (let i = 0; i < 16; i++) { const px = -90 + rr(i, 1) * 150, pz = [-14.5, -5, 8][i % 3] + (rr(i, 2) - 0.5) * 3; const pg = group(px, PT, pz, g); ball(0.12, mc('#8a8e98', 0.9), 0, 0.14, 0, pg, false).scale.set(1.3, 0.9, 0.8); ball(0.06, mc('#6a6e78', 0.9), 0.14, 0.24, 0, pg, false); box(0.05, 0.02, 0.02, mc('#e0a030'), 0.21, 0.23, 0, pg, 0.005, false); pg.rotation.y = rr(i, 3) * 6.28; }
-  stDetails(g);
+  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g);
   // ---- people
   people(g, -17, -12, -75, 60, 26, 1); people(g, -8, -2, -75, 60, 30, 2); people(g, 2, 14, -75, 60, 34, 3);
   return g;
