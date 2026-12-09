@@ -157,6 +157,7 @@ function makeStation() {
   const b = group(8, 0, lines.exA, g); b.rotation.y = Math.PI; makeExpress(b); // another express going the opposite way
   const m = group(10, 0, lines.mmts, g); makeMMTS(m);                          // local train
   const gd2 = group(-20, 0, lines.goods, g); gd2.rotation.y = Math.PI; makeGoods(gd2); // goods train, the other way
+  STAGE.a = a; STAGE.b = b; STAGE.g = g;
   // ---- overhead wires
   for (const z of Object.values(lines)) box(X1 - X0, 0.035, 0.035, mc('#d8a050', 0.4, 0.8), 0, 6.05, z, g, 0.005, false);
   for (let x = -100; x <= 100; x += 30) stGantry(g, x, -33, 16);
@@ -197,7 +198,7 @@ function makeStation() {
   { let x0 = 8.4 - 17 / 2 - 1.0 - 15.5 / 2; const nm = ['AC 3 TIER · B2', 'SLEEPER · S5', 'GENERAL', 'GENERAL'];
     for (let i = 0; i < 4; i++) { for (const [tr, ln] of [[a, '12724 TELANGANA EXP'], [b, '12760 CHARMINAR EXP']]) for (const sg of [-1, 1]) signBoard(tr, `${ln}\nSECUNDERABAD → NEW DELHI`, x0 - 2, 3.0, sg * 1.66, 2.4, 0.5, '#f4f0e4', '#17101a', sg < 0 ? Math.PI : 0, 20); x0 -= 16.8; } }
   for (let i = 0; i < 16; i++) { const px = -90 + rr(i, 1) * 150, pz = [-14.5, -5, 8][i % 3] + (rr(i, 2) - 0.5) * 3; const pg = group(px, PT, pz, g); ball(0.12, mc('#8a8e98', 0.9), 0, 0.14, 0, pg, false).scale.set(1.3, 0.9, 0.8); ball(0.06, mc('#6a6e78', 0.9), 0.14, 0.24, 0, pg, false); box(0.05, 0.02, 0.02, mc('#e0a030'), 0.21, 0.23, 0, pg, 0.005, false); pg.rotation.y = rr(i, 3) * 6.28; }
-  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g); ext5(g); objectLab(g, 400, 400); propLab(g, 400, 450); actionLab(g, 400, 500);
+  stDetails(g); ext1(g); ext2(g); ext3(g); ext4(g); ext5(g); foodPlaza(g, 32, 19); stageScenes(g); objectLab(g, 400, 400); propLab(g, 400, 450); actionLab(g, 400, 500);
   // ---- people
   people(g, -17, -12, -75, 60, 26, 1); people(g, -8, -2, -75, 60, 30, 2); people(g, 2, 14, -75, 60, 34, 3);
   return g;

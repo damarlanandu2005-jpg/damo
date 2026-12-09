@@ -6,11 +6,11 @@ function wheelD(p, x, y, z, r, rim = '#b8bcc4') {   // tyre, rim, hub, spokes
   cylZ(r, r * 0.55, mc('#17101a', 0.9), x, y, z, p, 18); const s = z >= 0 ? 1 : -1; cylZ(r * 0.62, r * 0.57, mc(rim, 0.3, 0.7), x, y, z, p, 16); cylZ(r * 0.2, r * 0.6, mc('#6a6e78', 0.4, 0.6), x, y, z, p, 8);
 }
 function carModel(g, x, z, ry, type, col) {
-  const dims = {hatch: [3.8, 0.8, 1.7, 1.45, 2.0], sedan: [4.4, 0.85, 1.8, 1.5, 2.2], suv: [4.5, 1.05, 1.9, 1.85, 2.6], van: [4.2, 1.25, 1.8, 2.05, 3.2]}[type];
+  const dims = {hatch: [3.8, 0.8, 1.7, 1.72, 2.0], sedan: [4.4, 0.85, 1.8, 1.78, 2.2], suv: [4.5, 1.05, 1.9, 2.1, 2.6], van: [4.2, 1.25, 1.8, 2.3, 3.2]}[type];
   const [L, H, W, T, cabL] = dims, c = group(x, 0, z, g); c.rotation.y = ry; const body = mc(col, 0.35, 0.25), tr = mc('#1a1a20', 0.8);
   box(L, H, W, body, 0, 0.35 + H / 2, 0, c, 0.22); box(L + 0.1, 0.18, W + 0.08, tr, 0, 0.5, 0, c, 0.05, false);                      // body + bumper line
   const cabX = type === 'van' ? 0.15 : -0.25 - (type === 'sedan' ? 0.15 : 0), ch = T - 0.35 - H, cy = 0.35 + H + ch / 2, gl = mat('#8ab0d0', 0.1, 0.2, {transparent: true, opacity: 0.35, depthWrite: false});
-  box(cabL - 0.1, 0.08, W - 0.2, body, cabX, T - 0.04, 0, c, 0.04); box(cabL - 0.1, ch, W - 0.3, mc('#9aa4b0', 0.9), cabX, cy - 0.02, 0, c, 0.02, false);                                                                                  // roof
+  box(cabL - 0.1, 0.08, W - 0.2, body, cabX, T - 0.04, 0, c, 0.04);                                                                                  // roof
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.09, ch, 0.09, body, cabX + sx * (cabL / 2 - 0.06), cy, sz * (W / 2 - 0.1), c, 0.02, false);   // 4 pillars
   box(cabL - 0.1, 0.06, W - 0.2, mc('#2a2a30', 0.9), cabX, 0.35 + H - 0.02, 0, c, 0.02, false);                                              // dashboard floor
   for (const sg of [-1, 1]) { box(cabL - 0.2, ch - 0.1, 0.03, gl, cabX, cy, sg * (W / 2 - 0.1), c, 0.005, false);
@@ -23,7 +23,9 @@ function carModel(g, x, z, ry, type, col) {
   cylZ(0.17, 0.05, mc('#17101a', 0.6), cabX + 0.55, 0.35 + H + 0.35, 0.4, c, 14);                                                                // steering wheel
   box(0.05, 0.22, 0.9, mc('#2a2a30', 0.5), L / 2 + 0.02, 0.58, 0, c, 0.03, false); plate('TS 09 AB ' + (1000 + Math.floor(x * 7) % 9000), L / 2 + 0.06, 0.55, 0, Math.PI / 2, c); plate('TS 09 AB ' + (1000 + Math.floor(z * 5) % 9000), -L / 2 - 0.04, 0.58, 0, -Math.PI / 2, c);
   if (type === 'suv' || type === 'van') box(cabL - 0.4, 0.05, 0.05, mc('#b8bcc4', 0.4, 0.6), cabX, T + 0.05, W / 2 - 0.35, c, 0.01, false), box(cabL - 0.4, 0.05, 0.05, mc('#b8bcc4', 0.4, 0.6), cabX, T + 0.05, -W / 2 + 0.35, c, 0.01, false);   // roof rails
-  human(c, cabX + 0.1, 0.35 + H - 0.1, 0.4, {kind: 'man', id: Math.floor(x) + 3, pose: 'sit', seatY: 0.4, scale: 0.42, item: 'none'}); return c;
+  human(c, cabX + 0.1, 0.35 + H - 0.3, 0.4, {kind: 'man', id: Math.floor(x) + 3, pose: 'sit', seatY: 0.4, scale: 0.4, item: 'none'});
+  if (type !== 'hatch') human(c, cabX + 0.1, 0.35 + H - 0.3, -0.4, {kind: ['woman', 'kid', 'man'][Math.abs(Math.floor(z)) % 3], id: Math.floor(z) + 11, pose: 'sit', seatY: 0.4, scale: 0.38, item: 'none'});
+  return c;
 }
 function bikeModel(g, x, z, ry, col, scooter) {
   const b = group(x, 0, z, g); b.rotation.y = ry; const body = mc(col, 0.4, 0.2), dk = mc('#1a1a20', 0.7), ch = mc('#b8bcc4', 0.3, 0.8);

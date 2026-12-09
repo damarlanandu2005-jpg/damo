@@ -14,6 +14,7 @@ const oval = (c, x, y, rx, ry, fill, rot = 0, lw = 0, ink = INK) => { c.beginPat
 /* ---------- faces ---------- */
 const F = (o) => ({eye: 'open', brow: 0, up: 0, mouth: 'smile', talk: 0, tears: 0, sweat: 0, px: 0, py: 0, ...o});
 export const FACE = {
+  talkA: F({talk: 0.9}), talkB: F({talk: 0.3}), eatA: F({talk: 0.55, eye: 'happy', up: 0.3}),
   neutral: F({}), flat: F({mouth: 'flat'}), calm: F({eye: 'line', mouth: 'smile'}), smug: F({eye: 'half', brow: -0.3, mouth: 'smirk'}),
   laugh: F({eye: 'happy', up: 0.6, mouth: 'laugh'}), cry: F({eye: 'happy', up: 0.8, mouth: 'laugh', tears: 1}),
   angry: F({brow: 1, mouth: 'frown'}), shout: F({brow: 1, mouth: 'laugh'}), shock: F({eye: 'wide', up: 1, mouth: 'o'}),

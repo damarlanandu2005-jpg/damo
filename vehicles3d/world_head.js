@@ -81,3 +81,5 @@ const infoWallT = canvasTex(256, 512, (c) => { const g = c.createLinearGradient(
 
 /* ---------- SET 1: the railway platform. Platform edge z=-0.7, the coach front z=-1.5, door at x=PF.doorX ---------- */
 
+
+var STAGE = {};

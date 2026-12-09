@@ -35,6 +35,8 @@ const CARDS = {};
 const blobT2 = canvasTex(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(10,8,20,.55)'); g.addColorStop(1, 'rgba(10,8,20,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
 const itemOver = (item, kind) => (c, h, head) => {
   const [ax, ay] = h.A, [bx, by] = h.B;
+  if (item === 'eating') { stShape(c, '#c8ccd4', () => c.ellipse(ax + 0.02, ay - 0.02, 0.17, 0.045, 0, 0, 7), 0.012); stShape(c, '#f4efe0', () => c.ellipse(ax - 0.04, ay + 0.02, 0.06, 0.035, 0, 0, 7), 0.008); stShape(c, '#e8d8a0', () => c.ellipse(ax + 0.07, ay + 0.02, 0.05, 0.03, 0, 0, 7), 0.008); stLine(c, '#c8ccd4', 0.016, () => { c.moveTo(bx, by); c.lineTo(bx + 0.06, by - 0.06); }); }
+  if (item === 'kettle') { stShape(c, '#a8acb4', () => c.roundRect(ax - 0.12, ay - 0.02, 0.24, 0.2, 0.05), 0.014); stLine(c, '#17101a', 0.02, () => { c.moveTo(ax + 0.12, ay + 0.1); c.quadraticCurveTo(ax + 0.2, ay + 0.2, ax + 0.1, ay + 0.2); }); stLine(c, '#a8acb4', 0.03, () => { c.moveTo(ax - 0.12, ay + 0.08); c.lineTo(ax - 0.24, ay + 0.0); }); stLine(c, '#b9772e', 0.014, () => { c.moveTo(ax - 0.24, ay + 0.0); c.lineTo(bx - 0.0, by + 0.12); }); stShape(c, '#f4f0e4', () => { c.moveTo(bx - 0.045, by + 0.12); c.lineTo(bx + 0.045, by + 0.12); c.lineTo(bx + 0.032, by - 0.03); c.lineTo(bx - 0.032, by - 0.03); }, 0.01); }
   if (item === 'phone') { stShape(c, '#17101a', () => c.roundRect(bx - 0.045, by - 0.02, 0.09, 0.15, 0.015), 0.01); stShape(c, '#9ad8ff', () => c.rect(bx - 0.032, by + 0.0, 0.064, 0.11), 0); }
   if (item === 'cup') { stShape(c, '#c8a070', () => { c.moveTo(bx - 0.05, by + 0.1); c.lineTo(bx + 0.05, by + 0.1); c.lineTo(bx + 0.035, by - 0.03); c.lineTo(bx - 0.035, by - 0.03); }, 0.012); stLine(c, '#fff', 0.02, () => { c.moveTo(bx - 0.03, by + 0.13); c.quadraticCurveTo(bx, by + 0.18, bx + 0.03, by + 0.13); }); }
   if (item === 'bag') { stShape(c, '#8a4a2a', () => c.roundRect(ax - 0.1, ay - 0.2, 0.2, 0.17, 0.03), 0.014); stLine(c, '#17101a', 0.014, () => { c.moveTo(ax - 0.05, ay - 0.02); c.quadraticCurveTo(ax, ay + 0.06, ax + 0.05, ay - 0.02); }); }
@@ -47,6 +49,7 @@ const itemOver = (item, kind) => (c, h, head) => {
   if (item === 'bottle') { stShape(c, '#9ad8ff', () => c.roundRect(bx - 0.04, by - 0.02, 0.08, 0.22, 0.03), 0.01); stShape(c, '#2a5ac8', () => c.rect(bx - 0.025, by + 0.2, 0.05, 0.04), 0.006); }
   if (item === 'headload') { const [hx, hy] = head; stShape(c, '#3a6a8a', () => c.roundRect(hx - 0.2, hy + 0.27, 0.4, 0.2, 0.03), 0.016); stShape(c, '#a87a3a', () => c.roundRect(hx - 0.14, hy + 0.47, 0.28, 0.17, 0.03), 0.016); stLine(c, '#17101a', 0.012, () => { c.moveTo(hx - 0.2, hy + 0.36); c.lineTo(hx + 0.2, hy + 0.36); }); }
 };
+const CV3 = new THREE.Vector3();
 function human(parent, x, y, z, o = {}) {
   const k = o.kind ?? 'man', pose = o.pose ?? 'stand', g = group(x, y, z, parent), id = Math.abs(Math.floor(o.id ?? hc++));
   if ((pose === 'walk' || pose === 'run') && !o.still) g.userData.mv = {ax: 'x', p0: x, v: (pose === 'run' ? 3.0 : 1.3) * (id % 2 ? 1 : -1), amp: 5, ph: id * 1.7, mode: 'tri', bob: 1};
@@ -54,13 +57,18 @@ function human(parent, x, y, z, o = {}) {
   const fname = pose === 'lie' ? 'sleep' : FACES[(id * 7 + 3) % FACES.length], key = [k, v, pose, item, fname, pose === 'sit' ? (o.seatY ?? 0.45) : 0, o.arm ? 1 : 0].join('|');
   const s = (k === 'kid' ? 0.78 : 1.12) * (o.scale ?? 1);
   if (!CARDS[key]) {
-    const ppu = 340, w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = w * ppu; const c = cv.getContext('2d');
-    c.translate(cv.width / 2, cv.height - 0.12 * ppu); c.scale(ppu, -ppu); c.lineJoin = c.lineCap = 'round';
+    const w = 2.4, cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const draw = (ppu) => { cv.width = cv.height = w * ppu; const c = cv.getContext('2d'); c.translate(cv.width / 2, cv.height - 0.12 * ppu); c.scale(ppu, -ppu); c.lineJoin = c.lineCap = 'round';
     const sy = (o.seatY ?? 0.45) / s;
     const P = pose === 'sit' ? rest({hip: [0, sy], fA: [0.3, 0.03], fB: [-0.3, 0.03], hA: [0.3, sy + 0.05], hB: [-0.3, sy + 0.05], face: stFace(fname)})
       : pose === 'lie' ? rest({hA: [0.2, 0.28], hB: [-0.2, 0.28], face: stFace(fname)})
       : pose === 'walk' ? rest({lean: 0.07, face: stFace(fname), yaw: 0.0, fA: [0.3, 0.05], fB: [-0.22, 0.0], hA: [-0.2, 0.42], hB: [0.34, 0.5]})
       : pose === 'run' ? rest({lean: 0.2, tilt: 0.05, face: stFace('laugh'), fA: [0.42, 0.14], fB: [-0.36, 0.0], hA: [-0.38, 0.55], hB: [0.4, 0.62], hip: [0, 0.5]})
+      : pose === 'walk2' ? rest({lean: 0.07, face: stFace(fname), fA: [-0.22, 0.0], fB: [0.3, 0.05], hA: [0.34, 0.5], hB: [-0.2, 0.42]})
+      : pose === 'run2' ? rest({lean: 0.2, tilt: 0.05, face: stFace('laugh'), fA: [-0.36, 0.0], fB: [0.42, 0.14], hA: [0.4, 0.62], hB: [-0.38, 0.55], hip: [0, 0.5]})
+      : pose === 'talk' || pose === 'talk2' ? rest({face: stFace(pose === 'talk' ? 'talkA' : 'talkB'), hA: [0.27, 0.46], hB: pose === 'talk' ? [-0.45, 0.88] : [-0.4, 0.7]})
+      : pose === 'eat' || pose === 'eat2' ? rest({face: stFace(pose === 'eat' ? 'eatA' : 'calm'), hA: [0.3, 0.58], hB: pose === 'eat' ? [0.18, 1.0] : [0.28, 0.62]})
+      : pose === 'pour' || pose === 'pour2' ? rest({face: stFace('calm'), hA: [0.5, pose === 'pour' ? 1.0 : 0.9], hB: [0.3, 0.52]})
       : pose === 'wave' ? rest({face: stFace('laugh'), hB: [-0.42, 1.02], hA: [0.27, 0.46]})
       : pose === 'point' ? rest({face: stFace(fname), hA: [0.66, 0.66], hB: [-0.27, 0.46]})
       : pose === 'cheer' ? rest({face: stFace('laugh'), hA: [0.42, 1.04], hB: [-0.42, 1.04], hip: [0, 0.48]})
@@ -69,13 +77,25 @@ function human(parent, x, y, z, o = {}) {
       : pose === 'squat' ? rest({hip: [0, 0.3], fA: [0.3, 0.02], fB: [-0.3, 0.02], hA: [0.28, 0.26], hB: [-0.28, 0.26], face: stFace(fname)})
       : rest({face: stFace(fname), hB: item === 'phone' || item === 'cup' ? [0.22, 0.95] : o.arm ? [-0.3, 1.05] : [-0.27, 0.46], hA: item === 'bag' ? [0.27, 0.3] : item === 'headload' ? [0.28, 1.15] : [0.27, 0.46], eA: item === 'headload' ? 1 : 1});
     P.over = item ? itemOver(item, k) : undefined; if (item === 'headload') P.hB = [-0.28, 1.15];
-    drawStick(c, SH[k]?.[v] ?? SH.man[v], P);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    CARDS[key] = new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false, color: '#f0eef4'});
+    drawStick(c, SH[k]?.[v] ?? SH.man[v], P); t.needsUpdate = true; };
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.onUpdate = () => { if (cv.width > 1) { cv.width = cv.height = 1; } };
+    CARDS[key] = new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false, color: '#f0eef4'}); CARDS[key].userData.draw = draw;
   }
   const piv = group(0, 0, 0, g); piv.userData.card = pose !== 'lie';
-  const card = add(new THREE.PlaneGeometry(2.4, 2.4), CARDS[key], 0, (2.4 / 2 - 0.12) * s, 0, piv, false); card.scale.setScalar(s);
+  const card = add(new THREE.PlaneGeometry(2.4, 2.4), CARDS[key], 0, (2.4 / 2 - 0.12) * s, 0, piv, false); card.scale.setScalar(s); card.onBeforeRender = (r, sc, cam) => { const m = CARDS[key]; card.getWorldPosition(CV3); const d = cam.position.distanceTo(CV3), need = d < 5 ? 340 : d < 10 ? 240 : d < 22 ? 160 : 100; if ((m.userData.ppu || 0) < need * 0.95) { m.userData.ppu = need; m.userData.draw(need); } };
   if (pose === 'stand') { const bl = add(new THREE.PlaneGeometry(0.7, 0.45), new THREE.MeshBasicMaterial({map: blobT2, transparent: true, depthWrite: false}), 0, 0.015, 0, g, false); bl.rotation.x = -Math.PI / 2; }
   if (pose === 'lie') { card.position.set(0, (2.4 / 2 - 0.12) * s, 0); }
   return g;
 }
+
+// ---- keyframed actors: keys = [{t, p:[x,y,z], pose, item?, vis?, e?}] (t in seconds, positions in parent space). Poses alternate frames (walk/walk2 ...) in main.js.
+const ALT = {walk: ['walk', 'walk2', 2.6], run: ['run', 'run2', 4.2], talk: ['talk', 'talk2', 3.1], eat: ['eat', 'eat2', 1.1], pour: ['pour', 'pour2', 0.9]};
+function actor(parent, o) {
+  const k0 = o.keys[0], g = group(k0.p[0], k0.p[1], k0.p[2], parent), V = {};
+  for (const k of o.keys) { const names = ALT[k.pose] ? [ALT[k.pose][0], ALT[k.pose][1]] : [k.pose], it = k.item ?? o.item ?? (k.pose.startsWith('eat') ? 'eating' : k.pose.startsWith('pour') ? 'kettle' : undefined);
+    names.forEach((nm) => { const key = nm + '|' + it; if (!V[key]) { const h = human(g, 0, 0, 0, {kind: o.kind ?? 'man', id: o.id, pose: nm, item: it, still: true, seatY: o.seatY ?? 0.45, scale: o.scale}); h.visible = false; V[key] = h; } }); k._it = it; }
+  g.userData.actor = {keys: o.keys, V, ph: (o.id || 0) * 0.37, lastp: null}; return g;
+}
+function tl(o, keys) { o.userData.tl = keys; o.position.set(...keys[0].p); return o; }
+window.ALT = ALT;
+window.CARDS_ = CARDS;

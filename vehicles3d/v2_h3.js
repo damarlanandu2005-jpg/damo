@@ -70,8 +70,8 @@ function busTerminal(g, x0, z0) {   // MGBS-style: building with counters along 
     const dests = [['VIJAYAWADA', 'విజయవాడ'], ['WARANGAL', 'వరంగల్'], ['TIRUPATI', 'తిరుపతి'], ['BENGALURU', 'బెంగళూరు'], ['KARIMNAGAR', 'కరీంనగర్'], ['NIZAMABAD', 'నిజామాబాద్'], ['VISAKHAPATNAM', 'విశాఖపట్నం'], ['CHENNAI', 'చెన్నై']][k];
     signBoard(T, `${k + 1}`, bx - 3.2, 3.6, 9.3, 0.9, 0.9, '#c8342c', '#fff', 0, 60); signBoard(T, `${dests[0]}\n${dests[1]}`, bx, 4.5, 9.3, 4.4, 0.9, '#101018', '#ffa030', 0, 24);
     for (const dx of [-3.2, 3.2]) box(0.05, 0.02, 11, mc('#e8e4dc'), bx + dx, 0.03, 15, T, 0.005, false);   // bay lines
-    if (k !== 6) simpleBus(T, bx, 16, Math.PI / 2, [bays[0], bays[1]], bays[2], dests[0]); }
-  const gr = group(0, 0, 0, T); gr.userData.roof = 'st';
+    if (k !== 6) { const bb = simpleBus(T, bx, 16, Math.PI / 2, [bays[0], bays[1]], bays[2], dests[0]); if (k === 7) STAGE.bus7 = bb; if (k === 5) STAGE.bus5 = bb; } else STAGE.bus6 = simpleBus(T, bx, 50, Math.PI / 2, [bays[0], bays[1]], bays[2], dests[0]); }
+  STAGE.T = T; const gr = group(0, 0, 0, T); gr.userData.roof = 'st';
   box(W + 2, 0.3, 24, mc('#c9ccd2', 0.5, 0.3), W / 2, 6.4, 12, gr, 0.03); box(W + 2, 0.5, 0.3, mc('#2a6aa8'), W / 2, 6.1, 0, gr, 0.03, false); box(W + 2, 0.5, 0.3, mc('#2a6aa8'), W / 2, 6.1, 24, gr, 0.03, false);
   for (let x = 0; x <= W; x += 10) for (const z of [8.3, 22]) box(0.5, 6.4, 0.5, steel, x, 3.2, z, T, 0.05);
   for (let x = 0; x <= W; x += 5) { box(0.1, 0.1, 24, steel, x, 6.2, 12, gr, 0.01, false); }
