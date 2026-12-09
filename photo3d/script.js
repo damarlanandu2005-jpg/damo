@@ -1,6 +1,7 @@
-// Timing for "memory-card-less camera earns 1 lakh" (Telugu voice). GUESSED from the text length (14.5 chars/s);
+// Timing MEASURED from the owner's ElevenLabs mp3 (te_split, line 6/7 boundary set by hand to the 19.6-20.0 pause), +0.3 s lead-in.
+// (earlier guess) Timing for "memory-card-less camera earns 1 lakh" (Telugu voice). GUESSED from the text length (14.5 chars/s);
 // re-measure with src/te_split.py once the owner sends the ElevenLabs mp3.
-export const LINES = [[0.3, 2.988], [3.438, 5.983], [6.433, 10.914], [11.364, 13.012], [13.462, 17.11], [17.56, 21.697], [22.147, 27.519], [27.969, 31.134], [31.584, 37.44], [37.89, 40.095], [40.545, 42.957], [43.407, 44.986], [45.436, 48.947], [49.397, 54.631], [55.081, 62.114], [62.564, 67.045], [67.495, 72.384], [72.834, 75.379], [75.829, 80.788], [81.238, 87.236], [87.686, 93.472], [93.922, 98.886], [99.336, 102.778], [103.228, 109.295]];
+export const LINES = [[0.3, 2.081], [2.523, 4.982], [5.443, 9.8], [10.266, 11.668], [12.147, 15.254], [15.698, 19.89], [20.287, 25.009], [25.478, 28.102], [28.57, 33.33], [33.76, 34.922], [35.314, 36.735], [37.089, 39.051], [39.444, 42.267], [42.643, 47.072], [47.449, 53.231], [53.651, 57.033], [57.451, 61.72], [62.088, 64.526], [64.882, 69.415], [69.82, 75.558], [75.984, 81.834], [82.301, 86.117], [86.373, 89.164], [89.563, 94.811]];
 export const DURATION = +(LINES[LINES.length - 1][1] + 0.9).toFixed(2);
 export const S = (n) => n <= 1 ? 0 : n > LINES.length ? DURATION : LINES[n - 1][0] - 0.1;
 export const at = (n, f = 0) => LINES[n - 1][0] + (LINES[n - 1][1] - LINES[n - 1][0]) * f;

@@ -45602,7 +45602,7 @@ void main() {
   var W = 1080;
   var H = 1920;
   var renderer = new three_module_exports.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(W * 0.5, H * 0.5);
+  renderer.setSize(W * 1, H * 1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = three_module_exports.PCFSoftShadowMap;
   renderer.toneMapping = three_module_exports.NeutralToneMapping;
@@ -46105,8 +46105,8 @@ void main() {
     }
   }
   var out = document.createElement("canvas");
-  out.width = W * 0.5;
-  out.height = H * 0.5;
+  out.width = W * 1;
+  out.height = H * 1;
   document.body.append(out);
   var o2 = out.getContext("2d");
   var CXs = W * 0.445;
@@ -46968,7 +46968,7 @@ void main() {
       o2.fillStyle = `rgba(255,255,255,${white})`;
       o2.fillRect(0, 0, w, h);
     }
-    o2.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    o2.setTransform(1, 0, 0, 1, 0, 0);
     if (window.THUMB) thumbText();
     else overlays(t);
     o2.setTransform(1, 0, 0, 1, 0, 0);
