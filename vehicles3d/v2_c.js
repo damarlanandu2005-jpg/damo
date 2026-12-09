@@ -66,8 +66,8 @@ function trackSet(g, o = {}) {
   for (let i = 0; i < 16; i++) { const x = -80 + i * 10 + rr(i, 4) * 3, h = 5 + rr(i, 5) * 8; box(5 + rr(i, 6) * 3, h, 5, mc(['#d8c8a8', '#b8c8d8', '#e0b898', '#c8b8c8'][i % 4]), x, h / 2, -42 - rr(i, 7) * 6, g, 0.1, false); }
 }
 /* ================= SET: the long-distance express (loco + AC, sleeper and two general coaches) ================= */
-function makeExpress() {
-  const g = group(0, 0, 0); trackSet(g);
+function makeExpress(into) {
+  const g = into ?? group(0, 0, 0); if (!into) trackSet(g);
   makeLoco(g, 8.4);
   const gap = 0.9, Lc = 15.5; let x = 8.4 - 17 / 2 - 1.0 - Lc / 2;
   const kinds = ['ac', 'sl', 'gs', 'gs'];

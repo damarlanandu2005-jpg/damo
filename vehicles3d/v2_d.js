@@ -37,8 +37,8 @@ function wagon(parent, x, kind, L = 10) {
   }
   g.userData = {L};
 }
-function makeGoods() {
-  const g = group(400, 0, 0); trackSet(g, {platform: false});
+function makeGoods(into) {
+  const g = into ?? group(400, 0, 0); if (!into) trackSet(g, {platform: false});
   makeLoco(g, 12, {liv: ['#2f6a3a', '#f0c830', '#c8342c'], name: 'WAG-9HC · 31022 · KAZIPET'});
   let x = 12 - 17 / 2 - 0.9 - 5; for (const k of ['tank', 'coal', 'coal', 'cont', 'tank']) { wagon(g, x, k, 10); x -= 11.1; }
   return g;

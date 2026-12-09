@@ -7,17 +7,17 @@ function cabBlock(parent, xFace, floor, W, col, label2, bands) {
   add(new THREE.PlaneGeometry(1.0, 0.2), new THREE.MeshBasicMaterial({map: ctex(256, 64, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff9a2a'; c.font = '700 40px BT2, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label2, w / 2, h / 2 + 2); }), toneMapped: false}), xFace + 0.075, floor + 2.5, 0, parent, false).rotation.y = Math.PI / 2;
   for (const s of [1, -1]) { box(0.5, 0.05, 0.06, mc('#2a2a30', 0.5, 0.5), xFace - 0.9, floor + 1.7, s * (W / 2 + 0.1), parent, 0.01); box(0.05, 0.3, 0.2, mc('#1a1a22', 0.5), xFace - 0.9, floor + 1.7, s * (W / 2 + 0.35), parent, 0.02); }
 }
-function makeMMTS() {
-  const g = group(800, 0, 0); trackSet(g);
+function makeMMTS(into) {
+  const g = into ?? group(800, 0, 0); if (!into) trackSet(g);
   const L = 15.5, cars = 3; let x = 6;
   for (let k = 0; k < cars; k++) { const front = k === 0; const cg = railCar(g, x, {kind: 'emu', L: 15.5, doors: [1.6, 5.1, L - 5.1, L - 1.6], solidEnds: [...(k === 0 ? [1] : []), ...(k === cars - 1 ? [-1] : [])]}); fittings(cg); if (k < cars - 1) gangway(g, x - (L + 1.3) / 2, 1.3, FLOOR, 'emu'); if (front) cabBlock(g, x + L / 2 + 3.6, FLOOR, 3.1, '#eef0f4', 'SECUNDERABAD', [[0.25, 0.75, '#f0c830'], [0.85, 0.97, '#1f4f9c']]); x -= L + 1.3; }
   return g;
 }
 SETS.mmts = makeMMTS();
 /* ================= SET: Hyderabad-style metro: a station on a viaduct, doors open, people boarding ================= */
-function makeMetro() {
-  const g = group(1200, 0, 0), conc = mc('#b6b2aa', 0.9), DY = 10.5, RAIL = DY + 0.4, FL = RAIL + 1.0;
-  groundPlane(g, 220, 90, '#6d6a62', 0);
+function makeMetro(into) {
+  const g = into ?? group(1200, 0, 0), conc = mc('#b6b2aa', 0.9), DY = 10.5, RAIL = DY + 0.4, FL = RAIL + 1.0;
+  if (!into) groundPlane(g, 220, 90, '#6d6a62', 0);
   const road = add(new THREE.PlaneGeometry(200, 14), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#62626a'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#e8e4dc'; for (let i = 0; i < 4; i++) c.fillRect(i * 64 + 8, 30, 36, 4); }, [32, 1])}), 0, 0.02, 14, g, false); road.rotation.x = -Math.PI / 2;
   for (let x = -90; x <= 90; x += 22) { cyl(0.95, 1.15, DY - 1.0, conc, x, (DY - 1.0) / 2, 0, g, 24); box(2.8, 1.5, 9.8, conc, x, DY - 0.75, 0, g, 0.3); }
   box(200, 1.1, 9.4, conc, 0, DY - 0.05, 0, g, 0.1);

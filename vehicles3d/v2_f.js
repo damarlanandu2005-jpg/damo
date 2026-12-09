@@ -1,7 +1,7 @@
 /* ================= SET: TSRTC-style express bus, see-through windows, driver, conductor and passengers ================= */
-function makeBus() {
-  const g = group(1600, 0, 0), BL = 11.6, BW = 2.6, FY = 0.95, H = 2.35, red = '#c8342c', cream = '#f2ead8';
-  groundPlane(g, 160, 80, '#6d6a62', 0);
+function makeBus(into) {
+  const g = into ?? group(1600, 0, 0), BL = 11.6, BW = 2.6, FY = 0.95, H = 2.35, red = '#c8342c', cream = '#f2ead8';
+  if (!into) groundPlane(g, 160, 80, '#6d6a62', 0);
   const road = add(new THREE.PlaneGeometry(160, 18), mat('#ffffff', 0.95, 0, {map: canvasTex(256, 64, (c) => { c.fillStyle = '#62626a'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#e8e4dc'; for (let i = 0; i < 4; i++) c.fillRect(i * 64 + 8, 30, 36, 4); }, [24, 1])}), 0, 0.02, 0, g, false); road.rotation.x = -Math.PI / 2;
   box(160, 0.2, 6, mc('#b4b0a8'), 0, 0.1, -11, g, 0.02);
   for (const x of [-10, -3]) cyl(0.07, 0.07, 3, mc('#2a55a4', 0.5, 0.4), x, 1.5, -9, g, 10); box(7.4, 0.12, 2.2, mc('#2a55a4'), -6.5, 3.05, -9.6, g, 0.03); box(6.8, 1.6, 0.06, mat('#9ac8e8', 0.2, 0.3, {transparent: true, opacity: 0.45}), -6.5, 1.5, -10.6, g, 0.01, false);
