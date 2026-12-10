@@ -8,6 +8,7 @@ import * as T from '../assets3d/trackside.js';
 import * as TR from '../assets3d/train.js';
 import * as P from '../assets3d/props.js';
 import * as HL from '../assets3d/hall.js';
+import * as ST from '../assets3d/street.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -59,4 +60,24 @@ export const OBJECTS = {
   enquiry_kiosk: {make: HL.enquiryKiosk, floor: 'hall'},
   ticket_machine: {make: HL.ticketMachine, floor: 'hall', anim: 1.3},
   potted_palm: {make: HL.pottedPalm, floor: 'hall', anim: 1.2},
+  auto_rickshaw: {make: ST.autoRickshaw, floor: 'road', anim: 0.17, az3: 35},
+  bicycle: {make: () => ST.bicycle(), floor: 'road', anim: 0.17},
+  scooter: {make: () => ST.scooter(), floor: 'road'},
+  car: {make: () => ST.car(), floor: 'road'},
+  city_bus: {make: ST.cityBus, floor: 'road'},
+  fruit_cart: {make: ST.fruitCart, floor: 'road'},
+  coconut_cart: {make: ST.coconutCart, floor: 'road'},
+  flower_stall: {make: ST.flowerStall, floor: 'road'},
+  street_lamp: {make: ST.streetLamp, floor: 'road', detail: [25, -5, 0.45, [0, 3.7, 0]]},
+  tree_neem: {make: () => ST.tree(0, 3), floor: 'road', anim: 1.5},
+  tree_gulmohar: {make: () => ST.tree(1, 8), floor: 'road'},
+  coconut_palm: {make: () => ST.coconutPalm(), floor: 'road', anim: 1.5},
+  planter: {make: () => ST.planter(), floor: 'road'},
+  iron_fence: {make: () => ST.ironFence(), floor: 'road'},
+  post_box: {make: ST.postBox, floor: 'road'},
+  bus_shelter: {make: ST.busShelter, floor: 'road'},
+  traffic_light: {make: ST.trafficLight, floor: 'road', anim: 3.1},
+  sign_post: {make: ST.signPost, floor: 'road'},
+  fountain: {make: ST.fountain, floor: 'road', anim: 0.23},
+  road_piece: {make: () => ST.roadPiece(), floor: 'road', detail: [30, 35, 0.4]},
 };
