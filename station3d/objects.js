@@ -10,6 +10,8 @@ import * as P from '../assets3d/props.js';
 import * as HL from '../assets3d/hall.js';
 import * as ST from '../assets3d/street.js';
 import * as BK from '../assets3d/backdrop.js';
+import * as PP from '../assets3d/people.js';
+import * as AN from '../assets3d/animals.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -91,4 +93,31 @@ export const OBJECTS = {
   flag_pole: {make: () => BK.flagPole(), floor: 'road', anim: 0.3, detail: [20, 5, 0.4, [0.8, 5.8, 0]]},
   birds: {make: () => BK.birds(10, 3, 2.5), floor: 'road', anim: 0.4},
   kite: {make: () => BK.kite('#e83a5a', '#f4c030', 4), floor: 'road', anim: 0.8, detail: [0, 0, 0.3, [0, 4, 0]]},
+  p_coolie_walk: {make: () => PP.walker(PP.COOLIE, [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'coolie', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_coolie_stand: {make: () => PP.who(PP.COOLIE, 'coolieStand'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], detail: [10, 6, 0.8]},
+  p_case_walk: {make: () => PP.walker(PP.CAST[0], [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'case', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_cases_walk: {make: () => PP.walker(PP.CAST[2], [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'cases', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_bag_walk: {make: () => PP.walker(PP.CAST[3], [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'bag', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_balloon_walk: {make: () => PP.walker(PP.GIRL, [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'balloon', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_candy_walk: {make: () => PP.walker(PP.BOY, [[-1, 0], [1, 0], [1, 0.6], [-1, 0.6]], {style: 'candy', shadow: true}), floor: 'platform', box: [[-1.2, 0, -0.2], [1.2, 1.55, 0.8]], anim: 0.45, detail: [10, 6, 0.8]},
+  p_chai: {make: () => PP.who(PP.VENDOR, 'chai'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.8, detail: [10, 6, 0.8]},
+  p_sweeper: {make: () => PP.who(PP.SWEEPER, 'sweep'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.35, detail: [10, 6, 0.8]},
+  p_tc: {make: () => PP.who(PP.TC, 'checkTicket'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.3, detail: [10, 6, 0.8]},
+  p_master: {make: () => PP.who(PP.MASTER, 'guardFlag'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.4, detail: [10, 6, 0.8]},
+  p_police: {make: () => PP.who(PP.POLICE, 'police'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], detail: [10, 6, 0.8]},
+  p_reader: {make: () => PP.who(PP.CAST[7], 'read'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], detail: [10, 6, 0.8]},
+  p_phone: {make: () => PP.who(PP.CAST[13], 'phone'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], detail: [10, 6, 0.8]},
+  p_balloon: {make: () => PP.who(PP.BOY, 'balloon'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.8, detail: [10, 6, 0.8]},
+  p_bye: {make: () => PP.who(PP.CAST[6], 'bye'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.22, detail: [10, 6, 0.8]},
+  p_eat: {make: () => PP.who(PP.CAST[5], 'eat'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.55, detail: [10, 6, 0.8]},
+  p_tea: {make: () => PP.who(PP.CAST[11], 'tea'), floor: 'platform', box: [[-0.55, 0, -0.3], [0.55, 1.65, 0.3]], anim: 0.85, detail: [10, 6, 0.8]},
+  p_family: {make: PP.family, floor: 'platform', box: [[-1.3, 0, -0.4], [1.3, 1.6, 0.4]], detail: [10, 6, 0.8]},
+  p_sleeper: {make: PP.sleeper, floor: 'platform', anim: true, box: [[-1, 0, -0.6], [1, 1.1, 0.6]], detail: [10, 6, 0.8]},
+  a_cow: {make: AN.cow, floor: 'platform', anim: 2.0},
+  a_dog: {make: AN.dog, floor: 'platform', anim: 0.4},
+  a_monkey: {make: AN.monkey, floor: 'platform', anim: 0.9},
+  a_pigeons: {make: () => AN.pigeons(), floor: 'platform', anim: 0.4},
+  a_crow: {make: AN.crow, floor: 'platform', anim: 0.4},
+  a_cat: {make: AN.cat, floor: 'platform', anim: 1.0},
+  a_goat: {make: AN.goat, floor: 'platform', anim: 1.4},
 };

@@ -2,10 +2,11 @@
 // The view (front, three-quarter, side, back) follows the angle between the camera and where the person faces.
 import {THREE, add, group, canvasTex} from './kit.js';
 import {drawStick, rest, face} from './stick.js';
-const PPU = 330, W = 2.4, S = 1.12, SUN_AZ = Math.atan2(3.5, 4);
+const PPU = 330, W = 2.4, SUN_AZ = Math.atan2(3.5, 4);
 const blob = () => canvasTex(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(20,10,30,.55)'); g.addColorStop(1, 'rgba(20,10,30,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
 // poseFn(view, t) -> {pose, depth}: depth = how far forward of the root the card stands
-export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, shadow = true} = {}) {
+export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, shadow = true, size = spec.size ?? 1} = {}) {
+  const S = 1.12 * size;
   const g = group(), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(W * P0);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const m = new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false, color: '#f4f1f6'});
@@ -18,7 +19,7 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
   let last = '';
   g.userData.update = (t, camera) => {
     g.updateWorldMatrix(true, false); g.getWorldPosition(P);
-    const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); let rel = camA - facing; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+    const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); const fc = g.userData.facing ?? facing; let rel = camA - fc; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
     const a = Math.abs(rel) * 180 / Math.PI, view = a < 78 ? 'front' : a < 128 ? 'side' : 'back';
     // on the card, "forward" is drawn towards +x; flip when the camera sees the person's forward pointing left
     const flip = view !== 'back' && rel > 0 ? -1 : 1;
@@ -32,10 +33,10 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
     const key = JSON.stringify(pose); if (key !== last) { last = key;
     const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * P0); c.scale(P0, -P0); c.lineJoin = c.lineCap = 'round';
     drawStick(c, spec, pose); tex.needsUpdate = true; }
-    sh.position.set(Math.sin(facing) * feet, 0.012, Math.cos(facing) * feet);
-    ghost.position.set(Math.sin(facing) * depth, ghost.position.y, Math.cos(facing) * depth); ghost.rotation.y = SUN_AZ; ghost.scale.x = S * flip;
+    sh.position.set(Math.sin(fc) * feet, 0.012, Math.cos(fc) * feet);
+    ghost.position.set(Math.sin(fc) * depth, ghost.position.y, Math.cos(fc) * depth); ghost.rotation.y = SUN_AZ; ghost.scale.x = S * flip;
     // card position: at the person's depth, turned to the camera
-    const wx = P.x + Math.sin(facing) * depth, wz = P.z + Math.cos(facing) * depth;
+    const wx = P.x + Math.sin(fc) * depth, wz = P.z + Math.cos(fc) * depth;
     piv.position.set(wx - P.x, 0, wz - P.z); piv.rotation.set(0, Math.atan2(camera.position.x - wx, camera.position.z - wz), 0); piv.scale.set(1, 1, 1); card.scale.set(S * flip, S, S);
     // Seen from the front or side, a seat edge must not slice the flat body: slide the card towards the lens and shrink it
     // by the same ratio, so it covers the same pixels but wins the depth test. Seen from behind, the backrest should hide it.
@@ -50,6 +51,7 @@ const ease = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u
 // Standing in front of a seat, then sitting down on it. The feet stay planted; the hips travel back and down.
 // down(t) is 0 standing .. 1 seated. `reach` = distance from the seat spot to the feet. `hipY` is in card units.
 export function sitDown(down, {reach = 0.3, hipY = 0.34, mood = 'calm'} = {}) {
+  const S = 1.12;
   return (view, t) => {
     const u = ease(down(t)), br = Math.sin(t * 2.2) * 0.007, hf = mix(reach, 0, u), hy = mix(0.46, hipY, u) + br, lean = 0.04 + Math.sin(u * Math.PI) * 0.42;
     const f = reach / S, back = hf / S, v = view === 'three' ? 'front' : view;

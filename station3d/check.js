@@ -30,7 +30,7 @@ function floating(root) {
   return bs.filter((a) => !a.ok).map((a) => a.b.getCenter(new THREE.Vector3()).toArray().map((v) => +v.toFixed(2)));
 }
 window.check = (name, opt = {}) => {
-  const D = OBJECTS[name]; const probe = D.make(), bb = new THREE.Box3().setFromObject(probe), size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
+  const D = OBJECTS[name]; const probe = D.make(), bb = D.box ? new THREE.Box3(new THREE.Vector3(...D.box[0]), new THREE.Vector3(...D.box[1])) : new THREE.Box3().setFromObject(probe), size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
   const tn = Math.tan(15 * Math.PI / 180), R = D.r ?? size.length() / 2, dist = Math.max(size.y / 2 / tn, Math.max(size.x, size.z) / 2 / (tn * 16 / 9), 0.6 / tn) * 1.3 + Math.max(size.x, size.z) / 2;
   const report = {size: size.toArray().map((v) => +v.toFixed(2)), minY: +bb.min.y.toFixed(3), floating: floating(probe).slice(0, 8)};
   const out = document.createElement('canvas'); const cw = 400, ch = 225; out.width = cw * 4; out.height = ch * 3; const c = out.getContext('2d');

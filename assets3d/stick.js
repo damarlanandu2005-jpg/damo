@@ -196,7 +196,7 @@ export function drawStick(c, sp, p) {
   headPath(c); c.strokeStyle = INK; c.lineWidth = 0.036; c.stroke();
   const fx = side ? lerp(0.15, 0.33, aw) : lerp(p.yaw * 0.11, 0.15, tn), squash = side ? lerp(0.5, 0.16, aw) : lerp(1, 0.5, tn);
   if (!back) {
-    c.save(); c.translate(fx, 0); c.scale(squash, 1); c.translate(-fx, 0);
+    c.save(); if (side && aw > 0) { headPath(c); c.clip(); } c.translate(fx, 0); c.scale(squash, 1); c.translate(-fx, 0);
     c.save(); c.translate(0, -0.012); drawFace(c, p.face, fx); c.restore();
     if (sp.bindi) dot(c, fx, 0.128, 0.022, '#c8201c');
     if (sp.tilak) { line(c, '#d8332f', 0.022, () => { c.moveTo(fx, 0.12); c.lineTo(fx, 0.2); }); line(c, '#ffd24a', 0.012, () => { c.moveTo(fx - 0.035, 0.145); c.lineTo(fx - 0.035, 0.19); c.moveTo(fx + 0.035, 0.145); c.lineTo(fx + 0.035, 0.19); }); }
@@ -205,7 +205,7 @@ export function drawStick(c, sp, p) {
     if (sp.stache) shape(c, sp.stache, () => { const m = -0.068; c.moveTo(fx, m + 0.022); c.bezierCurveTo(fx - 0.05, m + 0.045, fx - 0.1, m - 0.02, fx - 0.15, m + 0.02); c.bezierCurveTo(fx - 0.12, m - 0.055, fx - 0.04, m - 0.045, fx, m - 0.012); c.bezierCurveTo(fx + 0.04, m - 0.045, fx + 0.12, m - 0.055, fx + 0.15, m + 0.02); c.bezierCurveTo(fx + 0.1, m - 0.02, fx + 0.05, m + 0.045, fx, m + 0.022); }, 0.012);
     if (sp.mask) { shape(c, sp.mask, () => { c.moveTo(-0.31, -0.035); c.quadraticCurveTo(fx, 0.0 - 0.075, 0.31, -0.035); c.quadraticCurveTo(0.24, -0.23, fx, -0.36); c.quadraticCurveTo(-0.24, -0.23, -0.31, -0.035); }, 0.026); for (let i = 0; i < 5; i++) dot(c, fx - 0.12 + i * 0.06, -0.17 - (i % 2) * 0.05, 0.012, '#fff0d0'); }
     c.restore();
-  } else if (sp.specs) { line(c, '#5a3a1a', 0.012, () => { c.moveTo(-0.29, 0.0); c.lineTo(0.29, 0.0); }); }
+  }
   if (sp.hat !== 'bun') hats(c, sp, p.yaw);
   c.restore();
   if (sp.neck && !back) shape(c, sp.neck, () => { const [x, y] = rot(0, 0.42); c.moveTo(x - 0.09, y + 0.02); c.lineTo(x + 0.09, y + 0.02); c.lineTo(x + 0.01, y - 0.12); }, 0.016);
