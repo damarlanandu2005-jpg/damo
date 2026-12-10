@@ -49,6 +49,7 @@ export const WALKS = {
   cases: (view, ph) => ({pose: withItem({...walkP(0)(view, ph), hA: sd(view) ? [0.22, 0.46] : [0.36, 0.48], hB: sd(view) ? [-0.14, 0.48] : [-0.36, 0.48]}, 'cases')}),
   bag: (view, ph) => ({pose: withItem({...walkP(0, 'calm')(view, ph), hA: sd(view) ? [0.15, 0.46] : [0.33, 0.47]}, 'bag')}),
   coolie: (view, ph) => { const p = walkP(0, 'calm')(view, ph), y = 1.27 + (p.hip[1] - 0.45); return {pose: withItem({...p, al: 1.15, eA: sd(view) ? -1 : -1, eB: sd(view) ? -1 : 1, hA: sd(view) ? [0.22, y] : [0.3, y], hB: sd(view) ? [-0.18, y] : [-0.3, y]}, 'headload')}; },
+  kettle: (view, ph) => ({pose: withItem({...walkP(0, 'laugh')(view, ph), hA: sd(view) ? [0.34, 0.72] : [0.34, 0.72], hB: sd(view) ? [0.04, 0.6] : [-0.34, 0.62], eA: -1}, 'kettle')}),
   candy: (view, ph) => ({pose: withItem({...walkP(0, 'laugh')(view, ph), hA: sd(view) ? [0.22, 0.78] : [0.24, 0.72], eA: -1}, 'candy')}),
   balloon: (view, ph) => ({pose: withItem({...walkP(0, 'laugh')(view, ph), hA: sd(view) ? [0.2, 0.72] : [0.3, 0.7], eA: -1}, 'balloon', {sway: Math.round(sin(ph * 6.28) * 3) / 100})}),
 };

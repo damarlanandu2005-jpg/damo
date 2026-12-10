@@ -1,4 +1,5 @@
 name: render-station3d
+# The station film: 20 machines each draw a slice of the frames, then one joins them with the sound.
 on:
   push:
     branches: ["claude/story3d"]
@@ -6,9 +7,13 @@ on:
 permissions:
   contents: write
 jobs:
-  sheets:
+  frames:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     defaults:
       run:
         working-directory: station3d
@@ -21,13 +26,31 @@ jobs:
           npm ci --no-audit --no-fund
           npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
           echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Draw this slice
+        run: node render.mjs part ${{ matrix.part }} 20 24
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.part }}", path: station3d/frames, retention-days: 2}
+  film:
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", merge-multiple: true, path: frames}
+      - name: Join frames and sound
+        run: |
           which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-      - name: Render check sheets and clip
-        run: CLIP=1 node sheet.mjs
+          pip install -q numpy scipy
+          test "$(ls frames | wc -l)" -eq 2064
+          python3 station3d/sound.py sound.wav
+          mkdir result
+          ffmpeg -loglevel error -framerate 24 -i frames/f%05d.jpg -i sound.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 \
+            -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 44100 -movflags +faststart -shortest result/station.mp4
+          ls -l result
       - name: Publish to a side branch
         run: |
-          mkdir -p ../result && cp sheets/*.png sheets/*.mp4 ../result/
-          cd ../result && git init -q && git checkout -q -b claude/station3d-result
+          cd result && git init -q && git checkout -q -b claude/station3d-result
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
-          git add -A && git commit -qm "station3d check renders for ${GITHUB_SHA}"
+          git add -A && git commit -qm "station film for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/station3d-result

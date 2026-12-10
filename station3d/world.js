@@ -15,6 +15,7 @@ import * as PP from '../assets3d/people.js';
 import * as AN from '../assets3d/animals.js';
 import {person, sitDown} from '../assets3d/person.js';
 import {CAST, seat} from '../assets3d/cast.js';
+import {addLife} from './life.js';
 
 export const Z = {A: -19.55, B: -23.0, C: -33.5, P1: -14.0, P2: -28.25};
 const {PI} = Math, N = 0, S = PI, E = PI / 2, W = -PI / 2;   // facing: +z, -z, +x, -x
@@ -30,7 +31,7 @@ export function buildWorld() {
   /* ---------- sky, light ---------- */
   scene.background = new THREE.Color('#b8dcf4'); scene.fog = new THREE.Fog('#d8e6f0', 90, 300);
   scene.add(BK.sky(240));
-  scene.add(new THREE.HemisphereLight('#dcebfc', '#8a7458', 1.2));
+  scene.add(new THREE.HemisphereLight('#dcebfc', '#9a8466', 1.5));
   const sun = new THREE.DirectionalLight('#ffe6bc', 2.5); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.03;
   Object.assign(sun.shadow.camera, {left: -30, right: 30, top: 30, bottom: -30, near: 5, far: 160}); scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight('#dfe8ff', 0.55); fill.position.set(-30, 18, -40); scene.add(fill);
@@ -186,6 +187,8 @@ export function buildWorld() {
   walk(PP.COOLIE, [[5.4, 13], [8, 7], [7.2, 2.4], [4.8, 2.6], [5, 13]], {speed: 0.85, style: 'coolie', offset: 3});
   walk(C(4), [[-8, 2.4], [-24, 2.2], [-24, 5.4], [-12, 7.6]], {speed: 0.8, style: 'cases', offset: 10});
 
+  const life = addLife(scene, express);
+
   scene.traverse((o) => { if (o.userData.roll && !o.userData.demo && o.userData.update && !trainParts.has(o)) o.userData.update = null; });   // parked: wheels stand still
 
   /* ---------- road, traffic ---------- */
@@ -217,6 +220,7 @@ export function buildWorld() {
     parts.forEach((p) => p.userData.roll(-ex));
     const lx = localX(t); local.position.x = lx; local.visible = lx > -30 && lx < 190; lp.forEach((p) => p.userData.roll(lx));
     for (const r of traffic) { const x = (((t * r.sp + r.ph) % 130) + 130) % 130 - 65; r.v.position.x = x * r.dir; r.v.userData.roll(t * r.sp); }
+    life(t);
     camera.updateMatrixWorld(); scene.updateMatrixWorld();
     for (const o of ups) o.userData.update?.(t, camera);
     // keep the sharp shadows where the camera is looking (snapped, so they do not crawl)
