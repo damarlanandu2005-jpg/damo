@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {spawn, execSync} from 'node:child_process';
 mkdirSync('out', {recursive: true});
-const f = (n) => readFileSync(`../scale3d/node_modules/@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-${n}-700-normal.woff2`).toString('base64');
+const f = (n) => readFileSync(`node_modules/@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-${n}-700-normal.woff2`).toString('base64');
 execSync('npx esbuild sheet.js --bundle --format=iife --outfile=out/sheet.bundle.js --log-level=warning');
 const b = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome'});
 const p = await b.newPage(); p.on('pageerror', (e) => { console.log(e.message); process.exit(1); });
