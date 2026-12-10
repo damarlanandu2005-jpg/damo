@@ -20,8 +20,8 @@ export function platform(len = 12, d = 7, {both = false} = {}) {
   const g = group(); g.userData.floorY = BED;
   const tile = canvasTex(256, 256, (c) => { c.fillStyle = '#c2b09a'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = ['#cdbba3', '#c6b39b', '#d3c2ab', '#bfac95'][(i * 3 + j * 5) % 4]; c.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); for (let k = 0; k < 26; k++) { c.fillStyle = 'rgba(90,70,50,.16)'; c.fillRect(i * 64 + rr(k, i * 4 + j) * 60, j * 64 + rr(k + 40, i + j * 4) * 60, 2, 2); } } }, [len / 2, d / 2]);
   box(len, 0.62, d - 0.1, mat('#9a8a78', 0.95), 0, BED + 0.31, 0, g, 0.01);
-  const top = add(new THREE.PlaneGeometry(len, d), new THREE.MeshStandardMaterial({map: tile, roughness: 0.85}), 0, 0.001, 0, g, false); top.rotation.x = -Math.PI / 2;
-  box(len, 0.07, d, mat('#a8957e', 0.9), 0, -0.036, 0, g, 0.005);
+  const top = add(new THREE.PlaneGeometry(len, d, Math.ceil(len / 2), 4), new THREE.MeshStandardMaterial({map: tile, roughness: 0.85}), 0, 0.001, 0, g, false); top.rotation.x = -Math.PI / 2;
+  box(len, 0.07, d, mat('#a8957e', 0.9), 0, -0.056, 0, g, 0.005);
   for (const s of both ? [-1, 1] : [-1]) { const z = s * d / 2;
     for (let x = -len / 2 + 0.6; x < len / 2; x += 1.2) { box(1.17, 0.11, 0.36, mat('#e4ded2', 0.8), x, -0.045, z - s * 0.13, g, 0.025); box(0.5, 0.2, 0.05, mat('#6a5a4c', 1), x, -0.4, z - s * 0.04, g, 0.01); }
     box(len, 0.012, 0.18, mat('#efc02c', 0.7), 0, 0.008, z - s * 0.62, g, 0.004);

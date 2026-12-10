@@ -39,7 +39,7 @@ export function buildWorld() {
 
   /* ---------- ground ---------- */
   const paving = (c1, c2, joint, rx, ry) => canvasTex(256, 256, (c) => { c.fillStyle = joint; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? c1 : c2; c.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); for (let k = 0; k < 20; k++) { c.fillStyle = 'rgba(80,60,40,.14)'; c.fillRect(i * 64 + rr(k, i * 7 + j) * 60, j * 64 + rr(k + 9, j * 5 + i) * 60, 2, 2); } } }, [rx, ry]);
-  const slab = (x0, x1, z0, z1, y, m) => { const o = add(new THREE.PlaneGeometry(x1 - x0, z1 - z0), m, (x0 + x1) / 2, y, (z0 + z1) / 2, scene, false); o.rotation.x = -PI / 2; return o; };
+  const slab = (x0, x1, z0, z1, y, m) => { const o = add(new THREE.PlaneGeometry(x1 - x0, z1 - z0, Math.ceil((x1 - x0) / 4), Math.ceil((z1 - z0) / 4)), m, (x0 + x1) / 2, y, (z0 + z1) / 2, scene, false); o.rotation.x = -PI / 2; return o; };
   const std = (map, r = 0.92) => new THREE.MeshStandardMaterial({map, roughness: r});
   slab(-80, 80, -10.2, 16.3, 0.002, std(paving('#c9b8a0', '#c2b096', '#a8967e', 60, 10)));           // forecourt
   slab(-200, 200, 21.7, 200, 0.001, std(paving('#b6a890', '#aea088', '#9c8e78', 100, 45)));           // beyond the road

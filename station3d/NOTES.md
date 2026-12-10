@@ -16,3 +16,5 @@ Render on GitHub (`render-station3d.yml` -> branch `claude/station3d-result`, fi
 ## Open
 - The drawn view of a person changes in steps (front, three-quarter, side, back) as the camera goes round.
 - Walkers do not avoid each other and can pass through one another in a crowd.
+- Floors: never leave two surfaces a few mm apart, and cut big ground planes into small pieces. GitHub's software renderer showed the
+  concrete under the platform tiles as flat dark patches in some frames, though the same frames drew cleanly here. Near plane 0.35.

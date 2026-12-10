@@ -10,7 +10,7 @@ let renderer, world, camera;
 function init() {
   renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06;
-  world = buildWorld(); camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 700); camera.userData.lod = true;
+  world = buildWorld(); camera = new THREE.PerspectiveCamera(45, W / H, +(q.get('near') ?? 0.35), 700); camera.userData.lod = true;
   window.opt = optimize(world, camera); document.body.appendChild(renderer.domElement);
 }
 const draw = (t, pos, look, fov) => { camera.position.set(...pos); const L = new THREE.Vector3(...look); camera.lookAt(L); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } world.update(t, camera, L); renderer.render(world.scene, camera); return renderer.domElement.toDataURL('image/jpeg', 0.92); };
