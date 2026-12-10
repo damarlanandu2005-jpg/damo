@@ -27,9 +27,9 @@ export function coach({len = 18, name = 'GODAVARI EXPRESS · గోదావర�
   const doors = [-len / 2 + 1.1, len / 2 - 1.1].map((x) => ({x, y: 0.02, w: 0.92, h: 2.1}));
   for (const s of [-1, 1]) { const z = s * (W / 2 - 0.04); holeWall(len, H, [...wins, ...doors], blue, g, FLOOR, z);
     // cream window band with the same openings, thin lines above and below
-    holeWall(n * 1.35 + 0.2, 1.14, wins.map((w) => ({...w, y: 0.12})), cream, g, FLOOR + 0.66, z + s * 0.05);
+    holeWall(n * 1.35 + 0.2, 1.14, wins.map((w) => ({...w, y: 0.145, w: w.w - 0.05, h: w.h - 0.05})), cream, g, FLOOR + 0.66, z + s * 0.065);
     for (const y of [0.3, 2.28]) box(len - 3.2, 0.06, 0.03, cream, 0, FLOOR + y, z + s * 0.045, g, 0.01);
-    for (const w of wins) { for (let k = 1; k <= 3; k++) strut([w.x - w.w / 2, FLOOR + w.y + k * 0.2, z + s * 0.1], [w.x + w.w / 2, FLOOR + w.y + k * 0.2, z + s * 0.1], 0.012, steel, g);
+    for (const w of wins) { for (let k = 1; k <= 3; k++) strut([w.x - w.w / 2, FLOOR + w.y + k * 0.2, z + s * 0.13], [w.x + w.w / 2, FLOOR + w.y + k * 0.2, z + s * 0.13], 0.016, steel, g);
       box(w.w + 0.1, 0.05, 0.14, steel, w.x, FLOOR + w.y - 0.02, z + s * 0.08, g, 0.015); }
     for (const d of doors) { for (const e of [-1, 1]) strut([d.x + e * 0.56, FLOOR + 0.5, z + s * 0.13], [d.x + e * 0.56, FLOOR + 1.7, z + s * 0.13], 0.022, mat('#efc02c', 0.4, 0.5), g); for (const e of [-1, 1]) for (const y of [0.55, 1.65]) strut([d.x + e * 0.56, FLOOR + y, z], [d.x + e * 0.56, FLOOR + y, z + s * 0.13], 0.016, steel, g);
       const leaf = group(d.x - 0.46, FLOOR, z - s * 0.04, g); leaf.rotation.y = s * 1.35; box(0.86, 2.06, 0.05, blue, 0.43, 1.05, 0, leaf, 0.02); box(0.4, 0.5, 0.06, mat('#31506a', 0.2, 0.4), 0.43, 1.5, 0, leaf, 0.02);

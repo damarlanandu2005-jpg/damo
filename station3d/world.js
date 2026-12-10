@@ -215,6 +215,7 @@ export function buildWorld() {
   /* ---------- one update for everything ---------- */
   const ups = []; scene.traverse((o) => { if (o.userData.update) ups.push(o); });
   const look = new THREE.Vector3();
+  const sunDir = new THREE.Vector3(35, 55, 40), sunX = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize(), sunY = new THREE.Vector3().crossVectors(sunDir, sunX).normalize(), texel = 60 / 4096;
   function update(t, camera, target) {
     const ex = expressX(t); express.position.x = ex; express.visible = ex < 105 && ex > -190;
     parts.forEach((p) => p.userData.roll(-ex));
@@ -224,7 +225,10 @@ export function buildWorld() {
     camera.updateMatrixWorld(); scene.updateMatrixWorld();
     for (const o of ups) o.userData.update?.(t, camera);
     // keep the sharp shadows where the camera is looking (snapped, so they do not crawl)
-    look.copy(target ?? camera.position); const sx = Math.round(look.x / 2) * 2, sz = Math.round(look.z / 2) * 2; sun.target.position.set(sx, 0, sz); sun.position.set(sx + 35, 55, sz + 40); sun.target.updateMatrixWorld();
+    look.copy(target ?? camera.position); look.y = 0;
+    // move the shadow box only by whole shadow pixels (measured across the sunlight), so shadow edges never swim
+    const u = look.dot(sunX), v = look.dot(sunY); look.addScaledVector(sunX, Math.round(u / texel) * texel - u).addScaledVector(sunY, Math.round(v / texel) * texel - v);
+    sun.target.position.copy(look); sun.position.copy(look).add(sunDir); sun.target.updateMatrixWorld();
   }
   return {scene, update, express, local};
 }

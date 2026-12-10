@@ -99,6 +99,12 @@ some frames: stills every 2 s and a whole-frame jump test both missed it.
 3. Check the film from the machine that rendered it (GitHub's renderer glitched where the cloud session did not).
 4. The tool catches patches about 0.7% of the frame or more, lasting one frame (sometimes two). Still watch the moving
    film at full size for faint, small or slow shimmer.
+The film check does not see fine shimmer (window edges, floor trim, thin bars, shadow edges). Also, every time:
+- `node scan.mjs` (see station3d/coplanar.js): faces lying on each other. The world pulls them apart at load; the scan
+  must print `pairs 0`.
+- Draw larger than the output and shrink (station3d uses 1.5x), and move the shadow box only by whole shadow pixels.
+- Look at a few consecutive full-size frames at every doorway, floor and train window.
+
 To avoid the cause: never leave two surfaces a few mm apart (keep 15 mm or more), cut big floor planes into small
 pieces, and do not set the camera near plane lower than needed.
 

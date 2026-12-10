@@ -3,17 +3,21 @@ import {THREE} from '../assets3d/kit.js';
 import {buildWorld} from './world.js';
 import {CAM, DURATION} from './path.js';
 import {optimize} from './optimize.js';
+import {coplanar, separate} from './coplanar.js';
 import {fontReady} from '../assets3d/fonts.js';
 
 const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 1280), H = Math.round(W * 9 / 16);
-let renderer, world, camera;
+const SS = +(q.get('ss') ?? 1.5);
+let renderer, world, camera, out, ctx;
 function init() {
-  renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(Math.round(W * SS), Math.round(H * SS));   // drawn larger and shrunk, so thin bars and edges do not shimmer
+  out = document.createElement('canvas'); out.width = W; out.height = H; ctx = out.getContext('2d'); ctx.imageSmoothingQuality = 'high'; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.06;
   world = buildWorld(); camera = new THREE.PerspectiveCamera(45, W / H, +(q.get('near') ?? 0.35), 700); camera.userData.lod = true;
-  window.opt = optimize(world, camera); document.body.appendChild(renderer.domElement);
+  if (q.get('scan')) window.scan = (t = 35) => { world.update(t, camera, new THREE.Vector3(0, 0, -12)); separate(world.scene); return coplanar(world.scene, 0.006).map(({p, q, ...r}) => r); };
+  else { world.update(35, camera, new THREE.Vector3(0, 0, -12)); const fixed = separate(world.scene); window.opt = {...optimize(world, camera), fixed}; } document.body.appendChild(renderer.domElement);
 }
-const draw = (t, pos, look, fov) => { camera.position.set(...pos); const L = new THREE.Vector3(...look); camera.lookAt(L); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } world.update(t, camera, L); renderer.render(world.scene, camera); return renderer.domElement.toDataURL('image/jpeg', 0.92); };
+const draw = (t, pos, look, fov) => { camera.position.set(...pos); const L = new THREE.Vector3(...look); camera.lookAt(L); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } world.update(t, camera, L); renderer.render(world.scene, camera); ctx.drawImage(renderer.domElement, 0, 0, W, H); return out.toDataURL('image/jpeg', 0.93); };
 window.frame = (t) => { const c = CAM(t); return draw(t, c.pos, c.look, c.fov); };
 window.view = (pos, look, fov, t) => draw(t, pos, look, fov);
 // moments when somebody stands too close to the lens
