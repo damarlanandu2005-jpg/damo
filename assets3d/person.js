@@ -18,10 +18,16 @@ export function person(spec, poseFn, {facing = 0} = {}) {
   g.userData.update = (t, camera) => {
     g.updateWorldMatrix(true, false); g.getWorldPosition(P);
     const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); let rel = camA - facing; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
-    const a = Math.abs(rel) * 180 / Math.PI, view = a < 25 ? 'front' : a < 65 ? 'three' : a < 120 ? 'side' : 'back';
+    const a = Math.abs(rel) * 180 / Math.PI, view = a < 78 ? 'front' : a < 128 ? 'side' : 'back';
     // on the card, "forward" is drawn towards +x; flip when the camera sees the person's forward pointing left
-    const flip = (view === 'side' || view === 'three') && rel > 0 ? -1 : 1;
-    const {pose, depth = 0, feet = depth} = poseFn(view, t);
+    const flip = view !== 'back' && rel > 0 ? -1 : 1;
+    let r;
+    if (view === 'front') {   // turn smoothly: face and body turn up to 55 degrees, then morph into the side drawing
+      const yaw = 0.75 * Math.min(1, a / 55), turn = ease((a - 45) / 33), q = ease(a / 45);
+      const f0 = poseFn('front', t), f1 = poseFn('three', t); r = mixR(f0, f1, q); r.pose.yaw = yaw;
+      if (turn > 0) { const s = poseFn('side', t); r = mixR(r, s, turn); r.pose.view = 'front'; r.pose.yaw = yaw * (1 - turn); r.pose.turn = turn; }
+    } else { r = poseFn(view, t); if (view === 'side') r.pose.away = ease((a - 95) / 33); }
+    const {pose, depth = 0, feet = depth} = r;
     const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * PPU); c.scale(PPU, -PPU); c.lineJoin = c.lineCap = 'round';
     drawStick(c, spec, pose); tex.needsUpdate = true;
     sh.position.set(Math.sin(facing) * feet, 0.012, Math.cos(facing) * feet);
@@ -36,6 +42,8 @@ export function person(spec, poseFn, {facing = 0} = {}) {
   return g;
 }
 
+// blend two poses: every number (and pair of numbers) moves gradually; the rest switches half way
+function mixR(A, B, u) { const m = (x, y) => typeof x === 'number' ? x + (y - x) * u : Array.isArray(x) ? x.map((v, i) => m(v, y[i])) : u < 0.5 ? x : y; const P = {}; for (const k of Object.keys({...A.pose, ...B.pose})) P[k] = k === 'face' || k.startsWith('e') || k.startsWith('k') || k === 'view' ? (u < 0.5 ? A.pose[k] : B.pose[k]) : m(A.pose[k] ?? B.pose[k], B.pose[k] ?? A.pose[k]); return {pose: P, depth: m(A.depth ?? 0, B.depth ?? 0), feet: m(A.feet ?? A.depth ?? 0, B.feet ?? B.depth ?? 0)}; }
 const ease = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
 // Standing in front of a seat, then sitting down on it. The feet stay planted; the hips travel back and down.
 // down(t) is 0 standing .. 1 seated. `reach` = distance from the seat spot to the feet. `hipY` is in card units.
@@ -46,8 +54,8 @@ export function sitDown(down, {reach = 0.3, hipY = 0.34, mood = 'calm'} = {}) {
     const o = {view: v, yaw: view === 'three' ? 0.75 : 0, face: face(mood), eA: 1};
     let pose;
     if (v === 'side') pose = rest({...o, lean, hip: [back, hy], fA: [f + 0.03, 0.02], fB: [f - 0.03, 0.02], kA: 1, kB: 1, eB: 1, hA: [mix(back + 0.04, back + 0.21, u), mix(0.45, hipY + 0.07, u)], hB: [mix(back + 0.08, back + 0.19, u), mix(0.45, hipY + 0.09, u)]});
-    else if (view === 'three') pose = rest({...o, lean: lean * 0.5, hip: [back * 0.65, hy], fA: [f * 0.65 + 0.13, 0.03], fB: [f * 0.65 - 0.09, 0.02], kA: 1, kB: 1, eB: 1, hA: [mix(0.27, 0.27, u), mix(0.45, hipY + 0.05, u)], hB: [mix(-0.27, -0.08, u), mix(0.45, hipY + 0.06, u)]});
-    else pose = rest({...o, hip: [0, hy], fA: [mix(0.11, 0.2, u), 0.02], fB: [mix(-0.11, -0.2, u), 0.02], kA: 1, kB: -1, eB: -1, hA: [mix(0.27, 0.09, u), mix(0.45, hipY + 0.05, u)], hB: [mix(-0.27, -0.09, u), mix(0.45, hipY + 0.05, u)]});
+    else if (view === 'three') pose = rest({...o, al: mix(1, 0.82, u), lean: lean * 0.5, hip: [back * 0.65, hy], fA: [f * 0.65 + 0.13, 0.03], fB: [f * 0.65 - 0.09, 0.02], kA: 1, kB: 1, eB: 1, hA: [mix(0.27, 0.27, u), mix(0.45, hipY + 0.05, u)], hB: [mix(-0.27, -0.08, u), mix(0.45, hipY + 0.06, u)]});
+    else pose = rest({...o, hip: [0, hy], fA: [mix(0.11, 0.2, u), 0.02], fB: [mix(-0.11, -0.2, u), 0.02], kA: 1, kB: -1, eB: -1, al: mix(1, 0.76, u), hA: [mix(0.27, 0.11, u), mix(0.45, hipY + 0.02, u)], hB: [mix(-0.27, -0.11, u), mix(0.45, hipY + 0.02, u)]});
     return {pose, depth: view === 'front' || view === 'back' ? reach : 0, feet: reach};
   };
 }
