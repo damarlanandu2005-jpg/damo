@@ -6,6 +6,7 @@ import * as S from '../assets3d/signs.js';
 import {building} from '../assets3d/building.js';
 import * as T from '../assets3d/trackside.js';
 import * as TR from '../assets3d/train.js';
+import * as P from '../assets3d/props.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -29,4 +30,15 @@ export const OBJECTS = {
   footbridge: {make: () => T.footbridge(14), floor: 'platform'},
   coach: {make: () => TR.coach(), floorAt: T.RAIL_TOP, floor: 'track', detail: [8, 4, 0.34, [-3, 1.3, 1.5]]},
   engine: {make: () => TR.engine(), floorAt: T.RAIL_TOP, floor: 'track', detail: [55, 10, 0.5, [5, 1.4, 0]]},
+  tea_stall: {make: P.teaStall, anim: 0.6},
+  tiffin_stall: {make: P.tiffinStall, anim: 0.6},
+  book_stall: {make: P.bookStall},
+  water_taps: {make: P.waterTaps, anim: 0.07},
+  weighing_machine: {make: P.weighingMachine, anim: 0.45},
+  luggage_trolley: {make: P.luggageTrolley},
+  parcels: {make: P.parcels},
+  bins: {make: P.bins},
+  cooler: {make: P.cooler},
+  fire_buckets: {make: P.fireBuckets},
+  station_board: {make: P.stationBoard},
 };
