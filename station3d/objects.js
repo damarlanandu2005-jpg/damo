@@ -4,6 +4,8 @@ import {bench} from '../assets3d/bench.js';
 import * as H from '../assets3d/heritage.js';
 import * as S from '../assets3d/signs.js';
 import {building} from '../assets3d/building.js';
+import * as T from '../assets3d/trackside.js';
+import * as TR from '../assets3d/train.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -18,4 +20,13 @@ export const OBJECTS = {
   clock: {make: () => H.clock(0.9), anim: 17},
   name_board: {make: () => S.nameBoard()},
   building: {make: building, floor: 'road'},
+  track: {make: () => T.track(8), floor: 'track'},
+  platform: {make: () => T.platform(8, 6, {both: true}), floorAt: T.BED, floor: 'track'},
+  canopy: {make: () => T.canopy(8, {sign: ['PLATFORM 1', 'ప్లాట్‌ఫారం']}), anim: 0.11, detail: [35, -5, 0.6]},
+  signal: {make: T.signal, anim: 3, floor: 'track'},
+  ohe_mast: {make: () => T.oheMast(10), floor: 'track'},
+  buffer_stop: {make: T.bufferStop, floor: 'track'},
+  footbridge: {make: () => T.footbridge(14), floor: 'platform'},
+  coach: {make: () => TR.coach(), floorAt: T.RAIL_TOP, floor: 'track', detail: [8, 4, 0.34, [-3, 1.3, 1.5]]},
+  engine: {make: () => TR.engine(), floorAt: T.RAIL_TOP, floor: 'track', detail: [55, 10, 0.5, [5, 1.4, 0]]},
 };

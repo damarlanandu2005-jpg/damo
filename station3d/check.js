@@ -10,7 +10,7 @@ renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 
 const MAN = {hair: '#17101a', top: 'shirt', c1: '#3a6ab0', c2: '#ffffff', check: 'rgba(255,255,255,.3)'};
 const idle = () => ({pose: rest({face: face('neutral')})});
 const FLOORS = {platform: ['#b9ab98', '#c4b6a2'], road: ['#55545a', '#5a595f'], hall: ['#d8cdb8', '#a89678'], track: ['#7a6a58', '#807060']};
-function stage(kind, floor, size) {
+function stage(kind, floor, size, floorY = 0) {
   const sc = new THREE.Scene(); sc.background = new THREE.Color(kind === 'alone' ? '#dfe5ec' : '#cfe3f5');
   sc.add(new THREE.HemisphereLight('#e4eefc', '#8a7458', 1.25));
   const k = Math.max(1, size / 4), sun = new THREE.DirectionalLight('#ffe8c0', 2.6); sun.position.set(3.5 * k, 6 * k, 4 * k); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
@@ -18,7 +18,7 @@ function stage(kind, floor, size) {
   const back = new THREE.DirectionalLight('#e4ecff', 0.6); back.position.set(-4, 3, -5); sc.add(back);
   const [c1, c2] = FLOORS[floor];
   const m = kind === 'alone' ? mat('#c9cdd4', 0.95) : mat('#ffffff', 0.9, 0, {map: canvasTex(256, 256, (c) => { c.fillStyle = c1; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? c2 : c1; c.fillRect(i * 64 + 1, j * 64 + 1, 62, 62); } }, [60, 60])});
-  const f = add(new THREE.PlaneGeometry(240, 240), m, 0, -0.001, 0, sc, false); f.rotation.x = -Math.PI / 2;
+  const f = add(new THREE.PlaneGeometry(240, 240), m, 0, floorY - 0.001, 0, sc, false); f.rotation.x = -Math.PI / 2;
   return sc;
 }
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 600);
@@ -41,10 +41,10 @@ window.check = (name, opt = {}) => {
     const x = (i % 4) * cw, y = Math.floor(i / 4) * ch; c.drawImage(renderer.domElement, x, y, cw, ch); c.font = '13px sans-serif'; c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(x + 3, y + 3, c.measureText(label).width + 8, 17); c.fillStyle = '#fff'; c.fillText(label, x + 7, y + 16); c.strokeStyle = '#222'; c.strokeRect(x, y, cw, ch);
   };
   const floor = D.floor ?? 'platform', S = R * 2;
-  let sc = stage('alone', floor, S); sc.add(D.make());
+  let sc = stage('alone', floor, S, D.floorAt); sc.add(D.make());
   [['front', 0, 8], ['three-quarter', 40, 18], ['side', 90, 6], ['back', 180, 12]].forEach(([l, az, el], i) => shot(sc, i, '1 ' + l, az, el, 1));
-  sc = stage('world', floor, S + 4); sc.add(D.make());
-  const man = person(MAN, idle, {facing: 0}); man.position.set(bb.min.x - 0.65, D.manY ?? 0, Math.min(bb.max.z, mid.z + 0.3)); sc.add(man);
+  sc = stage('world', floor, S + 4, D.floorAt); sc.add(D.make());
+  const man = person(MAN, idle, {facing: 0}); man.position.set(bb.min.x - 0.65, D.manY ?? D.floorAt ?? 0, Math.min(bb.max.z, mid.z + 0.3)); sc.add(man);
   const mid2 = mid.clone(); mid2.x -= 0.45; if (mid2.y < 0.8) mid2.y = 0.8;
   shot(sc, 4, '2 beside man', 18, 12, 1.15, 0, mid2); shot(sc, 5, '2 far', -30, 14, 3, 0, mid2); shot(sc, 6, '2 low eye', 30, -4, 1.1, 0, mid2); shot(sc, 7, '2 close detail', D.detail?.[0] ?? 25, D.detail?.[1] ?? 14, D.detail?.[2] ?? 0.55, 0, D.detail?.[3] ? new THREE.Vector3(...D.detail[3]) : mid);
   if (D.anim) [0, 1, 2, 3].forEach((k) => shot(sc, 8 + k, '3 time ' + (k * D.anim).toFixed(2), D.az3 ?? 30, 14, 1.15, k * D.anim, mid2));

@@ -5,8 +5,8 @@ import {drawStick, rest, face} from './stick.js';
 const PPU = 330, W = 2.4, S = 1.12, SUN_AZ = Math.atan2(3.5, 4);
 const blob = () => canvasTex(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(20,10,30,.55)'); g.addColorStop(1, 'rgba(20,10,30,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
 // poseFn(view, t) -> {pose, depth}: depth = how far forward of the root the card stands
-export function person(spec, poseFn, {facing = 0} = {}) {
-  const g = group(), cv = document.createElement('canvas'); cv.width = cv.height = W * PPU;
+export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, shadow = true} = {}) {
+  const g = group(), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(W * P0);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const m = new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false, color: '#f4f1f6'});
   const piv = group(0, 0, 0, g), card = add(new THREE.PlaneGeometry(W, W), m, 0, (W / 2 - 0.12) * S, 0, piv); card.scale.setScalar(S); card.receiveShadow = false;
@@ -14,7 +14,8 @@ export function person(spec, poseFn, {facing = 0} = {}) {
   const ghost = add(new THREE.PlaneGeometry(W, W), new THREE.MeshBasicMaterial({map: tex, alphaTest: 0.35, colorWrite: false, depthWrite: false, side: THREE.DoubleSide}), 0, (W / 2 - 0.12) * S, 0, g); ghost.scale.setScalar(S); ghost.receiveShadow = false;
   ghost.customDepthMaterial = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.35, side: THREE.DoubleSide});
   const sh = add(new THREE.PlaneGeometry(0.75, 0.5), new THREE.MeshBasicMaterial({map: blob(), transparent: true, depthWrite: false}), 0, 0.012, 0, g, false); sh.rotation.x = -Math.PI / 2; sh.receiveShadow = false;
-  const P = new THREE.Vector3(), V = new THREE.Vector3();
+  const P = new THREE.Vector3(), V = new THREE.Vector3(); if (!shadow) { ghost.visible = false; sh.visible = false; } card.userData.air = true; ghost.userData.air = true; sh.userData.air = true;
+  let last = '';
   g.userData.update = (t, camera) => {
     g.updateWorldMatrix(true, false); g.getWorldPosition(P);
     const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); let rel = camA - facing; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
@@ -28,8 +29,9 @@ export function person(spec, poseFn, {facing = 0} = {}) {
       if (turn > 0) { const s = poseFn('side', t); r = mixR(r, s, turn); r.pose.view = 'front'; r.pose.yaw = yaw * (1 - turn); r.pose.turn = turn; }
     } else { r = poseFn(view, t); if (view === 'side') r.pose.away = ease((a - 95) / 33); }
     const {pose, depth = 0, feet = depth} = r;
-    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * PPU); c.scale(PPU, -PPU); c.lineJoin = c.lineCap = 'round';
-    drawStick(c, spec, pose); tex.needsUpdate = true;
+    const key = JSON.stringify(pose); if (key !== last) { last = key;
+    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * P0); c.scale(P0, -P0); c.lineJoin = c.lineCap = 'round';
+    drawStick(c, spec, pose); tex.needsUpdate = true; }
     sh.position.set(Math.sin(facing) * feet, 0.012, Math.cos(facing) * feet);
     ghost.position.set(Math.sin(facing) * depth, ghost.position.y, Math.cos(facing) * depth); ghost.rotation.y = SUN_AZ; ghost.scale.x = S * flip;
     // card position: at the person's depth, turned to the camera
@@ -37,7 +39,7 @@ export function person(spec, poseFn, {facing = 0} = {}) {
     piv.position.set(wx - P.x, 0, wz - P.z); piv.rotation.set(0, Math.atan2(camera.position.x - wx, camera.position.z - wz), 0); piv.scale.set(1, 1, 1); card.scale.set(S * flip, S, S);
     // Seen from the front or side, a seat edge must not slice the flat body: slide the card towards the lens and shrink it
     // by the same ratio, so it covers the same pixels but wins the depth test. Seen from behind, the backrest should hide it.
-    if (view !== 'back') { V.set(wx, P.y, wz); const d = camera.position.distanceTo(V), k = 1 - Math.min(0.3, d * 0.5) / d; piv.position.set((wx - camera.position.x) * k + camera.position.x - P.x, (P.y - camera.position.y) * k + camera.position.y - P.y, (wz - camera.position.z) * k + camera.position.z - P.z); piv.scale.setScalar(k); }
+    if (view !== 'back' && push) { V.set(wx, P.y, wz); const d = camera.position.distanceTo(V), k = 1 - Math.min(0.3, d * 0.5) / d; piv.position.set((wx - camera.position.x) * k + camera.position.x - P.x, (P.y - camera.position.y) * k + camera.position.y - P.y, (wz - camera.position.z) * k + camera.position.z - P.z); piv.scale.setScalar(k); }
   };
   return g;
 }
