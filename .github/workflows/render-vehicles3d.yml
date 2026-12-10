@@ -53,3 +53,4 @@ jobs:
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
           git add -A && git commit -qm "vehicles3d tour render for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/vehicles3d-result
+# rerun: new tea stall, tiffin centre, live crowd 2026-12-10
