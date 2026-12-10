@@ -11,7 +11,7 @@ function who_(key, x, y, ppu, pose) { c.save(); c.translate(x, y); c.scale(ppu, 
 window.frame = (t) => {
   const g = c.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#7a1430'); g.addColorStop(1, '#c0383c'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
   if (t < pages * PAGE) { const p = Math.floor(t / PAGE); text('యాక్షన్లు', 540, 120, 110, '#ffe14a');
-    names.slice(p * PER, p * PER + PER).forEach((n, i) => { const x = 280 + (i % 2) * 520, y = 720 + Math.floor(i / 2) * 545; who_(who[(p * PER + i) % who.length], x, y, 330, act(n, t)); text(TE[n] ?? n, x, y + 55, 52); }); }
+    names.slice(p * PER, p * PER + PER).forEach((n, i) => { const x = 280 + (i % 2) * 520, y = 640 + Math.floor(i / 2) * 565; who_(who[(p * PER + i) % who.length], x, y, 305, act(n, t)); text(TE[n] ?? n, x, y + 55, 52); }); }
   else { const u = t - pages * PAGE, p = Math.floor(u / 2.5); text('ఎక్స్‌ప్రెషన్లు', 540, 120, 110, '#ffe14a');
     faces.slice(p * 9, p * 9 + 9).forEach((n, i) => { const x = 190 + (i % 3) * 350, y = 640 + Math.floor(i / 3) * 540;
       c.save(); c.beginPath(); c.rect(x - 175, y - 410, 350, 440); c.clip(); who_(who[(p * 9 + i) % who.length], x, y + 150, 420, rest({face: FACE[n], hip: [0, 0.46 + Math.sin(u * 3 + i) * 0.006], hA: [0.27, 0.42], hB: [-0.27, 0.42]})); c.restore(); text(n, x, y + 65, 46); }); }
