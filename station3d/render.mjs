@@ -11,7 +11,7 @@ const [mode, ...args] = process.argv.slice(2);
 if (mode === 'build') process.exit(0);
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files']});
 const page = await browser.newPage(); page.on('pageerror', (e) => { console.error('PAGE', e.message); process.exit(1); });
-await page.goto(`file://${process.cwd()}/film.html?w=${process.env.W ?? 1280}`); await page.waitForFunction('window.ready', null, {timeout: 600000});
+await page.goto(`file://${process.cwd()}/film.html?w=${process.env.W ?? 1280}`, {timeout: 600000}); await page.waitForFunction('window.ready', null, {timeout: 600000});
 const save = (file, url) => writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
 const v = (s) => s.split(',').map(Number);
 if (mode === 'times') { mkdirSync('check', {recursive: true}); for (const t of args) { const a = Date.now(); save(`check/t${String(t).padStart(3, '0')}.jpg`, await page.evaluate((t) => window.frame(t), +t)); console.log('t', t, ((Date.now() - a) / 1000).toFixed(1) + 's', JSON.stringify(await page.evaluate(() => window.info()))); } }
