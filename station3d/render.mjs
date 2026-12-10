@@ -18,6 +18,7 @@ if (mode === 'times') { mkdirSync('check', {recursive: true}); for (const t of a
 if (mode === 'view') { const [out, pos, look, fov = 45, t = 0] = args; save(out, await page.evaluate((a) => window.view(...a), [v(pos), v(look), +fov, +t])); }
 if (mode === 'views') { for (const spec of args) { const [out, pos, look, fov = 45, t = 0] = spec.split(';'); save(out, await page.evaluate((a) => window.view(...a), [v(pos), v(look), +fov, +t])); console.log(out); } }
 if (mode === 'near') { const r = await page.evaluate(() => window.near()); const seen = {}; for (const [t, d, x, y, z] of r) { const k = `${Math.round(x)},${Math.round(z)}`; (seen[k] ??= []).push([t, d]); } for (const [k, v] of Object.entries(seen)) console.log(k, 't', v[0][0], '-', v.at(-1)[0], 'min', Math.min(...v.map((q) => q[1]))); }
+if (mode === 'clear') { for (const r of await page.evaluate((a) => window.clear(...a), args.map(Number))) console.log(r.join('  ')); }
 if (mode === 'part') {
   const [i, n, fps = 24] = args.map(Number); mkdirSync('frames', {recursive: true});
   const total = Math.round((await page.evaluate(() => window.info())).duration * fps);

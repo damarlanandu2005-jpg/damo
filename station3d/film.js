@@ -25,5 +25,17 @@ window.near = (step = 0.25, lim = 3.3) => { const out = [], P = new THREE.Vector
   for (let t = 0; t <= DURATION; t += step) { const c = CAM(t); camera.position.set(...c.pos); camera.lookAt(...c.look); camera.fov = c.fov; camera.updateProjectionMatrix(); world.update(t, camera, new THREE.Vector3(...c.look));
     for (const p of people) { p.getWorldPosition(P); P.y += 1.1; const d = camera.position.distanceTo(P); if (d > lim) continue; Q.copy(P).project(camera); if (Math.abs(Q.x) < 1.2 && Math.abs(Q.y) < 1.2 && Q.z < 1) { let v = p; while (v.parent && v.visible) v = v.parent; if (!v.parent) out.push([+t.toFixed(2), +d.toFixed(2), +P.x.toFixed(1), +(P.y - 1.1).toFixed(1), +P.z.toFixed(1)]); } } }
   return out; };
+// moments when something solid (not a person) is closer to the lens than `lim` metres
+window.clear = (step = 0.25, lim = 1.4) => { const out = [], P = new THREE.Vector3(), Q = new THREE.Vector3(), tri = new THREE.Triangle(), box = new THREE.Box3(), M = new THREE.Matrix4(), IM = new THREE.Matrix4(), C = new THREE.Vector3();
+  const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible || p.userData.live === 'skip' || p.userData.air) return false; return o.layers.mask === 1; };
+  const nearTris = (g, mw, P) => { box.copy(g.boundingBox).applyMatrix4(mw); if (box.distanceToPoint(P) > lim) return 1e9; const a = g.attributes.position, ix = g.index; let best = 1e9; const inv = M.copy(mw).invert(); C.copy(P).applyMatrix4(inv); const sc = mw.getMaxScaleOnAxis();
+    for (let i = 0, n = ix ? ix.count : a.count; i < n; i += 3) { tri.setFromAttributeAndIndices(a, ix ? ix.getX(i) : i, ix ? ix.getX(i + 1) : i + 1, ix ? ix.getX(i + 2) : i + 2); const d = tri.closestPointToPoint(C, Q).distanceTo(C) * sc; if (d < best) best = d; } return best; };
+  for (let t = 0; t <= DURATION; t += step) { const c = CAM(t); camera.position.set(...c.pos); camera.lookAt(...c.look); camera.updateMatrixWorld(); world.update(t, camera, new THREE.Vector3(...c.look)); world.scene.updateMatrixWorld(); P.set(...c.pos); let best = 1e9, what = '';
+    world.scene.traverse((o) => { if (!o.isMesh || !shown(o) || o.material.transparent) return; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); let d = 1e9;
+      if (o.isInstancedMesh) { if (!o.boundingBox) o.computeBoundingBox(); box.copy(o.boundingBox).applyMatrix4(o.matrixWorld); if (box.distanceToPoint(P) > lim) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, IM); IM.premultiply(o.matrixWorld); const e = nearTris(g, IM, P); if (e < d) d = e; } }
+      else d = nearTris(g, o.matrixWorld, P);
+      if (d < best) { best = d; what = o.material.color?.getHexString() + (o.isInstancedMesh ? ' inst' : ''); } });
+    if (best < lim) out.push([+t.toFixed(2), +best.toFixed(2), what, c.pos.map((v) => +v.toFixed(1)).join()]); }
+  return out; };
 window.info = () => ({opt: window.opt, duration: DURATION, calls: renderer.info.render.calls, tris: renderer.info.render.triangles});
 fontReady.then(() => { init(); window.ready = true; });

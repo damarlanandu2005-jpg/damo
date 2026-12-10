@@ -273,7 +273,7 @@ export function buildWorld() {
   walk(C(8), [[70, 11.6], [96, 11.7], [96, 12.2], [70, 12.1]], {speed: 0.9, style: 'plain', offset: 15}); walk(PP.BOY, [[64, 6], [68.5, 6], [68.5, 13], [64, 13]], {speed: 1.1, style: 'candy'});
   for (const [i, x] of [93.5, 89.8, 86.1].entries()) put(ST.autoRickshaw(), x, 13.3, W + (i - 1) * 0.06);
   folk(PP.VENDOR, 'phone', 84.5, 13.2, E); put(ST.fruitCart(), 72, 13.4, 0.1); folk(PP.VENDOR, PP.DO.talk(0), 72, 12.4, N);
-  for (const [k, x, z, sd] of [[0, 64, 13.8, 3], [1, 78, 13.9, 6], [0, 100, 13.6, 8], [1, 64, -13.6, 4], [0, 108, -12, 2], [1, 108.5, -3, 9], [0, 108.5, 5, 5]]) put(ST.tree(k, sd), x, z);
+  for (const [k, x, z, sd] of [[0, 64, 13.8, 3], [1, 59.5, 13.8, 6], [0, 100, 13.6, 8], [1, 64, -13.6, 4], [0, 108, -12, 2], [1, 108.5, -3, 9], [0, 108.5, 5, 5]]) put(ST.tree(k, sd), x, z);
   put(ST.streetLamp(), 69, -6); put(ST.streetLamp(), 101.5, -6); put(ST.streetLamp(), 101.5, 9);
   put(P.bins(), 74.2, -3.9, E); put(AN.dog(), 99, 2.4, 1.1); put(AN.pigeons(10, 1.4), 70.5, -5.5); put(AN.cow(), 112, 12, -1.9);
 
