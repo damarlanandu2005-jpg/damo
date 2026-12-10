@@ -5,7 +5,7 @@ It flags a patch that turns darker or lighter for a single frame and is back in 
 Prints the flagged moments, writes <out>.txt and <out>.jpg (before / flagged / after), and exits 1 if any are left.
 A flag can be a real glitch or something fast passing the lens: LOOK at the sheet. Only after looking, put a false alarm
 in the seen file, one per line: "1228-1231 pole passes the lens".  Needs ffmpeg, numpy, opencv."""
-import argparse, subprocess, sys
+import argparse, re, subprocess, sys
 import numpy as np
 import cv2
 
@@ -14,7 +14,7 @@ W, H, FPS, LIMIT = 320, 180, 24, 400            # LIMIT: patch size in pixels of
 def frames(path):
     global W, H, FPS
     q = lambda e: subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=' + e, '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout.strip()
-    w, h = (int(v) for v in q('width,height').split(',')[:2]); n, d = (int(v) for v in q('r_frame_rate').split('/')[:2]); FPS = round(n / d)
+    w, h = (int(v) for v in re.findall(r'\d+', q('width,height'))[:2]); n, d = (int(v) for v in re.findall(r'\d+', q('r_frame_rate'))[:2]); FPS = round(n / d)
     if h > w: W, H = 180, 320
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},scale={W}:{H}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W)
