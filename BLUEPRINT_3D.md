@@ -89,6 +89,19 @@ started, a simple "show this one object from several angles" preview would be wo
 world. If it should rest on a counter or table, make it a 3D object there, or it floats when seen from the side.
 After the last change, look at every camera angle again, not only the ones you edited.
 
+## Flicker check (every rendered film, no skipping)
+This one is a fixed step, not a suggestion. A station film was sent as done while its platform floor flashed dark in
+some frames: stills every 2 s and a whole-frame jump test both missed it.
+1. After every full render: `python3 assets3d/flicker_check.py film.mp4 --seen <project>/flicker_seen.txt` and show the
+   printed result. It must end in PASS before the video is called done or sent as final.
+2. For each flag, open `flicker.jpg` (before, flagged, after) and look. A real glitch: fix and render again. Only a thing
+   really passing the lens goes in `flicker_seen.txt`, with the reason. Clear old entries when the camera path changes.
+3. Check the film from the machine that rendered it (GitHub's renderer glitched where the cloud session did not).
+4. The tool catches patches about 0.7% of the frame or more, lasting one frame (sometimes two). Still watch the moving
+   film at full size for faint, small or slow shimmer.
+To avoid the cause: never leave two surfaces a few mm apart (keep 15 mm or more), cut big floor planes into small
+pieces, and do not set the camera near plane lower than needed.
+
 ## Code map (copy the nearest one as a starting point)
 | Folder | Video | Good example of |
 |---|---|---|

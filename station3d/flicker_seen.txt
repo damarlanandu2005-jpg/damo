@@ -1,0 +1,3 @@
+# frames flagged by assets3d/flicker_check.py that were looked at and are not glitches. Redo these if path.js changes.
+938 the platform lamp passes close to the lens
+1229-1231 the electric pole passes close to the lens
