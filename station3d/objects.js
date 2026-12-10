@@ -9,6 +9,7 @@ import * as TR from '../assets3d/train.js';
 import * as P from '../assets3d/props.js';
 import * as HL from '../assets3d/hall.js';
 import * as ST from '../assets3d/street.js';
+import * as BK from '../assets3d/backdrop.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -80,4 +81,14 @@ export const OBJECTS = {
   sign_post: {make: ST.signPost, floor: 'road'},
   fountain: {make: ST.fountain, floor: 'road', anim: 0.23},
   road_piece: {make: () => ST.roadPiece(), floor: 'road', detail: [30, 35, 0.4]},
+  city_block: {make: () => BK.cityBlock(1, 3, 6, 5), floor: 'road'},
+  city_block_b: {make: () => BK.cityBlock(3, 4, 7, 5), floor: 'road'},
+  water_tower: {make: BK.waterTower, floor: 'road'},
+  mobile_tower: {make: BK.mobileTower, floor: 'road', anim: 0.9},
+  metro_line: {make: () => BK.metroLine(40, false), floor: 'road', detail: [25, 8, 0.4, [3, 7.5, 0]]},
+  hoarding: {make: () => BK.hoarding(0), floor: 'road'},
+  boundary_wall: {make: () => BK.boundaryWall(), floor: 'road'},
+  flag_pole: {make: () => BK.flagPole(), floor: 'road', anim: 0.3, detail: [20, 5, 0.4, [0.8, 5.8, 0]]},
+  birds: {make: () => BK.birds(10, 3, 2.5), floor: 'road', anim: 0.4},
+  kite: {make: () => BK.kite('#e83a5a', '#f4c030', 4), floor: 'road', anim: 0.8, detail: [0, 0, 0.3, [0, 4, 0]]},
 };
