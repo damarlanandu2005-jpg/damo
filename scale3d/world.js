@@ -161,7 +161,7 @@ function makeHome() {
   floor(10, 12, T(tiles('#e8d0a8', [8, 9]), 0.45), 0, 0, 2, g);
   const wm = T(paint('#f0c878', [3, 1])); sheet(10, 6.4, wm, 0, 3.2, -2.6, g);
   for (const sd of [-1, 1]) { const w = sheet(12, 6.4, wm, sd * 3.4, 3.2, 3.4, g); w.rotation.y = -sd * Math.PI / 2; }
-  box(6.8, 0.28, 0.05, mat('#a8402c', 0.8), 0, 0.14, -2.52, g, 0.01);
+  for (const s of [-1, 1]) box(2.74, 0.28, 0.05, mat('#a8402c', 0.8), s * 2.03, 0.14, -2.54, g, 0.01);
   // a doorway with a mango-leaf toran and marigolds
   box(1.2, 2.3, 0.08, dwood, 0, 1.15, -2.56, g, 0.02); for (const s of [-1, 1]) box(0.5, 2.1, 0.04, wood, s * 0.27, 1.08, -2.5, g, 0.02);
   for (let i = 0; i < 13; i++) { const x = -0.66 + i * 0.11, l = add(new THREE.ConeGeometry(0.045, 0.19, 4), mat(i % 2 ? '#3a8a3a' : '#4aa844', 0.8), x, 2.27, -2.44, g, false); l.rotation.x = Math.PI; }
