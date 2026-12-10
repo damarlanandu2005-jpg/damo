@@ -1,0 +1,11 @@
+node_modules
+out
+test
+*.mp3
+*.wav
+dist
+scan_bundle.js
+scan_entry.js
+scan.html
+bundle.js
+page.html
