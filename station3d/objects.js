@@ -7,6 +7,7 @@ import {building} from '../assets3d/building.js';
 import * as T from '../assets3d/trackside.js';
 import * as TR from '../assets3d/train.js';
 import * as P from '../assets3d/props.js';
+import * as HL from '../assets3d/hall.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
   bench: {make: bench},
@@ -41,4 +42,21 @@ export const OBJECTS = {
   cooler: {make: P.cooler},
   fire_buckets: {make: P.fireBuckets},
   station_board: {make: P.stationBoard},
+  hall_floor: {make: () => HL.hallFloor(8, 6), floor: 'hall', detail: [20, 30, 0.45]},
+  pillar: {make: () => HL.pillar(), floor: 'hall', detail: [30, 8, 0.4, [0, 6.6, 0]]},
+  ticket_counter: {make: HL.ticketCounter, floor: 'hall'},
+  queue_rails: {make: () => HL.queueRails(), floor: 'hall'},
+  departure_board: {make: HL.departureBoard, floor: 'hall', anim: 0.5},
+  security_frame: {make: HL.securityFrame, floor: 'hall', anim: 3},
+  bag_scanner: {make: HL.bagScanner, floor: 'hall', anim: 1.1},
+  waiting_chairs: {make: () => HL.waitingChairs(), floor: 'hall'},
+  cloak_room: {make: HL.cloakRoom, floor: 'hall'},
+  ceiling_fan: {make: () => HL.ceilingFan(2.6), floor: 'hall', anim: 0.05, detail: [30, -20, 0.8]},
+  chandelier: {make: () => HL.chandelier(3.4), floor: 'hall', anim: 0.5, detail: [30, -10, 0.7]},
+  poster_city: {make: () => HL.posterStand(0), floor: 'hall'},
+  poster_lake: {make: () => HL.posterStand(1), floor: 'hall'},
+  poster_fort: {make: () => HL.posterStand(2), floor: 'hall'},
+  enquiry_kiosk: {make: HL.enquiryKiosk, floor: 'hall'},
+  ticket_machine: {make: HL.ticketMachine, floor: 'hall', anim: 1.3},
+  potted_palm: {make: HL.pottedPalm, floor: 'hall', anim: 1.2},
 };

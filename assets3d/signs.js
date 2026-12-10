@@ -3,7 +3,7 @@ import {THREE, mat, add, box, cyl, group, canvasTex} from './kit.js';
 export function textTex(w, h, lines, {bg = '#f4d03a', fg = '#17101a', edge = '#17101a', r = 20} = {}) {
   return canvasTex(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); if (edge) { c.strokeStyle = edge; c.lineWidth = Math.max(4, h * 0.035); c.beginPath(); c.roundRect(c.lineWidth, c.lineWidth, w - 2 * c.lineWidth, h - 2 * c.lineWidth, Math.min(r, h * 0.12)); c.stroke(); }
     const lh = h * 0.78 / lines.length; c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
-    lines.forEach((s, i) => { const fam = /[؀-ۿ]/.test(s) ? 'UR' : 'BT2'; let px = lh * 0.72; c.font = `700 ${px}px ${fam}`; const tw = c.measureText(s).width; if (tw > w * 0.82) c.font = `700 ${px * w * 0.82 / tw}px ${fam}`; c.fillText(s, w / 2, h * 0.12 + lh * (i + 0.5)); }); });
+    lines.forEach((s, i) => { const fam = /[؀-ۿ]/.test(s) ? 'BT2, UR' : 'BT2'; let px = lh * 0.72; c.font = `700 ${px}px ${fam}`; const tw = c.measureText(s).width; if (tw > w * 0.82) c.font = `700 ${px * w * 0.82 / tw}px ${fam}`; c.fillText(s, w / 2, h * 0.12 + lh * (i + 0.5)); }); });
 }
 // flat board of w x h metres, front face +z, centred on its own origin
 export function panel(w, h, lines, o = {}, p, x = 0, y = 0, z = 0) {
