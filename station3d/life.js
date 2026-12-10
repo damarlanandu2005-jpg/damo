@@ -38,8 +38,8 @@ export function addLife(scene, express) {
 
   /* ---------- an auto pulls up at the gate and a family gets down ---------- */
   const auto = ST.autoRickshaw(); auto.userData.update = null; scene.add(auto);
-  const drive = [[0, 36, 17.7], [3.2, 13, 17.6], [4.6, 7, 16.4], [6, 3, 15.7], [13.5, 3, 15.7], [15.5, -2, 16.5], [17, -9, 17.6], [27, -70, 17.7]];
-  timed.push((t) => { const a = along(drive, t); auto.position.set(a.x, 0, a.z); auto.rotation.y = a.face - PI / 2; auto.userData.roll(a.dist); auto.visible = t < 27; });
+  const drive = [[-6, 100, 17.7], [0, 36, 17.7], [3.2, 13, 17.6], [4.6, 7, 16.4], [6, 3, 15.7], [13.5, 3, 15.7], [15.5, -2, 16.5], [17, -9, 17.6], [27, -70, 17.7]];
+  timed.push((t) => { const a = along(drive, t); auto.position.set(a.x, 0, a.z); auto.rotation.y = a.face - PI / 2; auto.userData.roll(a.dist); auto.visible = t > -6 && t < 27; });
   const walkIn = (spec, d, side, style, rest) => actor(scene, spec, [
     [6.4 + d, 2.6 + side, 15.0], [8.4 + d, 2.7 + side, 12.4], [12.4 + d, 3.1 + side, 8.0], [17 + d, 2.4 + side, 3.0], [20.5 + d, 0.5 + side, -0.4], [23.5 + d, 0.6 + side, -3.2],
     [28 + d, 1.9 + side, -7.4], [33 + d, 0.9 + side, -11.0], [37 + d, 1.6 + side * 2, -13.6]], {style, rest, restFace: PI});
@@ -64,7 +64,7 @@ export function addLife(scene, express) {
   down(CAST[11], 0, 33.0, [[3.4, -19.4, -16.8], [8, -22.5, -16.2], [13, -27, -15.8]], 'case');
   // boarding: from the platform to a door, up the step, gone inside
   const up = (spec, d, t0, start, style, side = 0) => { const x = doors[d] + side, len = Math.hypot(x - start[0], outZ - start[1]), t1 = t0 + len / 0.9; actor(scene, spec, [
-    [t0, start[0], start[1]], [t1, x, outZ], [t1 + 0.9, x, stepZ, 0.31], [t1 + 2.2, x, inZ, 0.31]], {style, rest: PP.DO.talk(d), restFace: PI, from: 0, to: t1 + 2.1}); };
+    [t0, start[0], start[1]], [t1, x, outZ], [t1 + 0.9, x, stepZ, 0.31], [t1 + 2.2, x, inZ, 0.31]], {style, rest: PP.DO.talk(d), restFace: PI, from: -100, to: t1 + 2.1}); };
   up(CAST[9], 1, 44, [-5.6, -13.3], 'case', 0.1);
   up(CAST[12], 2, 42, [1.7, -13.5], 'bag', -0.1);
   up(CAST[1], 2, 49, [-1.4, -13.2], 'cases', 0.15);
@@ -77,7 +77,7 @@ export function addLife(scene, express) {
   const trolley = P.luggageTrolley(); scene.add(trolley);
   const push = [[0, 33, -15.1], [30, 24, -15.1], [48, 7.5, -15.2], [58, 7.5, -15.2], [86, -18, -15.1]];
   timed.push((t) => { const a = along(push, t); trolley.position.set(a.x, 0, a.z); trolley.rotation.y = PI; });
-  actor(scene, PP.COOLIE, push.map(([t, x, z]) => [t, x + 1.25, z]), {rest: PP.DO.talk(1), restFace: -PI / 2, from: 0});
+  actor(scene, PP.COOLIE, push.map(([t, x, z]) => [t, x + 1.25, z]), {rest: PP.DO.talk(1), restFace: -PI / 2, from: -100});
 
   /* ---------- seeing the train off ---------- */
   const waveAfter = (t0, ph) => (view, t) => (t > t0 ? PP.DO.bye(view, t + ph) : PP.DO.talk(ph)(view, t));
@@ -95,7 +95,7 @@ export function addLife(scene, express) {
 
   /* ---------- children on the terraces flying the kites ---------- */
   const kid = (x, z, y, kiteC, y2, ph, spec) => { const p = person(spec, (view, t) => PP.DO.bye(view, t * 0.35 + ph), {facing: 0}); p.position.set(x, y, z); scene.add(p); const k = BK.kite(kiteC[0], kiteC[1], y2, ph); k.position.set(x - 1.5, y + 0.9, z - 2.5); scene.add(k); };
-  let seed = 19; for (let x = -66; x <= 66; x += 7.6) { const f = 2 + Math.floor(rr(seed, 7) * 3); seed++; const z = -43 - rr(seed, 2) * 2, H = 3 + (f - 1) * 2.6 + 0.15;
+  let seed = 19; for (let x = -66; x <= 66; x += 7.6) { const f = 2 + Math.floor(rr(seed, 7) * 3); seed++; const z = -63 - rr(seed, 2) * 2, H = 3 + (f - 1) * 2.6 + 0.15;
     if (Math.abs(x + 28.4) < 3) kid(x + 0.8, z + 1.8, H, ['#f48030', '#2a9a6a'], 8, 0.5, PP.BOY);
     if (Math.abs(x - 10.8) < 3) kid(x - 0.5, z + 1.8, H, ['#e83a5a', '#ffffff'], 9, 2.5, PP.GIRL);
     if (Math.abs(x - 33.6) < 3) kid(x, z + 1.8, H, ['#2a6aa8', '#f4c030'], 7, 4, PP.BOY); }

@@ -18,3 +18,10 @@ Render on GitHub (`render-station3d.yml` -> branch `claude/station3d-result`, fi
 - Walkers do not avoid each other and can pass through one another in a crowd.
 - Floors: never leave two surfaces a few mm apart, and cut big ground planes into small pieces. GitHub's software renderer showed the
   concrete under the platform tiles as flat dark patches in some frames, though the same frames drew cleanly here. Near plane 0.35.
+
+## City update (bus station, metro, platforms 4 and 5)
+- Layout along z: road 19, forecourt, building 0..-10, platform 1, tracks A B, platforms 2·3, track C, track D (other express, +x), platforms 4·5, track E (empty), track F (goods), wall -55.4.
+- East: metro viaduct along z at x=54 (`assets3d/metro.js`), bus station x 62..110 (`assets3d/bus.js`), goods train (`assets3d/goods.js`).
+- Links: footbridge x=27 -> skywalk z=-8 -> metro concourse (y 6.09) -> skywalk z=9.4 -> stairs into the bus station.
+- Film time = story time + `T0` (12 s opening fly-over). `world.update` takes film time; `life.js` and `sound.py` use story time.
+- The film is 176 s = 4224 frames; the workflow checks that count, so change both together.

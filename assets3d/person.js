@@ -15,18 +15,20 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
   const ghost = add(new THREE.PlaneGeometry(W, W), new THREE.MeshBasicMaterial({map: tex, alphaTest: 0.35, colorWrite: false, depthWrite: false, side: THREE.DoubleSide}), 0, (W / 2 - 0.12) * S, 0, g); ghost.scale.setScalar(S); ghost.receiveShadow = false;
   ghost.customDepthMaterial = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.35, side: THREE.DoubleSide});
   const sh = add(new THREE.PlaneGeometry(0.75, 0.5), new THREE.MeshBasicMaterial({map: blob(), transparent: true, depthWrite: false}), 0, 0.012, 0, g, false); sh.rotation.x = -Math.PI / 2; sh.receiveShadow = false;
-  const P = new THREE.Vector3(), V = new THREE.Vector3(); if (!shadow) { ghost.visible = false; sh.visible = false; } card.userData.air = true; ghost.userData.air = true; sh.userData.air = true;
+  const P = new THREE.Vector3(), V = new THREE.Vector3(), Q = new THREE.Quaternion(); if (!shadow) { ghost.visible = false; sh.visible = false; } card.userData.air = true; ghost.userData.air = true; sh.userData.air = true;
   let last = '', res = P0;
   const ball_ = new THREE.Sphere(), frustum = new THREE.Frustum(), PV = new THREE.Matrix4();
   g.userData.update = (t, camera) => {
     g.updateWorldMatrix(true, false); g.getWorldPosition(P);
+    // people riding in something that is turned (a bus, a metro car) turn with it
+    g.getWorldQuaternion(Q); V.set(0, 0, 1).applyQuaternion(Q); const yaw0 = Math.atan2(V.x, V.z);
     if (camera.userData.lod) {
       ball_.center.set(P.x, P.y + 0.9, P.z); ball_.radius = 1.8; frustum.setFromProjectionMatrix(PV.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
       const d = camera.position.distanceTo(ball_.center); if (!frustum.intersectsSphere(ball_) && d > 14 && last) return;
       const want = Math.min(P0, d < 8 ? 330 : d < 18 ? 220 : d < 40 ? 130 : 80);
       if (want !== res) { res = want; cv.width = cv.height = Math.round(W * res); tex.dispose(); last = ''; }
     }
-    const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); const fc = g.userData.facing ?? facing; let rel = camA - fc; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+    const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); const fl = g.userData.facing ?? facing, fc = fl + yaw0; let rel = camA - fc; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
     const a = Math.abs(rel) * 180 / Math.PI, view = a < 78 ? 'front' : a < 128 ? 'side' : 'back';
     // on the card, "forward" is drawn towards +x; flip when the camera sees the person's forward pointing left
     const flip = view !== 'back' && rel > 0 ? -1 : 1;
@@ -40,14 +42,14 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
     const key = JSON.stringify(pose); if (key !== last) { last = key;
     const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * res); c.scale(res, -res); c.lineJoin = c.lineCap = 'round';
     drawStick(c, spec, pose); tex.needsUpdate = true; }
-    sh.position.set(Math.sin(fc) * feet, 0.012, Math.cos(fc) * feet);
-    ghost.position.set(Math.sin(fc) * depth, ghost.position.y, Math.cos(fc) * depth); ghost.rotation.y = SUN_AZ; ghost.scale.x = S * flip;
+    sh.position.set(Math.sin(fl) * feet, 0.012, Math.cos(fl) * feet);
+    ghost.position.set(Math.sin(fl) * depth, ghost.position.y, Math.cos(fl) * depth); ghost.rotation.y = SUN_AZ - yaw0; ghost.scale.x = S * flip;
     // card position: at the person's depth, turned to the camera
     const wx = P.x + Math.sin(fc) * depth, wz = P.z + Math.cos(fc) * depth;
-    piv.position.set(wx - P.x, 0, wz - P.z); piv.rotation.set(0, Math.atan2(camera.position.x - wx, camera.position.z - wz), 0); piv.scale.set(1, 1, 1); card.scale.set(S * flip, S, S);
+    piv.position.set(Math.sin(fl) * depth, 0, Math.cos(fl) * depth); piv.rotation.set(0, Math.atan2(camera.position.x - wx, camera.position.z - wz) - yaw0, 0); piv.scale.set(1, 1, 1); card.scale.set(S * flip, S, S);
     // Seen from the front or side, a seat edge must not slice the flat body: slide the card towards the lens and shrink it
     // by the same ratio, so it covers the same pixels but wins the depth test. Seen from behind, the backrest should hide it.
-    if (view !== 'back' && push) { V.set(wx, P.y, wz); const d = camera.position.distanceTo(V), k = 1 - Math.min(0.3, d * 0.5) / d; piv.position.set((wx - camera.position.x) * k + camera.position.x - P.x, (P.y - camera.position.y) * k + camera.position.y - P.y, (wz - camera.position.z) * k + camera.position.z - P.z); piv.scale.setScalar(k); }
+    if (view !== 'back' && push) { V.set(wx, P.y, wz); const d = camera.position.distanceTo(V), k = 1 - Math.min(0.3, d * 0.5) / d; const ox = (wx - camera.position.x) * k + camera.position.x - P.x, oz = (wz - camera.position.z) * k + camera.position.z - P.z; piv.position.set(ox * Math.cos(yaw0) - oz * Math.sin(yaw0), (P.y - camera.position.y) * k + camera.position.y - P.y, ox * Math.sin(yaw0) + oz * Math.cos(yaw0)); piv.scale.setScalar(k); }
   };
   return g;
 }

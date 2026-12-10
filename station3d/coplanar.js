@@ -24,7 +24,7 @@ export function coplanar(scene, GAP = 0.012, minArea = 0.03) {
 
 // Pull each fighting pair apart: the smaller piece is grown a few mm along that direction, so it wins everywhere.
 // Works on its own copy of the geometry, in world space, so rotated pieces and moving trains are handled alike.
-export function separate(scene, passes = 3) {
+export function separate(scene, passes = 5) {
   const done = []; const V = new THREE.Vector3();
   for (let pass = 0; pass < passes; pass++) {
     const pairs = coplanar(scene, 0.006); done.push(pairs.length); if (!pairs.length) break;

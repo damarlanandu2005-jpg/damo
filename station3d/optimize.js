@@ -3,7 +3,7 @@
 // (a train, a vehicle, a swaying palm head, a fan) is joined inside it, so it still moves as one.
 import {THREE} from '../assets3d/kit.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export function optimize(world, camera, samples = [0, 0.13, 0.37, 1.13, 2.9, 5.9, 13.1, 22.4, 31.5, 36.2, 47.2, 66.6, 79.3]) {
+export function optimize(world, camera, samples = [0, 0.13, 0.37, 1.13, 2.9, 5.9, 13.1, 22.4, 31.5, 36.2, 47.2, 66.6, 79.3, 91.5, 100.3, 108.7, 117.2, 124.9, 133.4, 141.8, 150.6]) {
   const {scene} = world; const all = [];
   camera.position.set(0, 60, 90); camera.lookAt(0, 0, -10); camera.userData.lod = false;
   world.update(samples[0], camera);

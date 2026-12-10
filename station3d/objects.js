@@ -12,8 +12,20 @@ import * as ST from '../assets3d/street.js';
 import * as BK from '../assets3d/backdrop.js';
 import * as PP from '../assets3d/people.js';
 import * as AN from '../assets3d/animals.js';
+import * as GD from '../assets3d/goods.js';
+import * as BS from '../assets3d/bus.js';
 const {dome, minaret, chhatri} = H;
 export const OBJECTS = {
+  b_bus: {make: () => BS.crewedBus(2), floor: 'road'},
+  b_island: {make: () => BS.bayIsland(14), floor: 'road'},
+  b_terminal: {make: () => BS.terminal(36), floor: 'road', detail: [10, 8, 0.28, [-9, 1.8, 0]]},
+  b_gate: {make: () => BS.busGate(), floor: 'road'},
+  b_board: {make: () => BS.bayBoard(), floor: 'road', anim: 0.5},
+  g_coal: {make: () => GD.coalWagon(), floor: 'track', floorAt: T.BED, anim: 0.3},
+  g_box: {make: () => GD.boxWagon(), floor: 'track', floorAt: T.BED},
+  g_tank: {make: () => GD.tankWagon(), floor: 'track', floorAt: T.BED},
+  g_container: {make: () => GD.containerWagon(), floor: 'track', floorAt: T.BED},
+  g_loco: {make: () => GD.dieselLoco(), floor: 'track', floorAt: T.BED, anim: 0.4},
   bench: {make: bench},
   dome_main: {make: () => dome(3.2)},
   dome_side: {make: () => dome(1.8, {ribs: 12, drum: 1.3})},
@@ -121,3 +133,14 @@ export const OBJECTS = {
   a_cat: {make: AN.cat, floor: 'platform', anim: 1.0},
   a_goat: {make: AN.goat, floor: 'platform', anim: 1.4},
 };
+
+import * as MT from '../assets3d/metro.js';
+Object.assign(OBJECTS, {
+  m_pier: {make: () => MT.pier(7), floor: 'road'},
+  m_deck: {make: () => MT.deck(12), floor: 'road'},
+  m_train: {make: () => { const g = MT.metroTrain(3); g.position.y = 0.43; return g; }, floor: 'road'},
+  m_station: {make: () => MT.metroStation(34), floor: 'road'},
+  m_escalator: {make: () => MT.escalator(5.74, 9.9), floor: 'road', anim: 1.1},
+  m_walk: {make: () => MT.skywalk(14, {legs: [3, 11]}), floor: 'road'},
+  m_stairs: {make: () => MT.stairs(6.09), floor: 'road'},
+});

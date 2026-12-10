@@ -15,9 +15,14 @@ import * as PP from '../assets3d/people.js';
 import * as AN from '../assets3d/animals.js';
 import {person, sitDown} from '../assets3d/person.js';
 import {CAST, seat} from '../assets3d/cast.js';
+import * as GD from '../assets3d/goods.js';
+import * as MT from '../assets3d/metro.js';
+import * as BS from '../assets3d/bus.js';
 import {addLife} from './life.js';
+import {T0} from './path.js';
 
-export const Z = {A: -19.55, B: -23.0, C: -33.5, P1: -14.0, P2: -28.25};
+export const Z = {A: -19.55, B: -23.0, C: -33.5, D: -37.2, E: -47.7, F: -51.6, P1: -14.0, P2: -28.25, P3: -42.45};
+export const MX = 54;   // the metro line runs along z at this x
 const {PI} = Math, N = 0, S = PI, E = PI / 2, W = -PI / 2;   // facing: +z, -z, +x, -x
 
 export function buildWorld() {
@@ -29,7 +34,7 @@ export function buildWorld() {
   const C = (i) => CAST[i % CAST.length];
 
   /* ---------- sky, light ---------- */
-  scene.background = new THREE.Color('#b8dcf4'); scene.fog = new THREE.Fog('#d8e6f0', 90, 300);
+  scene.background = new THREE.Color('#b8dcf4'); scene.fog = new THREE.Fog('#d8e6f0', 110, 420);
   scene.add(BK.sky(240));
   scene.add(new THREE.HemisphereLight('#dcebfc', '#9a8466', 1.5));
   const sun = new THREE.DirectionalLight('#ffe6bc', 2.5); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.03;
@@ -44,10 +49,10 @@ export function buildWorld() {
   slab(-80, 80, -10.2, 16.3, 0.002, std(paving('#c9b8a0', '#c2b096', '#a8967e', 60, 10)));           // forecourt
   slab(-200, 200, 21.7, 200, 0.001, std(paving('#b6a890', '#aea088', '#9c8e78', 100, 45)));           // beyond the road
   slab(-200, -80, -10.2, 16.3, 0.001, mat('#b0a288', 1)); slab(80, 200, -10.2, 16.3, 0.001, mat('#b0a288', 1));
-  slab(-200, -60, 16.3, 21.7, 0.002, mat('#50505a', 0.95)); slab(60, 200, 16.3, 21.7, 0.002, mat('#50505a', 0.95));
-  slab(-200, 200, -35.9, -17.7, T.BED, mat('#7c6a56', 1));                                              // trench floor
-  slab(-200, 200, -200, -35.9, 0.0, std(paving('#a89a80', '#a29478', '#948670', 100, 40)));           // city ground
-  box(400, 0.72, 0.3, mat('#8a7c68', 1), 0, T.BED / 2, -35.8, scene, 0.02);                              // retaining edge
+  slab(-200, -60, 16.3, 21.7, 0.002, mat('#50505a', 0.95)); slab(132, 200, 16.3, 21.7, 0.002, mat('#50505a', 0.95));
+  slab(-200, 200, -55.1, -17.7, T.BED, mat('#7c6a56', 1));                                              // trench floor
+  slab(-200, 200, -200, -55.1, 0.0, std(paving('#a89a80', '#a29478', '#948670', 100, 40)));           // city ground
+  box(400, 0.72, 0.3, mat('#8a7c68', 1), 0, T.BED / 2, -55, scene, 0.02);                              // retaining edge
   for (const s of [-1, 1]) { box(155, 0.72, 0.3, mat('#8a7c68', 1), s * 122.5, T.BED / 2, -17.75, scene, 0.02); slab(s < 0 ? -200 : 45, s < 0 ? -45 : 200, -17.7, -10.2, 0.0, mat('#a89a80', 1)); }
 
   /* ---------- the building and the booking hall ---------- */
@@ -93,7 +98,7 @@ export function buildWorld() {
   /* ---------- platform 1 ---------- */
   put(T.platform(90, 7.6), 0, Z.P1);
   for (const x of [-12, -4, 4, 12, 20]) put(T.canopy(8, {sign: x === -4 || x === 12 ? ['ప్లాట్‌ఫారం 1', 'PLATFORM 1'] : null, fan: true}), x, -14.4);
-  put(P.stationBoard(), -34, -13.4, S); put(P.stationBoard(), 36, -13.4, S);
+  put(P.stationBoard(), -34, -13.4, S); put(P.stationBoard(), 42, -13.4, S);
   put(P.teaStall(), -8, -11.7, S); put(P.tiffinStall(), 8, -11.7, S); put(P.bookStall(), 15.5, -11.7, S);
   put(P.waterTaps(), -14.6, -11.1, S); put(P.cooler(), -4.4, -11.2, S); put(P.weighingMachine(), 4.4, -11.3, S);
   put(P.bins(), -11.4, -11.3, S); put(P.fireBuckets(), -17.4, -11.0, S); put(P.bins(), 19.4, -11.2, S);
@@ -131,6 +136,30 @@ export function buildWorld() {
   for (const x of [-36, -12, 12, 36]) { put(T.oheMast(24, 2.05), x, -17.5, S); put(T.oheMast(24, 2.1), x, -25.1); put(T.oheMast(24, 2.1), x, -31.4, S); }
   for (const x of [-84, -60, 60, 84]) { put(T.oheMast(24, 2.05), x, -17.5, S, T.BED); put(T.oheMast(24, 2.1), x, -25.1, 0, T.BED); }
   put(T.signal(), -43.5, -21.3, E, T.BED); put(T.signal(), 43.5, -21.3, W, T.BED); put(T.signal(), 40, -35.3, W, T.BED);
+  rails(-120, 120, Z.D); rails(-120, 120, Z.E); rails(-120, 120, Z.F);
+  for (const x of [-36, -12, 12, 36]) { put(T.oheMast(24, 2.1), x, -39.3); put(T.oheMast(24, 2.1), x, -45.6, S); put(T.oheMast(24, 2.1), x, -53.7, N, T.BED); }
+  for (const x of [-84, -60, 60, 84]) { put(T.oheMast(24, 2.1), x, -39.3, N, T.BED); put(T.oheMast(24, 2.1), x, -45.6, S, T.BED); put(T.oheMast(24, 2.1), x, -53.7, N, T.BED); }
+  put(T.signal(), -43.5, -35.4, E, T.BED); put(T.signal(), -43.5, -49.6, E, T.BED);
+
+  /* ---------- island platform 3 (4 and 5): the other express stops on 4, 5 stands empty ---------- */
+  put(T.platform(80, 7, {both: true}), 0, Z.P3);
+  for (const x of [-12, -4, 4, 12, 20]) put(T.canopy(8, {sign: x === -4 || x === 12 ? ['ప్లాట్‌ఫారం 4 · 5', 'PLATFORM 4 · 5'] : null, fan: true}), x, Z.P3);
+  for (const x of [-12, -4, 4, 12, 20]) { benchAt(x, -42.3, N); benchAt(x, -42.8, S); }
+  for (const [x, i] of [[-12.4, 2], [-11.5, 7], [-4.2, 4], [4.4, 11], [11.6, 1], [20.3, 8]]) sitter(C(i), x, -42.25, N, i % 2 ? 'laugh' : 'calm', i);
+  sitter(C(3), 3.6, -42.85, S); sitter(C(13), -3.6, -42.85, S, 'laugh', 2); sitter(C(6), 12.4, -42.85, S, 'calm', 4);
+  put(P.stationBoard(), -32, -42.4); put(P.stationBoard(), -37, -43.8, S);
+  put(P.teaStall(), -19, -42.5, N); folk(PP.VENDOR, 'chai', -19, -42.85, N, 0, {push: false}); folk(C(0), 'tea', -19.8, -40.9, S + 0.3); folk(C(9), 'tea', -18.1, -41.0, S - 0.4);
+  put(P.bins(), -15.5, -42.6); put(P.waterTaps(), 8, -42.9); put(P.cooler(), -8, -42.5); put(P.parcels(), 23, -40.3, 0.3); put(P.sack(1, '#b89a6a'), 24.4, -40.2); put(P.luggageTrolley(), -24, -43.6, 0.4);
+  folk(C(2), 'read', 0.6, -40.2, N + 0.2); folk(C(5), 'phone', 8.4, -40.0, N - 0.3); folk(C(8), PP.DO.talk(0), -8.6, -40.1, E); folk(C(1), PP.DO.talk(2.4), -7.6, -40.1, W); folk(PP.TC, 'checkTicket', 16, -40.2, N);
+  folk(PP.COOLIE, 'coolieStand', -14.5, -40.4, N + 0.4); folk(PP.MASTER, 'guardFlag', 25.5, -39.6, N + 0.5); folk(C(12), 'phone', -2, -44.9, S); folk(PP.SWEEPER, 'sweep', 17, -44.6, 2.2); put(PP.family(), -26, -40.6, N);
+  walk(C(10), [[-30, -40.9], [22, -41.0], [22, -40.5], [-30, -40.4]], {speed: 0.9, style: 'case', offset: 5});
+  walk(PP.COOLIE, [[18, -44.2], [-28, -44.3], [-28, -44.8], [18, -44.7]], {speed: 0.85, style: 'coolie', offset: 17});
+  put(AN.pigeons(10, 1.3), -30, -40.5); put(AN.dog(), 15, -45.0, 1.4); put(AN.crow(), -35, -39.8, 1.0);
+
+  /* ---------- second footbridge: platforms 1, 2, 3, 4, 5 and across to the metro ---------- */
+  put(T.footbridge(34.45, 6.0, {stairs: [11.6, -3.05, -17.22], gaps: [[1, 17.2]]}), 27, -25.2);
+  walk(C(5), [[26.6, -9], [26.6, -41], [27.4, -41], [27.4, -9]], {speed: 0.85, y: 6.09, style: 'case'}); walk(C(1), [[27.3, -38], [27.3, -12], [26.7, -12], [26.7, -38]], {speed: 0.65, y: 6.09, style: 'bag', offset: 17});
+  folk(C(8), 'phone', 26.2, -23, W, 6.09);
 
   /* ---------- island platform 2 ---------- */
   put(T.platform(80, 7, {both: true}), 0, Z.P2);
@@ -157,7 +186,15 @@ export function buildWorld() {
   const localX = (t) => { const c = ((t + 33) % 46 + 46) % 46; return -20 + c * 9 - 110; };
   local.name = 'local'; express.name = 'express';
 
-  const trainParts = new Set([...parts, ...lp]);
+  // the other express runs the opposite way (+x) into platform 4
+  const other = group(0, 0, Z.D, scene), op = [TR.engine(), ...[['B1', 6], ['B2', 2], ['A1', 11]].map(([num, seed]) => TR.coach({num, seed, name: 'KRISHNA EXPRESS · కృష్ణా ఎక్స్‌ప్రెస్'}))];
+  let off2 = 0; op.forEach((p, i) => { if (i) off2 += (i === 1 ? 6.5 : 9) + 0.9 + 9; p.position.x = off2; p.userData.update = null; other.add(p); }); other.rotation.y = PI; other.name = 'other';
+  const otherX = (s) => { const stop = 26; if (s < 96) { const u = Math.max(0, (96 - s) / 20); return stop - 120 * u * u; } if (s < 122) return stop; const d = s - 122; return stop + 0.42 * d * d; };
+  // a long goods train rolls slowly through on the far line
+  const goods = GD.goodsTrain(); goods.position.z = Z.F; goods.rotation.y = PI; scene.add(goods); goods.name = 'goods';
+  const goodsX = (s) => (((s * 3.2 + 170) % 390) + 390) % 390 - 130;
+
+  const trainParts = new Set([...parts, ...lp, ...op, ...goods.userData.parts]);
 
   /* ---------- forecourt ---------- */
   const lampX = [-30, -20, -10, 10, 20, 30];
@@ -192,35 +229,89 @@ export function buildWorld() {
   scene.traverse((o) => { if (o.userData.roll && !o.userData.demo && o.userData.update && !trainParts.has(o)) o.userData.update = null; });   // parked: wheels stand still
 
   /* ---------- road, traffic ---------- */
-  for (let x = -54; x <= 54; x += 12) put(ST.roadPiece(12), x, 19);
+  for (let x = -54; x <= 126; x += 12) put(ST.roadPiece(12), x, 19);
   const traffic = [[ST.cityBus(), 7, 20.3, 1, 18], [ST.autoRickshaw(), 6, 17.6, -1, 5], [ST.car('#c0342c'), 8.5, 17.7, -1, 50], [ST.autoRickshaw(), 5.5, 20.4, 1, 62], [ST.scooter('#2a2a30'), 7.5, 20.0, 1, 96], [ST.car('#d8d4c0'), 6.8, 20.5, 1, 118]].map(([v, sp, z, dir, ph]) => { v.userData.update = null; put(v, 0, z, dir > 0 ? 0 : PI); return {v, sp, dir, ph}; });
   for (const [x, z] of [[-44, 23.2], [44, 23.2], [-15, 23.2], [14, 23.2]]) put(ST.streetLamp(), x, z);
   walk(C(6), [[-40, 22.6], [40, 22.6], [40, 22.9], [-40, 22.9]], {speed: 0.8, offset: 40}); walk(C(9), [[40, 22.4], [-40, 22.4], [-40, 22.1], [40, 22.1]], {speed: 0.7, style: 'balloon', offset: 55});
 
+  /* ---------- the elevated metro beside the station ---------- */
+  for (const [i, z] of [-124, -111, -97, -83, -70, -57, -42.45, -28.25, -13, -0.5, 13, 25.5, 38, 50, 63, 77, 91, 105, 117].entries()) put(MT.pier(i + 1), MX, z, E);
+  put(MT.deck(114), MX, -73, W); put(MT.deck(34, {walls: false, lamps: false}), MX, 1, W); put(MT.deck(102), MX, 69, W);
+  put(MT.metroStation(34), MX, 1, W);
+  const metro = [[-1, 16, 3], [1, 26, 11]].map(([side, ph, seed]) => { const v = MT.metroTrain(3, seed); put(v, MX + side * MT.TRACK_Z, 0, side < 0 ? W : E, MT.RAIL_Y + 0.43); return {v, dir: -side, ph}; });
+  // walkway from the second footbridge to the concourse, and on to the bus station
+  put(MT.skywalk(19.4, {legs: [6.8, 14.8]}), 28.2, -8);
+  put(MT.skywalk(9.6, {legs: [5.6, 9.2]}), 60.4, 9.4);
+  put(MT.stairs(MT.CONC_Y), 80.24, 9.4, S);
+  put(MT.stairs(MT.CONC_Y), 46.5, -1.24, W);
+  { const c = mat('#aaa395', 0.95), st = mat('#c6ccd4', 0.32, 0.8); box(2.2, 0.2, 2.3, c, 46.5, MT.CONC_Y - 0.1, 10.1, scene, 0.02); box(0.35, MT.CONC_Y - 0.2, 0.35, c, 46.5, (MT.CONC_Y - 0.2) / 2, 10.8, scene, 0.06);
+    box(0.07, 0.07, 2.3, st, 45.45, MT.CONC_Y + 1.05, 10.1, scene, 0.012); box(2.2, 0.07, 0.07, st, 46.5, MT.CONC_Y + 1.05, 11.2, scene, 0.012); for (const [x, z] of [[45.45, 9.1], [45.45, 10.1], [45.45, 11.2], [46.5, 11.2], [47.5, 11.2]]) box(0.05, 1.05, 0.05, st, x, MT.CONC_Y + 0.52, z, scene, 0.008); }
+  walk(C(2), [[29, -8.4], [48, -8.4], [48, -7.6], [29, -7.6]], {speed: 0.9, y: 6.09, style: 'case'}); walk(C(7), [[46, -7.7], [30, -7.7], [30, -8.5], [46, -8.5]], {speed: 0.7, y: 6.09, style: 'bag', offset: 9}); walk(PP.GIRL, [[33, -8.0], [45, -8.1], [45, -8.5], [33, -8.4]], {speed: 0.8, y: 6.09, style: 'balloon', offset: 14});
+  walk(C(0), [[61, 9.0], [69.6, 9.0], [69.6, 9.8], [61, 9.8]], {speed: 0.8, y: 6.09, style: 'bag'}); walk(C(12), [[68, 9.9], [60, 9.9], [60, 9.0], [68, 9.0]], {speed: 0.75, y: 6.09, offset: 6});
+  walk(C(4), [[51, -12], [51, 14], [50, 14], [50, -12]], {speed: 0.8, y: 6.09, style: 'cases'}); walk(C(9), [[57.5, 15], [57.5, -13], [58.5, -13], [58.5, 15]], {speed: 0.9, y: 6.09, style: 'case', offset: 11}); walk(C(1), [[49, -8], [53, -8], [53, 4], [58, 6], [58, 9], [49, 9]], {speed: 0.7, y: 6.09, style: 'bag', offset: 20}); walk(PP.BOY, [[56, -9], [59, -3], [56, 0], [52, -5]], {speed: 1.1, y: 6.09, style: 'candy'});
+  folk(PP.POLICE, 'police', 57, 5.5, W, 6.09); folk(C(3), 'phone', 50, -11.5, W, 6.09); folk(C(6), PP.DO.talk(0), 58.6, -9.6, N, 6.09); folk(C(11), PP.DO.talk(2.4), 58.6, -8.6, S, 6.09);
+
+  /* ---------- the bus station ---------- */
+  slab(62, 110, -15.9, 16.3, 0.02, mat('#5c5a62', 0.95));
+  for (const z of [-8.0, -5.1, 0.2, 2.6, 5.4, 8.15]) for (let x = 66; x < 100; x += 4) box(2.2, 0.012, 0.12, mat('#e8e4d8', 0.9), x, 0.03, z, scene, 0.002);
+  put(BS.terminal(36), 86, -12.4);
+  put(BS.bayIsland(24, ['1', '2'], ['వరంగల్ · WARANGAL', 'నిజామాబాద్ · NIZAMABAD', 'ఖమ్మం · KHAMMAM']), 87, -3.9);
+  put(BS.bayIsland(24, ['3', '4'], ['కరీంనగర్ · KARIMNAGAR', 'నల్గొండ · NALGONDA', 'విజయవాడ · VIJAYAWADA']), 85, 4.1);
+  put(BS.busGate(9), 105, 15); for (let i = 0; i < 9; i++) put(ST.ironFence(4), 66 + i * 4, 15.2);
+  put(BS.bayBoard(), 66, -2.6, 0.5); put(P.teaStall(), 66.8, 2.6, E);
+  for (const [k, x, z, ry, seed] of [[0, 80, -6.6, 0, 1], [1, 95.5, -6.6, 0, 4], [3, 91, 1.3, 0, 7], [4, 76.5, 1.3, 0, 2]]) put(BS.crewedBus(k, {seed}), x, z, ry);
+  const path = (pts) => { const c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal'); return {c, len: c.getLength()}; };
+  const arrive = {bus: BS.crewedBus(2, {seed: 3, riders: 6}), ...path([[152, 17.6], [118, 17.6], [110, 16.8], [106, 13], [104.2, 9.6], [100, 7.1], [94, 6.8], [88, 6.8]])};
+  const leave = {bus: BS.crewedBus(0, {seed: 5, riders: 6}), ...path([[83, -1.15], [93, -1.15], [100, -0.7], [103.6, 2.6], [105, 10], [106.2, 15], [108.6, 19], [114, 20.3], [152, 20.3]])};
+  scene.add(arrive.bus, leave.bus);
+  const ride = (b, u) => { u = Math.max(0, Math.min(1, u)); const p = b.c.getPointAt(u), d = b.c.getTangentAt(Math.min(u, 0.999)); b.bus.position.set(p.x, 0.02, p.z); b.bus.rotation.y = Math.atan2(-d.z, d.x); b.bus.userData.roll(u * b.len); b.bus.visible = p.x < 140; };
+  folk(PP.VENDOR, 'chai', 66.4, 2.6, E, 0, {push: false}); folk(C(5), 'tea', 68.2, 1.7, W + 0.3); folk(C(10), 'tea', 68.3, 3.5, W - 0.3);
+  for (const [i, x, z, ry, a] of [[0, 78, -3.2, N, 'phone'], [1, 82, -4.6, S, 'read'], [2, 90, -3.1, N, 'tea'], [3, 96, -4.6, S, 'bye'], [4, 76, 4.8, N, 'phone'], [5, 82, 3.4, S, 'read'], [6, 88, 4.9, N, 'eat'], [7, 93, 3.3, S, 'phone'], [8, 86.5, 4.9, N, 'bye']]) folk(C(i * 3 + 1), a, x, z, ry, 0.16);
+  for (const [x, i] of [[81, 4], [93, 9]]) { sitter(C(i), x - 0.4, -3.85, N, 'laugh', i); }
+  folk(PP.COOLIE, 'coolieStand', 85, -4.4, N, 0.16); folk(PP.TC, 'checkTicket', 97.5, -5.9, W); folk(PP.POLICE, 'police', 101.5, 12.5, E); folk(C(2), PP.DO.talk(0), 73, -8.6, E); folk(C(7), PP.DO.talk(2.4), 74, -8.6, W); folk(PP.GIRL, 'balloon', 99, -9, N);
+  walk(C(0), [[70, -9.2], [103, -9.3], [103, -8.4], [70, -8.4]], {speed: 0.85, style: 'case'}); walk(C(13), [[100, -8.9], [72, -8.9], [72, -9.7], [100, -9.7]], {speed: 0.7, style: 'bag', offset: 12}); walk(PP.COOLIE, [[75, -3.4], [97, -3.5], [97, -4.2], [75, -4.1]], {speed: 0.8, style: 'coolie', y: 0.16}); walk(C(11), [[96, 3.6], [74, 3.6], [74, 4.4], [96, 4.4]], {speed: 0.75, style: 'cases', y: 0.16, offset: 8});
+  walk(C(8), [[70, 11.6], [96, 11.7], [96, 12.2], [70, 12.1]], {speed: 0.9, style: 'plain', offset: 15}); walk(PP.BOY, [[64, 6], [68.5, 6], [68.5, 13], [64, 13]], {speed: 1.1, style: 'candy'});
+  for (const [i, x] of [93.5, 89.8, 86.1].entries()) put(ST.autoRickshaw(), x, 13.3, W + (i - 1) * 0.06);
+  folk(PP.VENDOR, 'phone', 84.5, 13.2, E); put(ST.fruitCart(), 72, 13.4, 0.1); folk(PP.VENDOR, PP.DO.talk(0), 72, 12.4, N);
+  for (const [k, x, z, sd] of [[0, 64, 13.8, 3], [1, 78, 13.9, 6], [0, 100, 13.6, 8], [1, 64, -13.6, 4], [0, 108, -12, 2], [1, 108.5, -3, 9], [0, 108.5, 5, 5]]) put(ST.tree(k, sd), x, z);
+  put(ST.streetLamp(), 69, -6); put(ST.streetLamp(), 101.5, -6); put(ST.streetLamp(), 101.5, 9);
+  put(P.bins(), 74.2, -3.9, E); put(AN.dog(), 99, 2.4, 1.1); put(AN.pigeons(10, 1.4), 70.5, -5.5); put(AN.cow(), 112, 12, -1.9);
+
   /* ---------- the city around ---------- */
-  let seed = 1; for (let x = -63; x <= 63; x += 7.4) { const f = Math.abs(x) < 34 ? 2 : 2 + Math.floor(rr(seed, 3) * 2); put(BK.cityBlock(seed++, f, 6.6, 5), x, 28 + rr(seed, 5) * 1.5, S); }
-  for (let x = -66; x <= 66; x += 7.6) { const f = 2 + Math.floor(rr(seed, 7) * 3); put(BK.cityBlock(seed++, f, 6.8, 5), x, -43 - rr(seed, 2) * 2); }
-  for (const s of [-1, 1]) for (let z = -26; z <= 14; z += 8) { if (z > -20 && z < -8) continue; put(BK.cityBlock(seed++, 2 + (seed % 3), 6.6, 5), s * (56 + rr(seed, 1) * 3), z === -26 || z === -18 ? z - 18 : z, -s * E); }
-  for (let x = -60; x <= 60; x += 8) put(BK.boundaryWall(8), x, -36.3);
-  for (let x = -60; x <= 60; x += 40) put(BK.metroLine(40, x === -20 || x === 20), x, -55);
-  for (const s of [-1, 1]) { for (let i = 0; i < 6; i++) { const x = s * (73 + i * 8.6); put(BK.cityBlock(seed++, 2 + (i % 3), 6.8, 5), x, -44 - rr(seed, 2) * 3); put(BK.cityBlock(seed++, 2 + ((i + 1) % 2), 6.6, 5), x, 29 + rr(seed, 3) * 2, S); put(BK.boundaryWall(8), s * (68 + i * 8), -36.3); }
-    for (let i = 0; i < 9; i++) { const x = s * (50 + i * 8 + rr(i, 3) * 3); put(ST.tree(i % 2, i + 11), x, -12.5 - rr(i, 5) * 3); if (i % 2) put(ST.coconutPalm(5 + rr(i, 8) * 2, i), x + s * 3, 8 - rr(i, 6) * 9); else put(ST.tree(0, i + 3), x + s * 2, 7 + rr(i, 7) * 5); } }
-  put(BK.waterTower(), -38, -50); put(BK.mobileTower(), 33, -49);
-  put(BK.hoarding(0), -17, -39); put(BK.hoarding(1), 13, -39); put(BK.hoarding(2), 42, -39);
-  for (const [x, z, k] of [[-52, -39, 0], [-27, -38.6, 1], [-6, -38.8, 0], [3, -39.4, 1], [24, -38.6, 0], [53, -39, 1]]) put(ST.tree(k, Math.abs(Math.round(x))), x, z);
-  for (const [x, z] of [[-47, -37.6], [31, -37.8], [-44, 25], [38, 25.2]]) put(ST.coconutPalm(6.5, Math.abs(x)), x, z);
-  put(BK.birds(16, 8, 15), 4, -8); put(BK.birds(9, 5, 19), -22, -28); put(BK.birds(7, 4, 11), 20, 12);
-  put(BK.kite('#e83a5a', '#f4c030', 14, 0), -30, -46); put(BK.kite('#2a9a6a', '#ffffff', 17, 2), 22, -48); put(BK.kite('#6a4ac0', '#f48030', 13, 4), 44, 30);
+  const byMetro = (x) => Math.abs(x - MX) < 7.8;
+  let seed = 1; for (let x = -63; x <= 63; x += 7.4) { const f = Math.abs(x) < 34 ? 2 : 2 + Math.floor(rr(seed, 3) * 2), s = seed++; if (!byMetro(x)) put(BK.cityBlock(s, f, 6.6, 5), x, 28 + rr(s + 1, 5) * 1.5, S); }
+  for (let x = -66; x <= 66; x += 7.6) { const f = 2 + Math.floor(rr(seed, 7) * 3), s = seed++; if (!byMetro(x)) put(BK.cityBlock(s, f, 6.8, 5), x, -63 - rr(s + 1, 2) * 2); }
+  for (let z = -26; z <= 14; z += 8) { if (z > -20 && z < -8) continue; put(BK.cityBlock(seed++, 2 + (seed % 3), 6.6, 5), -(56 + rr(seed, 1) * 3), z === -26 ? z - 41 : z, E); }
+  for (let z = -10; z <= 14; z += 8) put(BK.cityBlock(seed++, 2 + (seed % 3), 6.6, 5), 118 + rr(seed, 1) * 2, z, W);
+  for (let x = -60; x <= 60; x += 8) put(BK.boundaryWall(8), x, -55.4);
+  for (const s of [-1, 1]) { for (let i = 0; i < 8; i++) { const x = s * (73 + i * 8.6); put(BK.cityBlock(seed++, 2 + (i % 3), 6.8, 5), x, -64 - rr(seed, 2) * 3); if (s < 0 || x > 128) put(BK.cityBlock(seed++, 2 + ((i + 1) % 2), 6.6, 5), x, 29 + rr(seed, 3) * 2, S); else put(BK.cityBlock(seed++, 2 + (i % 2), 6.6, 5), x, 30 + rr(seed, 3) * 2, S); put(BK.boundaryWall(8), s * (68 + i * 8), -55.4); } }
+  for (let i = 0; i < 9; i++) { const x = -(50 + i * 8 + rr(i, 3) * 3); put(ST.tree(i % 2, i + 11), x, -12.5 - rr(i, 5) * 3); if (i % 2) put(ST.coconutPalm(5 + rr(i, 8) * 2, i), x - 3, 8 - rr(i, 6) * 9); else put(ST.tree(0, i + 3), x - 2, 7 + rr(i, 7) * 5); }
+  // the city carries on behind: more rows with streets between, so the view from above is never bare
+  for (const [z, face] of [[44, S], [58, N], [76, S], [-80, N], [-96, S]]) { for (let x = -132; x <= 140; x += 10.5) { const s = seed++; if (Math.abs(x - MX) < 8.5 || rr(s, 4) < 0.12) { if (Math.abs(x - MX) >= 8.5) put(ST.tree(s % 2, s), x, z); continue; } put(BK.cityBlock(s, 2 + Math.floor(rr(s, 7) * 3), 6.8 + rr(s, 3) * 1.6, 5), x + rr(s, 9) * 1.5, z + rr(s, 8) * 2, face); } }
+  for (const z of [51, 67, -88]) { slab(-200, 200, z - 2, z + 2, 0.02, mat('#55555e', 0.95)); for (let x = -140; x < 150; x += 6) if (Math.abs(x - MX) > 3) box(2.4, 0.012, 0.14, mat('#e8e4d8', 0.9), x, 0.03, z, scene, 0.002); }
+  for (let x = -130; x <= 140; x += 17) { if (Math.abs(x - MX) > 8) { put(ST.tree(0, Math.abs(x)), x + 4, 38); put(ST.coconutPalm(6, Math.abs(x) % 11), x - 3, -72.5); } }
+  for (let x = 64; x <= 108; x += 4) put(ST.ironFence(4), x, -16.6);
+  put(BK.waterTower(), -38, -71); put(BK.mobileTower(), 33, -70);
+  put(BK.hoarding(0), -17, -59); put(BK.hoarding(1), 13, -59); put(BK.hoarding(2), 40, -59);
+  for (const [x, z, k] of [[-52, -58, 0], [-27, -57.6, 1], [-6, -57.8, 0], [3, -58.4, 1], [24, -57.6, 0], [45, -58, 1], [72, -58, 0], [92, -58.6, 1]]) put(ST.tree(k, Math.abs(Math.round(x))), x, z);
+  for (const [x, z] of [[-47, -56.8], [31, -56.8], [-44, 25], [38, 25.2], [66, 25], [96, 25.3]]) put(ST.coconutPalm(6.5, Math.abs(x)), x, z);
+  put(BK.birds(16, 8, 15), 4, -8); put(BK.birds(9, 5, 19), -22, -28); put(BK.birds(7, 4, 11), 20, 12); put(BK.birds(11, 7, 21), 80, -10); put(BK.birds(8, 6, 18), 30, -50);
+  put(BK.kite('#e83a5a', '#f4c030', 14, 0), -30, -66); put(BK.kite('#2a9a6a', '#ffffff', 17, 2), 22, -68); put(BK.kite('#6a4ac0', '#f48030', 13, 4), 44, 32);
 
   /* ---------- one update for everything ---------- */
   const ups = []; scene.traverse((o) => { if (o.userData.update) ups.push(o); });
   const look = new THREE.Vector3();
   const sunDir = new THREE.Vector3(35, 55, 40), sunX = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize(), sunY = new THREE.Vector3().crossVectors(sunDir, sunX).normalize(), texel = 60 / 4096;
-  function update(t, camera, target) {
+  function update(film, camera, target) {
+    const t = film - T0;   // story time: the film opens with a fly-over before the story starts
     const ex = expressX(t); express.position.x = ex; express.visible = ex < 105 && ex > -190;
     parts.forEach((p) => p.userData.roll(-ex));
     const lx = localX(t); local.position.x = lx; local.visible = lx > -30 && lx < 190; lp.forEach((p) => p.userData.roll(lx));
     for (const r of traffic) { const x = (((t * r.sp + r.ph) % 130) + 130) % 130 - 65; r.v.position.x = x * r.dir; r.v.userData.roll(t * r.sp); }
+    const ox = otherX(t); other.position.x = ox; other.visible = ox > -105 && ox < 190; op.forEach((p) => p.userData.roll(ox));
+    const gx = goodsX(t); goods.position.x = gx; goods.userData.parts.forEach((p) => p.userData.roll(gx));
+    for (const m of metro) { const c = (((t + m.ph) % 36) + 36) % 36 - 18, d = Math.max(0, Math.abs(c) - 4), o = Math.sign(c) * 0.6 * d * d; m.v.position.z = 1 + o * m.dir; m.v.visible = Math.abs(o) < 115; m.v.userData.roll(o); }
+    { const u = (t - 120) / 14; ride(arrive, 1 - (1 - Math.max(0, Math.min(1, u))) ** 2); arrive.bus.visible = u > 0; const w = Math.max(0, (t - 124) / 16); ride(leave, Math.min(1, w * w)); }
     life(t);
     camera.updateMatrixWorld(); scene.updateMatrixWorld();
     for (const o of ups) o.userData.update?.(t, camera);
@@ -230,5 +321,5 @@ export function buildWorld() {
     const u = look.dot(sunX), v = look.dot(sunY); look.addScaledVector(sunX, Math.round(u / texel) * texel - u).addScaledVector(sunY, Math.round(v / texel) * texel - v);
     sun.target.position.copy(look); sun.position.copy(look).add(sunDir); sun.target.updateMatrixWorld();
   }
-  return {scene, update, express, local};
+  return {scene, update, express, local, other, goods};
 }

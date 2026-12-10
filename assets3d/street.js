@@ -94,15 +94,15 @@ export function car(color = '#e8ecf0') {
   add(new THREE.TorusGeometry(0.16, 0.022, 8, 24), dk(), 0.55, 1.05, 0.35, g).rotation.y = Math.PI / 2 - 0.0;
   return rolling(g, ws);
 }
-export function cityBus() {
-  const g = group(), ws = [], L = 7.2, W = 2.1, R = paint('#c0342c'), C = cream();
+export function cityBus({color = '#c0342c', trim = '#f2e6c4', label = 'సిటీ బస్సు · CITY LINK'} = {}) {
+  const g = group(), ws = [], L = 7.2, W = 2.1, R = paint(color), C = mat(trim, 0.6);
   for (const x of [-2.4, 2.35]) for (const s of [-1, 1]) wheel(g, x, 0.42, s * 0.94, 0.42, 0.26, {hub: '#c8ccd4', list: ws});
   box(L, 0.16, W - 0.1, dk(), 0, 0.55, 0, g, 0.04);
   for (const s of [-1, 1]) { const z = s * (W / 2 - 0.03);
     for (const [a, b] of [[-3.6, -2.92], [-1.88, 1.83], [2.87, 3.6]]) box(b - a, 0.62, 0.06, R, (a + b) / 2, 0.82, z, g, 0.01); for (const x of [-2.4, 2.35]) { box(1.06, 0.2, 0.06, R, x, 1.03, z, g, 0.008); add(new THREE.TorusGeometry(0.52, 0.045, 8, 24, Math.PI), dk(), x, 0.42, s * (W / 2), g); }
     box(L, 0.34, 0.06, C, 0, 1.3, z, g, 0.01); box(L, 0.06, 0.07, brass(), 0, 1.15, z, g, 0.006);
     for (let i = 0; i <= 8; i++) box(0.09, 0.82, 0.07, C, -3.55 + i * 0.8875, 1.87, z, g, 0.01); box(L, 0.2, 0.06, C, 0, 2.37, z, g, 0.01); for (let i = 0; i < 8; i++) { const x = -3.11 + i * 0.8875; box(0.8, 0.8, 0.012, glass(), x, 1.87, z, g, 0.002); box(0.82, 0.03, 0.03, dk(), x, 1.98, z + s * 0.012, g, 0.004); }
-    const nm = panel(2.6, 0.24, ['సిటీ బస్సు · CITY LINK'], {bg: '#f2e6c4', fg: '#c0342c', edge: null, t: 0.01, frame: '#f2e6c4'}, g, -0.2, 1.3, s * (W / 2 + 0.008)); if (s < 0) nm.rotation.y = Math.PI;
+    const nm = panel(2.6, 0.24, [label], {bg: trim, fg: color, edge: null, t: 0.01, frame: trim}, g, -0.2, 1.3, s * (W / 2 + 0.008)); if (s < 0) nm.rotation.y = Math.PI;
     box(0.2, 0.1, 0.05, lamp('#ff9a20', 0.6), 3.3, 0.72, s * (W / 2 + 0.01), g, 0.015); }
   for (let i = 0; i < 7; i++) { box(0.38, 0.1, 1.7, mat('#2a5a8a', 0.8), -2.9 + i * 0.85, 1.05, 0, g, 0.03); box(0.1, 0.5, 1.7, mat('#2a5a8a', 0.8), -3.08 + i * 0.85, 1.33, 0, g, 0.04); box(0.1, 0.42, 0.1, dk(), -2.9 + i * 0.85, 0.82, 0, g, 0.01); }
   for (const z of [-0.45, 0.45]) { strut([-3.4, 2.3, z], [3.3, 2.3, z], 0.018, steel(), g); for (let i = 0; i < 8; i++) { add(new THREE.TorusGeometry(0.055, 0.011, 6, 14), cream(), -2.9 + i * 0.85, 2.18, z, g); strut([-2.9 + i * 0.85, 2.3, z], [-2.9 + i * 0.85, 2.235, z], 0.006, dk(), g); strut([-2.9 + i * 0.85, 2.3, z], [-2.9 + i * 0.85, 2.46, z], 0.01, steel(), g); } }

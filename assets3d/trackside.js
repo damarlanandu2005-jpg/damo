@@ -79,16 +79,17 @@ export function bufferStop() {
   return g;
 }
 // footbridge crossing the tracks along z (span), with stairs coming down along +x at both ends
-export function footbridge(span = 24, H = 4.6) {
+// stairs: local z of each flight (they run towards +x); gaps: openings in a rail as [side, z]
+export function footbridge(span = 24, H = 4.6, {stairs = [-span / 2, span / 2], gaps = []} = {}) {
   const g = group(), iron = mat('#2f6e58', 0.45, 0.45), deck = mat('#8f8a80', 0.9), red = mat('#b0503c', 0.7);
   const W = 2.4;
   box(W, 0.18, span + W, deck, 0, H, 0, g, 0.02);
   for (const x of [-W / 2, W / 2]) { box(0.14, 0.34, span + W, iron, x, H - 0.05, 0, g, 0.03);
-    const open = (z) => x > 0 && Math.abs(Math.abs(z) - span / 2) < W / 2;   // gap where the stairs join
+    const open = (z) => (x > 0 && stairs.some((q) => Math.abs(z - q) < W / 2)) || gaps.some(([side, q]) => Math.sign(x) === side && Math.abs(z - q) < W / 2);   // gap where the stairs join
     for (let z = -span / 2 - W / 2; z < span / 2 + W / 2 - 0.1; z += 1.2) { if (open(z + 0.6)) continue; box(0.08, 1.15, 0.08, iron, x, H + 0.66, z, g, 0.01); strut([x, H + 0.1, z], [x, H + 1.15, z + 1.2], 0.022, iron, g); strut([x, H + 1.15, z], [x, H + 0.1, z + 1.2], 0.022, iron, g); box(0.09, 0.08, 1.22, red, x, H + 1.24, z + 0.6, g, 0.02); } }
-  for (const x of [-W / 2, W / 2]) for (const z of [-span / 2, span / 2]) { cyl(0.13, 0.16, H, iron, x * 0.85, H / 2, z, g, 14); box(0.5, 0.3, 0.5, deck, x * 0.85, 0.15, z, g, 0.04); }
+  for (const x of [-W / 2, W / 2]) for (const z of stairs) { cyl(0.13, 0.16, H, iron, x * 0.85, H / 2, z, g, 14); box(0.5, 0.3, 0.5, deck, x * 0.85, 0.15, z, g, 0.04); }
   const steps = Math.round(H / 0.209), rise = H / steps, run = 0.34;
-  for (const z of [-span / 2, span / 2]) { for (let i = 0; i < steps; i++) { const x = W / 2 + (steps - i - 0.5) * run; box(run + 0.03, 0.07, W - 0.2, deck, x, (i + 1) * rise - 0.035, z, g, 0.01); box(0.03, 0.03, W - 0.2, mat('#efc02c', 0.6), x + run / 2, (i + 1) * rise, z, g, 0.005); }
+  for (const z of stairs) { for (let i = 0; i < steps; i++) { const x = W / 2 + (steps - i - 0.5) * run; box(run + 0.03, 0.07, W - 0.2, deck, x, (i + 1) * rise - 0.035, z, g, 0.01); box(0.03, 0.03, W - 0.2, mat('#efc02c', 0.6), x + run / 2, (i + 1) * rise, z, g, 0.005); }
     const x0 = W / 2 + steps * run, x1 = W / 2;
     for (const s of [-1, 1]) { const zz = z + s * (W / 2 - 0.1); strut([x0, 0.05, zz], [x1, H - 0.05, zz], 0.09, iron, g); strut([x0, 1.05, zz], [x1, H + 1.05, zz], 0.045, red, g); for (let i = 0; i <= steps; i += 3) strut([x0 - i * run, i * rise, zz], [x0 - i * run, i * rise + 1.05, zz], 0.025, iron, g); } }
   return g;

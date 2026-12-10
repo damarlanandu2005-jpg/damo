@@ -4,7 +4,7 @@ import {panel} from './signs.js';
 import {strut, RAIL_TOP, GAUGE} from './trackside.js';
 import {CAST, person, seat} from './cast.js';
 export const FLOOR = 0.3, WHEEL = 0.36;
-function bogie(p, x, wheels) {
+export function bogie(p, x, wheels) {
   const g = group(x, 0, 0, p), dk = mat('#2a2a30', 0.55, 0.55), tyre = mat('#9aa0a8', 0.3, 0.9), y = RAIL_TOP + WHEEL;
   for (const dx of [-0.72, 0.72]) for (const s of [-1, 1]) { const w = group(dx, y, s * GAUGE / 2, g); const c = (r, h, m, z) => { const o = cyl(r, r, h, m, 0, 0, z, w, 28); o.rotation.x = Math.PI / 2; return o; };
     c(WHEEL, 0.09, tyre, 0); c(WHEEL + 0.05, 0.025, tyre, -s * 0.055); c(WHEEL * 0.72, 0.1, dk, s * 0.005); c(0.07, 0.16, tyre, s * 0.02);
