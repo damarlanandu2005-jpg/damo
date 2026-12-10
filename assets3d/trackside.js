@@ -5,8 +5,8 @@ export const BED = -0.7, RAIL_TOP = -0.43, GAUGE = 1.5;
 const strut = (a, b, r, m, p) => { const A = new THREE.Vector3(...a), B2 = new THREE.Vector3(...b), d = B2.clone().sub(A), o = add(new THREE.CylinderGeometry(r, r, d.length(), 8), m, 0, 0, 0, p); o.position.copy(A).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return o; };
 export {strut};
 // ballast + sleepers + two rails, along x; local y = 0 is the bed
-export function track(len = 12) {
-  const g = group(), stone = new THREE.DodecahedronGeometry(0.06, 0), n = Math.round(len * 150);
+export function track(len = 12, density = 150) {
+  const g = group(), stone = new THREE.DodecahedronGeometry(density < 100 ? 0.075 : 0.06, 0), n = Math.round(len * density);
   box(len, 0.05, 3.2, mat('#6a5c50', 1), 0, 0.025, 0, g);
   const inst = new THREE.InstancedMesh(stone, mat('#ffffff', 1), n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color(), cols = ['#8b7d6e', '#6e6258', '#a09384', '#75675a', '#5d534b'];
   for (let i = 0; i < n; i++) { const z = (rr(i, 1) - 0.5) * 3.1, k = 0.6 + rr(i, 2) * 0.9; e.set(rr(i, 3) * 6, rr(i, 4) * 6, rr(i, 5) * 6); q.setFromEuler(e); M.compose(new THREE.Vector3((rr(i, 6) - 0.5) * (len - 0.15), 0.06 + rr(i, 7) * 0.035, z), q, new THREE.Vector3(k, k * 0.7, k)); inst.setMatrixAt(i, M); inst.setColorAt(i, col.set(cols[i % 5])); }
@@ -40,6 +40,8 @@ export function canopy(len = 8, {fan = true, sign = null} = {}) {
   }
   for (const s of [-1, 1]) { const r = add(new THREE.BoxGeometry(len, 0.04, 2.6), sheet, 0, 3.62, s * 1.27, g); r.rotation.x = s * 0.155;
     box(len, 0.09, 0.09, iron, 0, 3.4, s * 1.5, g, 0.01);
+    const lining = add(new THREE.BoxGeometry(len - 0.04, 0.012, 2.52), mat('#e4dcc4', 0.9, 0, {emissive: '#6a6250', emissiveIntensity: 0.5}), 0, 3.592, s * 1.267, g, false); lining.rotation.x = s * 0.155;
+    for (let x = -len / 2 + 0.5; x < len / 2; x += 1.0) { const rf = add(new THREE.BoxGeometry(0.07, 0.05, 2.5), iron, x, 3.56, s * 1.262, g, false); rf.rotation.x = s * 0.155; }
     for (let x = -len / 2 + 0.12; x < len / 2; x += 0.24) { const v = add(new THREE.ConeGeometry(0.11, 0.24, 3), under, x, 3.26, s * 2.56, g); v.rotation.x = Math.PI; v.scale.z = 0.25; } box(len, 0.1, 0.06, cap, 0, 3.42, s * 2.55, g, 0.01); }
   box(len, 0.1, 0.16, iron, 0, 3.8, 0, g, 0.02);
   // tube light hanging on two rods
@@ -77,15 +79,15 @@ export function bufferStop() {
   return g;
 }
 // footbridge crossing the tracks along z (span), with stairs coming down along +x at both ends
-export function footbridge(span = 24) {
+export function footbridge(span = 24, H = 4.6) {
   const g = group(), iron = mat('#2f6e58', 0.45, 0.45), deck = mat('#8f8a80', 0.9), red = mat('#b0503c', 0.7);
-  const H = 4.6, W = 2.4;
+  const W = 2.4;
   box(W, 0.18, span + W, deck, 0, H, 0, g, 0.02);
   for (const x of [-W / 2, W / 2]) { box(0.14, 0.34, span + W, iron, x, H - 0.05, 0, g, 0.03);
     const open = (z) => x > 0 && Math.abs(Math.abs(z) - span / 2) < W / 2;   // gap where the stairs join
     for (let z = -span / 2 - W / 2; z < span / 2 + W / 2 - 0.1; z += 1.2) { if (open(z + 0.6)) continue; box(0.08, 1.15, 0.08, iron, x, H + 0.66, z, g, 0.01); strut([x, H + 0.1, z], [x, H + 1.15, z + 1.2], 0.022, iron, g); strut([x, H + 1.15, z], [x, H + 0.1, z + 1.2], 0.022, iron, g); box(0.09, 0.08, 1.22, red, x, H + 1.24, z + 0.6, g, 0.02); } }
   for (const x of [-W / 2, W / 2]) for (const z of [-span / 2, span / 2]) { cyl(0.13, 0.16, H, iron, x * 0.85, H / 2, z, g, 14); box(0.5, 0.3, 0.5, deck, x * 0.85, 0.15, z, g, 0.04); }
-  const steps = 22, rise = H / steps, run = 0.34;
+  const steps = Math.round(H / 0.209), rise = H / steps, run = 0.34;
   for (const z of [-span / 2, span / 2]) { for (let i = 0; i < steps; i++) { const x = W / 2 + (steps - i - 0.5) * run; box(run + 0.03, 0.07, W - 0.2, deck, x, (i + 1) * rise - 0.035, z, g, 0.01); box(0.03, 0.03, W - 0.2, mat('#efc02c', 0.6), x + run / 2, (i + 1) * rise, z, g, 0.005); }
     const x0 = W / 2 + steps * run, x1 = W / 2;
     for (const s of [-1, 1]) { const zz = z + s * (W / 2 - 0.1); strut([x0, 0.05, zz], [x1, H - 0.05, zz], 0.09, iron, g); strut([x0, 1.05, zz], [x1, H + 1.05, zz], 0.045, red, g); for (let i = 0; i <= steps; i += 3) strut([x0 - i * run, i * rise, zz], [x0 - i * run, i * rise + 1.05, zz], 0.025, iron, g); } }

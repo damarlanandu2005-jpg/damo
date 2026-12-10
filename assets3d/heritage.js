@@ -64,6 +64,8 @@ export function windowBay({W = 3, H = 4, upper = false} = {}) {
   const ww = 1.4, hh = 1.9, sill = upper ? 0.8 : 1.0, rise = ww * 0.62;
   archWall(W, H, 0.4, [{x: 0, y: sill, w: ww, h: hh, rise}], wall, g);
   add(new THREE.ShapeGeometry(archShape(ww, hh, rise), 16), mat(C.glass, 0.18, 0.35, {side: THREE.DoubleSide}), 0, sill, -0.12, g, false);
+  add(new THREE.ShapeGeometry(archShape(ww, hh, rise), 16), new THREE.MeshStandardMaterial({color: '#bcd8ec', emissive: '#a8cce8', emissiveIntensity: 0.55, roughness: 0.4}), 0, sill, -0.135, g, false).rotation.y = Math.PI;
+  box(0.07, hh + rise * 0.9, 0.04, wood, 0, sill + (hh + rise * 0.9) / 2, -0.155, g); for (const y of [hh, hh * 0.55, hh * 0.06]) box(ww, 0.06, 0.04, wood, 0, sill + y, -0.155, g); for (const s of [-1, 1]) box(0.04, hh, 0.04, wood, s * ww / 4, sill + hh / 2, -0.155, g);
   // wooden frame, mullion, transom and glazing bars
   archTube(ww - 0.08, hh, 0.05, wood, g, 0, sill, -0.06, rise); box(0.07, hh + rise * 0.9, 0.06, wood, 0, sill + (hh + rise * 0.9) / 2, -0.07, g); box(ww, 0.08, 0.07, wood, 0, sill + hh, -0.07, g); for (const k of [0.34, 0.67]) box(ww, 0.035, 0.04, wood, 0, sill + hh * k, -0.09, g);
   for (const a of [-0.9, -0.45, 0.45, 0.9]) { const b = box(0.03, rise * 0.82, 0.03, wood, Math.sin(a) * rise * 0.38, sill + hh + Math.cos(a) * rise * 0.38, -0.09, g); b.rotation.z = -a; }

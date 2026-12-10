@@ -7,7 +7,7 @@ const blob = () => canvasTex(128, 128, (c) => { const g = c.createRadialGradient
 // poseFn(view, t) -> {pose, depth}: depth = how far forward of the root the card stands
 export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, shadow = true, size = spec.size ?? 1} = {}) {
   const S = 1.12 * size;
-  const g = group(), cv = document.createElement('canvas'); cv.width = cv.height = Math.round(W * P0);
+  const g = group(), cv = document.createElement('canvas'); g.userData.live = true; cv.width = cv.height = Math.round(W * P0);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const m = new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false, color: '#f4f1f6'});
   const piv = group(0, 0, 0, g), card = add(new THREE.PlaneGeometry(W, W), m, 0, (W / 2 - 0.12) * S, 0, piv); card.scale.setScalar(S); card.receiveShadow = false;
@@ -16,9 +16,16 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
   ghost.customDepthMaterial = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.35, side: THREE.DoubleSide});
   const sh = add(new THREE.PlaneGeometry(0.75, 0.5), new THREE.MeshBasicMaterial({map: blob(), transparent: true, depthWrite: false}), 0, 0.012, 0, g, false); sh.rotation.x = -Math.PI / 2; sh.receiveShadow = false;
   const P = new THREE.Vector3(), V = new THREE.Vector3(); if (!shadow) { ghost.visible = false; sh.visible = false; } card.userData.air = true; ghost.userData.air = true; sh.userData.air = true;
-  let last = '';
+  let last = '', res = P0;
+  const ball_ = new THREE.Sphere(), frustum = new THREE.Frustum(), PV = new THREE.Matrix4();
   g.userData.update = (t, camera) => {
     g.updateWorldMatrix(true, false); g.getWorldPosition(P);
+    if (camera.userData.lod) {
+      ball_.center.set(P.x, P.y + 0.9, P.z); ball_.radius = 1.8; frustum.setFromProjectionMatrix(PV.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      const d = camera.position.distanceTo(ball_.center); if (!frustum.intersectsSphere(ball_) && d > 14 && last) return;
+      const want = Math.min(P0, d < 8 ? 330 : d < 18 ? 220 : d < 40 ? 130 : 80);
+      if (want !== res) { res = want; cv.width = cv.height = Math.round(W * res); tex.dispose(); last = ''; }
+    }
     const camA = Math.atan2(camera.position.x - P.x, camera.position.z - P.z); const fc = g.userData.facing ?? facing; let rel = camA - fc; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
     const a = Math.abs(rel) * 180 / Math.PI, view = a < 78 ? 'front' : a < 128 ? 'side' : 'back';
     // on the card, "forward" is drawn towards +x; flip when the camera sees the person's forward pointing left
@@ -31,7 +38,7 @@ export function person(spec, poseFn, {facing = 0, push = true, ppu: P0 = PPU, sh
     } else { r = poseFn(view, t); if (view === 'side') r.pose.away = ease((a - 95) / 33); }
     const {pose, depth = 0, feet = depth} = r;
     const key = JSON.stringify(pose); if (key !== last) { last = key;
-    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * P0); c.scale(P0, -P0); c.lineJoin = c.lineCap = 'round';
+    const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.translate(cv.width / 2, cv.height - 0.12 * res); c.scale(res, -res); c.lineJoin = c.lineCap = 'round';
     drawStick(c, spec, pose); tex.needsUpdate = true; }
     sh.position.set(Math.sin(fc) * feet, 0.012, Math.cos(fc) * feet);
     ghost.position.set(Math.sin(fc) * depth, ghost.position.y, Math.cos(fc) * depth); ghost.rotation.y = SUN_AZ; ghost.scale.x = S * flip;
