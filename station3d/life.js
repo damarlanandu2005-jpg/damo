@@ -81,9 +81,9 @@ export function addLife(scene, express) {
 
   /* ---------- seeing the train off ---------- */
   const waveAfter = (t0, ph) => (view, t) => (t > t0 ? PP.DO.bye(view, t + ph) : PP.DO.talk(ph)(view, t));
-  for (const [spec, x, ph, face] of [[CAST[7], 10.2, 0.3, PI + 0.5], [PP.BOY, 9.4, 1.1, PI + 0.3], [CAST[3], -10.6, 2, PI - 0.4]]) { const p = person(spec, waveAfter(60, ph), {facing: face}); p.position.set(x, 0, -17.25); scene.add(p); }
+  for (const [spec, x, ph, face] of [[CAST[7], 12.4, 0.3, PI + 0.9], [PP.BOY, 13.2, 1.1, PI + 0.7], [CAST[3], 14.4, 2, PI + 0.5]]) { const p = person(spec, waveAfter(43, ph), {facing: face}); p.position.set(x, 0, -17.25); scene.add(p); }
   // two travellers lean out of the doors as it leaves
-  for (const [spec, lx, ph] of [[CAST[9], 35.3 - 7.9, 0], [CAST[4], 54.2 - 7.9, 1.7]]) { const p = person(spec, (view, t) => PP.DO.bye(view, t + ph), {facing: 0, push: false, shadow: false}); p.position.set(lx, 0.31, 1.3); express.add(p); const draw = p.userData.update; p.userData.update = (t, camera) => { p.visible = t > 58; if (p.visible) draw(t, camera); }; }
+  for (const [spec, lx, ph] of [[CAST[9], 35.3 - 7.9, 0], [CAST[4], 54.2 - 7.9, 1.7]]) { const p = person(spec, (view, t) => PP.DO.bye(view, t + ph), {facing: 0, push: false, shadow: false}); p.position.set(lx, 0.31, 1.3); express.add(p); const draw = p.userData.update; p.userData.update = (t, camera) => { p.visible = t > 43; if (p.visible) draw(t, camera); }; }
 
   /* ---------- pigeons burst up as the engine comes in and as people pass ---------- */
   const burst = (x, z, t0, n, dir) => { const f = BK.birds(n, 2.2, 0, '#8a94a8'); scene.add(f); const flap = f.userData.update;

@@ -24,4 +24,4 @@ Render on GitHub (`render-station3d.yml` -> branch `claude/station3d-result`, fi
 - East: metro viaduct along z at x=54 (`assets3d/metro.js`), bus station x 62..110 (`assets3d/bus.js`), goods train (`assets3d/goods.js`).
 - Links: footbridge x=27 -> skywalk z=-8 -> metro concourse (y 6.09) -> skywalk z=9.4 -> stairs into the bus station.
 - Film time = story time + `T0` (12 s opening fly-over). `world.update` takes film time; `life.js` and `sound.py` use story time.
-- The film is 176 s = 4224 frames; the workflow checks that count, so change both together.
+- The film is the narrated vertical (9:16) one: 108.5 s at 30 fps = 3255 frames; the workflow checks that count, so change both together. The camera keys in path.js follow captions.json (made by voice_align.py from the narration; the voice file itself is never committed, it is mixed over the film locally). `node render.mjs clear 0.2 1.0` lists places where the camera comes near geometry or people.

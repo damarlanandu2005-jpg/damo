@@ -121,12 +121,12 @@ export function buildWorld() {
   folk(C(1), 'bye', -15.5, -16.9, S); folk(PP.GIRL, 'bye', -14.8, -16.8, S); folk(C(6), 'phone', 16.8, -16.6, S + 0.6);
   folk(C(8), 'phone', -22.5, -15.4, 0.4); folk(PP.BOY, 'balloon', 25, -15.8, S);
   put(PP.sleeper(), -26, -11.6, 0);
-  walk(PP.COOLIE, [[26, -15.6], [-17, -15.6], [-17, -12.9], [-10.8, -13.2], [-10.8, -15.6], [26, -15.6]].slice(0, 5), {speed: 0.9, style: 'coolie'});
-  walk(C(0), [[-20, -16.6], [24, -16.7], [24, -16.2], [-20, -16.1]], {speed: 1.0, style: 'case', offset: 12});
+  walk(PP.COOLIE, [[26, -15.2], [-17, -15.2], [-17, -12.9], [-10.8, -13.2], [-10.8, -15.2], [26, -15.2]].slice(0, 5), {speed: 0.9, style: 'coolie'});
+  walk(C(0), [[-20, -15.1], [24, -15.2], [24, -14.9], [-20, -14.8]], {speed: 1.0, style: 'case', offset: 12});
   walk(C(11), [[-3, -12.7], [3, -12.8], [3, -13.2], [-3, -13.1]], {speed: 0.55, style: 'bag'});
-  walk(C(2), [[2, -15.55], [29, -15.5], [29, -12.9], [18, -13.1], [2, -15.5]].slice(0, 4), {speed: 0.8, style: 'cases', offset: 20});
-  walk(PP.BOY, [[10, -15.0], [18, -15.1], [18, -16.0], [10, -16.0]], {speed: 1.3, style: 'candy'});
-  walk(C(12), [[-9.5, -16.5], [-30, -16.4], [-30, -15.8], [-9.5, -15.9]], {speed: 0.75, style: 'plain', offset: 9});
+  walk(C(2), [[2, -15.2], [29, -15.15], [29, -12.9], [18, -13.1], [2, -15.5]].slice(0, 4), {speed: 0.8, style: 'cases', offset: 20});
+  walk(PP.BOY, [[10, -14.9], [18, -15.0], [18, -15.4], [10, -15.4]], {speed: 1.3, style: 'candy'});
+  walk(C(12), [[-9.5, -15.3], [-30, -15.2], [-30, -14.9], [-9.5, -15.0]], {speed: 0.75, style: 'plain', offset: 9});
   put(AN.dog(), -24, -15.2, 0.5); put(AN.cat(), 26.7, -11.7, -1.8, 1.0); put(AN.pigeons(11, 1.5), -18.5, -16.7); put(AN.pigeons(8, 1.1), 14, -16.9); put(AN.crow(), -33, -16.2, 1.0); put(AN.crow(), 30, -17.2, -2);
 
   /* ---------- tracks, wires, signals ---------- */
@@ -189,10 +189,10 @@ export function buildWorld() {
   // the other express runs the opposite way (+x) into platform 4
   const other = group(0, 0, Z.D, scene), op = [TR.engine(), ...[['B1', 6], ['B2', 2], ['A1', 11]].map(([num, seed]) => TR.coach({num, seed, name: 'KRISHNA EXPRESS · కృష్ణా ఎక్స్‌ప్రెస్'}))];
   let off2 = 0; op.forEach((p, i) => { if (i) off2 += (i === 1 ? 6.5 : 9) + 0.9 + 9; p.position.x = off2; p.userData.update = null; other.add(p); }); other.rotation.y = PI; other.name = 'other';
-  const otherX = (s) => { const stop = 26; if (s < 96) { const u = Math.max(0, (96 - s) / 20); return stop - 120 * u * u; } if (s < 122) return stop; const d = s - 122; return stop + 0.42 * d * d; };
+  const otherX = (s) => { const stop = 26; if (s < 46) { const u = Math.max(0, (46 - s) / 20); return stop - 120 * u * u; } if (s < 75) return stop; const d = s - 75; return stop + 0.42 * d * d; };
   // a long goods train rolls slowly through on the far line
   const goods = GD.goodsTrain(); goods.position.z = Z.F; goods.rotation.y = PI; scene.add(goods); goods.name = 'goods';
-  const goodsX = (s) => (((s * 3.2 + 170) % 390) + 390) % 390 - 130;
+  const goodsX = (s) => (((s * 3.2 + 10) % 390) + 390) % 390 - 130;
 
   const trainParts = new Set([...parts, ...lp, ...op, ...goods.userData.parts]);
 
@@ -238,7 +238,7 @@ export function buildWorld() {
   for (const [i, z] of [-124, -111, -97, -83, -70, -57, -42.45, -28.25, -13, -0.5, 13, 25.5, 38, 50, 63, 77, 91, 105, 117].entries()) put(MT.pier(i + 1), MX, z, E);
   put(MT.deck(114), MX, -73, W); put(MT.deck(34, {walls: false, lamps: false}), MX, 1, W); put(MT.deck(102), MX, 69, W);
   put(MT.metroStation(34), MX, 1, W);
-  const metro = [[-1, 16, 3], [1, 26, 11]].map(([side, ph, seed]) => { const v = MT.metroTrain(3, seed); put(v, MX + side * MT.TRACK_Z, 0, side < 0 ? W : E, MT.RAIL_Y + 0.43); return {v, dir: -side, ph}; });
+  const metro = [[-1, 35, 3], [1, 31, 11]].map(([side, ph, seed]) => { const v = MT.metroTrain(3, seed); put(v, MX + side * MT.TRACK_Z, 0, side < 0 ? W : E, MT.RAIL_Y + 0.43); return {v, dir: -side, ph}; });
   // walkway from the second footbridge to the concourse, and on to the bus station
   put(MT.skywalk(19.4, {legs: [6.8, 14.8]}), 28.2, -8);
   put(MT.skywalk(9.6, {legs: [5.6, 9.2]}), 60.4, 9.4);
@@ -297,6 +297,8 @@ export function buildWorld() {
   for (const [x, z] of [[-47, -56.8], [31, -56.8], [-44, 25], [38, 25.2], [66, 25], [96, 25.3]]) put(ST.coconutPalm(6.5, Math.abs(x)), x, z);
   put(BK.birds(16, 8, 15), 4, -8); put(BK.birds(9, 5, 19), -22, -28); put(BK.birds(7, 4, 11), 20, 12); put(BK.birds(11, 7, 21), 80, -10); put(BK.birds(8, 6, 18), 30, -50);
   put(BK.kite('#e83a5a', '#f4c030', 14, 0), -30, -66); put(BK.kite('#2a9a6a', '#ffffff', 17, 2), 22, -68); put(BK.kite('#6a4ac0', '#f48030', 13, 4), 44, 32);
+  // three big kites close enough to be seen when the voice says "kites in the sky"
+  for (const [c1, c2, y, ph, x, z] of [['#e83a5a', '#f4c030', 8, 1, -17, -12], ['#2a9a6a', '#ffffff', 9.4, 3, -3, -24], ['#6a4ac0', '#f48030', 7.2, 5, -25, -24]]) { const k = BK.kite(c1, c2, y, ph); k.scale.setScalar(3.4); put(k, x, z); }
 
   /* ---------- one update for everything ---------- */
   const ups = []; scene.traverse((o) => { if (o.userData.update) ups.push(o); });
@@ -311,7 +313,7 @@ export function buildWorld() {
     const ox = otherX(t); other.position.x = ox; other.visible = ox > -105 && ox < 190; op.forEach((p) => p.userData.roll(ox));
     const gx = goodsX(t); goods.position.x = gx; goods.userData.parts.forEach((p) => p.userData.roll(gx));
     for (const m of metro) { const c = (((t + m.ph) % 36) + 36) % 36 - 18, d = Math.max(0, Math.abs(c) - 4), o = Math.sign(c) * 0.6 * d * d; m.v.position.z = 1 + o * m.dir; m.v.visible = Math.abs(o) < 115; m.v.userData.roll(o); }
-    { const u = (t - 120) / 14; ride(arrive, 1 - (1 - Math.max(0, Math.min(1, u))) ** 2); arrive.bus.visible = u > 0; const w = Math.max(0, (t - 124) / 16); ride(leave, Math.min(1, w * w)); }
+    { const u = (t - 53) / 14; ride(arrive, 1 - (1 - Math.max(0, Math.min(1, u))) ** 2); arrive.bus.visible = u > 0; const w = Math.max(0, (t - 66) / 16); ride(leave, Math.min(1, w * w)); }
     life(t);
     camera.updateMatrixWorld(); scene.updateMatrixWorld();
     for (const o of ups) o.userData.update?.(t, camera);
