@@ -1,5 +1,7 @@
 # 3D story videos: how we work and why
 
+**Branch `nandutalks`: the Nandu cast (mani, pushpa, amma, nanna, vijay) replaces the stickman in every 3D folder. See assets3d/nandu/README.md.**
+
 For a new chat: this explains the thinking behind the videos. **It is a guide, not a rulebook.**
 Understand what each choice is for, then use judgment. If a new story needs something different, do it and say why.
 Numbers here are values that worked once. Change them freely. The earlier rule-heavy pipelines and gates did not

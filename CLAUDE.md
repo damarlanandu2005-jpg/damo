@@ -1,4 +1,6 @@
 # damo: how we work (read this first in every new session)
+
+**Branch `nandutalks`: the Nandu cast (mani, pushpa, amma, nanna, vijay) replaces the stickman in every 3D folder. See assets3d/nandu/README.md.**
 3D work (story3d/, flood3d/, grassbus3d/) is separate: read BLUEPRINT_3D.md for it (a guide, not strict rules); the rules below are for the 2D pipeline.
 Owner makes faceless YouTube Shorts (9:16, flat 2D cartoon, round-white-head characters, word-by-word captions) at zero extra cost.
 Repo: damarlanandu2005-jpg/damo (now PUBLIC: never commit third-party files or voice recordings). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
