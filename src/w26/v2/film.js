@@ -6,8 +6,12 @@ const { createCanvas, loadImage, R, W, H, FPS, F, HZ, CZ, U, INK, clamp, lerp, s
 const { drawStreet, loadStreet } = require('./street2d.js');
 const { drawCat } = require('./cat.js');
 const TL = require('../timeline.json');
-const SPEED = 1.1;                              // story seconds per video second (narration is sped up to match)
-const END = Math.ceil((TL.duration + 0.25) / SPEED * FPS) / FPS;
+const SPEED = 1.2;                              // story seconds per video second (narration is sped up to match)
+// holds: the story and narration pause at h.t while a character says a short line (h.dur video seconds)
+const HOLDS = require('../holds.json');
+const END = Math.ceil(((TL.duration + 0.25) / SPEED + HOLDS.reduce((n, h) => n + h.dur, 0)) * FPS) / FPS;
+const clock = T => { let acc = 0; for (const h of HOLDS) { const s = h.t / SPEED + acc; if (T < s) break; if (T < s + h.dur) return { t: h.t, hold: h, k: T - s }; acc += h.dur; } return { t: (T - acc) * SPEED }; };
+let MEME = null;
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const DIR = opt('--plates', '/tmp/w26v2');
@@ -32,6 +36,7 @@ const setView = c => c.setTransform(VIEW.s, 0, 0, VIEW.s, VIEW.ox, VIEW.oy);
 const heads = {};
 // o: {x, d, z (feet height), pose, lie: -1|1, clip: [x0,y0,x1,y1] plate rect, tint, hold(c, S), shadow}
 function man(c, who, o) {
+  if (MEME && who === MEME.h.who) o = { ...o, pose: { ...o.pose, talk: MEME.h.env[Math.min(MEME.h.env.length - 1, Math.round(MEME.k * FPS))], ...(MEME.h.face ? { face: MEME.h.face } : {}) } };
   const [x, y] = P(o.x, o.z || 0, o.d), k = 1.5 / o.d;
   if (o.shadow !== false && !o.lie && !o.clip && !o.z) {
     c.save(); setView(c); c.translate(x, y + 2); c.scale(1, 0.2);
@@ -534,10 +539,11 @@ for (let i = 0; i < TL.lines.length; i++) {
   for (const w of TL.words.filter(w => w.line === i)) { const len = cur.reduce((n, q) => n + q.w.length + 1, 0) + w.w.length; if (cur.length && (cur.length >= 3 || len > 22)) { chunks.push(cur); cur = []; } cur.push(w); }
   if (cur.length) chunks.push(cur);
 }
-function overlay(c, t) {
+function overlay(c, t, hold) {
   c.setTransform(1, 0, 0, 1, 0, 0);
   blob(c, 'rgba(22,12,38,.88)', 0, q => q.roundRect(150, 118, 780, 128, 40)); c.lineWidth = 7; c.strokeStyle = '#ffd21c'; c.beginPath(); c.roundRect(150, 118, 780, 128, 40); c.stroke();
   text(c, 'అర్ధరాత్రి వింత అతిథి', 540, 204, 62, '#ffffff', 0);
+  if (hold) { let s = 80; do { c.font = `bold ${s}px "Noto Sans Telugu", "Noto Sans"`; if (c.measureText(hold.text).width <= 980) break; s -= 4; } while (s > 40); text(c, hold.text, 540, 1540, s, '#7dffb0', 18); return; }
   let i = -1; while (i + 1 < chunks.length && t >= chunks[i + 1][0].t0 - 0.06) i++;
   if (i < 0) return; const ws = chunks[i];
   if (t > ws[ws.length - 1].t1 + 0.5 && !(i + 1 < chunks.length && chunks[i + 1][0].t0 - t < 0.1)) return;
@@ -547,12 +553,20 @@ function overlay(c, t) {
   let x = 540 - width() / 2;
   for (const w of ws) { font(); const wd = c.measureText(w.w).width; const on = t >= w.t0 - 0.03 && t < w.t1 + 0.08; text(c, w.w, x + wd / 2, 1540 - (on ? 6 : 0), size, on ? '#ffd21c' : '#ffffff', 18); x += wd + size * 0.3; }
 }
-function frame(t) {
+const zoomed = createCanvas(W, H), zc = zoomed.getContext('2d');
+function frame(T) {
+  const { t, hold, k } = clock(T); MEME = hold ? { h: hold, k } : null;
   for (const k in heads) delete heads[k];
   let i = SCENES.length - 1; while (SCENES[i][0] > t) i--;
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   SCENES[i][1](t);
-  overlay(g, t);
+  if (hold) {                                         // punch in on whoever is talking
+    const head = heads[hold.who] || { x: 540, y: 860 }, s = 1 + 0.28 * sm(k / 0.16) + 0.06 * k / hold.dur;
+    const cx = clamp(head.x, 540 / s, W - 540 / s), cy = clamp(head.y + 200 / s, 960 / s, H - 960 / s);
+    g.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, W, H); zc.drawImage(out, 0, 0);
+    g.drawImage(zoomed, 540 - cx * s, 960 - cy * s, W * s, H * s);
+  }
+  overlay(g, t, hold);
   return out;
 }
 
@@ -566,7 +580,7 @@ function frame(t) {
   }
   const i = args.indexOf('--range'), t0 = Number(args[i + 1]), t1 = Math.min(Number(args[i + 2]), END), dst = args[i + 3];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-g', '60', dst], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let f = Math.round(t0 * FPS); f < Math.round(t1 * FPS); f++) { frame(f / FPS * SPEED); const b = Buffer.from(g.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); }
+  for (let f = Math.round(t0 * FPS); f < Math.round(t1 * FPS); f++) { frame(f / FPS); const b = Buffer.from(g.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));
   console.log('rendered', t0, t1, '->', dst);
 })();

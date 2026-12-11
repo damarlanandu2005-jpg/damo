@@ -119,14 +119,27 @@ e = np.sqrt(np.convolve(voice ** 2, np.ones(2205) / 2205, mode="same"))
 duck = 1 - 0.45 * np.clip(e / 0.06, 0, 1)
 mix = voice + bed * duck + fx * (0.55 + 0.45 * duck) * 0.8
 mix /= max(1.0, np.abs(mix).max() / 0.98)
-SPEED = 1.1                                              # same as v2/film.js
+SPEED = 1.2                                              # same as v2/film.js
+HOLDS = json.load(open(os.path.join(HERE, "holds.json")))
+def faster(x):                                           # speed up one stretch, keeping the pitch, to an exact length
+    n = int(round(len(x) / SPEED))
+    y = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={SPEED}", "-f", "f32le", "-"],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    y = np.frombuffer(y, np.float32)[:n]
+    return np.pad(y, (0, n - len(y)))
+cuts = [0] + [int(h["t"] * SR) for h in HOLDS] + [len(mix)]
+parts = []
+for i in range(len(cuts) - 1):
+    parts.append(faster(mix[cuts[i]:cuts[i + 1]]))
+    if i < len(HOLDS): parts.append(np.zeros(int(round(HOLDS[i]["dur"] * SR))))
+mix = np.concatenate(parts); dur = len(mix) / SR
 tmp = out_path + ".raw.wav"
 with wave.open(tmp, "wb") as f:
     f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
 # two-pass loudness to -14 LUFS
-r = subprocess.run(["ffmpeg", "-i", tmp, "-af", f"atempo={SPEED},loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+r = subprocess.run(["ffmpeg", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
-af = (f"atempo={SPEED},loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
       f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", af, "-ar", "48000", "-ac", "2", out_path], check=True)
 os.remove(tmp)

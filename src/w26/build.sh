@@ -8,7 +8,7 @@ case "$1" in
     python3 v2/rooms.py plates --part "$2" "$3" ;;
   video)
     dur=$(python3 -c "import json;print(json.load(open('timeline.json'))['duration']+0.25)")
-    read -r a b < <(python3 -c "import sys,math;d=float(sys.argv[1])/1.1;i=int(sys.argv[2]);n=int(sys.argv[3]);f=math.ceil(d*30);print((f*i//n)/30,(f*(i+1)//n)/30)" "$dur" "$2" "$3")
+    read -r a b < <(python3 -c "import sys,math,json;d=float(sys.argv[1])/1.2+sum(h['dur'] for h in json.load(open('holds.json')));i=int(sys.argv[2]);n=int(sys.argv[3]);f=math.ceil(d*30);print((f*i//n)/30,(f*(i+1)//n)/30)" "$dur" "$2" "$3")
     mkdir -p out && node v2/film.js --plates plates --range "$a" "$b" "out/part$2.mp4" ;;
   join)
     for f in out/part*.mp4; do echo "file '$(basename "$f")'"; done | sort -V > out/list.txt
