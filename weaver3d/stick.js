@@ -264,7 +264,7 @@ function overTowel(c, sp, hands, head) {            // both hands hold the towel
   const [a, b] = hands.A[0] > hands.B[0] ? [hands.B, hands.A] : [hands.A, hands.B];
   const top = Math.max(head[1] + 0.45, a[1] + 0.1, b[1] + 0.1);
   shape(c, sp.towel, () => { c.moveTo(a[0] - 0.05, a[1]); c.bezierCurveTo(a[0] - 0.02, top, b[0] + 0.02, top, b[0] + 0.05, b[1]); c.lineTo(b[0] - 0.02, b[1] - 0.05); c.bezierCurveTo(b[0] - 0.08, top - 0.14, a[0] + 0.08, top - 0.14, a[0] + 0.02, a[1] - 0.05); }, 0.026);
-  for (const u of [0.3, 0.7]) line(c, sp.stripe, 0.022, () => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u) * 0.25 + top * 0.75; c.moveTo(x, y + 0.07); c.lineTo(x, y - 0.075); });
+  for (const u of [0.3, 0.7]) line(c, sp.stripe, 0.022, () => { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u) * 0.37 + top * 0.63; c.moveTo(x, y - 0.015); c.lineTo(x, y - 0.085); });
   dot(c, ...a, 0.052); dot(c, ...b, 0.052);
 }
 function turban(c, sp) {
