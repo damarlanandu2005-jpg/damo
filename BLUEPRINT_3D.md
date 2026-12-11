@@ -21,8 +21,9 @@ give the look the owner wanted, so do not rebuild them. The 2D pipeline in `src/
 Pick what serves the story, say why in one line, keep it short. The tea stall, grass and flood videos are
 examples, not templates. If unsure about a big choice (new look, new service), ask the owner one short question.
 
-**Fixed (this is our style):** 2D hand-drawn stickmen inside a code-built 3D world. Round hand-drawn head, dot hands,
-thin limbs, painted costume, no nose or ears. Everything below is a choice.
+**Fixed (this is our style):** the Mani and Pushpa style: 2D cartoon people drawn in code, inside a code-built 3D world.
+Big head, glossy eyes, small nose and ears, pink cheeks, jointed arms and legs, real hands, painted clothes. Everything
+below is a choice.
 
 **Place detail**
 - Plain: mood or action matters most.
@@ -45,10 +46,12 @@ and long shadows). Sunny-day numbers below do not fit a rainy night.
 - GitHub: full videos (the repo is public, so it is free). Ask the owner before pushing.
 
 ## The look we are after
-**2D hand-drawn stickmen living inside a code-built 3D toon world**, 9:16, bright and rich.
-- Character: big round hand-sketched head (a little wider than tall, slight wobble, thick line), dot hands, thin black
-  limbs, small legs, bean body curved at the hip, painted costume with light and shade, big clear expressions,
-  no nose or ears. Ink colour `#17101a`. No fixed hero; cast and costumes follow the story.
+**2D cartoon people (the Mani and Pushpa style) living inside a code-built 3D toon world**, 9:16, bright and rich.
+- Character: big rounded head, large glossy eyes, small nose, round ears, pink cheeks (very light on boys and men, a bit
+  more on girls and women), jointed arms and legs, hands with fingers, small shoes, painted clothes with pattern, shade
+  and shine, big clear expressions. Thick dark outline. Drawn from simple shapes in code, never pasted picture pieces.
+- Cast: mani, pushpa, amma, nanna, vijay (the owner's character sheets). A story gives them its own clothes and hats.
+  Do not change a face or hair style without the owner asking.
 - World: near, middle and far layers, so there is real depth. Small characters inside rich places.
 - Light: one clear light idea per place (sun, tube light, fire, candle). It lights the objects; characters keep their
   own brightness plus a little tint of the place. Soft shadow under feet. Shine on metal, glass, paint.
@@ -71,7 +74,7 @@ and long shadows). Sunny-day numbers below do not fit a rainy night.
 
 ## Three rounds of checking (every important character, object and world)
 1. **Alone**, on its own sheet, from several angles. Does it read as what it is? (`grass` sheets used `window.ONLY`, `window.VIEW`.)
-2. **In the world**, beside a stickman, near and far. Size, light, shadow, depth, anything blocking or cut off.
+2. **In the world**, beside another character, near and far. Size, light, shadow, depth, anything blocking or cut off.
 3. **Moving**, consecutive frames. Jumps, clipping, things moving the wrong way.
 
 Look at the pictures yourself and be suspicious: "does a stranger know what this is?" Real catches: seed heads like
@@ -117,8 +120,9 @@ pieces, and do not set the camera near plane lower than needed.
 | `flood3d/` | The Wave That Wasn't Water (1814) | period costumes, many rooms, liquid, per-place lighting (`main.js` near line 100), voice timing |
 | `grassbus3d/` | 11 s grass and bus test | dense wind grass, a detailed vehicle, sunny daylight, sound without voice |
 
-**Newest stickman:** `flood3d/stick.js` (same file as `grassbus3d/`); `story3d/` has an older one. Start from the newest.
-`stick.js` = characters and faces, `world.js` / `main.js` = places, acting, camera, `render.mjs` = frames,
+**Characters:** all in `assets3d/nandu/` (`README.md` there lists the files). Each folder's `stick.js` keeps the old
+poses and costume table and hands the drawing to `assets3d/nandu/stickman.js`, so the Mani style plays every part.
+`stick.js` = the story's cast table and poses, `world.js` / `main.js` = places, acting, camera, `render.mjs` = frames,
 `audio.py` = sound. `audio.py` and some scripts contain `/home/claude/...` paths from the old session: fix them first.
 
 **Building up our own library:** assets should get richer with each video, not stay buried in one scene file.
@@ -132,7 +136,7 @@ Test pieces that did not pass the checks stay out of it. Commit and push work th
 - Renderer: antialias, NeutralToneMapping, exposure 1.08-1.12. MeshStandardMaterial for objects, rounded boxes.
 - Light: HemisphereLight about 1.25 (sky colour / ground bounce) + one warm DirectionalLight about 3, shadow map 2048,
   bias -0.0004, normalBias 0.025-0.03. Light fog for depth. Sky painted on a canvas with clouds, also used as reflection.
-- Stickmen: drawn each frame on a canvas onto a flat card 2.4x2.4 units (feet 0.12 above the bottom edge), unlit
+- Characters: drawn each frame on a canvas onto a flat card 2.4x2.4 units (feet 0.12 above the bottom edge), unlit
   material so they stay bright, tinted per place, turned towards the camera, blob shadow plus a cut-out cast shadow.
 - Sunny day example: sky from `#d6ecfa` at the horizon to `#205cbe` above; sun `#ffe8bc`; fog `#c4ddf2` 0.006.
 - Grass: instanced blades in clumps (about 26,000 near per side, simpler blades farther away), root `#1c3f0e`,
@@ -152,8 +156,9 @@ Test pieces that did not pass the checks stay out of it. Commit and push work th
 
 ## Render, sound, deliver
 - Quick stills: `npm ci` once, then `node render.mjs frames 1.5,8.8 0.35` (output in `test/`).
-- Full render: push to branch `claude/story3d`; the workflow `.github/workflows/render-<name>.yml` renders in 20 parts and
-  puts `silent.mp4` on branch `claude/<name>-result`. For a new video copy a folder and a workflow and change the names.
+- Full render: the workflows run only on branch `claude/story3d`. On `nandutalks`, change the branch in the workflow
+  before a full render (ask the owner first). The workflow `.github/workflows/render-<name>.yml` renders in 20 parts
+  and puts `silent.mp4` on branch `claude/<name>-result`. For a new video copy a folder and a workflow and change the names.
   Took 3-15 minutes. The repo is public, so Actions minutes are free.
 - Sound: synthesized with numpy, placed on the same times as the picture. With a voice, the effects duck under it.
   Final loudness about -14 LUFS, true peak about -1.5 dB.
