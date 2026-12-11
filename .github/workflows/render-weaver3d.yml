@@ -45,7 +45,7 @@ jobs:
           test "$(ls out/wf | wc -l)" -eq "$total"
           which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           mkdir -p result
-          ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p result/silent.mp4
+          ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -preset slow -crf 20 -maxrate 11M -bufsize 22M -pix_fmt yuv420p result/silent.mp4
           cat out/part*.json > result/parts.json
           cd result && git init -q && git checkout -q -b claude/weaver3d-result
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"

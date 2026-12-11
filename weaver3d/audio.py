@@ -84,5 +84,5 @@ if len(sys.argv) > 3:
            '[1:a]volume=0.55[s];[s][key]sidechaincompress=threshold=0.04:ratio=3.5:attack=15:release=250[d];'
            '[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=44100[a]')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', voice, '-i', 'sfx.wav', '-i', video, '-filter_complex', flt, '-map', '2:v', '-map', '[a]',
-                    '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(DUR), '-movflags', '+faststart', out], check=True)
+                    '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(DUR), '-movflags', '+faststart', out], check=True)
     print('wrote', out)
