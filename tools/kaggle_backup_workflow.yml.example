@@ -1,0 +1,48 @@
+# Example only (inactive): copy to .github/workflows/ to use. Backs up every branch to a private Kaggle dataset and verifies the download. Needs repo secrets KAGGLE_USERNAME and KAGGLE_KEY.
+name: backup-to-kaggle
+on:
+  workflow_dispatch:
+  push:
+    branches: [kaggle-test]
+    paths: [".github/workflows/backup-to-kaggle.yml"]
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: pip install -q kaggle
+      - name: Collect every branch into one git bundle, and every render video as a plain file
+        run: |
+          set -e
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          mkdir -p up/videos
+          git bundle create up/damo_all_branches.bundle --all
+          git bundle verify up/damo_all_branches.bundle
+          for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -E 'result$|-output$'); do
+            n=$(echo "$b" | sed 's#origin/##; s#/#__#g'); mkdir -p "up/videos/$n"
+            git archive "$b" | tar -x -C "up/videos/$n"
+          done
+          git ls-remote --heads origin | sed 's#refs/heads/##' > up/branches.txt
+          git log --all --format='%h %ad %s' --date=short | head -400 > up/log.txt
+          du -sh up up/*; find up/videos -type f | wc -l
+      - name: Upload to a private Kaggle dataset
+        run: |
+          set -e
+          printf '{"title": "damo archive 2026-12", "id": "%s/damo-archive-2026-12", "licenses": [{"name": "CC0-1.0"}], "isPrivate": true}\n' "$KAGGLE_USERNAME" > up/dataset-metadata.json
+          kaggle datasets create -p up --dir-mode zip
+      - name: Download the bundle again and check it is complete
+        run: |
+          set -e
+          for i in $(seq 1 20); do
+            rm -rf down; mkdir down
+            if kaggle datasets download -d "${KAGGLE_USERNAME}/damo-archive-2026-12" -p down --unzip && [ -f down/damo_all_branches.bundle ]; then break; fi
+            echo "not ready, wait"; sleep 45
+          done
+          git bundle verify down/damo_all_branches.bundle
+          cmp down/damo_all_branches.bundle up/damo_all_branches.bundle && echo "BACKUP VERIFIED"
+          ls down/videos | head -50
