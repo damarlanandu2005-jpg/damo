@@ -3,10 +3,10 @@
 'use strict';
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
-const { shots, DIALOG, sideSleep } = require('./shots.js');
+const { shots, DIALOG, MARKS, lightOf, sideSleep } = require('./shots.js');
 const R = globalThis.RIG;
 
-const W = 1080, H = 1920, FPS = 30, PW = 1188, PH = 2112;
+const W = 1080, H = 1920, FPS = 30;
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const PL = opt('--plates', '/tmp/w26plates');
@@ -28,37 +28,41 @@ const cache = new Map();
 async function plate(id) {
   if (cache.has(id)) return cache.get(id);
   const meta = JSON.parse(fs.readFileSync(`${PL}/${id}.json`));
-  const rec = { meta, bg: await loadImage(`${PL}/${id}.jpg`), front: meta.front ? await loadImage(`${PL}/${id}_front.png`) : null };
-  const names = require('./shots.js').plates[id].anchorNames;
-  rec.anchor = Object.fromEntries(names.map((n, i) => [n, meta.anchors[i]]));
+  const rec = { id, meta, w: meta.cam.w, h: meta.cam.h, bg: await loadImage(`${PL}/${id}.jpg`), front: meta.front ? await loadImage(`${PL}/${id}_front.png`) : null };
   cache.set(id, rec);
   return rec;
 }
-
-// ------------------------------------------------------------------ light on the 2D characters
-const LIGHT = {
-  night: { top: '#d9d2f4', bot: '#a99cc8', rim: 'rgba(120,170,255,.75)', dx: 7 },
-  fridge: { top: '#e4eefc', bot: '#b4b4d8', rim: 'rgba(190,240,255,.9)', dx: -9 },
-  lit: { top: '#fffdf6', bot: '#e6d4d0', rim: 'rgba(255,244,200,.65)', dx: -6 },
-  day: { top: '#ffffff', bot: '#e8dce4', rim: 'rgba(255,230,170,.7)', dx: -7 },
-};
-const lightOf = id => id.startsWith('k_fridge') ? LIGHT.fridge : id.includes('lit') || id === 'k_two' || id === 'k_uncle' || id === 'sink' || id === 'k_jar' ? LIGHT.lit : id.startsWith('o_') || id.startsWith('h_morning') ? LIGHT.day : LIGHT.night;
+// world point (metres) -> pixel on the full-resolution plate
+function project(rec, p) {
+  const C = rec.meta.cam, d = [p[0] - C.loc[0], p[1] - C.loc[1], p[2] - C.loc[2]];
+  const dot = k => d[0] * C.rot[k][0] + d[1] * C.rot[k][1] + d[2] * C.rot[k][2];
+  const X = dot(0), Y = dot(1), Z = -dot(2);
+  return [rec.w / 2 + C.f * X / Z, rec.h / 2 - C.f * Y / Z];
+}
+function anchor(rec, p) {
+  const a0 = project(rec, p), b = project(rec, [p[0], p[1], p[2] + 1.5]);
+  return { x: a0[0], y: a0[1], px: a0[1] - b[1] };
+}
 
 const A = createCanvas(W, H), a = A.getContext('2d');
 const T = createCanvas(W, H), t_ = T.getContext('2d');
 const out = createCanvas(W, H), g = out.getContext('2d');
 
-function shade(L, y0, y1) {
+// after the characters are drawn: soft environment light over the whole silhouette
+function shade(L, size) {
+  const edge = clamp(size * 0.011, 2.5, 11);
   const copy = () => { t_.globalCompositeOperation = 'source-over'; t_.clearRect(0, 0, W, H); t_.drawImage(A, 0, 0); };
-  // key tint: warm above, cool bounce below
-  copy(); t_.globalCompositeOperation = 'source-in';
-  const gr = t_.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, L.top); gr.addColorStop(1, L.bot);
-  t_.fillStyle = gr; t_.fillRect(0, 0, W, H);
+  // gentle room tint (never darkens much)
+  copy(); t_.globalCompositeOperation = 'source-in'; t_.fillStyle = `rgb(${L.tint})`; t_.fillRect(0, 0, W, H);
   a.save(); a.globalCompositeOperation = 'multiply'; a.drawImage(T, 0, 0); a.restore();
-  // rim light along one side
-  copy(); t_.globalCompositeOperation = 'source-in'; t_.fillStyle = L.rim; t_.fillRect(0, 0, W, H);
-  t_.globalCompositeOperation = 'destination-out'; t_.drawImage(A, L.dx, 5);
-  a.save(); a.globalCompositeOperation = 'screen'; a.drawImage(T, 0, 0); a.restore();
+  // glowing rim in the colour of the light behind them, on the side away from the key
+  for (const [dx, alpha, blur] of [[L.side * edge * 2, 0.45, edge * 0.6], [L.side * edge * 0.7, 0.85, 0]]) {
+    copy(); t_.globalCompositeOperation = 'source-in'; t_.fillStyle = `rgb(${L.rim})`; t_.fillRect(0, 0, W, H);
+    t_.globalCompositeOperation = 'destination-out';
+    if (blur) t_.filter = `blur(${blur}px)`;
+    t_.drawImage(A, dx, Math.abs(dx) * 0.4); t_.filter = 'none';
+    a.save(); a.globalCompositeOperation = 'source-atop'; a.globalAlpha = alpha * 0.75; a.drawImage(T, 0, 0); a.restore();
+  }
 }
 
 // ------------------------------------------------------------------ small drawn things
@@ -101,33 +105,48 @@ function jaadiInHand(c, x, y) {
 }
 
 // ------------------------------------------------------------------ characters
-function drawChar(ch, rec, view, tShot, dur, t, talk) {
-  const A0 = rec.anchor[ch.at];
-  let x = A0.x, y = A0.y, px = A0.px;
-  if (ch.to) {
-    const B = rec.anchor[ch.to], u = clamp(tShot / (dur * (ch.walkEnd || 1)), 0, 1);
-    x = lerp(A0.x, B.x, u); y = lerp(A0.y, B.y, u); px = lerp(A0.px, B.px, u);
-  }
+const mix3 = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u), lerp(p[2], q[2], u)];
+// where a character is at the end of a beat, to walk from there instead of jumping
+const endOf = ch => ch.to || ch.at;
+function prevPlace(i, who) {
+  const sh = shots[i], p = shots[i - 1];
+  if (!p || place(p.plate) !== place(sh.plate)) return null;
+  const q = p.chars.find(c => c.who === who);
+  return q && !q.lie && !q.clip ? endOf(q) : null;
+}
+const place = id => id.startsWith('kit') || id.startsWith('d_plate') ? 'kit' : id;
+
+function drawChar(ch, rec, view, i, tShot, dur, t, talk) {
+  let at = ch.at, moving = false;
+  if (ch.to) at = mix3(ch.at, ch.to, clamp(tShot / (dur * (ch.walkEnd || 1)), 0, 1));
   const u = clamp(tShot / dur, 0, 1);
   let pose = ch.pose(t, u, talk);
-  if (ch.to && ch.walkEnd && tShot > dur * ch.walkEnd) pose = { ...R.P({ face: 'sleep', yaw: pose.yaw, wR: [560, -1150], gR: 'grip' }) };
-  const k = px / 2400;
+  if (ch.to && ch.walkEnd && tShot > dur * ch.walkEnd) pose = R.P({ face: 'sleep', yaw: pose.yaw, wR: [560, -1150], gR: 'grip' });
+  const from = !ch.to && !ch.lie && !ch.clip && !ch.still && prevPlace(i, ch.who);
+  if (from) {
+    const dist = Math.hypot(from[0] - ch.at[0], from[1] - ch.at[1]), time = Math.min(dur * 0.55, 0.25 + dist * 0.35);
+    if (dist > 0.2 && tShot < time) {
+      at = mix3(from, ch.at, ease(tShot / time)); moving = true;
+      pose = sideSleep(t * 2, ch.at[0] > from[0] ? 1 : -1);
+      if (ch.who !== 'mani') pose = { ...pose, face: 'shock' };
+    }
+  }
+  const A0 = anchor(rec, at), x = A0.x, y = A0.y, k = A0.px / 2400;
   const S = R.solve(pose);
   a.save();
   a.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
-  if (rec.meta.marks.seat && ch.clip === 'seat') { a.beginPath(); a.rect(-500, -500, PW + 1000, rec.meta.marks.seat[1] + 500); a.clip(); }
+  if (ch.clip) { const seat = project(rec, [at[0], at[1] - 0.25, ch.clip])[1]; a.beginPath(); a.rect(-9000, -9000, 30000, seat + 9000); a.clip(); }
   a.translate(x, y);
-  if (ch.lie) { a.rotate(-Math.PI / 2); }
+  if (ch.lie) a.rotate(-Math.PI / 2);
   a.scale(k, k);
   R.paint(a, R.person(ch.who), { ...pose }, 0, { ground: false });
   const sx = S.handR[0], sy = S.handR[1];
-  if (pose.morsel) { oval(a, sx - 5, sy - 55, 58, 44, '#fffbee', 12); for (let i = 0; i < 6; i++) oval(a, sx - 35 + rnd(i) * 66, sy - 80 + rnd(i + 9) * 45, 13, 8, '#e8e0c8', 0, rnd(i) * 3); }
+  if (pose.morsel) { oval(a, sx - 5, sy - 55, 58, 44, '#fffbee', 12); for (let n = 0; n < 6; n++) oval(a, sx - 35 + rnd(n) * 66, sy - 80 + rnd(n + 9) * 45, 13, 8, '#e8e0c8', 0, rnd(n) * 3); }
   if (pose.holdJar) jaadiInHand(a, (S.handL[0] + S.handR[0]) / 2, (S.handL[1] + S.handR[1]) / 2 - 90);
   a.restore();
-  // head position on screen, for effects
   let hx = S.head[0] * k, hy = S.head[1] * k;
   if (ch.lie) [hx, hy] = [hy, -hx];
-  return { who: ch.who, x: view.ox + (x + hx) * view.s, y: view.oy + (y + hy) * view.s, r: 330 * k * view.s, foot: view.oy + y * view.s, fx: view.ox + x * view.s, h: px * view.s };
+  return { who: ch.who, x: view.ox + (x + hx) * view.s, y: view.oy + (y + hy) * view.s, r: 330 * k * view.s, foot: view.oy + y * view.s, fx: view.ox + x * view.s, h: A0.px * view.s, floor: !ch.lie && !ch.clip && at[2] < 0.03 && !moving };
 }
 
 // ------------------------------------------------------------------ effects
@@ -157,7 +176,9 @@ function zzz(c, x, y, t) {
 const view2screen = (view, p) => [view.ox + p[0] * view.s, view.oy + p[1] * view.s];
 
 function effects(c, sh, rec, view, heads, tShot, dur, t) {
-  const u = tShot / dur, M = rec.meta.marks, mp = k => view2screen(view, M[k]);
+  const u = tShot / dur, M = { ...(MARKS[rec.id] || {}) };
+  for (const k of ['sw', 'basin', 'glint']) if (sh[k]) M[k] = sh[k];
+  const mp = k => view2screen(view, project(rec, M[k]));
   const hero = heads.find(h => h.who === 'mani'), unc = heads.find(h => h.who === 'nanna');
   const pop = clamp(tShot / 0.18, 0, 1);
   for (const f of sh.fx) {
@@ -195,7 +216,7 @@ function effects(c, sh, rec, view, heads, tShot, dur, t) {
     if (f === 'question' && unc) text(c, '?!', unc.x + unc.r * 1.25, unc.y - unc.r * 0.7, 130 * (0.6 + 0.4 * pop), '#ffe23a');
     if (f === 'sweat' && hero) { const d = (tShot * 90) % 80; blob(c, '#9adcff', 6, q => { const x = hero.x + hero.r * 0.85, y = hero.y - hero.r * 0.4 + d; q.moveTo(x, y - 34); q.quadraticCurveTo(x + 26, y + 6, x, y + 18); q.quadraticCurveTo(x - 26, y + 6, x, y - 34); }); }
     if (f === 'steam') { const [x, y] = M.rice ? mp('rice') : [540, 1200]; steam(c, x, y, t, view.s); }
-    if (f === 'glint') { const [x, y] = M.rice ? mp('rice') : M.jar ? mp('jar') : [600, 900]; sparkle(c, x + 90, y - 60, 52 * Math.max(0, Math.sin((tShot - 0.2) * 5)), 0.95); sparkle(c, x - 120, y + 10, 34 * Math.max(0, Math.sin((tShot - 0.7) * 5)), 0.8); }
+    if (f === 'glint') { const [x, y] = M.glint ? mp('glint') : M.rice ? mp('rice') : [600, 900]; sparkle(c, x + 90, y - 60, 52 * Math.max(0, Math.sin((tShot - 0.2) * 5)), 0.95); sparkle(c, x - 120, y + 10, 34 * Math.max(0, Math.sin((tShot - 0.7) * 5)), 0.8); }
     if (f === 'mixhand') {
       const [x, y] = mp('rice');
       const an = tShot * 7.5, hx = x + Math.cos(an) * 85, hy = y - 20 + Math.sin(an) * 34;
@@ -206,6 +227,7 @@ function effects(c, sh, rec, view, heads, tShot, dur, t) {
     if (f === 'hand') {
       const sw = sh.swap.at * dur, k = ease(clamp(tShot / sw, 0, 1)), back = clamp((tShot - sw - 0.25) / 0.4, 0, 1);
       const latch = !!M.knob;
+      if (!latch && !M.sw) continue;
       const [x, y] = latch ? mp('knob') : mp('sw');
       const dx = latch && tShot > sw ? 0 : (1 - k) * (latch ? 220 : 160);
       hand(c, x + dx + back * 300, y + 8 + (1 - k) * 260 + back * 420, latch ? 0.82 : 0.9, latch ? -0.55 : -0.35, latch ? '#c88a68' : '#b87850', latch ? '#f59a3c' : '#f2f2f6');
@@ -272,19 +294,20 @@ function jaadiMouth(c, x, y) {       // the tipped jar above the plate
 
 // ------------------------------------------------------------------ the CCTV clip on the phone
 async function phoneScreen(c, t, tShot) {
-  const rec = await plate('bal_wide');
+  const rec = await plate('balc');
   const k = ease(clamp(tShot / 0.3, 0, 1));
   c.save(); c.fillStyle = `rgba(20,10,30,${0.45 * k})`; c.fillRect(0, 0, W, H);
   c.translate(540, 840); c.scale(0.75 + 0.25 * k, 0.75 + 0.25 * k); c.translate(-540, -840);
   blob(c, '#15161c', 10, q => q.roundRect(150, 250, 780, 1130, 84));
   const sx = 180, sy = 330, sw = 720, sh_ = 960;
   c.save(); rrect(c, sx, sy, sw, sh_, 24); c.clip();
-  const s = sw / PW * 1.12, ox = sx - (PW * s - sw) / 2, oy = sy - PH * s * 0.2;
-  c.drawImage(rec.bg, ox, oy, PW * s, PH * s);
-  const A0 = rec.anchor.a, B = rec.anchor.b, u = clamp(tShot / 2.5, 0, 1);
-  c.save(); c.translate(ox + lerp(A0.x, B.x, u) * s, oy + lerp(A0.y, B.y, u) * s); c.scale(A0.px * s / 2400, A0.px * s / 2400);
-  R.paint(c, R.person('mani'), sideSleep(t, 1), 0, { ground: false }); c.restore();
-  if (rec.front) c.drawImage(rec.front, ox, oy, PW * s, PH * s);
+  const mid = project(rec, [0.1, 0.3, 1.2]), top = project(rec, [0.1, 0.3, 2.55]), bot = project(rec, [0.1, 0.3, -0.15]);
+  const s = sh_ / (bot[1] - top[1]), ox = sx + sw / 2 - mid[0] * s, oy = sy - top[1] * s;
+  c.drawImage(rec.bg, ox, oy, rec.w * s, rec.h * s);
+  const A0 = anchor(rec, mix3([-0.9, 0.3, 0], [0.5, 0.3, 0], clamp(0.2 + tShot / 3.4, 0, 1)));
+  c.save(); c.translate(ox + A0.x * s, oy + A0.y * s); c.scale(A0.px * s / 2400, A0.px * s / 2400);
+  R.setLight(null); R.paint(c, R.person('mani'), sideSleep(t, 1), 0, { ground: false }); c.restore();
+  if (rec.front) c.drawImage(rec.front, ox, oy, rec.w * s, rec.h * s);
   c.globalCompositeOperation = 'color'; c.fillStyle = 'rgba(80,200,150,.55)'; c.fillRect(sx, sy, sw, sh_); c.globalCompositeOperation = 'source-over';
   for (let y = sy; y < sy + sh_; y += 8) { c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(sx, y, sw, 3); }
   if ((t * 2) % 1 < 0.65) oval(c, sx + 55, sy + 60, 18, 18, '#ff2a20');
@@ -345,25 +368,51 @@ function captions(c, t) {
   });
 }
 
+// ------------------------------------------------------------------ camera
+const smooth = u => u * u * u * (u * (u * 6 - 15) + 10);
+const camAt = (sh, u) => sh.cam2 ? sh.cam.map((v, k) => lerp(v, sh.cam2[k], u)) : [sh.cam[0], sh.cam[1], sh.cam[2], sh.cam[3] * (1 - 0.06 * u)];
+const spanOf = i => (i + 1 < shots.length ? shots[i + 1].t0 : END) - shots[i].t0;
+// one view onto a plate: move the camera to a world point and show "h" metres of height there
+function viewOf(rec, cam, push) {
+  if (!cam) {                                              // close detail plate: slow push-in
+    const s = (W / rec.w) * push;
+    return { s, ox: W / 2 - rec.w / 2 * s, oy: H / 2 - rec.h / 2 * s };
+  }
+  const p = project(rec, cam.slice(0, 3)), q = project(rec, [cam[0], cam[1], cam[2] + 1]);
+  const s = Math.max(H / (cam[3] * (p[1] - q[1])) / push * 1, W / rec.w, H / rec.h);
+  const vw = W / s, vh = H / s;
+  // the eye sits a little below the middle of the frame, clear of the title
+  const cx = clamp(p[0], vw / 2, rec.w - vw / 2), cy = clamp(p[1], vh / 2, rec.h - vh / 2);
+  return { s, ox: W / 2 - cx * s, oy: H / 2 - cy * s };
+}
+function camera(i, tShot, dur) {
+  const sh = shots[i], u = clamp(tShot / dur, 0, 1);
+  if (!sh.cam) return null;
+  let cam = camAt(sh, u);
+  const p = shots[i - 1];
+  if (p && p.cam && place(p.plate) === place(sh.plate)) {   // same room: travel there fast, no cut
+    const T_ = Math.min(0.5, dur * 0.4);
+    if (tShot < T_) { const from = camAt(p, 1), k = smooth(tShot / T_); cam = cam.map((v, n) => lerp(from[n], v, k)); }
+  }
+  return cam;
+}
+const cuts = i => i > 0 && !(shots[i].cam && shots[i - 1].cam && place(shots[i].plate) === place(shots[i - 1].plate));
+
 // ------------------------------------------------------------------ one frame
 let vignette = null;
 async function frame(t) {
   let i = 0; while (i + 1 < shots.length && t >= shots[i + 1].t0) i++;
-  const sh = shots[i], t1 = i + 1 < shots.length ? shots[i + 1].t0 : END;
-  const dur = t1 - sh.t0, tShot = t - sh.t0, u = clamp(tShot / dur, 0, 1);
+  const sh = shots[i], dur = spanOf(i), tShot = t - sh.t0, u = clamp(tShot / dur, 0, 1);
   const id = sh.swap && u >= sh.swap.at ? sh.swap.plate : sh.plate;
   const rec = await plate(id);
-  // camera: slow move over the oversized plate, with a tiny punch on each cut
-  const punch = 0.025 * Math.max(0, 1 - tShot / 0.22);
-  const z = lerp(sh.z[0], sh.z[1], ease(u) * 0.6 + u * 0.4) + punch;
-  const s = z * W / PW;
-  const vw = W / s, vh = H / s;
-  const cx = clamp(sh.f[0] * PW, vw / 2, Math.max(vw / 2, PW - vw / 2)), cy = clamp(sh.f[1] * PH, vh / 2, Math.max(vh / 2, PH - vh / 2));
-  const view = { s, ox: W / 2 - cx * s, oy: H / 2 - cy * s };
+  // on a real change of place: a quick punch in
+  const punch = cuts(i) ? 0.12 * (1 - smooth(clamp(tShot / 0.28, 0, 1))) : 0;
+  const cam = camera(i, tShot, dur);
+  const view = cam ? viewOf(rec, cam, 1 / (1 + punch)) : viewOf(rec, null, 1.04 + 0.12 * u + punch);
 
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  g.drawImage(rec.bg, view.ox, view.oy, PW * s, PH * s);
+  g.drawImage(rec.bg, view.ox, view.oy, rec.w * view.s, rec.h * view.s);
 
   const word = TL.words.find(w => t >= w.t0 && t < w.t1);
   const talk = word && DIALOG[word.line] ? 0.2 + 0.65 * Math.abs(Math.sin((t - word.t0) * 15)) : 0;
@@ -372,30 +421,34 @@ async function frame(t) {
   const layer = list => {
     if (!list.length) return;
     a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'source-over'; a.clearRect(0, 0, W, H);
-    let y0 = H, y1 = 0;
-    for (const ch of list) { const h = drawChar(ch, rec, view, tShot, dur, t, talk); heads.push(h); y0 = Math.min(y0, h.y - h.r); y1 = Math.max(y1, h.foot); }
-    shade(L, y0, Math.max(y1, y0 + 1));
-    // contact shadows on the floor
-    for (let k = heads.length - list.length; k < heads.length; k++) {
-      const ch = list[k - (heads.length - list.length)], h = heads[k];
-      if (ch.lie || ch.clip || /sit/.test(ch.at)) continue;
+    R.setLight(L);
+    const mine = list.map(ch => drawChar(ch, rec, view, i, tShot, dur, t, talk));
+    heads.push(...mine);
+    shade(L, Math.min(...mine.map(h => h.h)));
+    for (const h of mine) {                                // contact shadow under the feet
+      if (!h.floor) continue;
       g.save(); g.translate(h.fx, h.foot); g.scale(1, 0.2);
-      const r = h.h * 0.24, rg = g.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, 'rgba(8,0,18,.62)'); rg.addColorStop(1, 'rgba(8,0,18,0)');
+      const r = h.h * 0.26, rg = g.createRadialGradient(0, 0, 0, 0, 0, r); rg.addColorStop(0, 'rgba(8,0,18,.7)'); rg.addColorStop(1, 'rgba(8,0,18,0)');
       g.fillStyle = rg; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.restore();
     }
     g.drawImage(A, 0, 0);
   };
   layer(sh.chars.filter(c => !c.over));
-  if (rec.front) g.drawImage(rec.front, view.ox, view.oy, PW * s, PH * s);
+  if (rec.front) g.drawImage(rec.front, view.ox, view.oy, rec.w * view.s, rec.h * view.s);
   layer(sh.chars.filter(c => c.over));
 
   effects(g, sh, rec, view, heads, tShot, dur, t);
   if (sh.fx.includes('phone')) await phoneScreen(g, t, tShot);
 
-  if (!vignette) { vignette = createCanvas(W, H); const v = vignette.getContext('2d'); const r = v.createRadialGradient(540, 900, 500, 540, 960, 1250); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.38)'); v.fillStyle = r; v.fillRect(0, 0, W, H); }
+  if (!vignette) { vignette = createCanvas(W, H); const v = vignette.getContext('2d'); const r = v.createRadialGradient(540, 900, 500, 540, 960, 1250); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.34)'); v.fillStyle = r; v.fillRect(0, 0, W, H); }
   g.drawImage(vignette, 0, 0);
-  banner(g);
-  captions(g, t);
+  if (args.includes('--thumb')) {            // thumbnail: no banner or captions, no spoiler
+    text(g, 'అర్ధరాత్రి 1:00', 540, 300, 120, '#ffd21c', { lw: 28 });
+    text(g, 'ఎవరిది ఈ భోజనం?', 540, 450, 108, '#ffffff', { lw: 26 });
+  } else {
+    banner(g);
+    captions(g, t);
+  }
   return out;
 }
 

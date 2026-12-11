@@ -12,11 +12,6 @@ plates = json.load(open(args[0])); out = args[1]
 preview = "--preview" in args
 only = args[args.index("--only") + 1].split(",") if "--only" in args else None
 os.makedirs(out, exist_ok=True)
-OVER = 1.10                      # overscan for the slow camera move in the compositor
-WID, HEI = (int(1080 * OVER), int(1920 * OVER))
-if preview:
-    WID, HEI = WID // 3, HEI // 3
-
 for p in plates:
     if only and p["id"] not in only:
         continue
@@ -26,8 +21,10 @@ for p in plates:
     kit.reset()
     getattr(sets, p["set"])(**p.get("args", {}))
     sc = bpy.context.scene
+    W_, H_ = p.get("res", [1188, 2112])
+    WID, HEI = (W_ // 3, H_ // 3) if preview else (W_, H_)
     cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36
-    cam.lens = p["lens"] / OVER
+    cam.lens = p["lens"]
     co = bpy.data.objects.new("c", cam); kit.link(co); sc.camera = co
     co.location = p["cam"]
     co.rotation_euler = (Vector(p["aim"]) - Vector(p["cam"])).to_track_quat("-Z", "Y").to_euler()
@@ -54,20 +51,8 @@ for p in plates:
     sc.view_settings.exposure = p.get("ev", 0.35)
     sc.render.use_persistent_data = True
     bpy.context.view_layer.update()
-    anchors = []
-    def proj(v):
-        q = world_to_camera_view(sc, co, Vector(v))
-        return [q.x * 1080 * OVER, (1 - q.y) * 1920 * OVER]
-    for ch in p.get("chars", []):
-        x, y, z = ch["at"]; h = ch.get("h", 1.5)
-        a = proj((x, y, z)); b = proj((x, y, z + h))
-        rec = dict(x=a[0], y=a[1], px=a[1] - b[1])
-        if ch.get("to"):
-            tx, ty, tz = ch["to"]
-            a2 = proj((tx, ty, tz)); b2 = proj((tx, ty, tz + h))
-            rec.update(x2=a2[0], y2=a2[1], px2=a2[1] - b2[1])
-        anchors.append(rec)
-    marks = {k: proj(v) for k, v in p.get("marks", {}).items()}
+    mw = co.matrix_world
+    camrec = dict(loc=list(mw.translation), rot=[list(mw.col[k])[:3] for k in range(3)], f=cam.lens / 36 * H_, w=W_, h=H_)
     sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
     sc.render.image_settings.color_mode = "RGB"
     sc.render.film_transparent = False
@@ -83,5 +68,5 @@ for p in plates:
         sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
         sc.render.filepath = f"{out}/{p['id']}_front.png"
         bpy.ops.render.render(write_still=True)
-    json.dump(dict(anchors=anchors, marks=marks, front=has_front, over=OVER), open(f"{out}/{p['id']}.json", "w"))
+    json.dump(dict(cam=camrec, front=has_front), open(f"{out}/{p['id']}.json", "w"))
     print(f"PLATE {p['id']} {time.time() - t0:.1f}s", flush=True)

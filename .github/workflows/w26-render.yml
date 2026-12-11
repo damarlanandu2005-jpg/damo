@@ -1,5 +1,5 @@
 name: w26-render
-# Split render: 8 jobs make the 3D plates, 4 jobs animate a quarter each, 1 job joins and adds sound.
+# Split render: 20 jobs make the 3D plates, 20 jobs animate a slice each, 1 job joins and adds sound.
 # The finished video is pushed to the branch w26-output.
 on:
   workflow_dispatch:
@@ -14,10 +14,10 @@ permissions:
 jobs:
   plates:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxfixes3 libxxf86vm1
       - run: pip install bpy==5.3.1
       - run: npm ci --prefix src/w26/js
-      - run: src/w26/build.sh plates ${{ matrix.part }} 8
+      - run: src/w26/build.sh plates ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with: {name: 'plates-${{ matrix.part }}', path: src/w26/plates, retention-days: 3}
   video:
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       matrix:
-        part: [0, 1, 2, 3]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,7 +45,7 @@ jobs:
       - run: npm ci --prefix src/w26/js
       - uses: actions/download-artifact@v4
         with: {pattern: 'plates-*', path: src/w26/plates, merge-multiple: true}
-      - run: src/w26/build.sh video ${{ matrix.part }} 4
+      - run: src/w26/build.sh video ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with: {name: 'video-${{ matrix.part }}', path: src/w26/out, retention-days: 3}
   join:
@@ -68,7 +68,7 @@ jobs:
       - name: Push the result to w26-output
         run: |
           mkdir /tmp/o && cp src/w26/out/w26_sleepwalker.mp4 src/w26/out/qc.txt /tmp/o/
-          cp -r src/w26/plates /tmp/o/plates
+          mkdir /tmp/o/preview && for f in src/w26/plates/*.jpg; do ffmpeg -loglevel error -i "$f" -vf scale=iw/2:-2 "/tmp/o/preview/$(basename "$f")"; done
           cd /tmp/o && git init -q -b w26-output
           git config user.name "w26-render" && git config user.email "actions@users.noreply.github.com"
           git add . && git commit -qm "w26 render ${GITHUB_SHA::7}"
