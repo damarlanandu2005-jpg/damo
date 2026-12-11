@@ -140,8 +140,8 @@ const back = (p) => { setView(g); g.drawImage(p.bg, 0, 0, p.w, H); };
 const front = (p) => { if (p.front) { setView(g); g.drawImage(p.front, 0, 0, p.w, H); } };
 
 // ------------------------------------------------------------------ the cat (a side joke, not part of the script)
-const NAP = [1.28, 5.62], OFF = [1.55, 5.66], FAR = [-0.98, 4.7], STEP1 = 44.65, STEP2 = 77.5;
-const away = path([[80.3, 1.55, 5.66], [80.7, 1.0, 4.7], [82.4, -0.98, 4.7]]);
+const NAP = [1.28, 5.62], OFF = [1.55, 5.66], FAR = [-0.98, 4.58], STEP1 = 44.65, STEP2 = 77.5;
+const away = path([[80.3, 1.55, 5.66], [80.7, 1.0, 4.58], [82.4, -0.98, 4.58]]);
 const back1 = path([[50.7, 1.55, 5.66], [51.6, 1.28, 5.62]]);
 const jump = (t, t0) => { const u = clamp((t - t0) / 0.45); return { x: lerp(NAP[0], OFF[0], sm(u)), d: lerp(NAP[1], OFF[1], u), z: Math.sin(u * Math.PI) * 0.34 }; };
 function catAt(t) {
@@ -197,27 +197,27 @@ const eating = (t, o, extra = {}) => {                     // spoonful from plat
 };
 const tableSet = (c, t, o = {}) => { setView(c); plateOfRice(c, -0.08, 4.9, TABLE, o); if (o.bowls !== false) { bowlAt(c, -0.4, TABLE, 4.95); bowlAt(c, 0.3, TABLE, 5.0, 'rice'); } };
 
-// ---- 0.00 hook: him eating, eyes shut
-function hook(t) {
-  const p = room('k_night'); camera(t, [[0, -0.08, 5.38, 1.55, 0.7], [3.4, -0.08, 5.38, 1.8, 0.72]]);
-  back(p); cat(t, 'body'); const e = eating(t, SIT); man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t);
-  const [x, y] = P(-0.08, TABLE + 0.1, 4.9); setView(g); steam(g, x, y, t, 0.8);
-  g.setTransform(1, 0, 0, 1, 0, 0); zzz(g, heads.mani, t);
+// ---- 0.00 "this boy walks in his sleep ... at 1 AM he opens his door and goes out"
+const nightWalk = path([[0, -0.75, 4.75], [1.7, 0.5, 4.7], [3.2, -0.35, 4.7], [3.9, -0.2, 4.7], [4.35, 0.3, 4.75], [5.0, 1.05, 6.05]]);
+const nightOut = path([[5.5, 1.05, 6.05], [5.95, 1.3, 6.7]]);
+function opening(t) {
+  const p = room('bed');
+  camera(t, [[0, -0.55, 4.75, 1.35, 0.65], [1.7, 0.4, 4.7, 1.4, 0.65], [3.15, -0.25, 4.7, 1.3, 0.65], [3.8, 1.2, 6.4, 2.0, 2.3], [4.4, 1.2, 6.4, 2.1, 2.3], [4.85, 0.9, 5.8, 1.45, 0.7], [5.9, 1.1, 6.2, 1.75, 0.75]]);
+  back(p); setView(g);
+  const open = sm((t - 5.45) / 0.35), o = { x: 1.05, d: 6.05 };
+  door(g, 0.85, 1.65, 2.05, 6.4, open, '#a8442c', rc => { if (t >= 5.5) { const w = nightOut(t); if (w.d > 6.38) man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip: rc }); } });
+  front(p);
+  if (t < 5.0) { const w = nightWalk(t); man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) }); }
+  else if (t < 5.5) {                                      // his own hand opens the latch
+    const slide = sm((t - 5.25) / 0.2), pose = handTo(o, asleep({ yaw: 0.4, gR: 'grip', wL: [-300, -900], wR: [400, -1100] }), 'R', 1.44 - slide * 0.13, 0.82, 6.4, sm((t - 5.0) / 0.22));
+    man(g, 'mani', { ...o, pose });
+  } else { const w = nightOut(t); if (w.d <= 6.38) man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) }); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (t < 3.3) zzz(g, heads.mani, t);
+  if (t > 3.65 && t < 4.55) { g.save(); g.translate(540, 1250); g.scale(1 + 0.04 * Math.sin(t * 9), 1); text(g, '1:00 AM', 0, 0, 120, '#ff5a3c'); g.restore(); }
 }
-// ---- 3.40 one o'clock: he sits up, walks to his door (street takes over at 5.9)
-const bedWalk = path([[4.9, -0.25, 4.75], [5.35, 0.7, 4.7], [5.95, 1.22, 6.1], [6.3, 1.25, 6.6]]);
 const lying = t => ({ x: 0.0, d: 5.35, z: 0.52, lie: -1, pose: asleep({ dy: 0, talk: 0.1 + 0.1 * Math.sin(t * 2.4), wL: [-330, -760], wR: [330, -760] }) });
 const sitUp = (t, u) => ({ x: -0.85, d: 5.32, z: 0.08, clip: [-9999, -9999, 9999, P(0, 0.56, 4.9)[1]], pose: asleep({ dy: lerp(520, 0, sm(u)), tilt: lerp(-0.3, 0.06, sm(u)), wL: [-420, -1000], wR: [420, -1040], gL: 'open', gR: 'open' }) });
-function oneOClock(t) {
-  const p = room('bed'); camera(t, [[3.4, 1.0, 6.4, 2.0, 2.3], [3.9, 1.0, 6.4, 2.1, 2.3], [4.35, -0.7, 5.35, 1.35, 0.75], [4.9, -0.25, 4.75, 1.25, 0.65], [5.35, 0.7, 4.7, 1.25, 0.65], [5.9, 1.15, 6.0, 1.35, 0.65]]);
-  back(p); setView(g);
-  const open = sm((t - 5.5) / 0.35), w = bedWalk(t);
-  door(g, 0.85, 1.65, 2.05, 6.4, open, '#a8442c', rc => { if (t >= 4.9 && w.d > 6.3) man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip: [rc[0], rc[1], rc[2], rc[3]] }); });
-  if (t < 4.4) man(g, 'mani', lying(t)); else if (t < 4.9) man(g, 'mani', sitUp(t, (t - 4.4) / 0.45));
-  front(p); if (t >= 4.9 && w.d <= 6.3) man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) });
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  if (t < 4.3) { g.save(); g.translate(540, 1250); g.scale(1 + 0.04 * Math.sin(t * 9), 1); text(g, '1:00 AM', 0, 0, 120, '#ff5a3c'); g.restore(); zzz(g, heads.mani, t); }
-}
 // ---- 5.90 the street (approved sample), then 10.45 the fridge and the first bite
 function street(t) { g.setTransform(1, 0, 0, 1, 0, 0); drawStreet(g, track(t, [[5.9, 4.45], [6.35, 5.2], [7.0, 6.5], [9.4, 10.0], [10.45, 11.35]])); }
 function preview(t) {
@@ -437,27 +437,28 @@ function pickle(t) {
   if (t > 75.2 && t < 76.1) shock(g, heads.nanna, t, clamp((t - 75.2) / 0.2));
 }
 // ---- 81.80 clean plate, washes his hands, thanks, leaves
-const toSink = path([[83.2, -0.08, 5.38], [83.45, 0.75, 5.2], [83.75, 1.4, 4.78]]);
-const leave = path([[84.45, 1.4, 4.78], [84.9, 0.1, 5.8], [86.2, 0.08, 5.8], [86.7, -0.65, 6.2]]);
+const toSink = path([[83.2, -0.08, 5.38], [83.5, 0.92, 5.5], [83.75, 1.4, 4.78]]);
+const leave = path([[84.45, 1.4, 4.78], [84.95, 0.55, 5.7], [86.2, 0.55, 5.7], [86.7, 0.2, 5.95]]);
 function wash(t) {
   const p = room('k_after');
-  camera(t, [[81.8, -0.35, 5.2, 1.0, 0.55], [82.8, -0.4, 5.2, 1.05, 0.55], [83.15, -0.05, 5.38, 1.35, 0.7], [83.75, 1.4, 4.8, 1.6, 0.65], [84.4, 1.45, 4.8, 1.7, 0.65], [85.2, -0.4, 5.5, 1.2, 0.7], [86.1, -0.4, 5.5, 1.25, 0.7], [86.6, -0.9, 6.1, 1.35, 0.75]]);
+  camera(t, [[81.8, -0.35, 5.2, 1.0, 0.55], [82.8, -0.4, 5.2, 1.05, 0.55], [83.15, -0.05, 5.38, 1.35, 0.7], [83.75, 1.4, 4.8, 1.6, 0.65], [84.4, 1.45, 4.8, 1.7, 0.65], [85.2, -0.18, 5.5, 1.15, 0.7], [86.1, -0.18, 5.5, 1.18, 0.7], [86.6, 0.2, 5.8, 1.3, 0.75]]);
   back(p);
-  man(g, 'nanna', { x: -1.05, d: 5.2, pose: R.P({ face: t > 85.2 ? 'shock' : 'tired', wL: [-420, -760], wR: [420, -760], dy: breathe(t) }) });
+  man(g, 'nanna', { x: -0.92, d: 5.2, pose: R.P({ face: t > 85.2 ? 'shock' : 'tired', wL: [-420, -760], wR: [420, -760], dy: breathe(t) }) });
   const drawPlate = () => { tableSet(g, t, { rice: false }); cat(t, 'body'); catFx(t, catAt(t)); };
   if (t < 83.2) { man(g, 'mani', { ...SIT, pose: asleep({ sit: 1, wR: [250, -900], wL: [-330, -900], dy: breathe(t), talk: t < 82.6 ? Math.abs(Math.sin(t * 12)) * 0.2 : 0 }) }); front(p); drawPlate(); }
-  else if (t < 83.75) { const w = toSink(t); front(p); drawPlate(); man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) }); }
+  else if (t < 83.75) { const w = toSink(t), behind = w.x < 0.85; if (!behind) { front(p); drawPlate(); } man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) }); if (behind) { front(p); drawPlate(); } }
   else if (t < 84.45) {
     const o = { x: 1.4, d: 4.78 }, rub = Math.sin(t * 17) * 0.025;
     const pose = handTo(o, handTo(o, asleep({ yaw: 1, gL: 'open', gR: 'open', wL: [300, -900], wR: [420, -900], tilt: 0.1 }), 'R', 1.68 + rub, 0.68, 4.75), 'L', 1.66 - rub, 0.65, 4.75);
     front(p); drawPlate(); man(g, 'mani', { ...o, pose }); setView(g);
     const [x, y] = P(1.72, 0.74, 4.75); for (let i = 0; i < 12; i++) { const ph = (t * 2.4 + rnd(i)) % 1; oval(g, x + (rnd(i + 3) - 0.5) * 40 * (1 + ph), y + ph * 70, 4, 7, 'rgba(190,230,255,.95)', 2); }
   } else {
-    const w = leave(t); front(p); drawPlate();
+    const w = leave(t), behind = w.d > 5.23; if (!behind) { front(p); drawPlate(); }
     const talk = talkAt(t, [30, 31]);
     let pose = { ...sleepwalk(w, t), talk };
     if (t >= 84.9 && t < 86.2) pose = asleep({ talk, yaw: -0.3, wR: [560, -1500 + Math.sin(t * 10) * 70], gR: t > 85.6 ? 'thumb' : 'open', wL: [-330, -900], dy: breathe(t) });
     man(g, 'mani', { x: w.x, d: w.d, pose, clip: w.d > 6.55 ? rectOf(-1.72, -0.98, 2.05, 6.6) : null });
+    if (behind) { front(p); drawPlate(); }
   }
 }
 // ---- 86.60 back along the balcony, into bed
@@ -524,7 +525,7 @@ function morning(t) {
 
 for (const [step, x, d, pose] of [[STEP1, 0.82, 5.75, asleep({ yaw: 1 })], [STEP2, 0.78, 5.75, R.P({ yaw: 0.5 })]]) shoe[step] = [x + R.solve(pose).footR[0] * U, d];
 // ------------------------------------------------------------------ timeline of places: a cut only when the place changes
-const SCENES = [[0, hook], [3.4, oneOClock], [5.9, street], [10.45, preview], [14.9, order], [22.2, office], [25.85, habit], [29.2, getUp], [35.0, balcony], [37.95, couple], [42.45, raid], [54.2, wake], [57.3, caught], [69.1, pickle], [81.8, wash], [86.6, goHome], [89.4, morning]];
+const SCENES = [[0, opening], [5.9, street], [10.45, preview], [14.9, order], [22.2, office], [25.85, habit], [29.2, getUp], [35.0, balcony], [37.95, couple], [42.45, raid], [54.2, wake], [57.3, caught], [69.1, pickle], [81.8, wash], [86.6, goHome], [89.4, morning]];
 
 const chunks = [];
 for (let i = 0; i < TL.lines.length; i++) {
