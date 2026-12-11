@@ -4,6 +4,7 @@
 const fs = require('fs'), path_ = require('path'), { spawn } = require('child_process');
 const { createCanvas, loadImage, R, W, H, FPS, F, HZ, CZ, U, INK, clamp, lerp, sm, rnd, track, blob, oval, text, walkPose, path, reach } = require('./lib.js');
 const { drawStreet, loadStreet } = require('./street2d.js');
+const { drawCat } = require('./cat.js');
 const TL = require('../timeline.json');
 const END = Math.ceil((TL.duration + 0.25) * FPS) / FPS;
 const args = process.argv.slice(2);
@@ -138,6 +139,53 @@ function room(id) { const p = PL[id]; pw = p.w; return p; }
 const back = (p) => { setView(g); g.drawImage(p.bg, 0, 0, p.w, H); };
 const front = (p) => { if (p.front) { setView(g); g.drawImage(p.front, 0, 0, p.w, H); } };
 
+// ------------------------------------------------------------------ the cat (a side joke, not part of the script)
+const NAP = [1.28, 5.62], OFF = [1.55, 5.66], FAR = [-0.98, 4.7], STEP1 = 44.65, STEP2 = 77.5;
+const away = path([[80.3, 1.55, 5.66], [80.7, 1.0, 4.7], [82.4, -0.98, 4.7]]);
+const back1 = path([[50.7, 1.55, 5.66], [51.6, 1.28, 5.62]]);
+const jump = (t, t0) => { const u = clamp((t - t0) / 0.45); return { x: lerp(NAP[0], OFF[0], sm(u)), d: lerp(NAP[1], OFF[1], u), z: Math.sin(u * Math.PI) * 0.34 }; };
+function catAt(t) {
+  const nap = { x: NAP[0], d: NAP[1], z: 0, dir: 1, pose: 'sleep' };
+  for (const [s, a, b] of [[STEP1, 42.45, 50.7], [STEP2, 75.0, 99.9]]) {
+    if (t < a || t >= b) continue;
+    if (t < s) return { ...nap, stretch: s };
+    if (t < s + 0.45) return { ...jump(t, s), dir: -1, pose: 'shock', stretch: t < s + 0.13 ? s : null };
+    const cross = { x: OFF[0], d: OFF[1], z: 0, dir: -1 };
+    if (s === STEP1) return { ...cross, pose: t < 46.7 ? 'angry' : 'sit' };
+    if (t < 80.3) return { ...cross, pose: t < 79.2 ? 'angry' : 'sit' };
+    const w = away(t);
+    if (t < 82.4) return { x: w.x, d: w.d, z: 0, dir: -1, pose: 'walk' };
+    return { x: FAR[0], d: FAR[1], z: 0, dir: -1, pose: 'sleep', far: true };
+  }
+  if (t >= 50.7 && t < 51.6) { const w = back1(t); return { x: w.x, d: w.d, z: 0, dir: -1, pose: 'walk' }; }
+  return nap;
+}
+// the stepped-on tail ends exactly under the walker's right shoe
+const shoe = {};
+function cat(t, part, dim) {
+  const k = catAt(t), [x, y] = P(k.x, k.z, k.d), s = ppm(k.d) / 1000 * 1.05;
+  let tip = null;
+  if (k.stretch) { const f = shoe[k.stretch], [u, v] = P(f[0], 0, f[1]); tip = [(u - x) / s * k.dir, (v - y) / s - 20]; }
+  setView(g);
+  if (part === 'body' && !k.z) oval(g, x, y, 0.27 * ppm(k.d), 0.05 * ppm(k.d), 'rgba(30,8,30,.3)');
+  g.save(); g.translate(x, y); g.scale(s * k.dir, s);
+  if (dim) g.filter = 'brightness(0.72) saturate(0.85)';
+  drawCat(g, part, k.pose, t, tip);
+  g.restore();
+  return { ...k, u: x, v: y, s: ppm(k.d) };
+}
+function catFx(t, c) {                                               // Z's, sound words, anger mark, dust at the step
+  const [u, v] = P(c.x, c.z, c.d), k = { ...c, u, v, s: ppm(c.d) };
+  setView(g);
+  if (k.pose === 'sleep') for (let i = 0; i < 2; i++) { const ph = (t * 0.6 + i / 2) % 1; g.globalAlpha = Math.sin(ph * Math.PI); text(g, 'z', k.u + k.dir * (0.2 * k.s) + k.dir * ph * 30, k.v - 0.24 * k.s - ph * 70, 30 + ph * 26, '#cfe4ff', 9); g.globalAlpha = 1; }
+  for (const s of [STEP1, STEP2]) if (t >= s && t < s + 0.85) {
+    const [u, v] = P(shoe[s][0], 0, shoe[s][1]), a = (t - s) / 0.85;
+    if (a < 0.45) { g.save(); g.strokeStyle = '#fff3a0'; g.lineWidth = 9; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const an = Math.PI * (1.05 + i * 0.18), r = 38 + a * 90; g.beginPath(); g.moveTo(u + Math.cos(an) * r, v - 18 + Math.sin(an) * r * 0.7); g.lineTo(u + Math.cos(an) * (r + 34), v - 18 + Math.sin(an) * (r + 34) * 0.7); g.stroke(); } g.restore(); }
+    text(g, 'మ్యావ్!!', k.u - 20 + Math.sin(t * 50) * 6, k.v - 0.55 * k.s - a * 25, 78, '#ffe23a', 18);
+  }
+  if (k.pose === 'angry' || k.pose === 'sit') { const mx = k.u + 40, my = k.v - 0.5 * k.s, q = 20 + 4 * Math.sin(t * 14); g.save(); g.lineCap = 'round'; for (const [w, col] of [[17, INK], [8, '#ff3a30']]) { g.strokeStyle = col; g.lineWidth = w; for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { g.beginPath(); g.moveTo(mx + a * q, my + b * 6); g.quadraticCurveTo(mx + a * 6, my + b * 6, mx + a * 6, my + b * q); g.stroke(); } } g.restore(); }
+}
+
 // =================================================================== scenes
 const SIT = { x: -0.08, d: 5.38 }, TABLE = 0.5;
 const eating = (t, o, extra = {}) => {                     // spoonful from plate to mouth
@@ -152,7 +200,7 @@ const tableSet = (c, t, o = {}) => { setView(c); plateOfRice(c, -0.08, 4.9, TABL
 // ---- 0.00 hook: him eating, eyes shut
 function hook(t) {
   const p = room('k_night'); camera(t, [[0, -0.08, 5.38, 1.55, 0.7], [3.4, -0.08, 5.38, 1.8, 0.72]]);
-  back(p); const e = eating(t, SIT); man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t);
+  back(p); cat(t, 'body'); const e = eating(t, SIT); man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t);
   const [x, y] = P(-0.08, TABLE + 0.1, 4.9); setView(g); steam(g, x, y, t, 0.8);
   g.setTransform(1, 0, 0, 1, 0, 0); zzz(g, heads.mani, t);
 }
@@ -179,9 +227,9 @@ function preview(t) {
   if (t < 11.45) {
     const o = { x: 0.82, d: 5.75 }; let pose = asleep({ yaw: 1, gR: 'grip', wL: [300, -880], wR: [420, -1000] });
     pose = oneHand(o, pose, open ? 1.02 : 1.14, 0.62, open ? 5.7 : 5.85);
-    man(g, 'mani', { ...o, pose }); front(p); setView(g); plateOfRice(g, -0.08, 4.9, TABLE);
+    man(g, 'mani', { ...o, pose }); cat(t, 'body'); front(p); setView(g); plateOfRice(g, -0.08, 4.9, TABLE);
   } else {
-    const e = eating(t, SIT); man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t);
+    cat(t, 'body'); const e = eating(t, SIT); man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t);
     const [x, y] = P(-0.08, TABLE + 0.1, 4.9); setView(g); steam(g, x, y, t, 0.8);
     g.setTransform(1, 0, 0, 1, 0, 0); zzz(g, heads.mani, t);
   }
@@ -192,7 +240,7 @@ const uncleIn = path([[14.9, -1.35, 6.8], [15.45, -1.25, 6.0], [16.5, -0.95, 5.5
 function order(t) {
   const p = room('k_lit');
   camera(t, [[14.9, -1.1, 6.2, 1.35, 0.8], [16.4, -0.85, 5.6, 1.35, 0.7], [17.0, -0.45, 5.45, 1.12, 0.65], [18.0, -0.45, 5.45, 1.12, 0.65], [18.4, -0.5, 5.4, 1.25, 0.7], [20.6, -0.5, 5.4, 1.3, 0.7], [21.0, -0.9, 5.55, 1.7, 0.8], [22.3, -0.95, 5.55, 1.85, 0.82]]);
-  back(p);
+  back(p); cat(t, 'body');
   const w = uncleIn(t), talk = talkAt(t, [5, 6]);
   const un = awake(w, t, 'shock', w.moving ? {} : { wL: [-330, t < 17.5 ? -1420 : -760], wR: [330, t < 17.5 ? -1420 : -760], gL: 'open', gR: 'open', tilt: t > 20.7 ? 0.12 : 0 });
   man(g, 'nanna', { x: w.x, d: w.d, pose: t > 20.9 && !w.moving ? R.P({ face: 'shock', wR: [230, -1420], gR: 'point', wL: [-420, -760], tilt: 0.12 }) : un, clip: w.d > 6.55 ? rectOf(-1.72, -0.98, 2.05, 6.6) : null });
@@ -283,9 +331,10 @@ const inK = path([[42.45, -1.35, 6.85], [43.1, -1.2, 5.95], [44.65, 0.8, 5.75]])
 const toTable = path([[49.55, 0.82, 5.75], [50.35, 0.35, 5.5], [50.7, -0.08, 5.38]]);
 function raid(t) {
   const p = room(t < 45.9 ? 'k_night' : t < 48.95 ? 'k_open' : 'k_taken');
-  camera(t, [[42.45, -0.9, 5.9, 1.2, 0.7], [44.6, 0.75, 5.75, 1.3, 0.65], [45.4, 0.95, 5.8, 1.65, 0.65], [47.1, 1.0, 5.8, 1.8, 0.6], [49.5, 0.9, 5.75, 1.7, 0.6], [50.6, 0.0, 5.38, 1.25, 0.65], [51.7, -0.08, 5.38, 1.5, 0.7], [52.4, -0.08, 5.1, 2.0, 0.55], [54.2, -0.08, 5.1, 2.1, 0.55]]);
+  camera(t, [[42.45, -0.9, 5.9, 1.2, 0.7], [44.4, 0.95, 5.7, 1.4, 0.45], [45.4, 1.1, 5.75, 1.55, 0.45], [47.1, 1.1, 5.75, 1.65, 0.45], [49.5, 1.05, 5.75, 1.6, 0.45], [50.6, 0.55, 5.45, 1.05, 0.55], [52.3, 0.55, 5.45, 1.1, 0.55], [53.0, -0.08, 5.1, 2.0, 0.55], [54.2, -0.08, 5.1, 2.1, 0.55]]);
   back(p); setView(g);
   const o = { x: 0.82, d: 5.75 };
+  cat(t, 'tail');
   const onTable = () => { setView(g); plateOfRice(g, -0.08, 4.9, TABLE, { rice: t > 51.6 }); if (t >= 50.5) { bowlAt(g, -0.4, TABLE, 4.95); bowlAt(g, 0.3, TABLE, 5.0, 'rice'); } };
   if (t < 44.65) { const w = inK(t); man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip: w.d > 6.55 ? rectOf(-1.72, -0.98, 2.05, 6.6) : null }); front(p); onTable(); }
   else if (t < 49.55) {
@@ -306,9 +355,10 @@ function raid(t) {
     else e = eating(t, SIT);
     man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); onTable();
   }
-  setView(g);
+  cat(t, 'body'); setView(g);
   if (t > 45.9 && t < 50) { const [x, y] = P(1.2, 0.55, 5.8); for (let i = 0; i < 8; i++) { const ph = (t * 0.5 + rnd(i)) % 1, r = 30 + ph * 50, gx = x - ph * 190, gy = y + rnd(i + 5) * 160; const rg = g.createRadialGradient(gx, gy, 0, gx, gy, r); rg.addColorStop(0, `rgba(220,245,255,${0.28 * Math.sin(ph * Math.PI)})`); rg.addColorStop(1, 'rgba(220,245,255,0)'); g.fillStyle = rg; g.fillRect(gx - r, gy - r, r * 2, r * 2); } }
   if (t > 52) { const [x, y] = P(-0.08, TABLE + 0.1, 4.9); steam(g, x, y, t, 0.7); }
+  catFx(t, catAt(t));
 }
 // ---- 54.20 the clatter wakes the owner; he takes the stick
 const stickOut = path([[56.2, -0.35, 4.75], [57.3, -1.6, 4.5]]);
@@ -333,6 +383,7 @@ function caught(t) {
   const lit = t >= LIGHT, p = room(lit ? 'k_lit' : 'k_taken');
   camera(t, [[57.3, -1.1, 6.2, 1.45, 0.8], [58.2, -0.95, 6.3, 1.9, 0.9], [58.7, -0.95, 6.3, 2.0, 0.9], [59.6, -0.55, 5.5, 1.1, 0.65], [61.6, -0.5, 5.45, 1.18, 0.65], [62.3, -0.4, 5.4, 1.3, 0.7], [63.6, -0.4, 5.4, 1.35, 0.7], [64.1, -0.9, 5.5, 1.6, 0.85], [65.4, -0.9, 5.5, 1.7, 0.88], [66.1, -0.45, 5.4, 1.25, 0.7], [67.5, -0.45, 5.4, 1.3, 0.7], [69.1, -0.45, 5.4, 1.35, 0.7]]);
   back(p);
+  cat(t, 'body', !lit);
   const w = t < 59.5 ? peek(t) : forward(t);
   let un;
   if (w.moving) un = { ...walkPose(w.ph, w.side, w.dirx, { face: t < LIGHT ? 'angry' : 'shock' }), prop: 'stick', wR: [420, -1500], gR: 'grip' };
@@ -355,7 +406,7 @@ const toFridge = path([[76.1, -0.92, 5.5], [76.7, 0.0, 5.75], [77.5, 0.78, 5.75]
 const toPlate = path([[78.25, 0.78, 5.75], [79.05, 0.55, 5.25]]);
 function pickle(t) {
   const p = room(t < 77.85 ? 'k_lit' : 'k_after');
-  camera(t, [[69.1, -0.45, 5.4, 1.35, 0.7], [70.6, -0.45, 5.4, 1.3, 0.7], [71.1, 0.4, 5.6, 1.15, 0.8], [71.7, 1.3, 6.2, 1.9, 1.35], [72.7, 1.3, 6.2, 2.05, 1.35], [73.1, -0.45, 5.4, 1.3, 0.7], [74.9, -0.45, 5.4, 1.3, 0.7], [75.3, -0.92, 5.5, 1.8, 0.85], [76.1, -0.9, 5.5, 1.75, 0.8], [77.4, 1.05, 5.8, 1.5, 0.85], [78.25, 1.1, 5.8, 1.6, 0.85], [79.1, 0.2, 5.15, 1.45, 0.65], [79.5, 0.1, 5.0, 2.0, 0.6], [80.2, 0.1, 5.0, 2.05, 0.6], [80.7, -0.08, 5.38, 1.6, 0.75], [81.8, -0.08, 5.1, 1.9, 0.6]]);
+  camera(t, [[69.1, -0.45, 5.4, 1.35, 0.7], [70.6, -0.45, 5.4, 1.3, 0.7], [71.1, 0.4, 5.6, 1.15, 0.8], [71.7, 1.3, 6.2, 1.9, 1.35], [72.7, 1.3, 6.2, 2.05, 1.35], [73.1, -0.45, 5.4, 1.3, 0.7], [74.9, -0.45, 5.4, 1.3, 0.7], [75.3, -0.92, 5.5, 1.8, 0.85], [76.1, -0.9, 5.5, 1.75, 0.8], [77.3, 1.1, 5.75, 1.45, 0.45], [78.25, 1.15, 5.75, 1.5, 0.5], [79.1, 0.2, 5.15, 1.45, 0.65], [79.5, 0.1, 5.0, 2.0, 0.6], [80.2, 0.1, 5.0, 2.05, 0.6], [80.6, -0.3, 5.2, 1.05, 0.55], [81.8, -0.35, 5.2, 1.0, 0.55]]);
   back(p);
   const talk = talkAt(t, [23, 24]), pieces = t > 79.55 ? 2 : t > 79.3 ? 1 : 0;
   let e = { pose: asleep({ sit: 1, talk, wR: [420, -1150], gR: 'open', wL: [-420, -1150], gL: 'open', tilt: -0.06 }), hold: null };
@@ -373,8 +424,12 @@ function pickle(t) {
     up = R.P({ face: 'tired', yaw: -0.4, gL: 'grip', gR: 'grip', wL: [-80, -1000], wR: [-300, -1000] }); up = handTo(uo, up, 'R', 0.06, TABLE + 0.16, 4.9, dip); up = reach(up, 'L', 60, -1000);
     hold = (c, S) => { jaadi(c, S.handL[0], S.handL[1] - 40); const [x, y] = S.handR; blob(c, '#d8dee8', 10, q => q.roundRect(x - 190, y - 6, 220, 30, 15)); blob(c, '#d8dee8', 10, q => q.ellipse(x - 210, y + 10, 62, 34, 0, 0, 7)); if (pieces < 2) blob(c, '#c81c10', 9, q => q.roundRect(x - 250, y - 45, 80, 52, 14)); }; }
   else { uo = { x: 0.92, d: 5.3 }; up = R.P({ face: 'tired', wL: [-420, -760], wR: [420, -760], dy: breathe(t) }); }
+  if (t >= STEP2 && t < STEP2 + 0.4) up = { ...up, face: 'shock' };
+  cat(t, 'tail'); if (t >= STEP2 - 0.0 && t < 80.3) cat(t, 'body');
   man(g, 'nanna', { ...uo, pose: up, hold });
   man(g, 'mani', { ...SIT, pose: e.pose, hold: e.hold }); front(p); tableSet(g, t, { pickle: pieces });
+  if (t >= 80.3 || t < STEP2) cat(t, 'body');
+  catFx(t, catAt(t));
   setView(g);
   if (t > 71.5 && t < 72.9) { const [x, y] = P(1.3, 1.55, 6.1); sparkle(g, x + 70, y - 30, 48 * Math.abs(Math.sin(t * 5)), 0.95); sparkle(g, x - 80, y + 40, 30 * Math.abs(Math.sin(t * 4)), 0.8); }
   if (t > 79.3 && t < 80) { const [x, y] = P(0.02, TABLE + 0.05, 4.9); sparkle(g, x, y - 20, 60 * (1 - (t - 79.3) / 0.7), 1); }
@@ -386,10 +441,10 @@ const toSink = path([[83.2, -0.08, 5.38], [83.45, 0.75, 5.2], [83.75, 1.4, 4.78]
 const leave = path([[84.45, 1.4, 4.78], [84.9, 0.1, 5.8], [86.2, 0.08, 5.8], [86.7, -0.65, 6.2]]);
 function wash(t) {
   const p = room('k_after');
-  camera(t, [[81.8, -0.08, 5.1, 2.0, 0.6], [82.7, -0.08, 5.1, 2.05, 0.6], [83.15, -0.05, 5.38, 1.35, 0.7], [83.75, 1.4, 4.8, 1.6, 0.65], [84.4, 1.45, 4.8, 1.7, 0.65], [85.2, -0.4, 5.5, 1.2, 0.7], [86.1, -0.4, 5.5, 1.25, 0.7], [86.6, -0.9, 6.1, 1.35, 0.75]]);
+  camera(t, [[81.8, -0.35, 5.2, 1.0, 0.55], [82.8, -0.4, 5.2, 1.05, 0.55], [83.15, -0.05, 5.38, 1.35, 0.7], [83.75, 1.4, 4.8, 1.6, 0.65], [84.4, 1.45, 4.8, 1.7, 0.65], [85.2, -0.4, 5.5, 1.2, 0.7], [86.1, -0.4, 5.5, 1.25, 0.7], [86.6, -0.9, 6.1, 1.35, 0.75]]);
   back(p);
   man(g, 'nanna', { x: -1.05, d: 5.2, pose: R.P({ face: t > 85.2 ? 'shock' : 'tired', wL: [-420, -760], wR: [420, -760], dy: breathe(t) }) });
-  const drawPlate = () => tableSet(g, t, { rice: false });
+  const drawPlate = () => { tableSet(g, t, { rice: false }); cat(t, 'body'); catFx(t, catAt(t)); };
   if (t < 83.2) { man(g, 'mani', { ...SIT, pose: asleep({ sit: 1, wR: [250, -900], wL: [-330, -900], dy: breathe(t), talk: t < 82.6 ? Math.abs(Math.sin(t * 12)) * 0.2 : 0 }) }); front(p); drawPlate(); }
   else if (t < 83.75) { const w = toSink(t); front(p); drawPlate(); man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t) }); }
   else if (t < 84.45) {
@@ -467,6 +522,7 @@ function morning(t) {
   if (t >= 97.8) { const k = sm((t - 97.8) / 0.35), press = t > 98.5 && t < 98.7 ? 0.93 : 1; g.save(); g.translate(540, 450); g.scale(k * press, k * press); blob(g, t > 98.6 ? '#5a5a64' : '#e8201a', 9, q => q.roundRect(-350, -85, 700, 170, 85)); text(g, 'సబ్‌స్క్రైబ్', 0, 28, 84, '#ffffff', 0); g.restore(); }
 }
 
+for (const [step, x, d, pose] of [[STEP1, 0.82, 5.75, asleep({ yaw: 1 })], [STEP2, 0.78, 5.75, R.P({ yaw: 0.5 })]]) shoe[step] = [x + R.solve(pose).footR[0] * U, d];
 // ------------------------------------------------------------------ timeline of places: a cut only when the place changes
 const SCENES = [[0, hook], [3.4, oneOClock], [5.9, street], [10.45, preview], [14.9, order], [22.2, office], [25.85, habit], [29.2, getUp], [35.0, balcony], [37.95, couple], [42.45, raid], [54.2, wake], [57.3, caught], [69.1, pickle], [81.8, wash], [86.6, goHome], [89.4, morning]];
 

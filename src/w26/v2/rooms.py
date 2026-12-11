@@ -170,7 +170,6 @@ def kitchen(lit, fridge_open, jar):
     tube([(1.88, 4.75, 0.7), (1.88, 4.75, 0.84), (1.72, 4.75, 0.84), (1.72, 4.75, 0.74)], 0.016, steel(), smooth_pts=False)
     box(1.89, 4.75, 1.25, 0.02, 0.4, 0.5, M('#c8e8ff', 0.05, 0.9), 0.006)
     sets.plant(-1.68, 5.6, 0.0, 0.95, False, 9)
-    sets.cat(0.85, 5.55, 0.0, lit)
     box(0.0, 4.9, 0.004, 1.9, 1.5, 0.008, M('#c03850', 0.95, noise=0.15, scale=60), 0.003)
     for x in (-0.88, -0.8, 0.8, 0.88):
         box(x, 4.9, 0.01, 0.035, 1.5, 0.006, M('#ffd060', 0.9), 0.002)
@@ -377,8 +376,9 @@ def room_morn():
 PLATES = {'bed': (2200, room_bed), 'k_night': (2200, room_k_night), 'k_open': (2200, room_k_open), 'k_lit': (2200, room_k_lit), 'k_after': (2200, room_k_after), 'k_taken': (2200, room_k_taken),
           'nbed': (2200, room_nbed), 'office': (2600, room_office), 'balc': (3800, balcony), 'morn': (2200, room_morn)}
 STREET = list(street.LAYERS)
+NO_FRONT = set()
 
-def render(pid, out, preview):
+def render(pid, out, preview, which='all'):
     width, build = PLATES[pid]
     kit.reset(); build()
     sc = bpy.context.scene
@@ -395,28 +395,44 @@ def render(pid, out, preview):
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = -0.1
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
     sc.render.use_persistent_data = True
-    sc.render.filepath = f'{out}/{pid}.png'; bpy.ops.render.render(write_still=True)
     has_front = any(o.get('front') for o in sc.collection.objects)
-    if has_front:
+    if which != 'front':
+        sc.render.filepath = f'{out}/{pid}.png'; bpy.ops.render.render(write_still=True)
+    if has_front and which != 'bg':
         for o in sc.collection.objects:
             if o.type in ('MESH', 'CURVE') and not o.get('front'):
                 o.is_holdout = True
         sc.render.film_transparent = True
         sc.render.filepath = f'{out}/{pid}_front.png'; bpy.ops.render.render(write_still=True)
-    json.dump(dict(w=width, h=H, f=F, hz=HZ, cz=CZ, front=has_front), open(f'{out}/{pid}.json', 'w'))
-    print('PLATE', pid, flush=True)
+    if which != 'front':
+        json.dump(dict(w=width, h=H, f=F, hz=HZ, cz=CZ, front=has_front), open(f'{out}/{pid}.json', 'w'))
+    print('PLATE', pid, which, flush=True)
+
+def split(n):
+    """Backgrounds and their front layers as separate jobs, heaviest first onto the lightest runner."""
+    units = []
+    for p, (w, _) in PLATES.items():
+        units.append((w * (2 if p.startswith('k_') else 1), (p, 'bg')))
+        if p not in NO_FRONT:
+            units.append((w * 0.6, (p, 'front')))
+    units += [(1800, ('st_' + s, 'all')) for s in STREET]
+    bins = [[0, []] for _ in range(n)]
+    for w, u in sorted(units, key=lambda x: -x[0]):
+        b = min(bins, key=lambda x: x[0]); b[0] += w; b[1].append(u)
+    return [b[1] for b in bins]
 
 if __name__ == '__main__':
     a = sys.argv[1:]; out = a[0]; os.makedirs(out, exist_ok=True)
     every = list(PLATES) + ['st_' + n for n in STREET]
     if '--only' in a:
-        ids = a[a.index('--only') + 1].split(',')
+        jobs = [(p, 'all') for p in a[a.index('--only') + 1].split(',')]
     elif '--part' in a:
-        i, n = int(a[a.index('--part') + 1]), int(a[a.index('--part') + 2]); ids = every[i::n]
+        i, n = int(a[a.index('--part') + 1]), int(a[a.index('--part') + 2])
+        jobs = split(n)[i]
     else:
-        ids = every
-    for p in ids:
+        jobs = [(p, 'all') for p in every]
+    for p, which in jobs:
         if p.startswith('st_'):
             street.render(p[3:], os.path.join(out, 'street'), '--preview' in a)
         else:
-            render(p, out, '--preview' in a)
+            render(p, out, '--preview' in a, which)

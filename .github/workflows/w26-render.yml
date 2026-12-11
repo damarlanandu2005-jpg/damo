@@ -1,5 +1,5 @@
 name: w26-render
-# Split render: 14 jobs make the 3D plates (one per set), 20 jobs animate a slice each, 1 job joins and adds sound.
+# Split render: 20 jobs make the 3D plates, 20 jobs animate a slice each, 1 job joins and adds sound.
 # The finished video is pushed to the branch w26-output.
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxfixes3 libxxf86vm1
       - run: pip install bpy==5.3.1
       - run: npm ci --prefix src/w26/js
-      - run: src/w26/build.sh plates ${{ matrix.part }} 14
+      - run: src/w26/build.sh plates ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with: {name: 'plates-${{ matrix.part }}', path: src/w26/plates, retention-days: 3}
   video:

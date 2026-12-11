@@ -79,6 +79,17 @@ for t in (89.75, 89.95): put(fx, t, tone(880, 0.16, 6), 0.14)
 put(fx, 90.95, bell(), 0.14); put(fx, 91.55, pop(700), 0.12)
 for i in range(7): put(fx, 96.02 + i * 0.18, tick(), 0.35)
 put(fx, 98.55, click(), 0.4); put(fx, 98.65, bell(), 0.2)
+# the cat: yowl when stepped on, then a short spitting hiss
+def meow(d, f0, f1, f2):
+    t = np.arange(int(d * SR)) / SR; u = t / d
+    f = np.interp(u, [0, 0.3, 1], [f0, f1, f2]) * (1 + 0.025 * np.sin(2 * np.pi * 11 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(g * np.sin(m * ph) for m, g in ((1, 1.0), (2, 0.7), (3, 0.5), (4, 0.2), (5, 0.1)))
+    return x / 2.2 * np.minimum(1, u * 12) * np.minimum(1, (1 - u) * 4)
+hiss = lambda: noise(0.32, 5, 2500, 7500) * (0.6 + 0.4 * np.sin(2 * np.pi * 42 * np.arange(int(0.32 * SR)) / SR))
+put(fx, 44.68, meow(0.6, 620, 1050, 520), 0.3); put(fx, 45.35, hiss(), 0.13)
+put(fx, 77.53, meow(0.75, 700, 1180, 430), 0.34); put(fx, 78.35, hiss(), 0.13)
+put(fx, 51.75, meow(0.28, 380, 420, 300), 0.08)
 # crickets under the night scenes
 t_all = np.arange(N) / SR
 chirp = np.sin(2 * np.pi * 4300 * t_all) * (np.sin(2 * np.pi * 28 * t_all) > 0) * (np.sin(2 * np.pi * 1.4 * t_all) > 0.55)
