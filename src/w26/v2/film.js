@@ -6,7 +6,8 @@ const { createCanvas, loadImage, R, W, H, FPS, F, HZ, CZ, U, INK, clamp, lerp, s
 const { drawStreet, loadStreet } = require('./street2d.js');
 const { drawCat } = require('./cat.js');
 const TL = require('../timeline.json');
-const END = Math.ceil((TL.duration + 0.25) * FPS) / FPS;
+const SPEED = 1.1;                              // story seconds per video second (narration is sped up to match)
+const END = Math.ceil((TL.duration + 0.25) / SPEED * FPS) / FPS;
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const DIR = opt('--plates', '/tmp/w26v2');
@@ -129,8 +130,8 @@ function dream(c, u, t, food) {
 
 // ------------------------------------------------------------------ camera: keys [t, X, depth, zoom, height]
 const out = createCanvas(W, H), g = out.getContext('2d');
-function camera(t, keys) {
-  const at = i => { let j = 1; while (j < keys.length - 1 && i >= keys[j][0]) j++; const a = keys[j - 1], b = keys[j], u = sm((i - a[0]) / (b[0] - a[0] || 1)); return [1, 2, 3, 4].map(n => lerp(a[n] ?? 0.55, b[n] ?? 0.55, u)); };
+function camera(t, keys, early = 0.7) {   // early < 1: reach the next key sooner, then hold; 1 where a walker is followed
+  const at = i => { let j = 1; while (j < keys.length - 1 && i >= keys[j][0]) j++; const a = keys[j - 1], b = keys[j], u = sm((i - a[0]) / (early * (b[0] - a[0]) || 1)); return [1, 2, 3, 4].map(n => lerp(a[n] ?? 0.55, b[n] ?? 0.55, u)); };  // move early, then hold
   const [X, d, z, Z] = at(t), [u, v] = P(X, Z, d);
   const cx = clamp(u, 540 / z, pw - 540 / z), cy = clamp(v - 130 / z, 960 / z, H - 960 / z);
   VIEW = { s: z, ox: 540 - cx * z, oy: 960 - cy * z };
@@ -202,7 +203,7 @@ const nightWalk = path([[0, -0.75, 4.75], [1.7, 0.5, 4.7], [3.2, -0.35, 4.7], [3
 const nightOut = path([[5.5, 1.05, 6.05], [5.95, 1.3, 6.7]]);
 function opening(t) {
   const p = room('bed');
-  camera(t, [[0, -0.55, 4.75, 1.35, 0.65], [1.7, 0.4, 4.7, 1.4, 0.65], [3.15, -0.25, 4.7, 1.3, 0.65], [3.8, 1.2, 6.4, 2.0, 2.3], [4.4, 1.2, 6.4, 2.1, 2.3], [4.85, 0.9, 5.8, 1.45, 0.7], [5.9, 1.1, 6.2, 1.75, 0.75]]);
+  camera(t, [[0, -0.7, 4.75, 2.7, 1.0], [0.75, -0.3, 4.73, 2.5, 1.0], [1.3, 0.2, 4.7, 1.35, 0.65], [1.7, 0.4, 4.7, 1.45, 0.65], [3.15, -0.25, 4.7, 1.3, 0.65], [3.8, 1.2, 6.4, 2.0, 2.3], [4.4, 1.2, 6.4, 2.1, 2.3], [4.85, 0.9, 5.8, 1.45, 0.7], [5.9, 1.1, 6.2, 1.75, 0.75]]);
   back(p); setView(g);
   const open = sm((t - 5.45) / 0.35), o = { x: 1.05, d: 6.05 };
   door(g, 0.85, 1.65, 2.05, 6.4, open, '#a8442c', rc => { if (t >= 5.5) { const w = nightOut(t); if (w.d > 6.38) man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip: rc }); } });
@@ -285,7 +286,7 @@ const upWalk = path([[32.2, -0.25, 4.75], [32.65, 0.7, 4.7], [33.25, 1.05, 6.05]
 const outWalk = path([[34.4, 1.05, 6.05], [35.1, 1.3, 6.7]]);
 function getUp(t) {
   const p = room('bed');
-  camera(t, [[29.2, 1.0, 6.4, 2.0, 2.3], [30.2, 1.0, 6.4, 2.1, 2.3], [30.8, -0.8, 5.35, 1.4, 0.75], [32.2, -0.25, 4.75, 1.3, 0.65], [32.65, 0.7, 4.7, 1.3, 0.65], [33.3, 1.05, 6.0, 1.55, 0.7], [34.4, 1.05, 6.1, 1.75, 0.75], [35.0, 1.2, 6.3, 1.6, 0.7]]);
+  camera(t, [[29.2, 1.0, 6.4, 2.0, 2.3], [30.2, 1.0, 6.4, 2.1, 2.3], [30.8, -0.8, 5.35, 1.4, 0.75], [32.2, -0.25, 4.75, 1.3, 0.65], [32.65, 0.7, 4.7, 1.3, 0.65], [33.3, 1.05, 6.0, 1.55, 0.7], [34.4, 1.05, 6.1, 1.75, 0.75], [35.0, 1.2, 6.3, 1.6, 0.7]], 1);
   back(p); setView(g);
   const open = sm((t - 34.25) / 0.4);
   const o = { x: 1.05, d: 6.05 };
@@ -306,7 +307,7 @@ const balcWalk = path([[34.9, -1.6, 6.7], [35.45, -1.45, 5.1], [37.15, 1.35, 5.1
 function cctvCam(c, t) { const [x, y] = P(2.35, 2.25, 6.15); blob(c, '#e8ecf4', 5, q => q.roundRect(x - 12, y - 30, 40, 22, 6)); blob(c, '#f4f6fa', 6, q => q.roundRect(x - 52, y - 18, 78, 44, 14)); oval(c, x - 44, y + 4, 15, 15, '#14161c', 4); if ((t * 2) % 1 < 0.6) oval(c, x + 14, y - 5, 6, 6, '#ff2a20'); }
 function balcony(t) {
   const p = room('balc'); const w = balcWalk(t);
-  camera(t, [[35.0, -1.4, 5.6, 1.35, 0.75], [35.5, -1.2, 5.1, 1.25, 0.7], [37.1, 1.3, 5.1, 1.25, 0.7], [37.95, 1.55, 5.7, 1.45, 0.75]]);
+  camera(t, [[35.0, -1.4, 5.6, 1.35, 0.75], [35.5, -1.2, 5.1, 1.25, 0.7], [37.1, 1.3, 5.1, 1.25, 0.7], [37.95, 1.55, 5.7, 1.45, 0.75]], 1);
   back(p); setView(g); cctvCam(g, t);
   const clip = w.d > 6.15 ? rectOf((w.x < 0 ? -1.6 : 1.6) - 0.46, (w.x < 0 ? -1.6 : 1.6) + 0.46, 2.05, 6.2) : null;
   man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip }); front(p);
@@ -318,7 +319,7 @@ const thru = path([[39.9, -1.22, 6.75], [40.6, -1.15, 5.9], [41.5, -0.75, 4.8], 
 function breeze(c, t) { const [x, y] = P(-0.5, 0.92, 5.94); c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(220,240,255,.65)'; c.lineWidth = 7; for (let i = 0; i < 4; i++) { const ph = (t * 1.1 + i / 4) % 1; c.globalAlpha = Math.sin(ph * Math.PI); c.beginPath(); const x0 = x + 50 + ph * 230, y0 = y - 80 + i * 50; c.moveTo(x0, y0); c.quadraticCurveTo(x0 + 45, y0 - 18, x0 + 95, y0 + 5); c.stroke(); } c.restore(); }
 function couple(t) {
   const p = room('nbed'); const w = thru(t);
-  camera(t, [[37.95, 0.85, 5.45, 1.15, 0.7], [39.2, 0.75, 5.45, 1.05, 0.75], [39.9, -0.9, 6.0, 1.15, 0.8], [41.3, -0.8, 5.2, 1.2, 0.7], [42.45, -1.2, 4.9, 1.2, 0.7]]);
+  camera(t, [[37.95, 0.85, 5.45, 1.15, 0.7], [39.2, 0.75, 5.45, 1.05, 0.75], [39.9, -0.9, 6.0, 1.15, 0.8], [41.3, -0.8, 5.2, 1.2, 0.7], [42.45, -1.2, 4.9, 1.2, 0.7]], 1);
   back(p); setView(g); breeze(g, t);
   man(g, 'pushpa', sleeper(0.55, 5.78, t)); man(g, 'nanna', sleeper(0.08, 5.2, t));
   const sh = { ...heads.nanna };
@@ -381,7 +382,7 @@ const forward = path([[59.5, -1.1, 6.15], [60.4, -0.92, 5.5]]);
 const LIGHT = 58.75;
 function caught(t) {
   const lit = t >= LIGHT, p = room(lit ? 'k_lit' : 'k_taken');
-  camera(t, [[57.3, -1.1, 6.2, 1.45, 0.8], [58.2, -0.95, 6.3, 1.9, 0.9], [58.7, -0.95, 6.3, 2.0, 0.9], [59.6, -0.55, 5.5, 1.1, 0.65], [61.6, -0.5, 5.45, 1.18, 0.65], [62.3, -0.4, 5.4, 1.3, 0.7], [63.6, -0.4, 5.4, 1.35, 0.7], [64.1, -0.9, 5.5, 1.6, 0.85], [65.4, -0.9, 5.5, 1.7, 0.88], [66.1, -0.45, 5.4, 1.25, 0.7], [67.5, -0.45, 5.4, 1.3, 0.7], [69.1, -0.45, 5.4, 1.35, 0.7]]);
+  camera(t, [[57.3, -1.1, 6.2, 1.45, 0.8], [58.2, -0.95, 6.3, 1.9, 0.9], [58.7, -0.95, 6.3, 2.0, 0.9], [59.6, -0.55, 5.5, 1.1, 0.65], [61.6, -0.5, 5.45, 1.18, 0.65], [62.3, -0.4, 5.4, 1.3, 0.7], [63.6, -0.4, 5.4, 1.35, 0.7], [64.1, -0.9, 5.5, 1.6, 0.85], [65.4, -0.9, 5.5, 1.7, 0.88], [66.1, -0.45, 5.4, 1.25, 0.7], [67.5, -0.45, 5.4, 1.3, 0.7], [69.1, -0.45, 5.4, 1.35, 0.7]], 1);
   back(p);
   cat(t, 'body', !lit);
   const w = t < 59.5 ? peek(t) : forward(t);
@@ -466,7 +467,7 @@ const homeWalk = path([[86.5, 1.62, 6.7], [86.95, 1.4, 5.1], [87.95, -1.4, 5.1],
 function goHome(t) {
   if (t < 88.15) {
     const p = room('balc'), w = homeWalk(t);
-    camera(t, [[86.6, 1.4, 5.4, 1.2, 0.7], [87.9, -1.3, 5.2, 1.2, 0.7], [88.15, -1.4, 5.5, 1.35, 0.75]]);
+    camera(t, [[86.6, 1.4, 5.4, 1.2, 0.7], [87.9, -1.3, 5.2, 1.2, 0.7], [88.15, -1.4, 5.5, 1.35, 0.75]], 1);
     back(p); setView(g); cctvCam(g, t);
     man(g, 'mani', { x: w.x, d: w.d, pose: sleepwalk(w, t), clip: w.d > 6.15 ? rectOf((w.x < 0 ? -1.6 : 1.6) - 0.46, (w.x < 0 ? -1.6 : 1.6) + 0.46, 2.05, 6.2) : null }); front(p);
   } else {
@@ -565,7 +566,7 @@ function frame(t) {
   }
   const i = args.indexOf('--range'), t0 = Number(args[i + 1]), t1 = Math.min(Number(args[i + 2]), END), dst = args[i + 3];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-g', '60', dst], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let f = Math.round(t0 * FPS); f < Math.round(t1 * FPS); f++) { frame(f / FPS); const b = Buffer.from(g.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); }
+  for (let f = Math.round(t0 * FPS); f < Math.round(t1 * FPS); f++) { frame(f / FPS * SPEED); const b = Buffer.from(g.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));
   console.log('rendered', t0, t1, '->', dst);
 })();
