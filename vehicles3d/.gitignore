@@ -1,0 +1,6 @@
+node_modules
+shots
+bundle.js
+page.html
+*.mp3
+*.wav

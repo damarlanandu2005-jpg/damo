@@ -1,0 +1,6 @@
+node_modules
+out
+test
+*.mp3
+sketch/anim.html
+sketch/node_modules

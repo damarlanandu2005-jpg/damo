@@ -1,0 +1,72 @@
+"""python render.py plates.json outdir [--preview] [--only id,id]
+Renders every plate: <id>.jpg (background, all objects) and, if the set has foreground objects, <id>_front.png.
+Also writes <id>.json with the screen position and pixel scale of each character anchor."""
+import bpy, json, math, os, sys, time
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+sys.path.insert(0, os.path.dirname(__file__))
+import kit, sets
+
+args = sys.argv[1:]
+plates = json.load(open(args[0])); out = args[1]
+preview = "--preview" in args
+only = args[args.index("--only") + 1].split(",") if "--only" in args else None
+os.makedirs(out, exist_ok=True)
+for p in plates:
+    if only and p["id"] not in only:
+        continue
+    if not preview and "--force" not in args and os.path.exists(f"{out}/{p['id']}.json"):
+        continue
+    t0 = time.time()
+    kit.reset()
+    getattr(sets, p["set"])(**p.get("args", {}))
+    sc = bpy.context.scene
+    W_, H_ = p.get("res", [1188, 2112])
+    WID, HEI = (W_ // 3, H_ // 3) if preview else (W_, H_)
+    cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36
+    cam.lens = p["lens"]
+    co = bpy.data.objects.new("c", cam); kit.link(co); sc.camera = co
+    co.location = p["cam"]
+    co.rotation_euler = (Vector(p["aim"]) - Vector(p["cam"])).to_track_quat("-Z", "Y").to_euler()
+    if p.get("dof"):
+        cam.dof.use_dof = True; cam.dof.focus_distance = (Vector(p["aim"]) - Vector(p["cam"])).length; cam.dof.aperture_fstop = p["dof"]
+    # invisible-to-camera bodies so the 2D characters cast real shadows
+    for ch in p.get("chars", []):
+        if ch.get("noshadow"):
+            continue
+        x, y, z = ch["at"]; h = ch.get("h", 1.5)
+        for o in (kit.ball(x, y + 0.05, z + h * 0.27, h * 0.13, kit.M("#808080"), h * 0.06, h * 0.27),
+                  kit.ball(x, y + 0.05, z + h * 0.72, h * 0.19, kit.M("#808080"), h * 0.08, h * 0.2)):
+            o.visible_camera = False; o.visible_glossy = False
+    sc.render.engine = "CYCLES"
+    cy = sc.cycles
+    cy.device = "CPU"; cy.samples = 10 if preview else p.get("samples", 24)
+    cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.1 if preview else p.get("noise", 0.06)
+    cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
+    cy.max_bounces = 5; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 5; cy.transparent_max_bounces = 6
+    cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 6.0
+    sc.render.resolution_x, sc.render.resolution_y = WID, HEI
+    sc.view_settings.view_transform = "AgX"
+    sc.view_settings.look = "AgX - Medium High Contrast"
+    sc.view_settings.exposure = p.get("ev", 0.35)
+    sc.render.use_persistent_data = True
+    bpy.context.view_layer.update()
+    mw = co.matrix_world
+    camrec = dict(loc=list(mw.translation), rot=[list(mw.col[k])[:3] for k in range(3)], f=cam.lens / 36 * H_, w=W_, h=H_)
+    sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
+    sc.render.image_settings.color_mode = "RGB"
+    sc.render.film_transparent = False
+    sc.render.filepath = f"{out}/{p['id']}.jpg"
+    bpy.ops.render.render(write_still=True)
+    front = [o for o in sc.collection.objects if o.get("front")]
+    has_front = bool(front) and p.get("front", True)
+    if has_front:
+        for o in sc.collection.objects:
+            if o.type in ("MESH", "CURVE") and not o.get("front"):
+                o.is_holdout = True
+        sc.render.film_transparent = True
+        sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
+        sc.render.filepath = f"{out}/{p['id']}_front.png"
+        bpy.ops.render.render(write_still=True)
+    json.dump(dict(cam=camrec, front=has_front), open(f"{out}/{p['id']}.json", "w"))
+    print(f"PLATE {p['id']} {time.time() - t0:.1f}s", flush=True)

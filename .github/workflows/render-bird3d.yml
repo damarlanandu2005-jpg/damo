@@ -1,0 +1,57 @@
+name: render-bird3d
+on:
+  push:
+    branches: ["claude/story3d"]
+    paths: ["bird3d/**", ".github/workflows/render-bird3d.yml"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    defaults:
+      run:
+        working-directory: bird3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Same libraries, same browser
+        run: |
+          npm ci --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Render this part
+        run: node render.mjs ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: bird3d/out
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: out, merge-multiple: true}
+      - name: Join the parts and publish the result to a side branch
+        run: |
+          total=$(grep -ho '"total":[0-9]*' out/part*.json | head -1 | cut -d: -f2)
+          test "$(ls out/wf | wc -l)" -eq "$total"
+          which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          mkdir -p result
+          ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p result/silent.mp4
+          pip install -q numpy
+          python3 bird3d/audio.py result/sfx.wav
+          ffmpeg -v error -i result/silent.mp4 -i result/sfx.wav -filter_complex '[1:a]loudnorm=I=-14:TP=-1.5[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -movflags +faststart result/with_sfx.mp4
+          cat out/part*.json > result/parts.json
+          cd result && git init -q && git checkout -q -b claude/bird3d-result
+          git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "bird3d render for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/bird3d-result

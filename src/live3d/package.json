@@ -1,0 +1,1 @@
+{"name":"live3d","private":true,"type":"module","dependencies":{"three":"0.170.0","playwright":"1.63.0"}}

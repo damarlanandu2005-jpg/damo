@@ -1,0 +1,9 @@
+node_modules
+sheets
+bundle.js
+page.html
+check/
+frames/
+film.bundle.js
+film.html
+__pycache__/

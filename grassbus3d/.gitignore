@@ -1,0 +1,9 @@
+node_modules/
+out/
+test/
+bundle.js
+page.html
+*.mp3
+*.wav
+*.mp4
+*.jpg
