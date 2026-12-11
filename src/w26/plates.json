@@ -1,0 +1,1335 @@
+[
+ {
+  "id": "k_eat",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -0.05,
+   -4.3,
+   1.5
+  ],
+  "aim": [
+   -0.05,
+   0.4,
+   1.1
+  ],
+  "lens": 58,
+  "ev": 1.45,
+  "chars": [
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sit"
+  ],
+  "marks": {
+   "rice": [
+    -0.12,
+    -0.14,
+    0.66
+   ]
+  }
+ },
+ {
+  "id": "k_face",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -0.12,
+   -2.5,
+   1.3
+  ],
+  "aim": [
+   -0.12,
+   0.42,
+   0.98
+  ],
+  "lens": 66,
+  "ev": 1.45,
+  "chars": [
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sit"
+  ],
+  "marks": {},
+  "dof": 1.6
+ },
+ {
+  "id": "b_clock",
+  "set": "bedroom",
+  "args": {},
+  "cam": [
+   -0.02,
+   -0.6,
+   2.18
+  ],
+  "aim": [
+   -0.02,
+   1.6,
+   2.18
+  ],
+  "lens": 80,
+  "ev": 1.2,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "under": [
+    -0.02,
+    1.55,
+    1.92
+   ]
+  },
+  "dof": 2
+ },
+ {
+  "id": "b_wide",
+  "set": "bedroom",
+  "args": {},
+  "cam": [
+   0,
+   -4.4,
+   1.55
+  ],
+  "aim": [
+   -0.1,
+   0.6,
+   1
+  ],
+  "lens": 55,
+  "ev": 1.25,
+  "chars": [
+   {
+    "at": [
+     0.8,
+     0.45,
+     0.62
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     -0.35,
+     0.4,
+     -0.05
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0,
+     -0.3,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   },
+   {
+    "at": [
+     0.75,
+     -0.3,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "lie",
+   "up",
+   "floor",
+   "exit"
+  ],
+  "marks": {
+   "seat": [
+    -0.35,
+    0.18,
+    0.5
+   ]
+  }
+ },
+ {
+  "id": "h_open",
+  "set": "hall",
+  "args": {
+   "opened": true
+  },
+  "cam": [
+   0,
+   -4.6,
+   1.4
+  ],
+  "aim": [
+   0,
+   0.8,
+   1.15
+  ],
+  "lens": 55,
+  "ev": 1.1,
+  "chars": [
+   {
+    "at": [
+     0.55,
+     -0.2,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0,
+     1.45,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "a",
+   "b"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "n_wide",
+  "set": "nbed",
+  "args": {},
+  "cam": [
+   0,
+   -4.5,
+   1.6
+  ],
+  "aim": [
+   0.05,
+   0.6,
+   1
+  ],
+  "lens": 52,
+  "ev": 1.3,
+  "chars": [
+   {
+    "at": [
+     1.05,
+     -0.55,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     -0.75,
+     -0.55,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.68,
+     0.35,
+     0.56
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.68,
+     0.85,
+     0.76
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     -0.42,
+     0.45,
+     -0.02
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "w0",
+   "w1",
+   "lie1",
+   "lie2",
+   "up"
+  ],
+  "marks": {
+   "seat": [
+    -0.4,
+    0.2,
+    0.55
+   ],
+   "fan": [
+    0.95,
+    0.32,
+    0.72
+   ]
+  }
+ },
+ {
+  "id": "n_fan",
+  "set": "nbed",
+  "args": {},
+  "cam": [
+   0.8,
+   -1.9,
+   1.05
+  ],
+  "aim": [
+   0.85,
+   0.5,
+   0.75
+  ],
+  "lens": 60,
+  "ev": 1.35,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "fan": [
+    0.95,
+    0.32,
+    0.72
+   ]
+  },
+  "dof": 1.4
+ },
+ {
+  "id": "k_fridge",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "fridge_open": true,
+   "table": false
+  },
+  "cam": [
+   0.2,
+   -4,
+   1.4
+  ],
+  "aim": [
+   0.42,
+   0.9,
+   0.95
+  ],
+  "lens": 58,
+  "ev": 1.2,
+  "chars": [
+   {
+    "at": [
+     0.16,
+     0.55,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   },
+   {
+    "at": [
+     -0.9,
+     0.4,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "at",
+   "from"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_fridge_close",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "fridge_open": true,
+   "table": false
+  },
+  "cam": [
+   0.35,
+   -2.1,
+   1.15
+  ],
+  "aim": [
+   0.66,
+   0.9,
+   0.9
+  ],
+  "lens": 55,
+  "ev": 1,
+  "chars": [
+   {
+    "at": [
+     0.22,
+     0.6,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "at"
+  ],
+  "marks": {
+   "cold": [
+    0.72,
+    0.87,
+    0.9
+   ]
+  }
+ },
+ {
+  "id": "k_door",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -0.6,
+   -4.6,
+   1.55
+  ],
+  "aim": [
+   -0.72,
+   0.5,
+   1.12
+  ],
+  "lens": 50,
+  "ev": 1.45,
+  "chars": [
+   {
+    "at": [
+     -1.36,
+     0.95,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   },
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "door",
+   "sit"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_door_lit",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -0.6,
+   -4.6,
+   1.55
+  ],
+  "aim": [
+   -0.72,
+   0.5,
+   1.12
+  ],
+  "lens": 50,
+  "ev": 0.35,
+  "chars": [
+   {
+    "at": [
+     -1.36,
+     0.95,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   },
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "door",
+   "sit"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_uncle",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -1,
+   -2.6,
+   1.3
+  ],
+  "aim": [
+   -1.3,
+   0.95,
+   1
+  ],
+  "lens": 62,
+  "ev": 0.35,
+  "chars": [
+   {
+    "at": [
+     -1.36,
+     0.95,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   }
+  ],
+  "anchorNames": [
+   "door"
+  ],
+  "marks": {},
+  "dof": 1.8
+ },
+ {
+  "id": "k_eat_lit",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -0.05,
+   -4.3,
+   1.5
+  ],
+  "aim": [
+   -0.05,
+   0.4,
+   1.1
+  ],
+  "lens": 58,
+  "ev": 0.35,
+  "chars": [
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sit"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_face_lit",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -0.12,
+   -2.5,
+   1.3
+  ],
+  "aim": [
+   -0.12,
+   0.42,
+   0.98
+  ],
+  "lens": 66,
+  "ev": 0.35,
+  "chars": [
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sit"
+  ],
+  "marks": {},
+  "dof": 1.6
+ },
+ {
+  "id": "k_two",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   0.2,
+   -4.6,
+   1.55
+  ],
+  "aim": [
+   0.14,
+   0.7,
+   1.18
+  ],
+  "lens": 54,
+  "ev": 0.3,
+  "chars": [
+   {
+    "at": [
+     -0.12,
+     0.42,
+     0.06
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.68,
+     0.45,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   }
+  ],
+  "anchorNames": [
+   "sit",
+   "unc"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_walk",
+  "set": "kitchen",
+  "args": {
+   "state": "night"
+  },
+  "cam": [
+   0,
+   -4.7,
+   1.55
+  ],
+  "aim": [
+   0,
+   0.6,
+   1.15
+  ],
+  "lens": 50,
+  "ev": 1.45,
+  "chars": [
+   {
+    "at": [
+     -1.15,
+     0.55,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.05,
+     0.55,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "a",
+   "b"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "k_curd",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -0.55,
+   -1.35,
+   1.12
+  ],
+  "aim": [
+   -0.55,
+   -0.06,
+   0.66
+  ],
+  "lens": 70,
+  "ev": 1.7,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "rice": [
+    -0.57,
+    -0.06,
+    0.7
+   ]
+  },
+  "dof": 1.2
+ },
+ {
+  "id": "k_rice",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   0.3,
+   -1.35,
+   1.15
+  ],
+  "aim": [
+   0.3,
+   0.05,
+   0.72
+  ],
+  "lens": 68,
+  "ev": 1.7,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "rice": [
+    0.3,
+    0.05,
+    0.78
+   ]
+  },
+  "dof": 1.2
+ },
+ {
+  "id": "k_plate",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -0.12,
+   -0.95,
+   1.4
+  ],
+  "aim": [
+   -0.12,
+   -0.14,
+   0.62
+  ],
+  "lens": 62,
+  "ev": 1.7,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "rice": [
+    -0.14,
+    -0.14,
+    0.68
+   ]
+  },
+  "dof": 2
+ },
+ {
+  "id": "k_plate_lit",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -0.12,
+   -0.95,
+   1.4
+  ],
+  "aim": [
+   -0.12,
+   -0.14,
+   0.62
+  ],
+  "lens": 62,
+  "ev": -0.55,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "p1": [
+    0,
+    -0.19,
+    0.64
+   ],
+   "p2": [
+    0.01,
+    -0.12,
+    0.64
+   ]
+  },
+  "dof": 2
+ },
+ {
+  "id": "k_plate_pk",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true,
+   "pickle": 2
+  },
+  "cam": [
+   -0.12,
+   -0.95,
+   1.4
+  ],
+  "aim": [
+   -0.12,
+   -0.14,
+   0.62
+  ],
+  "lens": 62,
+  "ev": -0.55,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "p1": [
+    0,
+    -0.19,
+    0.64
+   ],
+   "p2": [
+    0.01,
+    -0.12,
+    0.64
+   ]
+  },
+  "dof": 2
+ },
+ {
+  "id": "k_plate_empty",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": false
+  },
+  "cam": [
+   -0.12,
+   -0.95,
+   1.4
+  ],
+  "aim": [
+   -0.12,
+   -0.14,
+   0.62
+  ],
+  "lens": 62,
+  "ev": -0.7,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "rice": [
+    -0.12,
+    -0.14,
+    0.62
+   ]
+  },
+  "dof": 2
+ },
+ {
+  "id": "k_switch",
+  "set": "kitchen",
+  "args": {
+   "state": "night",
+   "plate": true
+  },
+  "cam": [
+   -1.14,
+   0.25,
+   1.46
+  ],
+  "aim": [
+   -1.19,
+   1.6,
+   1.36
+  ],
+  "lens": 78,
+  "ev": 1.6,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "sw": [
+    -1.245,
+    1.55,
+    1.34
+   ]
+  }
+ },
+ {
+  "id": "k_switch_on",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   -1.14,
+   0.25,
+   1.46
+  ],
+  "aim": [
+   -1.19,
+   1.6,
+   1.36
+  ],
+  "lens": 78,
+  "ev": 0.2,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "sw": [
+    -1.245,
+    1.55,
+    1.34
+   ]
+  }
+ },
+ {
+  "id": "k_jar",
+  "set": "kitchen",
+  "args": {
+   "state": "lit",
+   "plate": true
+  },
+  "cam": [
+   0.45,
+   -1,
+   1.85
+  ],
+  "aim": [
+   0.76,
+   1.08,
+   1.82
+  ],
+  "lens": 72,
+  "ev": 0.2,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "jar": [
+    0.7,
+    0.98,
+    1.97
+   ]
+  },
+  "dof": 1.4
+ },
+ {
+  "id": "h_latch0",
+  "set": "hall",
+  "args": {
+   "latch": 0
+  },
+  "cam": [
+   0.36,
+   -0.05,
+   1.16
+  ],
+  "aim": [
+   0.36,
+   1.64,
+   1.11
+  ],
+  "lens": 66,
+  "ev": 1.1,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "knob": [
+    0.44,
+    1.52,
+    1.09
+   ]
+  },
+  "dof": 1.8
+ },
+ {
+  "id": "h_latch1",
+  "set": "hall",
+  "args": {
+   "latch": 1
+  },
+  "cam": [
+   0.36,
+   -0.05,
+   1.16
+  ],
+  "aim": [
+   0.36,
+   1.64,
+   1.11
+  ],
+  "lens": 66,
+  "ev": 1.1,
+  "chars": [],
+  "anchorNames": [],
+  "marks": {
+   "knob": [
+    0.35,
+    1.52,
+    1.09
+   ]
+  },
+  "dof": 1.8
+ },
+ {
+  "id": "bal_wide",
+  "set": "balcony",
+  "args": {},
+  "cam": [
+   0,
+   -4.6,
+   1.65
+  ],
+  "aim": [
+   0,
+   0.6,
+   1.15
+  ],
+  "lens": 50,
+  "ev": 1.2,
+  "chars": [
+   {
+    "at": [
+     -1.2,
+     0.3,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.55,
+     0.3,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "a",
+   "b"
+  ],
+  "marks": {
+   "cctv": [
+    0.99,
+    0.5,
+    2.24
+   ]
+  }
+ },
+ {
+  "id": "bal_door",
+  "set": "balcony",
+  "args": {},
+  "cam": [
+   0.55,
+   -3.5,
+   1.5
+  ],
+  "aim": [
+   0.95,
+   0.8,
+   1.12
+  ],
+  "lens": 55,
+  "ev": 1.2,
+  "chars": [
+   {
+    "at": [
+     0.45,
+     0.15,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     1.3,
+     1.15,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "a",
+   "b"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "o_wide_bg",
+  "set": "office",
+  "args": {},
+  "cam": [
+   0,
+   -4.5,
+   1.7
+  ],
+  "aim": [
+   0,
+   0.5,
+   1.1
+  ],
+  "lens": 52,
+  "ev": 0,
+  "chars": [
+   {
+    "at": [
+     0,
+     0.5,
+     0.1
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.72,
+     0.7,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   }
+  ],
+  "anchorNames": [
+   "sit",
+   "boss"
+  ],
+  "marks": {}
+ },
+ {
+  "id": "o_close",
+  "set": "office",
+  "args": {},
+  "cam": [
+   0,
+   -2.8,
+   1.35
+  ],
+  "aim": [
+   0,
+   0.45,
+   1.02
+  ],
+  "lens": 62,
+  "ev": 0,
+  "chars": [
+   {
+    "at": [
+     0,
+     0.5,
+     0.1
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sit"
+  ],
+  "marks": {},
+  "dof": 1.8
+ },
+ {
+  "id": "sink",
+  "set": "sink",
+  "args": {},
+  "cam": [
+   0.05,
+   -2.4,
+   1.5
+  ],
+  "aim": [
+   0.05,
+   1.4,
+   1.08
+  ],
+  "lens": 52,
+  "ev": 0.3,
+  "chars": [
+   {
+    "at": [
+     -0.14,
+     1.34,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   }
+  ],
+  "anchorNames": [
+   "at"
+  ],
+  "marks": {
+   "basin": [
+    0.2,
+    1.3,
+    0.88
+   ]
+  }
+ },
+ {
+  "id": "h_morning",
+  "set": "hall",
+  "args": {
+   "morning": true,
+   "door": false
+  },
+  "cam": [
+   0,
+   -4.4,
+   1.55
+  ],
+  "aim": [
+   0,
+   0.5,
+   1.08
+  ],
+  "lens": 53,
+  "ev": 0,
+  "chars": [
+   {
+    "at": [
+     -0.25,
+     0.45,
+     -0.12
+    ],
+    "h": 1.5,
+    "noshadow": true
+   },
+   {
+    "at": [
+     0.55,
+     -0.15,
+     0
+    ],
+    "h": 1.5,
+    "noshadow": false
+   }
+  ],
+  "anchorNames": [
+   "sofa",
+   "unc"
+  ],
+  "marks": {
+   "seat": [
+    -0.25,
+    0.14,
+    0.5
+   ]
+  }
+ },
+ {
+  "id": "h_morning_close",
+  "set": "hall",
+  "args": {
+   "morning": true,
+   "door": false
+  },
+  "cam": [
+   -0.22,
+   -2.4,
+   1.3
+  ],
+  "aim": [
+   -0.22,
+   0.45,
+   1
+  ],
+  "lens": 60,
+  "ev": 0,
+  "chars": [
+   {
+    "at": [
+     -0.25,
+     0.45,
+     -0.12
+    ],
+    "h": 1.5,
+    "noshadow": true
+   }
+  ],
+  "anchorNames": [
+   "sofa"
+  ],
+  "marks": {
+   "seat": [
+    -0.25,
+    0.14,
+    0.5
+   ]
+  },
+  "dof": 1.8
+ }
+]
