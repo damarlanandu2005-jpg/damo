@@ -1,5 +1,4 @@
 // The stickman: big round hand-drawn head, bean body with a curved hip, thin black limbs, dot hands. All our own cast.
-import {drawNandu} from '../assets3d/nandu/stickman.js';
 export const TAU = Math.PI * 2, INK = '#17101a';
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -121,8 +120,8 @@ function body(c, sp) {
 
 /* ---------- the whole person. origin = ground between the feet, y up ---------- */
 export const rest = (o = {}) => ({hip: [0, 0.46], lean: 0, tilt: 0, yaw: 0, hA: [0.27, 0.46], hB: [-0.27, 0.46], fA: [0.11, 0.02], fB: [-0.11, 0.02], eA: 1, eB: -1, kA: 1, kB: -1, face: FACE.neutral, ...o});
-// The Nandu cast now plays every part (see assets3d/nandu); the old stickman drawing is kept below, unused.
-export const drawStick = (c, sp, p) => drawNandu(c, sp, p, {hats, cast: CAST});
+// The stickman drawing used by this story.
+export const drawStick = (c, sp, p) => drawStickman(c, sp, p);
 function drawStickman(c, sp, p) {
   const hip = p.hip, rot = (x, y) => [hip[0] + x * Math.cos(-p.lean) - y * Math.sin(-p.lean), hip[1] + x * Math.sin(-p.lean) + y * Math.cos(-p.lean)];
   const shA = rot(0.14, 0.36), shB = rot(-0.14, 0.36), neck = rot(0, 0.47), head = [neck[0] + Math.sin(p.lean + p.tilt) * 0.2, neck[1] + Math.cos(p.lean + p.tilt) * 0.2];

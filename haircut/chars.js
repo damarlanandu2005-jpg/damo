@@ -1,7 +1,7 @@
 // One skeleton, one face system, many people. Metres, feet at y = 0, faces screen-right (mirror the canvas to face left).
 import {C} from './look.js';
-// The Nandu cast plays every part (see assets3d/nandu); the old drawing is kept below, unused.
-import {rest, reach, drawMani, wear} from '../assets3d/nandu/index.js';
+// Characters: private copy of the older 5-person code in ./legacy_char (to be replaced by characters/mani, the 18-person rig).
+import {rest, reach, drawMani, wear} from './legacy_char/index.js';
 export const INK = C.ink, TAU = Math.PI * 2;
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 export const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };

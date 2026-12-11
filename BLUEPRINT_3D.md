@@ -1,3 +1,5 @@
+> NOTE (2026-12-12): the 5-person Nandu cast and the `nandutalks` folder were removed. The 3D folders draw the original stickman again; the Mani cast is the 18-person rig in `characters/mani/`. The merged blueprint is `PINNED/blueprint/`. This file is kept as background reading.
+
 # 3D story videos: how we work and why
 
 **Branch `nandutalks`: the Nandu cast (mani, pushpa, amma, nanna, vijay) replaces the stickman in every 3D folder. See assets3d/nandu/README.md.**
