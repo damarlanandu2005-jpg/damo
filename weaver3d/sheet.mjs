@@ -1,0 +1,37 @@
+// check sheet: node sheet.mjs  (farmer poses and faces; the bird and the nest from several angles)
+import {chromium} from 'playwright';
+import {execSync} from 'node:child_process';
+import {writeFileSync} from 'node:fs';
+writeFileSync('sheet_in.js', `
+import {drawStick, RAMAIAH} from './stick.js';
+import * as A from './acting.js';
+import {THREE} from './kit.js';
+import {weaver} from './bird.js';
+import {nest} from './nest.js';
+const cv = document.createElement('canvas'); cv.width = 2000; cv.height = 2300; document.body.append(cv); const c = cv.getContext('2d');
+c.fillStyle = '#c9a877'; c.fillRect(0, 0, 2000, 2300);
+const put = (x, y, s, p, label) => { c.save(); c.translate(x, y); c.scale(s, -s); c.lineJoin = c.lineCap = 'round'; drawStick(c, RAMAIAH, p); c.restore(); c.fillStyle = '#201414'; c.font = '24px sans-serif'; c.fillText(label, x - 70, y + 36); };
+const row = (y, list) => list.forEach(([label, p], i) => put(170 + i * 280, y, 230, p, label));
+row(360, [['walk sad side', A.walk('side', 0.1, 'sad')], ['walk sad 3/4', A.walk('three', 0.2, 'sad')], ['walk sad front', A.walk('front', 0.2, 'sad')], ['walk sad back', A.walk('back', 0.2, 'sad')], ['walk firm side', A.walk('side', 0.1, 'firm')], ['walk firm front', A.walk('front', 0.2, 'firm')], ['walk firm back', A.walk('back', 0.2, 'firm')]]);
+row(740, [['stand front', A.stand('front', 0)], ['sit front', A.sit('front', 0)], ['sit 3/4 low', A.sit('three', 0, {head: 1})], ['sit side low', A.sit('side', 0, {head: 1})], ['look up 3/4', A.sit('three', 0, {lift: 1, mood: A.F.curious})], ['shelter front', A.shelter('front', 0)], ['shelter side', A.shelter('side', 0)]]);
+row(1140, [['shelter 3/4', A.shelter('three', 0)], ['crouch side', A.crouch('side', 0, 1, {hold: 'torn'})], ['crouch 3/4', A.crouch('three', 0, 1, {hold: 'torn'})], ['crouch front', A.crouch('front', 0, 1, {hold: 'torn'})], ['tie 0.35', A.tie('front', 0, 0.35)], ['tie 0.65', A.tie('front', 0, 0.65)], ['turban', A.tie('three', 0, 1)]]);
+row(1520, Object.keys(A.F).slice(0, 7).map((k) => [k, A.stand('front', 0, {mood: A.F[k]})]));
+const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(500, 600); r.toneMapping = THREE.NeutralToneMapping;
+const shot = (obj, from, look, x, y) => { const s = new THREE.Scene(); s.background = new THREE.Color('#9cc8e8'); s.add(new THREE.HemisphereLight('#ffffff', '#806040', 1.6)); const d = new THREE.DirectionalLight('#fff0d0', 2.6); d.position.set(2, 3, 4); s.add(d); s.add(obj); const cam = new THREE.PerspectiveCamera(30, 5 / 6, 0.01, 20); cam.position.set(...from); cam.lookAt(...look); r.render(s, cam); c.drawImage(r.domElement, x, y); s.remove(obj); };
+const b = weaver();
+shot(b, [0.75, 0.2, 0.0], [0, 0.09, 0], 0, 1580); b.userData.pose({strip: true, brow: 1}); shot(b, [0.25, 0.2, 0.75], [0, 0.08, 0], 500, 1580);
+b.userData.pose({flap: 1.2, strip: true}); shot(b, [0.5, 0.35, 0.65], [0, 0.1, 0], 1000, 1580); b.userData.pose({puff: 1, shut: true, headPitch: -0.5}); shot(b, [0.45, 0.15, 0.6], [0, 0.08, 0], 1500, 1580);
+c.fillStyle = '#c9a877';
+const n = nest(); const ns = (build, dmg, x) => { n.userData.ground(-1.25); n.userData.set(build, dmg); shot(n, [0, -0.45, 2.7], [0, -0.55, 0], x, 1760 + 300); };
+cv.height; const small = document.createElement('canvas');
+[[0.12, 0], [0.45, 0], [1, 0], [1, 0.8]].forEach(([bd, d], i) => { n.userData.ground(-1.1); n.userData.set(bd, d); const s = new THREE.Scene(); s.background = new THREE.Color('#9cc8e8'); s.add(new THREE.HemisphereLight('#ffffff', '#806040', 1.6)); const l = new THREE.DirectionalLight('#fff0d0', 2.6); l.position.set(2, 3, 4); s.add(l, n); const cam = new THREE.PerspectiveCamera(30, 5 / 6, 0.01, 20); cam.position.set(0.3, -0.35, 2.4); cam.lookAt(0, -0.55, 0); r.render(s, cam); c.drawImage(r.domElement, i * 500, 2180 - 500, 500, 600); });
+window.done = true;`);
+let src = (await import('node:fs')).readFileSync('sheet_in.js', 'utf8').replace('cv.height = 2300', 'cv.height = 2800').replace('fillRect(0, 0, 2000, 2300)', 'fillRect(0, 0, 2000, 2800)').replaceAll('2180 - 500', '2190');
+writeFileSync('sheet_in.js', src);
+execSync('npx esbuild sheet_in.js --bundle --format=iife --outfile=sheet_b.js --log-level=warning');
+writeFileSync('sheet.html', '<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="sheet_b.js"></script></body>');
+const br = await chromium.launch({executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const p = await br.newPage({viewport: {width: 2000, height: 2800}});
+p.on('pageerror', (e) => { console.log(e.message); process.exit(1); });
+await p.goto('file://' + process.cwd() + '/sheet.html'); await p.waitForFunction('window.done', null, {timeout: 200000});
+await p.screenshot({path: 'sheet.png'}); await br.close();

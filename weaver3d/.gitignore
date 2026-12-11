@@ -1,0 +1,14 @@
+node_modules/
+out/
+test/
+bundle.js
+page.html
+*.mp4
+*.wav
+*.mp3
+sheet_in.js
+sheet_b.js
+sheet.html
+sheet.png
+survey.jpg
+__pycache__/
