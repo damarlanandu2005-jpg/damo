@@ -1,0 +1,21 @@
+id,title,engine,folder,channel,status,quality
+bird3d,Why a bird on a wire is safe (snake and pole),B 3D folder,bird3d,,uploaded,
+biryani3d,"Free biryani, gate-crasher at a function",B 3D folder,biryani3d,,uploaded,
+bus3d,Fake sleep for the window seat,B 3D folder,bus3d,,uploaded,
+dopamine3d,"2 AM CEO, 8 AM corpse",B 3D folder,dopamine3d,,uploaded,
+f1_3d,The last one still going (F1),B 3D folder,f1_3d,,uploaded,
+flood3d,The wave that wasn't water,B 3D folder,flood3d,,uploaded,
+grassbus3d,Grass and old bus test,B 3D folder,grassbus3d,,uploaded,reference
+lightning3d,"Lightning: car safe, tree danger",B 3D folder,lightning3d,,uploaded,
+photo3d,Camera with no memory card,B 3D folder,photo3d,,uploaded,
+rent3d,"Suresh's ghost plan, owner pays tenant",B 3D folder,rent3d,,uploaded,
+scale3d,Weighing machine that always says 60,B 3D folder,scale3d,,uploaded,
+story3d,Honey in the keyhole,B 3D folder,story3d,,uploaded,
+traffic3d,Town that removed every traffic light,B 3D folder,traffic3d,,uploaded,needs work
+train3d,Suresh's Sankranti train-ticket tricks,B 3D folder,train3d,,uploaded,
+vehicles3d,Vehicles tour (16:9),B 3D folder,vehicles3d,,uploaded,
+station3d,Station tour (16:9),B 3D folder,station3d,,uploaded,reference
+weaver3d,Farmer and weaver bird,B 3D folder,weaver3d,,uploaded,reference
+haircut,Barber shop haircut,B 3D folder,haircut,,uploaded,reference
+w26,Sleepwalker eats curd rice next door (Telugu),C live 3D,src/live3d + src/w26,mani,"built, review 7/10, not uploaded yet",
+"w01-w25, s1-s3, t1-t5",2D stories (see content/tracker.csv),A 2D Python,src/,,uploaded,

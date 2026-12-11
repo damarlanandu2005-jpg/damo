@@ -1,0 +1,14 @@
+{
+  "name": "steel_glass",
+  "settings": {"size": "small", "dent": 0.0, "colour": "steel"},
+  "looks_checked": ["poor", "middle"],
+  "rules": {
+    "material": "steel_shiny",
+    "light": "bright highlight, reflects lamps",
+    "physics": "falls from table edge, one bounce, rolls",
+    "sound": "clank"
+  },
+  "checks": {"alone": "2026-12-12", "in_scene": "w26", "moving": "w26"},
+  "used_in": ["w26"],
+  "tags": ["kitchen", "steel", "night"]
+}

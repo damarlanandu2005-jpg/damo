@@ -1,3 +1,4 @@
 node_modules/
 stills/
 out/*.mp4
+out/sets.json

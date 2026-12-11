@@ -1,0 +1,10 @@
+{
+  "channel": "mani",
+  "character_set": "characters/mani",
+  "cast_rig": "characters/mani/rig.js",
+  "watermark_text": "MANI UNTOLD",
+  "logo": "channels/mani/logo.png",
+  "title_pill": "set per video (never reveals the twist)",
+  "end_card": "TBD by owner",
+  "note": "logo.png is a copy of src/live3d/logo.png used in the sleepwalker video"
+}

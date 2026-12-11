@@ -1,4 +1,25 @@
-# damo: how we work (read this first in every new session)
+# damo: read this first in every new session
+Owner makes faceless YouTube Shorts for two channels (Mani cast, stickman) with Telugu voice, Indian settings and meme sounds. Same 2D character style and 3D world style for both.
+
+## Reading order (new chat)
+1. This file. 2. `PINNED/blueprint/00_how_we_work.md`, then `01_look.md`, `02_checks.md`, `03_library.md`, `04_storage.md`, `05_engines_map.md`.
+3. `channels/<mani|stickman>/channel.json`. If the owner did not say which channel, ASK first.
+4. `videos/MANIFEST.csv` and `content/tracker.csv` (what exists, what was uploaded).
+
+## Where things live
+- `PINNED/blueprint/`: how we work (rarely edited, only with the owner's agreement).
+- `library/`: reusable objects, kits, styles, materials (to be built; empty today). `channels/`: logo, watermark, title style per channel.
+- Engines (still in their old places until the cleanup stage B): `src/` (2D Python), `assets3d/` + one folder per 3D video, `src/live3d/` + `src/w26/` (live 3D, newest method), `characters/mani/` (Mani rig and sheets).
+- `videos/`: manifest only, no mp4 or voice files. Big files go to the private Kaggle datasets (backup `damo-archive-2026-12` has every old branch and render).
+- Repo is PUBLIC: never commit third-party files, voice recordings or big files. Branch `consolidate` is the cleaned repo; old branches are backed up in Kaggle.
+
+## Standing rules (owner's)
+Original content only. No paid services or sign-ups without asking. No whoosh sounds. Mouths move only in quoted dialogue. Do not touch uploaded videos. Never commit the Ricks Clips skill files (ideas only, in our words). Never reveal the twist in a title or thumbnail. Commits end with:
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Claude-Session: <the session url you are given>
+
+---
+# Engine A (2D Python) details (the previous CLAUDE.md, still valid for w01-w25 style videos)
 **This is the `consolidate` branch: 2D engine (src/), 3D engine (assets3d/ + one folder per video, see BLUEPRINT_3D.md), and the live-3D sleepwalker (src/w26, src/live3d) together. Nothing was changed, only gathered. See docs/CONSOLIDATION.md.**
 Owner makes faceless YouTube Shorts (9:16, flat 2D cartoon, round-white-head characters, word-by-word captions) at zero extra cost.
 Repo: damarlanandu2005-jpg/damo (now PUBLIC: never commit third-party files or voice recordings; big files go to the private Kaggle dataset, see docs/CONSOLIDATION.md). Full detail: docs/12_workflow.md. Start a new chat by reading this file and docs/12_workflow.md, then content/tracker.csv.
