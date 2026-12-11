@@ -1,0 +1,55 @@
+name: w26-live
+# Live 3D version of w26: 20 jobs film a slice each, 1 job joins them. Silent picture goes to the branch w26-live-output; the sound is mixed afterwards.
+on:
+  workflow_dispatch:
+  push:
+    branches: [w26-sleepwalker]
+    paths: ['src/live3d/*.js', 'src/live3d/*.mjs', 'src/live3d/record.py', '.github/workflows/w26-live.yml']
+concurrency:
+  group: w26-live
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-core fonts-noto-color-emoji
+      - run: npm install --prefix src/live3d
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
+      - run: python3 src/live3d/record.py src/live3d/out/sets.json
+      - name: Film this slice
+        run: |
+          read A B < <(python3 -c "
+          import json,math
+          T=json.load(open('src/live3d/timeline.json'));H=json.load(open('src/live3d/holds.json'))
+          n=math.ceil(((T['duration']+0.25)/1.2+sum(h['dur'] for h in H))*30); p=${{ matrix.part }}
+          print(n*p//20/30, n*(p+1)//20/30)")
+          node src/live3d/shoot.mjs --range $A $B src/live3d/out/part_$(printf %02d ${{ matrix.part }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: 'live-${{ matrix.part }}', path: 'src/live3d/out/part_*.mp4', retention-days: 3}
+  join:
+    needs: film
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'live-*', path: parts, merge-multiple: true}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - name: Join and push to w26-live-output
+        run: |
+          mkdir /tmp/o
+          for f in $PWD/parts/part_*.mp4; do echo "file '$f'"; done > list.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy /tmp/o/w26_live.mp4
+          cd /tmp/o && git init -q -b w26-live-output
+          git config user.name "w26-live" && git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "w26 live render ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" w26-live-output
