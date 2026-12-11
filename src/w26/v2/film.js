@@ -533,25 +533,30 @@ for (const [step, x, d, pose] of [[STEP1, 0.82, 5.75, asleep({ yaw: 1 })], [STEP
 // ------------------------------------------------------------------ timeline of places: a cut only when the place changes
 const SCENES = [[0, opening], [5.9, street], [10.45, preview], [14.9, order], [22.2, office], [25.85, habit], [29.2, getUp], [35.0, balcony], [37.95, couple], [42.45, raid], [54.2, wake], [57.3, caught], [69.1, pickle], [81.8, wash], [86.6, goHome], [89.4, morning]];
 
-const chunks = [];
-for (let i = 0; i < TL.lines.length; i++) {
-  let cur = [];
-  for (const w of TL.words.filter(w => w.line === i)) { const len = cur.reduce((n, q) => n + q.w.length + 1, 0) + w.w.length; if (cur.length && (cur.length >= 3 || len > 22)) { chunks.push(cur); cur = []; } cur.push(w); }
-  if (cur.length) chunks.push(cur);
+// ---- brand layout (owner's reference video): logo top left, white title box, faint watermark, one word at a time
+let LOGO = null;
+const capFont = s => `bold ${s}px "Noto Sans Telugu", "Noto Sans", "Noto Color Emoji"`;
+function word(c, s, age) {                              // a single big caption word, with a small pop
+  let size = 92; c.font = capFont(size); while (c.measureText(s).width > 940 && size > 50) { size -= 4; c.font = capFont(size); }
+  const pop = 1 + 0.12 * Math.max(0, 1 - age / 0.12);
+  c.save(); c.translate(540, 1650); c.scale(pop, pop); text(c, s, 0, 0, size, '#ffffff', 24); c.restore();
 }
-function overlay(c, t, hold) {
+function overlay(c, t, hold, k) {
   c.setTransform(1, 0, 0, 1, 0, 0);
-  blob(c, 'rgba(22,12,38,.88)', 0, q => q.roundRect(150, 118, 780, 128, 40)); c.lineWidth = 7; c.strokeStyle = '#ffd21c'; c.beginPath(); c.roundRect(150, 118, 780, 128, 40); c.stroke();
-  text(c, 'అర్ధరాత్రి వింత అతిథి', 540, 204, 62, '#ffffff', 0);
-  if (hold) { let s = 80; do { c.font = `bold ${s}px "Noto Sans Telugu", "Noto Sans"`; if (c.measureText(hold.text).width <= 980) break; s -= 4; } while (s > 40); text(c, hold.text, 540, 1540, s, '#7dffb0', 18); return; }
-  let i = -1; while (i + 1 < chunks.length && t >= chunks[i + 1][0].t0 - 0.06) i++;
-  if (i < 0) return; const ws = chunks[i];
-  if (t > ws[ws.length - 1].t1 + 0.5 && !(i + 1 < chunks.length && chunks[i + 1][0].t0 - t < 0.1)) return;
-  let size = 80; const font = () => c.font = `bold ${size}px "Noto Sans Telugu", "Noto Sans"`;
-  const width = () => { font(); return ws.reduce((n, w) => n + c.measureText(w.w).width, 0) + size * 0.3 * (ws.length - 1); };
-  while (width() > 980) size -= 4;
-  let x = 540 - width() / 2;
-  for (const w of ws) { font(); const wd = c.measureText(w.w).width; const on = t >= w.t0 - 0.03 && t < w.t1 + 0.08; text(c, w.w, x + wd / 2, 1540 - (on ? 6 : 0), size, on ? '#ffd21c' : '#ffffff', 18); x += wd + size * 0.3; }
+  if (LOGO) c.drawImage(LOGO, 36, 36, 108, 108);
+  const title = 'అర్ధరాత్రి వింత అతిథి! 🌙'; c.font = capFont(50); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  const tw = c.measureText(title).width + 56;
+  blob(c, '#ffffff', 0, q => q.roundRect(540 - tw / 2, 165, tw, 92, 18)); c.fillStyle = '#121212'; c.font = capFont(50); c.fillText(title, 540, 229);
+  c.save(); c.globalAlpha = 0.28; c.fillStyle = '#ffffff'; c.font = 'bold 56px "Noto Sans"'; c.textAlign = 'right'; c.fillText('MANI UNTOLD', 1045, 1293); c.restore();
+  if (hold) {                                           // the meme line, word by word across the clip
+    const ws = hold.text.split(' '), total = ws.reduce((n, w) => n + w.length + 1, 0), span = hold.dur - 0.2;
+    let at = 0, i = 0; while (i < ws.length - 1 && (k - 0.06) / span >= (at + ws[i].length + 1) / total) { at += ws[i].length + 1; i++; }
+    word(c, ws[i], k - 0.06 - at / total * span); return;
+  }
+  let i = -1; while (i + 1 < TL.words.length && t >= TL.words[i + 1].t0 - 0.03) i++;
+  if (i < 0) return; const w = TL.words[i];
+  if (t > w.t1 + 0.45) return;
+  word(c, w.w, (t - w.t0 + 0.03) / SPEED);
 }
 const zoomed = createCanvas(W, H), zc = zoomed.getContext('2d');
 function frame(T) {
@@ -566,12 +571,13 @@ function frame(T) {
     g.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, W, H); zc.drawImage(out, 0, 0);
     g.drawImage(zoomed, 540 - cx * s, 960 - cy * s, W * s, H * s);
   }
-  overlay(g, t, hold);
+  overlay(g, t, hold, k);
   return out;
 }
 
 (async () => {
   await loadPlates();
+  LOGO = await loadImage(__dirname + '/../brand/logo.png');
   if (args.includes('--still')) {
     const i = args.indexOf('--still'), list = args[i + 1].split(','), dst = args[i + 2];
     fs.mkdirSync(dst, { recursive: true });
