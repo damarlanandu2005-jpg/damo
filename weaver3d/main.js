@@ -42,7 +42,7 @@ function farmer(t) {
     return {x, z, facing, pose: (v) => A.shelter(v, t, t > 29.4 && t < 31.0 ? A.F.startled : A.F.worried)};
   }
   if (t < S.again) {
-    const x = key(t, [[S.after, 0.35], [36.0, 0.35], [36.7, 0.72]]), facing = key(t, [[S.after, 0.12], [36.2, 0.55], [40.6, 0.55], [41.2, 0.15]]);
+    const x = key(t, [[S.after, 0.35], [36.0, 0.35], [36.7, 0.72]]), facing = key(t, [[S.after, 0.12], [36.2, 0.55], [40.2, 0.55], [40.75, 0.15]]);
     const down = span(t, 36.5, 37.4);
     if (t < 36.5) return {x, z: 1.15, facing, pose: (v) => A.stand(v, t, {mood: A.F.worried, lift: t < 35 ? 0.6 : -0.6})};
     return {x, z: 1.15, facing, pose: (v) => A.crouch(v, t, down, {mood: t < 38.6 ? A.F.sad : A.F.wet, hold: 'torn', lift: t < 38.6 ? -0.8 : 0.75})};
@@ -157,7 +157,7 @@ function light(t, look) {
   if (t >= 24.0 && t < S.after) { b = MOOD.storm; u = span(t, 24.0, 26.0); }
   else if (t >= S.after && t < S.dusk) a = b = MOOD.after;
   else if (t >= S.dusk) a = b = MOOD.dusk;
-  const M = u > 0.5 ? b : a, n = (k) => lerp(a[k], b[k], u);
+  const M = u >= 0.5 ? b : a, n = (k) => lerp(a[k], b[k], u);
   const flash = Math.max(0, 1 - Math.abs(t - 29.55) / 0.09) + 0.7 * Math.max(0, 1 - Math.abs(t - 29.82) / 0.1);
   const dim = u > 0 && u < 1 ? 1 - Math.sin(u * PI) * 0.3 : 1;
   scene.background = SKY[M.sky]; scene.environment = ENV[M.sky]; scene.environmentIntensity = 0.4; scene.backgroundIntensity = dim + flash * 1.6;
