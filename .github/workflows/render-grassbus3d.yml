@@ -1,7 +1,7 @@
 name: render-grassbus3d
 on:
   push:
-    branches: ["claude/story3d"]
+    branches: ["nandutalks"]
     paths: ["grassbus3d/**", ".github/workflows/render-grassbus3d.yml"]
 permissions:
   contents: write
@@ -51,7 +51,7 @@ jobs:
           mkdir -p result
           ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p result/silent.mp4
           cat out/part*.json > result/parts.json
-          cd result && git init -q && git checkout -q -b claude/grassbus3d-result
+          cd result && git init -q && git checkout -q -b claude/nandu-grassbus3d-result
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
           git add -A && git commit -qm "grassbus3d render for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/grassbus3d-result
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/nandu-grassbus3d-result

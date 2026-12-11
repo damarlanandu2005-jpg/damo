@@ -1,7 +1,7 @@
 name: render-lightning3d
 on:
   push:
-    branches: ["claude/story3d"]
+    branches: ["nandutalks"]
     paths: ["lightning3d/**", ".github/workflows/render-lightning3d.yml"]
 permissions:
   contents: write
@@ -47,7 +47,7 @@ jobs:
           mkdir -p result
           ffmpeg -v error -framerate 24 -i out/fr/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p result/silent.mp4
           cat out/part*.json > result/parts.json
-          cd result && git init -q && git checkout -q -b claude/lightning3d-result
+          cd result && git init -q && git checkout -q -b claude/nandu-lightning3d-result
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
           git add -A && git commit -qm "lightning3d render for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/lightning3d-result
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/nandu-lightning3d-result

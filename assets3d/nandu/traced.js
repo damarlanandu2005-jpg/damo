@@ -10,15 +10,13 @@ export function traced({part, INK}) {
   const oval = (c, col, x, y, rx, ry, lw = 10) => solid(c, col, (k) => k.ellipse(x, y, rx, ry, 0, 0, TAU), [x - rx, y - ry, rx * 2, ry * 2], {lw});
   const shine = (c, x, y, rx, ry, rot = -0.5, a = 0.4) => { c.save(); c.globalAlpha = a; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU); c.fill(); c.restore(); };
   return {
-    // Mani: the coordinates of the owner's reference code (sheet pixels)
-    spikes: {front(c, col) {
+    // Mani: the owner's sheet shape as ONE crown (no loose triangles, no gap or band under the spikes)
+    spikes: {front(c, col, back = false) {
       c.save(); c.translate(-596, -837);
-      solid(c, col, (k) => { k.moveTo(250, 700); k.bezierCurveTo(235, 500, 300, 330, 600, 320); k.bezierCurveTo(900, 330, 1015, 460, 992, 740); k.bezierCurveTo(970, 620, 900, 540, 800, 535); k.quadraticCurveTo(700, 525, 620, 540); k.quadraticCurveTo(480, 520, 360, 565); k.bezierCurveTo(300, 600, 270, 660, 250, 700); }, [235, 320, 780, 420], {lw: 12});
-      solid(c, '#150d0c', (k) => { k.moveTo(232, 735); k.bezierCurveTo(230, 640, 250, 590, 300, 560); k.lineTo(500, 530); }, [230, 530, 270, 205], {lw: 12});
-      const spike = ([a, b, d], s) => { solid(c, col, (k) => { k.moveTo(...a); k.lineTo(...b); k.lineTo(...d); }, [b[0], a[1], d[0] - b[0] + 60, b[1] - a[1] + 20], {lw: 12}); if (s) stroke(c, '#7a5232', 18, (k) => { k.moveTo(s[0], s[1]); k.quadraticCurveTo(s[0] + s[2], s[1] + s[3], s[0] + s[4], s[1] + s[5]); }); };
-      spike([[200, 282], [155, 540], [355, 548]]); spike([[1112, 400], [870, 528], [1075, 538]]);
-      spike([[357, 142], [260, 420], [460, 430]], [344, 195, 0, 90, 14, 180]); spike([[534, 75], [388, 378], [585, 388]], [521, 128, -30, 95, -37, 205]);
-      spike([[697, 46], [526, 358], [722, 368]], [684, 100, -40, 90, -63, 214]); spike([[880, 92], [660, 380], [860, 390]], [868, 145, -65, 80, -112, 188]); spike([[1022, 212], [782, 434], [978, 444]], [1010, 265, -80, 50, -132, 124]);
+      solid(c, col, (k) => { k.moveTo(250, 700); k.bezierCurveTo(236, 640, 225, 580, 155, 540); k.lineTo(200, 282); k.lineTo(268, 398); k.lineTo(357, 142); k.lineTo(419, 314); k.lineTo(534, 75); k.lineTo(568, 282); k.lineTo(697, 46); k.lineTo(717, 305); k.lineTo(880, 92); k.lineTo(862, 360); k.lineTo(1022, 212); k.lineTo(972, 474); k.lineTo(1112, 400); k.lineTo(1075, 538); if (back) { k.bezierCurveTo(1000, 640, 985, 760, 972, 760); k.bezierCurveTo(985, 997, 800, 1127, 596, 1127); k.bezierCurveTo(396, 1127, 226, 997, 220, 760); k.closePath(); return; } k.quadraticCurveTo(1010, 545, 996, 600); k.quadraticCurveTo(1004, 670, 992, 740); k.bezierCurveTo(970, 620, 900, 540, 800, 535); k.quadraticCurveTo(700, 525, 620, 540); k.quadraticCurveTo(480, 520, 360, 565); k.bezierCurveTo(300, 600, 270, 660, 250, 700); }, [155, 46, 957, back ? 1130 : 700], {lw: 12});
+      if (!back) solid(c, '#150d0c', (k) => { k.moveTo(232, 735); k.bezierCurveTo(230, 640, 250, 590, 300, 560); k.lineTo(455, 540); }, [230, 530, 270, 205], {lw: 12});
+      for (const [a, b, d, e] of [[268, 398, 310, 471], [419, 314, 447, 394], [568, 282, 581, 365], [717, 305, 723, 389], [862, 360, 856, 444], [972, 474, 956, 557]]) stroke(c, INK, 11, (k) => { k.moveTo(a, b); k.lineTo(d, e); });
+      for (const [x, y, dx, dy, ex, ey] of [[344, 195, 0, 90, 14, 180], [521, 128, -30, 95, -37, 205], [684, 100, -40, 90, -63, 214], [868, 145, -65, 80, -112, 188], [1010, 265, -80, 50, -132, 124]]) stroke(c, '#7a5232', 18, (k) => { k.moveTo(x, y); k.quadraticCurveTo(x + dx, y + dy, x + ex, y + ey); });
       c.restore();
     }},
     // Pushpa

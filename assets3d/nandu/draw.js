@@ -212,13 +212,7 @@ function hairCap(c, col, hi, fr) {   // fr = the lower edge of the hair, from th
 }
 const curtains = (c, col) => { for (const s of [-1, 1]) part(c, col, (k) => { k.moveTo(s * 378, 75); k.bezierCurveTo(s * 395, -240, s * 230, -395, 0, -400); k.lineTo(0, -300); k.bezierCurveTo(s * 110, -265, s * 290, -140, s * 378, 75); }, [s < 0 ? -395 : 0, -400, 395, 475]); };
 const HAIR = {
-  spikes(c, col) {
-    hairCap(c, col, null, (k) => { k.lineTo(375, -190); k.bezierCurveTo(250, -300, 90, -305, 25, -290); k.bezierCurveTo(-130, -310, -260, -200, -375, -90); });
-    for (const [t, r, l] of [[[-400, -548], [-250, -283], [-445, -288]], [[-243, -688], [-140, -398], [-338, -408]], [[-67, -753], [-15, -443], [-212, -453]], [[97, -783], [122, -458], [-75, -470]], [[280, -736], [262, -443], [60, -450]], [[422, -618], [378, -385], [183, -395]], [[512, -428], [472, -293], [273, -303]]]) {
-      part(c, col, (k) => { k.moveTo(...t); k.lineTo(...r); k.lineTo(...l); }, [l[0], t[1], r[0] - l[0], r[1] - t[1]]);
-      line(c, '#7a5232', 22, (k) => { k.moveTo(lerp(t[0], l[0], 0.22) + 20, lerp(t[1], l[1], 0.22)); k.quadraticCurveTo((t[0] + l[0]) / 2 + 55, (t[1] + l[1]) / 2, lerp(t[0], l[0], 0.75) + 90, lerp(t[1], l[1], 0.75)); });
-    }
-  },
+  spikes(c, col, back) { TRACED.spikes.front(c, col, back); },
   curls(c, col) {
     hairCap(c, col, null, (k) => { k.lineTo(380, -180); k.bezierCurveTo(270, -300, 120, -340, 0, -360); k.bezierCurveTo(-150, -270, -270, -170, -380, -80); });
     const ball = (x, y) => part(c, col, (k) => k.arc(x, y, 128, 0, TAU), [x - 128, y - 128, 256, 256], {lw: 12});
@@ -305,7 +299,7 @@ function backHair(c, sp, o) {
   if (sp.hair === 'bun' || sp.hair === 'silverbun') { part(c, hc, (k) => k.ellipse(0, -60, 220, 180, 0, 0, TAU), [-220, -240, 440, 360], {gloss: true}); if (sp.hair === 'bun') for (let i = 0; i < 9; i++) oval(c, -220 + i * 55, 30 + Math.sin(i / 8 * Math.PI) * 80, 32, 32, '#fff'); }
   if (sp.hair === 'longbraid') for (let i = 0; i < 7; i++) part(c, hc, (k) => k.ellipse((i % 2 ? 22 : -22), 240 + i * 105, 105 - i * 9, 82, 0, 0, TAU), [-105, 160 + i * 105, 210, 164]);
   if (sp.hair === 'juttu') HAIR.juttu(c);
-  if (!o.hat && (sp.hair === 'spikes' || sp.hair === 'curls' || sp.hair === 'quiff' || sp.hair === 'pigtails')) HAIR[sp.hair](c, hc);
+  if (!o.hat && (sp.hair === 'spikes' || sp.hair === 'curls' || sp.hair === 'quiff' || sp.hair === 'pigtails')) HAIR[sp.hair](c, hc, true);
   if (o.hat) hat(c, o.hat, o.hatC ?? o.c1);
   if (sp.hair === 'spikes' || sp.hair === 'side' || sp.hair === 'quiff') for (const x of [-200, -70, 70, 200]) line(c, '#5a3e2c', 16, (k) => { k.moveTo(x * 0.55, -300); k.quadraticCurveTo(x * 1.35, -60, x * 0.9, 190); });
 }
@@ -343,7 +337,8 @@ export function drawMani(c, sp, p0 = rest(), t = 0, {ground = true} = {}) {
   if (ground) { c.save(); c.translate(p.dx, 0); c.scale(1, 0.18); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 480, 0, TAU); c.fill(); c.restore(); }
   if (p.sit > 0.5) chair(c);
   const farSide = p.yaw > 0.5 ? 'R' : p.yaw < -0.5 ? 'L' : null;
-  const doArm = (S) => arm(c, J, S, o, skin, p);
+  const doArm = (S) => { if (S !== p.skipArm) arm(c, J, S, o, skin, p); };
+  if (p.onlyArm) { arm(c, J, p.onlyArm, o, skin, p); c.restore(); return J; }   // one arm alone, to lay over someone else
   if (farSide) doArm(farSide);
   const longskirt = o.bottom === 'saree' || o.bottom === 'skirt';
   if (!longskirt) for (const S of ['L', 'R']) leg(c, J, S, o, skin);
@@ -363,6 +358,7 @@ export function drawMani(c, sp, p0 = rest(), t = 0, {ground = true} = {}) {
   if (p.sit > 0.5 && !longskirt) for (const S of ['L', 'R']) shoe(c, J['foot' + S], o, p.yaw);
   // head
   c.save(); c.translate(...J.head); c.rotate(p.tilt + p.lean * 0.6); const hs = 1 + kid * 0.14; c.scale(hs, hs);
+  p.behindHead?.(c);
   if (side) { c.save(); c.translate(0, 378); c.scale(dir, 1); drawProfile(c, {sp, skin, p, e: expr(p.face), flip: dir < 0, eye, mouth, blush}); c.restore(); }
   else head(c, sp, o, p);
   p.onHead?.(c);                                              // extra hats or masks from a story

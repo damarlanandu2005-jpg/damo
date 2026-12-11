@@ -2,7 +2,7 @@ name: render-station3d
 # The station film: 20 machines each draw a slice of the frames, then one joins them with the sound.
 on:
   push:
-    branches: ["claude/story3d"]
+    branches: ["nandutalks"]
     paths: ["station3d/**", "assets3d/**", ".github/workflows/render-station3d.yml"]
 permissions:
   contents: write
@@ -56,11 +56,11 @@ jobs:
           python3 assets3d/flicker_check.py result/station.mp4 --seen station3d/flicker_seen.txt --out result/flicker
       - name: Publish to a side branch
         run: |
-          cd result && git init -q && git checkout -q -b claude/station3d-result
+          cd result && git init -q && git checkout -q -b claude/nandu-station3d-result
           git config user.name "render bot"; git config user.email "bot@users.noreply.github.com"
           git add -A && git commit -qm "station film for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/station3d-result
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" claude/nandu-station3d-result
       - name: Fail if the film flickers
         if: steps.flicker.outcome != 'success'
         run: |
-          echo "Flicker check did not pass: see flicker.txt and flicker.jpg on claude/station3d-result"; exit 1
+          echo "Flicker check did not pass: see flicker.txt and flicker.jpg on claude/nandu-station3d-result"; exit 1
