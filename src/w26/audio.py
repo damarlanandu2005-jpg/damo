@@ -114,6 +114,8 @@ while t < dur - 0.3:
     if k % 8 == 0: put(bed, t, tone(hz(ch[0] - 12), 1.8, 2.2, ((1, 1.0), (2, 0.2)), 0.02), 0.05)
     t += beat / 2; k += 1
 
+if os.environ.get("NOBED"): bed = chirp * night * 0.006      # crickets only: the music is added by another mixer
+
 # duck the bed and effects under the voice
 e = np.sqrt(np.convolve(voice ** 2, np.ones(2205) / 2205, mode="same"))
 duck = 1 - 0.45 * np.clip(e / 0.06, 0, 1)
