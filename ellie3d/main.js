@@ -33,7 +33,7 @@ function elle(t) {
   if (t < 3.5) { const x = lerp(6.4, 3.5, t / 3.5), ph = (6.4 - x) / 2.0; return {x, z: 1.6, f: FL, o: {...idle, walk: ph, amp: 0.55, trunk: 0.12 + 0.06 * Math.sin(ph * 6.28), ear: 0.3 + 0.2 * Math.sin(ph * 6.28), brow: 0.2}}; }
   if (t < 5.9) {                                                // big and strong
     const f = key(t, [[3.5, FL], [4.4, 0.15]]), proud = bump(t, 3.9, 5.5, 0.6), rear = bump(t, 4.4, 5.3, 0.4);
-    return {x: 3.5, z: 1.6, f, o: {...idle, trunk: lerp(0.12, 1, proud), ear: lerp(0.2, 1, proud), brow: -0.3 * proud, lean: -0.1 * rear, headPitch: -0.25 * proud, hop: 0.05 * Math.sin(Math.max(0, t - 4.8) * 9) * rear, walk: 0.0, amp: 0, mouthOpen: 0.25 * proud}};
+    return {x: 3.5, z: 1.6, f, o: {...idle, trunk: lerp(0.12, 1, proud), ear: lerp(0.2, 1, proud), brow: 0, smile: proud, lid: 0.15 * proud, lean: -0.1 * rear, headPitch: -0.25 * proud, hop: 0.05 * Math.sin(Math.max(0, t - 4.8) * 9) * rear, walk: 0.0, amp: 0, mouthOpen: 0.25 * proud}};
   }
   if (t < EVE) {                                                // the leaf
     const noticed = span(t, 6.3, 6.9), jump = bump(t, 6.95, 7.6, 0.2), after = span(t, 7.6, 8.1), z = lerp(1.6, 0.95, ease(span(t, 6.95, 7.4)));
@@ -64,10 +64,10 @@ function elle(t) {
   }
   if (t < 34.37) {                                              // listening, then smiling
     const sm = ease(span(t, 32.5, 33.4)), f = key(t, [[28.08, 1.0], [30, 0.6], [33.3, 0.15], [34.37, FL]]);
-    return {x: -2.7, z: 1.7, f, o: {...idle, brow: lerp(0.15, -0.25, sm), ear: lerp(0.3, 0.75, sm), trunk: 0.1 + 0.15 * sm, lid: 0.25 * (1 - sm) + 0.2 * sm, mouthOpen: 0.15 * sm, headPitch: -0.12 * sm, look: [0.2, 0]}};
+    return {x: -2.7, z: 1.7, f, o: {...idle, brow: lerp(0.15, 0, sm), smile: sm, ear: lerp(0.3, 0.75, sm), trunk: 0.1 + 0.15 * sm, lid: 0.25 * (1 - sm) + 0.2 * sm, mouthOpen: 0.15 * sm, headPitch: -0.12 * sm, look: [0.2, 0]}};
   }
   const x = lerp(-2.7, -11.2, ease(span(t, 34.37, 41.8)) * 0.35 + span(t, 34.37, 41.8) * 0.65), ph = (-2.7 - x) / 2.0;
-  return {x, z: 1.7, f: FL + 0.0, o: {...idle, walk: ph, amp: 0.55, trunk: 0.85 + 0.05 * Math.sin(ph * 6.28), ear: 0.55 + 0.15 * Math.sin(ph * 6.28), headPitch: -0.2, lean: -0.05, lid: 0.1, mouthOpen: 0.18, brow: -0.3, tailSwing: 0.2, look: [0.5, 0.2]}};
+  return {x, z: 1.7, f: FL + 0.0, o: {...idle, walk: ph, amp: 0.55, trunk: 0.85 + 0.05 * Math.sin(ph * 6.28), ear: 0.55 + 0.15 * Math.sin(ph * 6.28), headPitch: -0.2, lean: -0.05, lid: 0.2, mouthOpen: 0, smile: 1, brow: 0, tailSwing: 0.2, look: [0.5, 0.2]}};
 }
 
 /* ================= the monkey ================= */
@@ -118,7 +118,7 @@ const SHOTS = [
   [24.34, go(C([-6.6, 1.6, 9], [-1.0, 1.2, 1.4], 50), C([-5.8, 1.6, 8.6], [-0.5, 1.1, 1.4], 50))],
   [25.7, go(C([-4.6, 5.6, 8.8], [1.0, 0.0, 0.2], 50), C([-3.6, 5.2, 8.2], [1.6, 0.0, 0.0], 52))],
   [27.1, fc(8.2, 0.6, 0.08, 36)],
-  [28.08, go(C([0.1, 1.0, 3.2], [-1.1, 1.0, 0.85], 34), C([-0.1, 1.0, 2.9], [-1.1, 1.0, 0.85], 32))],
+  [28.08, go(C([2.6, 1.0, 7.2], [-1.15, 1.0, 0.85], 26), C([2.2, 1.0, 6.6], [-1.15, 1.0, 0.85], 23))],
   [30.4, fc(8.2, 0.4, 0.05, 36)],
   [32.1, go(C([0.5, 1.5, 9.4], [-1.9, 1.3, 1.3], 48), C([0.1, 1.5, 9.0], [-1.9, 1.3, 1.3], 48))],
   [33.25, fc(7.4, 0.55, 0.05, 34)],
