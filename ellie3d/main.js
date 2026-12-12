@@ -110,7 +110,7 @@ const SHOTS = [
   [14.86, (u) => fc(8.0 - u * 1.0, 0.5, 0.1, 34)()],
   [16.78, () => C([E() + 3, 1.8, 10.5], [E() + 0.5, 1.5, 1.7], 48)],
   [17.5, () => C([E() + 2.4, 1.4, 10.5], [E() - 1.8, 1.5, 1.7], 46)],
-  [18.94, () => C([2.6, (MK ? MK.y : 1) + 0.3, -2.6], [0.1, (MK ? MK.y : 1) + 0.1, -1.0], 36)],
+  [18.94, () => { const y = MK ? MK.y : 1; return C([3.4, clamp(y + 0.8, 1.2, 1.7), -1.5], [0.0, Math.max(0.9, y + 0.4), -1.0], 42); }],
   [20.4, go(C([1.6, 0.7, 2.5], [-0.2, 0.6, -0.4], 38), C([0.8, 0.7, 2.4], [-0.5, 0.6, 0.0], 38))],
   [20.95, go(C([1.5, 1.5, 8.8], [-1.9, 1.4, 1.3], 50), C([1.0, 1.5, 8.4], [-1.9, 1.4, 1.3], 50))],
   [22.0, fc(8.2, 0.7, 0.05, 36)],
@@ -172,7 +172,22 @@ window.frame = (t) => {
   if (f > 0 && t > 1) { o.globalAlpha = f * 0.92; o.fillStyle = '#fff6e6'; o.fillRect(0, 0, out.width, out.height); o.globalAlpha = 1; }
   return out.toDataURL('image/jpeg', 0.92);
 };
+
+// character sheets: one character alone in a plain studio, any angle and pose
+window.sheetView = (who, az, el, d, fov, pose, w = 540, h = 720, tgt = null) => {
+  if (!window.__studio) {
+    const s = new THREE.Scene(); s.background = new THREE.Color('#c9d3d8');
+    s.add(new THREE.HemisphereLight('#ffffff', '#8a8f80', 1.5)); const dl = new THREE.DirectionalLight('#fff4e0', 2.6); dl.position.set(3, 6, 4); s.add(dl);
+    const fl = new THREE.Mesh(new THREE.CircleGeometry(6, 40), new THREE.MeshStandardMaterial({color: '#7d9a5a', roughness: 1})); fl.rotation.x = -PI / 2; s.add(fl);
+    window.__studio = s; scene.remove(ellie); scene.remove(mon); s.add(ellie, mon);
+  }
+  const S = window.__studio; ellie.visible = who === 'ellie'; mon.visible = who === 'monkey';
+  const c = who === 'ellie' ? ellie : mon; c.position.set(0, 0, 0); c.rotation.y = 0; c.userData.pose(pose || {});
+  const cam = new THREE.PerspectiveCamera(fov, w / h, 0.05, 100), T = tgt || (who === 'ellie' ? [0, 1.4, 0] : [0, 0.9, 0]);
+  cam.position.set(T[0] + Math.sin(az) * Math.cos(el) * d, T[1] + Math.sin(el) * d, T[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(...T);
+  renderer.setSize(w, h, false); renderer.render(S, cam); return renderer.domElement.toDataURL('image/jpeg', 0.92);
+};
 window.frame(0);
-document.body.replaceChildren(out);
+if (!window.NOUI) document.body.replaceChildren(out);
 window.TOTAL = Math.round(DURATION * FPS); window.FPS = FPS;
 window.dbg = {scene, camera, THREE}; window.done = true;

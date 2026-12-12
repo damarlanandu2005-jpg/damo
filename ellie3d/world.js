@@ -187,5 +187,5 @@ scatter(new THREE.IcosahedronGeometry(1, 1), mat('#ffffff', 0.9, 0, {flatShading
 scatter(new THREE.CircleGeometry(0.06, 7).rotateX(-Math.PI / 2), mat('#ffffff', 0.9, 0, {side: THREE.DoubleSide}), 260, (i) => { const x = (rr(i, 211) - 0.5) * 18, z = (rr(i, 212) - 0.3) * 8; if (Math.abs(z - 1.7) < 1.1) return [30, 0, 30, 0.01]; return [x, 0.12, z, 0.7 + rr(i, 213) * 0.8]; }, ['#fff2a8', '#ffd0e4', '#ffffff', '#ffc2a0']);
 export const MOOD = {
   day: {sky: 'after', fog: '#d6ecd0', fogD: 0.012, hemiS: '#e6f4ff', hemiG: '#7a9a50', hemi: 1.55, sun: '#fff4dc', sunI: 3.0, dir: [0.4, 0.65, 0.65], tint: '#fcfdff', green: 1, wind: 0.2},
-  dusk: {sky: 'dusk', fog: '#f0945c', fogD: 0.009, hemiS: '#b8a4d8', hemiG: '#7a6040', hemi: 1.1, sun: '#ffa860', sunI: 4.6, dir: [-0.82, 0.3, 0.3], tint: '#ffd6ae', green: 1, wind: 0.16},
+  dusk: {sky: 'dusk', fog: '#f0945c', fogD: 0.009, hemiS: '#b8a4d8', hemiG: '#7a6040', hemi: 1.4, sun: '#ffa860', sunI: 4.6, dir: [-0.82, 0.3, 0.3], tint: '#ffd6ae', green: 1, wind: 0.16},
 };

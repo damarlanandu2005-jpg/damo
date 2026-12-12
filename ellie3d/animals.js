@@ -1,23 +1,23 @@
 // Ellie the elephant and the little monkey. Both face +z and stand on y = 0. pose() is a pure function of its numbers.
 import {THREE, mat, add, group} from './kit.js';
 const sph = (r, ws = 20, hs = 14) => new THREE.SphereGeometry(r, ws, hs);
-const SKIN = '#8f9fb0', SKIN2 = '#7a8a9c', PINK = '#e0a4ac', CREAM = '#f4ecd8', INK = '#1a1620';
+const SKIN = '#7b93b0', SKIN2 = '#667f9e', PINK = '#e0a4ac', CREAM = '#f4ecd8', INK = '#1a1620';
 const std = (c, r = 0.85, extra) => new THREE.MeshStandardMaterial({color: c, roughness: r, ...extra});
 const sc = (m, x, y, z) => { m.scale.set(x, y, z); return m; };
 
 export function elephant() {
-  const root = group(), body = group(0, 0, 0, root), skin = std(SKIN, 0.8);
+  const root = group(), body = group(0, 0, 0, root), skin = std(SKIN, 0.62);
   sc(add(sph(1, 28, 20), skin, 0, 1.5, -0.05, body), 0.95, 0.88, 1.32);
   // legs
   const legs = [];
   for (const [x, z] of [[0.52, 0.78], [-0.52, 0.78], [0.52, -0.82], [-0.52, -0.82]]) {
-    const hip = group(x, 1.2, z, body); add(new THREE.CylinderGeometry(0.3, 0.26, 1.2, 14), skin, 0, -0.6, 0, hip);
+    const hip = group(x, 1.2, z, body); add(new THREE.CylinderGeometry(0.36, 0.27, 1.2, 16), skin, 0, -0.6, 0, hip); add(sph(0.37, 16, 12), skin, 0, 0, 0, hip); add(sph(0.3, 12, 8), skin, 0, -0.5, 0.02, hip);
     const foot = add(new THREE.CylinderGeometry(0.28, 0.31, 0.16, 14), std(SKIN2), 0, -1.12, 0, hip);
     for (const k of [-1, 0, 1]) sc(add(sph(0.07, 8, 6), std(CREAM, 0.6), k * 0.14, -1.13, 0.27, hip), 1, 0.7, 0.8);
     legs.push(hip);
   }
   // tail
-  const tail = group(0, 2.0, -1.32, body); add(new THREE.CylinderGeometry(0.035, 0.025, 0.9, 6), skin, 0, -0.45, 0, tail); sc(add(sph(0.08, 8, 6), std('#4a5260'), 0, -0.95, 0, tail), 1, 1.6, 1);
+  const tail = group(0, 2.0, -1.32, body); add(new THREE.CylinderGeometry(0.06, 0.035, 0.9, 8), skin, 0, -0.45, 0, tail); sc(add(sph(0.11, 10, 8), std('#4a5260'), 0, -0.98, 0, tail), 1, 1.8, 1);
   // head
   const head = group(0, 1.95, 1.12, body);
   sc(add(sph(0.74, 28, 20), skin, 0, 0, 0, head), 1, 1.02, 0.95);
@@ -27,8 +27,8 @@ export function elephant() {
   const ears = [];
   for (const s of [-1, 1]) {
     const hinge = group(s * 0.55, 0.28, -0.12, head);
-    const outer = sc(add(sph(1, 20, 14), skin, s * 0.62, -0.05, -0.08, hinge), 0.07, 0.78, 0.72);
-    sc(add(sph(1, 20, 14), std(PINK, 0.9), s * 0.62 + s * 0.0, -0.04, 0.0, hinge), 0.075, 0.6, 0.55).position.z = 0.0;
+    const outer = sc(add(sph(1, 20, 14), skin, s * 0.62, -0.05, -0.08, hinge), 0.11, 0.78, 0.72);
+    sc(add(sph(1, 20, 14), std(PINK, 0.9), s * 0.62 + s * 0.0, -0.04, 0.0, hinge), 0.115, 0.6, 0.55).position.z = 0.0;
     ears.push({hinge, s});
   }
   // eyes
@@ -38,15 +38,15 @@ export function elephant() {
     sc(add(sph(0.13, 14, 10), std('#ffffff', 0.4), 0, 0, 0, eg), 1, 1, 0.75);
     const pupil = add(sph(0.065, 10, 8), std(INK, 0.3), 0, 0, 0.075, eg);
     const lid = sc(add(sph(0.15, 14, 10), skin, 0, 0.3, 0.03, eg), 1.05, 1, 0.55);
-    const brow = add(new THREE.BoxGeometry(0.26, 0.05, 0.06), std(SKIN2), 0, 0.2, 0.06, eg);
+    const brow = (() => { const bg = group(0, 0.2, 0.05, eg); const b = add(new THREE.CapsuleGeometry(0.035, 0.2, 4, 8), std(SKIN2), 0, 0, 0, bg); b.rotation.z = Math.PI / 2; return bg; })();
     eyes.push({eg, pupil, lid, brow, s});
   }
   // trunk: seven segments, each rotated a little more
-  const trunkRoot = group(0, -0.1, 0.66, head), segs = [];
+  const trunkRoot = group(0, -0.02, 0.62, head), segs = [];
   let parent = trunkRoot;
   for (let i = 0; i < 8; i++) {
-    const r0 = 0.2 - i * 0.015, len = 0.27, g = group(0, i ? -len : 0, 0, parent);
-    add(new THREE.CylinderGeometry(r0, r0 - 0.015, len + 0.02, 12), skin, 0, -len / 2, 0, g);
+    const r0 = 0.25 - i * 0.02, len = 0.27, g = group(0, i ? -len : 0, 0, parent);
+    add(new THREE.CylinderGeometry(r0, r0 - 0.022, len + 0.02, 14), skin, 0, -len / 2, 0, g);
     segs.push(g); parent = g;
   }
   sc(add(sph(0.095, 10, 8), std(SKIN2), 0, -0.29, 0.02, segs[7]), 1, 0.8, 1);
@@ -78,23 +78,23 @@ export function monkey() {
   const root = group(), body = group(0, 0, 0, root), fur = std('#8a5a2e', 0.9), face = std('#ecc29a', 0.8), dark = std('#5a3a1c', 0.9);
   const hip = group(0, 0.43, 0, body);
   sc(add(sph(0.2, 16, 12), fur, 0, 0.17, 0, hip), 0.95, 1.2, 0.85);
-  sc(add(sph(0.14, 12, 8), face, 0, 0.14, 0.09, hip), 0.9, 1.1, 0.5);
+  sc(add(sph(0.15, 16, 12), std('#c99560', 0.85), 0, 0.13, 0.1, hip), 0.85, 1.0, 0.7);
   const headG = group(0, 0.5, 0.02, hip);
   add(sph(0.2, 20, 14), fur, 0, 0, 0, headG);
-  sc(add(sph(0.15, 14, 10), face, 0, -0.02, 0.1, headG), 1, 0.95, 0.72);
-  sc(add(sph(0.08, 10, 8), face, 0, -0.07, 0.2, headG), 1, 0.8, 0.8);
+  sc(add(sph(0.16, 20, 14), face, 0, -0.02, 0.13, headG), 1, 0.95, 0.62);
+  sc(add(sph(0.085, 14, 10), face, 0, -0.07, 0.205, headG), 1, 0.8, 0.8);
   for (const s of [-1, 1]) { add(sph(0.075, 10, 8), fur, s * 0.21, 0.02, -0.01, headG); sc(add(sph(0.05, 8, 6), std('#e8a890'), s * 0.225, 0.02, 0.0, headG), 0.5, 1, 1); }
   const eyes = [];
   for (const s of [-1, 1]) { const e = group(s * 0.075, 0.05, 0.2, headG); add(sph(0.05, 10, 8), std('#fff', 0.4), 0, 0, 0, e); const p = add(sph(0.026, 8, 6), std(INK, 0.3), 0, 0, 0.034, e); const lid = sc(add(sph(0.056, 10, 8), face, 0, 0.1, 0.0, e), 1, 1, 0.8); eyes.push({e, p, lid}); }
   const mouth = sc(add(sph(0.06, 10, 8), std('#4a1620', 0.5), 0, -0.11, 0.2, headG), 1, 0.05, 0.4);
   const smile = add(new THREE.TorusGeometry(0.05, 0.007, 6, 16, Math.PI), std(INK), 0, -0.085, 0.215, headG); smile.rotation.z = Math.PI;
   // arms and legs hang from pivots
-  const limb = (x, y, z, len, r, m, par) => { const g = group(x, y, z, par); add(new THREE.CylinderGeometry(r, r * 0.8, len, 8), m, 0, -len / 2, 0, g); add(sph(r * 1.15, 8, 6), face, 0, -len, 0, g); return g; };
-  const armL = limb(0.2, 0.3, 0, 0.36, 0.04, fur, hip), armR = limb(-0.2, 0.3, 0, 0.36, 0.04, fur, hip);
-  const legL = limb(0.1, 0.02, 0, 0.36, 0.05, fur, hip), legR = limb(-0.1, 0.02, 0, 0.36, 0.05, fur, hip);
+  const limb = (x, y, z, len, r, m, par, fz = 0.3) => { const g = group(x, y, z, par); add(new THREE.CylinderGeometry(r * 1.15, r * 0.8, len, 12), m, 0, -len / 2, 0, g); add(sph(r * 1.15, 12, 8), m, 0, 0, 0, g); const hand = sc(add(sph(r * 1.5, 12, 8), face, 0, -len - r * 0.3, r * fz, g), 1, 0.9, 1.25); return g; };
+  const armL = limb(0.21, 0.3, 0, 0.36, 0.05, fur, hip), armR = limb(-0.21, 0.3, 0, 0.36, 0.05, fur, hip);
+  const legL = limb(0.1, 0.02, 0, 0.36, 0.065, fur, hip, 1.6), legR = limb(-0.1, 0.02, 0, 0.36, 0.065, fur, hip, 1.6);
   // tail
   const tailSegs = []; let par = group(0, 0.05, -0.15, hip);
-  for (let i = 0; i < 7; i++) { const g = group(0, 0, i ? -0.1 : 0, par); sc(add(sph(0.03 - i * 0.002, 6, 5), fur, 0, 0, -0.05, g), 1, 1, 2.2); tailSegs.push(g); par = g; }
+  for (let i = 0; i < 7; i++) { const g = group(0, 0, i ? -0.1 : 0, par); { const rr = 0.034 - i * 0.002, c = add(new THREE.CylinderGeometry(rr, rr - 0.002, 0.13, 10), fur, 0, 0, -0.05, g); c.rotation.x = Math.PI / 2; add(sph(rr, 8, 6), fur, 0, 0, -0.115, g); } tailSegs.push(g); par = g; }
   root.userData.pose = (o = {}) => {
     const {walk = 0, amp = 0, armA = [0, 0], armB = [0, 0], legA = 0, legB = 0, mouthOpen = 0, smileOn = 1, lid = 0, tailCurl = 1.2, lean = 0, headYaw = 0, headPitch = 0, sit = 0, bounce = 0, look = [0, 0]} = o;
     const ph = walk * Math.PI * 2;
