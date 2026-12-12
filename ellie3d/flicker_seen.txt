@@ -4,3 +4,4 @@
 402 camera cut
 466 camera cut to monkey
 482 camera cut
+100 fast trunk lift while turning (real motion, 0.6 s ramp)
