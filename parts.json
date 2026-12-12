@@ -1,0 +1,20 @@
+{"part":0,"frames":51,"total":1003,"load_s":18.462,"frames_s":184.033,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":1,"frames":51,"total":1003,"load_s":20.837,"frames_s":266.501,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":10,"frames":50,"total":1003,"load_s":19.591,"frames_s":183.203,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":11,"frames":50,"total":1003,"load_s":19.322,"frames_s":180.845,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":12,"frames":50,"total":1003,"load_s":13.69,"frames_s":153.373,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":13,"frames":50,"total":1003,"load_s":20.123,"frames_s":181.512,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":14,"frames":50,"total":1003,"load_s":22.103,"frames_s":252.065,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":15,"frames":50,"total":1003,"load_s":23.241,"frames_s":267.934,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":16,"frames":50,"total":1003,"load_s":27.134,"frames_s":343.103,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":17,"frames":50,"total":1003,"load_s":20.579,"frames_s":264.743,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":18,"frames":50,"total":1003,"load_s":14.283,"frames_s":172.801,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":19,"frames":50,"total":1003,"load_s":27.382,"frames_s":337.109,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":2,"frames":51,"total":1003,"load_s":22.207,"frames_s":260.432,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":3,"frames":50,"total":1003,"load_s":19.512,"frames_s":266.037,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":4,"frames":50,"total":1003,"load_s":28.865,"frames_s":340.506,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":5,"frames":50,"total":1003,"load_s":16.071,"frames_s":168.378,"cpu":"Intel(R) Xeon(R) 6973P-C"}
+{"part":6,"frames":50,"total":1003,"load_s":19.752,"frames_s":258.927,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":7,"frames":50,"total":1003,"load_s":19.669,"frames_s":258.256,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":8,"frames":50,"total":1003,"load_s":19.672,"frames_s":178.076,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":9,"frames":50,"total":1003,"load_s":21.691,"frames_s":248.717,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
