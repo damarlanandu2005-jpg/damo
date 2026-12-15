@@ -105,6 +105,26 @@ function movement(id, ver, light = 'day') {
       if (m.periodic) { inst.setAction(m.name, 0.013); const a = snap(inst.object); inst.setAction(m.name, 0.013 + m.periodic); const b = snap(inst.object); chk('periodic_repeats', a.every((v, i) => Math.abs(v - b[i]) < 1e-4), m.periodic); }
       if (m.mirror) { const p = inst.probe(); let worst = 0; m.times.forEach((t) => { inst.setAction(m.name, t); inst.object.updateMatrixWorld(true); const A = new THREE.Box3().setFromObject(p[m.mirror[0]]).getCenter(new THREE.Vector3()), B = new THREE.Box3().setFromObject(p[m.mirror[1]]).getCenter(new THREE.Vector3()); worst = Math.max(worst, Math.abs(A.x - B.x), Math.abs(A.y - B.y), Math.abs(A.z + B.z)); }); chk('left_right_mirror', worst < 1e-4, +worst.toExponential(2)); }
     }
+    if (m.gait) {   // gait checks (added for walking animals): feet probed in world space over one full cycle
+      const g = m.gait, P = inst.probe(), names = Object.keys(P.feet), N = 60, dt = g.period / N, wp = new THREE.Vector3(), S = names.map(() => []), tol = g.contact_y ?? 0.045, T0 = 0.0137;
+      for (let k = 0; k <= N; k++) { inst.setAction(m.name, T0 + k * dt); inst.object.updateMatrixWorld(true); names.forEach((n, i) => { P.feet[n].getWorldPosition(wp); S[i].push([wp.x, wp.y, wp.z]); }); }
+      const contact = S.map((s) => s.map((p) => p[1] < tol)), speeds = []; let skate = 0, low = 0; const tight = g.skate_y ?? 0.012;
+      S.forEach((s, i) => { for (let k = 0; k < N; k++) if (contact[i][k] && contact[i][k + 1]) { const v = -(s[k + 1][0] - s[k][0]) / dt; if (v > 0) speeds.push(v); if (s[k][1] < tight && s[k + 1][1] < tight) { low++; if (v < -0.15) skate++; } } });   // stance = on the floor and moving backward under the body
+      const mean = speeds.reduce((a, b) => a + b, 0) / Math.max(1, speeds.length), sd = Math.sqrt(speeds.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, speeds.length)), cv = mean > 1e-6 ? sd / mean : 9;
+      chk('gait:feet_not_below_floor', Math.min(...S.flat().map((p) => p[1])) >= -tol, +Math.min(...S.flat().map((p) => p[1])).toFixed(3));
+      chk('gait:every_foot_touches_floor', contact.every((c) => c.some(Boolean)), contact.map((c) => c.filter(Boolean).length));
+      chk('gait:feet_lift_in_swing', S.every((s) => Math.max(...s.map((p) => p[1])) >= (g.min_lift ?? 0.04)), S.map((s) => +Math.max(...s.map((p) => p[1])).toFixed(3)));
+      chk('gait:no_skating_on_floor', skate <= Math.max(2, 0.06 * low), {frames_forward_on_floor: skate, frames_on_floor: low});
+      chk('gait:stance_speed_steady_cv', cv <= (g.max_cv ?? 0.3), +cv.toFixed(3));
+      if (g.speed_mps != null) chk('gait:speed_matches_declared_mps', Math.abs(mean - g.speed_mps) <= 0.25 * g.speed_mps, {measured: +mean.toFixed(3), declared: g.speed_mps});
+      else chk('gait:speed_measured_mps', mean > 0, +mean.toFixed(3));
+      let cross = true; for (const [a, b] of g.pairs ?? []) { const ia = names.indexOf(a), ib = names.indexOf(b), sg = Math.sign(S[ia][0][2] - S[ib][0][2]); for (let k = 0; k <= N; k++) if (Math.sign(S[ia][k][2] - S[ib][k][2]) !== sg) cross = false; }
+      chk('gait:no_leg_crossing', cross, g.pairs ?? []);
+      if (g.order) { const lift = names.map((n, i) => { for (let k = 1; k <= N; k++) if (contact[i][k - 1] && !contact[i][k]) return k; return -1; }), ref = lift[names.indexOf(g.order[0])], ph = names.map((n, i) => ((lift[i] - ref) / N + 1) % 1), got = names.map((n, i) => [n, ph[i]]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+        chk('gait:lift_off_order', got.join() === g.order.join(), {got, want: g.order}); }
+      chk('gait:cycle_closes', S.every((s) => Math.hypot(s[0][0] - s[N][0], s[0][1] - s[N][1], s[0][2] - s[N][2]) < 0.01), S.map((s) => +Math.hypot(s[0][0] - s[N][0], s[0][1] - s[N][1], s[0][2] - s[N][2]).toFixed(4)));
+      inst.setAction(E.card.meta.kind === 'character' ? 'idle' : 'rest', 0);
+    }
     results.push(r);
   });
   return {url: out.toDataURL('image/jpeg', 0.86), results, min_cell_stddev: +Math.min(...stds).toFixed(2)};

@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "id": "monkey_painted",
+  "category": "animal",
+  "name": "Monkey (Mango, painted)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "18af07d74ea2f4aba2d07743089d7f22e5a8d398",
+    "branch": "animal-engine"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/monkey.js",
+        "sha256": "d724d19c091bc2b1b179643eaa39627301f77e8e5ceb4517ff0ea2148bf7057b",
+        "last_commit": "",
+        "export": "createMonkeyPainted"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "",
+        "export": "painted kit"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Monkey (Mango, painted)",
+    "units": "metres, nose to +x (adapter turns the +z source), feet at y=0, source scaled to metres in the adapter",
+    "size_m": {
+      "min": [
+        0.6,
+        1.2,
+        0.6
+      ],
+      "max": [
+        1.1,
+        1.7,
+        1.1
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "viewScale": 1,
+      "sceneViewScale": 1,
+      "sceneLook": "object",
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "walk",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.05,
+      "gait": {
+        "period": 1.1765,
+        "order": [
+          "L",
+          "R"
+        ],
+        "pairs": [
+          [
+            "L",
+            "R"
+          ]
+        ],
+        "speed_mps": null
+      }
+    },
+    {
+      "name": "run",
+      "kind": "pose",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.05,
+      "gait": {
+        "period": 0.6452,
+        "order": [
+          "L",
+          "R"
+        ],
+        "pairs": [
+          [
+            "L",
+            "R"
+          ]
+        ],
+        "max_cv": 0.45,
+        "speed_mps": null
+      }
+    },
+    {
+      "name": "jump",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 3,
+      "min_displacement_m": 0.05
+    },
+    {
+      "name": "wave",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.03
+    },
+    {
+      "name": "eat",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.02
+    },
+    {
+      "name": "scared",
+      "kind": "pose",
+      "times": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25
+      ],
+      "min_changed_nodes": 3,
+      "min_displacement_m": 0.03
+    },
+    {
+      "name": "laugh",
+      "kind": "pose",
+      "times": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.01
+    },
+    {
+      "name": "think",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.03
+    }
+  ],
+  "rules": {
+    "material": "painted fur textures (orange coat, cream face and belly), no outline",
+    "light": "standard lit materials with a small emissive map",
+    "physics": "planted-foot walk; arms swing opposite the legs; tail curls",
+    "sound": "chatter"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 66,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T13:22:49.073Z",
+        "repo_commit": "18af07d74ea2f4aba2d07743089d7f22e5a8d398",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "monkey",
+    "painted",
+    "biped",
+    "banana"
+  ]
+}
