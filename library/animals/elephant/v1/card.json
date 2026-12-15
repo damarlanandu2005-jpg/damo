@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "elephant",
+  "category": "animal",
+  "name": "Indian elephant (cartoon style)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/elephant.js",
+        "sha256": "e1c53e35187b4120a2ccebd2306c500d4f70e1986b4af353cebbef0d69a668c0",
+        "last_commit": "uncommitted",
+        "export": "elephant"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Elephas maximus (Asian elephant)",
+    "units": "metres, stands on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        3,
+        2.2,
+        1.2
+      ],
+      "max": [
+        6,
+        3.6,
+        3
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 1
+    }
+  },
+  "movements": [
+    {
+      "name": "trunk_ears_tail",
+      "kind": "time",
+      "times": [
+        0,
+        0.6,
+        1.3,
+        2,
+        3,
+        4
+      ],
+      "min_changed_nodes": 8,
+      "min_displacement_m": 0.15,
+      "static_below_frac": 0.07,
+      "note": "trunk sways along its length, ears flap (sin(t*2.4)), tail swishes, head turns a little; legs never move"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials, grey skin, ivory tusks",
+    "light": "standard lit",
+    "physics": "static feet; no walk cycle exists",
+    "sound": "trumpet (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 15,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T09:26:54.852Z",
+        "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Reads as an Asian elephant beside the man: twin-bump head, big ears that flap, tusks, a trunk that sways. Weak points: legs are straight drums, the trunk is visibly segmented, ears are flat discs, the head dome is small for the body. Night and warm sheets not studied closely."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg",
+    "rounds": "evidence/rounds/ (round1..3 sheets, movement sheets, source snapshots)"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "round": 1,
+      "what": "Built from scratch (new file assets3d/elephant.js): barrel body, four pillar legs with toenails, domed head with twin bumps, flapping ears, short tusks, jointed trunk, tail. Result looked like a toy: trunk a thin straight rod, head small, ears small discs.",
+      "found_by": "looking at the round 1 sheet (no reference photos viewable by me; checked against Asian elephant anatomy)"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 3,
+      "what": "Round 2 legs looked like short stumps and the belly band was odd. Raised body and head, longer legs with skin-fold rings, slimmer belly band, trunk finger.",
+      "found_by": "looking at the round 2 sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 2,
+      "what": "Validator caught real faults in my round 2 edit: the trunk reached 0.25 m BELOW the floor, height 3.5 m, and the trunk tip counted as a leg while moving. Fixed: trunk 5 shorter segments with smooth joints, whole animal scaled 0.85, legs longer, lid-like back ridge removed. Declared width limit raised to 3.0 m (ears flare out, a real elephant spans about that); leg band narrowed to feet only (7%).",
+      "found_by": "validator + sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 2,
+      "what": "Foot ovals sank 0.034 m into the floor (centre 0.10, half-height 0.14, scaled 0.85). Raised to 0.14.",
+      "found_by": "validator (floor_contact_minY)"
+    }
+  ],
+  "used_in": [],
+  "tags": [
+    "elephant",
+    "india",
+    "trunk",
+    "ears",
+    "tusks"
+  ]
+}

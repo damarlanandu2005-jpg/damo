@@ -1,0 +1,214 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        0.937,
+        0.785,
+        0.482
+      ],
+      "minY": -0.005,
+      "floating": [],
+      "cell_stddev": [
+        35.23,
+        30.75,
+        35.46,
+        36.9,
+        44.05,
+        23.55,
+        54.06,
+        44.91,
+        40.49,
+        40.55,
+        40.55,
+        40.43
+      ]
+    },
+    "night": {
+      "size": [
+        0.937,
+        0.785,
+        0.482
+      ],
+      "minY": -0.005,
+      "floating": [],
+      "cell_stddev": [
+        7.75,
+        10.22,
+        9.5,
+        7.99,
+        36.42,
+        15.94,
+        37.76,
+        22.52,
+        34.75,
+        34.81,
+        34.77,
+        34.75
+      ]
+    },
+    "warm": {
+      "size": [
+        0.937,
+        0.785,
+        0.482
+      ],
+      "minY": -0.005,
+      "floating": [],
+      "cell_stddev": [
+        45.14,
+        14.86,
+        47.15,
+        35.43,
+        40.64,
+        24.78,
+        52.86,
+        30.53,
+        35.08,
+        35.15,
+        35.14,
+        35.08
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "look_eat_tail",
+      "kind": "time",
+      "checks": [
+        {
+          "name": "at_most_6_times_per_movement (sheet grid)",
+          "pass": true,
+          "value": 6
+        },
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "update_is_pure_function_of_time",
+          "pass": true,
+          "value": 0.87
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 29
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.2133
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 14,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T09:26:59.541Z",
+    "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "af815d6ca02d"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          0.937,
+          0.785,
+          0.482
+        ],
+        "allowed": {
+          "min": [
+            0.5,
+            0.45,
+            0.3
+          ],
+          "max": [
+            1,
+            0.95,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": -0.005
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 23.55,
+        "night": 7.75,
+        "warm": 14.86
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 33.99
+    },
+    {
+      "name": "movement:look_eat_tail:at_most_6_times_per_movement (sheet grid)",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:look_eat_tail:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:look_eat_tail:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:look_eat_tail:update_is_pure_function_of_time",
+      "pass": true,
+      "value": 0.87
+    },
+    {
+      "name": "movement:look_eat_tail:changes_nodes",
+      "pass": true,
+      "value": 29
+    },
+    {
+      "name": "movement:look_eat_tail:moves_enough_m",
+      "pass": true,
+      "value": 0.2133
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

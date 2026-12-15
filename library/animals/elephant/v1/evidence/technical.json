@@ -1,0 +1,230 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        3.359,
+        3.043,
+        2.779
+      ],
+      "minY": 0.017,
+      "floating": [],
+      "cell_stddev": [
+        49.24,
+        42.14,
+        49.78,
+        51.92,
+        39.86,
+        26.2,
+        51.49,
+        51.34,
+        36.27,
+        36.36,
+        36.26,
+        36.29
+      ]
+    },
+    "night": {
+      "size": [
+        3.359,
+        3.043,
+        2.779
+      ],
+      "minY": 0.017,
+      "floating": [],
+      "cell_stddev": [
+        9.49,
+        11.32,
+        10.03,
+        8.75,
+        21.26,
+        12.33,
+        21.66,
+        32.88,
+        21.27,
+        21.13,
+        21.2,
+        21.02
+      ]
+    },
+    "warm": {
+      "size": [
+        3.359,
+        3.043,
+        2.779
+      ],
+      "minY": 0.017,
+      "floating": [],
+      "cell_stddev": [
+        52.6,
+        20.28,
+        49.89,
+        45.02,
+        37.3,
+        29.84,
+        51.61,
+        40.15,
+        30.82,
+        30.59,
+        30.62,
+        30.55
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "trunk_ears_tail",
+      "kind": "time",
+      "checks": [
+        {
+          "name": "at_most_6_times_per_movement (sheet grid)",
+          "pass": true,
+          "value": 6
+        },
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "update_is_pure_function_of_time",
+          "pass": true,
+          "value": 1.3
+        },
+        {
+          "name": "static_region_does_not_move (no gait)",
+          "pass": true,
+          "value": {
+            "nodes_checked": 13,
+            "max_displacement_m": 0
+          }
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 39
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.5811
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 15,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T09:26:54.852Z",
+    "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "d222849a538f"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          3.359,
+          3.043,
+          2.779
+        ],
+        "allowed": {
+          "min": [
+            3,
+            2.2,
+            1.2
+          ],
+          "max": [
+            6,
+            3.6,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0.017
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 26.2,
+        "night": 8.75,
+        "warm": 20.28
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 43.01
+    },
+    {
+      "name": "movement:trunk_ears_tail:at_most_6_times_per_movement (sheet grid)",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:trunk_ears_tail:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:trunk_ears_tail:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:trunk_ears_tail:update_is_pure_function_of_time",
+      "pass": true,
+      "value": 1.3
+    },
+    {
+      "name": "movement:trunk_ears_tail:static_region_does_not_move (no gait)",
+      "pass": true,
+      "value": {
+        "nodes_checked": 13,
+        "max_displacement_m": 0
+      }
+    },
+    {
+      "name": "movement:trunk_ears_tail:changes_nodes",
+      "pass": true,
+      "value": 39
+    },
+    {
+      "name": "movement:trunk_ears_tail:moves_enough_m",
+      "pass": true,
+      "value": 0.5811
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

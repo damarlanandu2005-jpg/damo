@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "id": "monkey_macaque",
+  "category": "animal",
+  "name": "Macaque monkey (sitting, eating a banana)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/macaque.js",
+        "sha256": "0ff098d0bc31e03e1d7b63e626bdbb642ebc05aed2fb1c50dc837591eb303654",
+        "last_commit": "uncommitted",
+        "export": "macaque"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Macaca mulatta (rhesus macaque)",
+    "units": "metres, sits on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        0.5,
+        0.45,
+        0.3
+      ],
+      "max": [
+        1,
+        0.95,
+        0.6
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.9
+    }
+  },
+  "movements": [
+    {
+      "name": "look_eat_tail",
+      "kind": "time",
+      "times": [
+        0,
+        0.4,
+        0.87,
+        1.3,
+        2.2,
+        3
+      ],
+      "min_changed_nodes": 3,
+      "min_displacement_m": 0.05,
+      "note": "head looks around (sin(t*1.3)), one arm brings the banana up about every 3.5 s, tail sways; sits, no gait"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials",
+    "light": "standard lit",
+    "physics": "sits; no walk, climb or jump cycle exists",
+    "sound": "chatter (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 14,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T09:26:59.541Z",
+        "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Reads as a macaque eating a banana; the arm raise and head turn are clear in the movement sheet. Weak points: banana is a simple yellow arc, fingers are tiny balls, no walk or climb. Night/warm sheets not studied closely."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg",
+    "rounds": "evidence/rounds/ (round1..3 sheets, movement sheets, source snapshots)"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "round": 1,
+      "what": "Built from scratch (new file assets3d/macaque.js): sitting rhesus macaque, bare pink face, brow, big ears, banana, long tail. Reads as a monkey at once; banana was tiny.",
+      "found_by": "looking at the round 1 sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 2,
+      "what": "Bigger banana, bigger ears, paler belly, arm raises higher.",
+      "found_by": "looking at the round 1 sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 3,
+      "what": "A dark banana-tip ball floated beside the hand; removed. Added fingers, cheek fur and a hair crest.",
+      "found_by": "looking at the round 2 sheet"
+    }
+  ],
+  "used_in": [],
+  "tags": [
+    "monkey",
+    "macaque",
+    "india",
+    "banana",
+    "sitting"
+  ]
+}

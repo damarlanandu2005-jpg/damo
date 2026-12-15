@@ -86,4 +86,22 @@ export const ASSETS = {
     ],
     rules: {material: 'flat-colour lit materials, brown patches kept from the old cow', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bell (not part of this asset)'},
   },
+  elephant: {
+    category: 'animal', name: 'Indian elephant (cartoon style)', used_in: [], tags: ['elephant', 'india', 'trunk', 'ears', 'tusks'],
+    sources: [{path: 'assets3d/elephant.js', export: 'elephant'}],
+    meta: {kind: 'animal', species: 'Elephas maximus (Asian elephant)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [3.0, 2.2, 1.2], max: [6.0, 3.6, 3.0]}, floor_contact: 'mesh', check: {anim: 1.0}},
+    movements: [
+      {name: 'trunk_ears_tail', kind: 'time', times: [0, 0.6, 1.3, 2.0, 3.0, 4.0], min_changed_nodes: 8, min_displacement_m: 0.15, static_below_frac: 0.07, note: 'trunk sways along its length, ears flap (sin(t*2.4)), tail swishes, head turns a little; legs never move'},
+    ],
+    rules: {material: 'flat-colour lit materials, grey skin, ivory tusks', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'trumpet (not part of this asset)'},
+  },
+  monkey_macaque: {
+    category: 'animal', name: 'Macaque monkey (sitting, eating a banana)', used_in: [], tags: ['monkey', 'macaque', 'india', 'banana', 'sitting'],
+    sources: [{path: 'assets3d/macaque.js', export: 'macaque'}],
+    meta: {kind: 'animal', species: 'Macaca mulatta (rhesus macaque)', units: 'metres, sits on y=0, nose to +x', size_m: {min: [0.5, 0.45, 0.3], max: [1.0, 0.95, 0.6]}, floor_contact: 'mesh', check: {anim: 0.9}},
+    movements: [
+      {name: 'look_eat_tail', kind: 'time', times: [0, 0.4, 0.87, 1.3, 2.2, 3.0], min_changed_nodes: 3, min_displacement_m: 0.05, note: 'head looks around (sin(t*1.3)), one arm brings the banana up about every 3.5 s, tail sways; sits, no gait'},
+    ],
+    rules: {material: 'flat-colour lit materials', light: 'standard lit', physics: 'sits; no walk, climb or jump cycle exists', sound: 'chatter (not part of this asset)'},
+  },
 };
