@@ -1,0 +1,12 @@
+import {check, CANONICAL} from './check_shared_copies.mjs';
+let failed = 0; const t = (n, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + n); if (!ok) failed++; };
+const H = {'assets3d/stick.js': 'A', 'tools/render3d/render.mjs': 'B', 'src/w26/audio.py': 'C', 'film3d/main.js': 'Z', 'newfilm/helper.js': 'A', 'old/stick.js': 'Q'}, h = (f) => H[f] ?? 'X' + f, base = ['old/stick.js'];
+const files = (x) => [...CANONICAL, 'film3d/main.js', 'old/stick.js', ...x];
+t('clean repo passes', check(files([]), base, h).length === 0);
+t('new per-video stick.js is refused', check(files(['newfilm/stick.js']), base, h).some((m) => m.startsWith('newfilm/stick.js')));
+t('new audio.py is refused', check(files(['x3d/audio.py']), base, h).length === 1);
+t('new render.mjs is refused', check(files(['x3d/render.mjs']), base, h).length === 1);
+t('renamed copy with identical content is refused', check(files(['newfilm/helper.js']), base, h).some((m) => m.includes('identical to assets3d/stick.js')));
+t('legacy copy in the baseline is tolerated', check(files([]), base, h).length === 0);
+t('a legacy copy NOT in the baseline is refused', check(files([]), [], h).length === 1);
+process.exit(failed ? 1 : 0);

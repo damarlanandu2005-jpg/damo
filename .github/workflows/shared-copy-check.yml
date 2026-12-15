@@ -1,0 +1,18 @@
+# Blocks new per-video copies of the shared files stick.js, audio.py, render.mjs (see tools/ci/check_shared_copies.mjs). Existing copies are tolerated through a baseline list.
+name: shared-copy-check
+on:
+  pull_request:
+  push:
+    branches: [main, pipeline]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node tools/ci/check_shared_copies_test.mjs
+      - run: node tools/ci/check_shared_copies.mjs
