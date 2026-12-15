@@ -1,0 +1,6 @@
+# Quality gate and automatic approval
+
+- `tools/quality/frame_gate.mjs <plan> <frames_dir>`: objective checks on rendered frames, per actor: in picture, not black or blown out, has detail, has a cast shadow near the feet, brightness fits the world (0.4-2.5 x the floor), and the frame is not one colour. Tests: `bash tools/quality/frame_gate_test.sh` (good frames pass, four kinds of broken frames fail).
+- `tools/quality/auto_approve.mjs <id> <ver> [--commit]`: approves a library version without a person when the check tracker shows rounds 1-3 passed for this exact manifest hash, each pass reviewed by someone other than the builder, evidence unchanged, no open HIGH issue, and the asset is frozen and technically valid. Anything missing blocks. Tests: `node tools/quality/auto_approve_test.mjs`.
+- Approval is bound to the manifest hash by the library; if the asset changes it stops counting. The owner can revoke with `node tools/library/cli.mjs revoke`.
+- NOT covered by this gate: a reviewer that is another Claude instance can miss motion problems; lighting is judged on sampled frames only. `PINNED/blueprint/02_checks.md` still says a person approves; changing that line needs the owner's written agreement (not edited here).
