@@ -1,0 +1,113 @@
+{
+ "project": "stone_road",
+ "run_id": "2026-12-15T16-39-13-481Z",
+ "started": "2026-12-15T16:39:13.483Z",
+ "stages": [
+  {
+   "id": "plan",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "node tools/plan/validate_plan.mjs films/stone_road/plan.json",
+     "exit": 0,
+     "seconds": 0.1,
+     "tail": "WARN  shot s2: mani action \"jumpshock\" is not in the card's movement list (checked again at render time)\nWARN  shot s3: mani action \"point\" is not in the card's movement list (checked again at render time)\nWARN  shot s4: mani action \"bendover\" is not in the card's movement list (checked again at render time)\nWARN  shot s4: mani moves 0.9 m while doing \"bendover\"\nWARN  shot s5: mani action \"hips\" is not in the card's movement list (checked again at render time)\nWARN  shot s5: mani action \"facepalm\" is not in the card's movement list (checked again at render time)\nWARN  shot s6: mani action \"shrug\" is not in the card's movement list (checked again at render time)\nWARN  shot s6: boulder is not fully inside the safe frame at 0% of the shot (feet y=0.60, x=0.88)\nWARN  shot s7: cow moves 1.5 m while doing \"idle\"\nWARN  shot s7: mani action \"think\" is not in the card's movement list (checked again at render time)\nWARN  shot s8: mani action \"jumpshock\" is not in the card's movement list (checked again at render time)\nOK (14 warning(s))"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "glue",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "node tools/library/project_glue.mjs --check films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4",
+     "exit": 0,
+     "seconds": 0.1,
+     "tail": "OK films/stone_road/library_glue.js (3 approved assets)"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "preview",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "rm -rf film3d/test && CHROME=${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs stone_road frames 1,4,7,10,13,16,19,22,24 1 && node tools/quality/frame_gate.mjs films/stone_road/plan.json film3d/test",
+     "exit": 0,
+     "seconds": 5.1,
+     "tail": "skip s5 324\nskip s5 348\nskip s6 372\nskip s6 396\nskip s6 420\nskip s7 444\nskip s7 468\nskip s7 492\nskip s8 521\nskip s8 554\nskip s8 588\nPASS"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "render",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "node tools/orchestrate/gh_render.mjs stone_road pipeline {run_dir}/render",
+     "exit": 0,
+     "seconds": 165.4,
+     "tail": "run 49592035134\nconclusion success\nresult runs/stone_road/2026-12-15T16-39-13-481Z/render/silent.mp4"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "voice",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "test -f films/stone_road/voice.mp3",
+     "exit": 0,
+     "seconds": 0,
+     "tail": ""
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "align",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "python3 tools/audio/align_words.py --script films/stone_road/script_te.txt --voice films/stone_road/voice.mp3 --out {run_dir}/words.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass --end 25.2",
+     "exit": 0,
+     "seconds": 1.3,
+     "tail": "  4.72   5.42 గట్టిగా\n  5.42   6.17 నెట్టాడు,\n  6.17   6.98 కానీ\n  6.98   7.26 అది\n  7.26   8.23 కదలలేదు.\n  8.23   9.23 అప్పుడు\n  9.23   9.65 ఆవు\n  9.65  10.66 నడుచుకుంటూ\n 10.66  11.53 వచ్చింది,\n 11.53  12.23 రాయి\n 12.23  13.35 దొర్లిపోయింది!\n8 caption lines, 18 word steps"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "mix",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "python3 tools/audio/final_mix.py {run_dir}/render/silent.mp4 films/stone_road/voice.mp3 {run_dir}/final.mp4 --captions {run_dir}/captions.ass",
+     "exit": 0,
+     "seconds": 7.8,
+     "tail": "wrote runs/stone_road/2026-12-15T16-39-13-481Z/final.mp4 (25.2s)"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "qc",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "python3 tools/qc/qc_gate.py {run_dir}/final.mp4",
+     "exit": 1,
+     "seconds": 3.3,
+     "tail": "  PASS 9:16: 1080x1920\n  PASS frame rate: 24.0 fps\n  FAIL pixel format: yuvj420p\n  PASS length <= 180 s (Shorts limit since Oct 2024): 25.2 s\n  PASS length <= 40 s (study: winners 15-40 s): 25.2 s\n  PASS loudness -16..-12 LUFS: -15.9 LUFS\n  PASS true peak <= -0.5 dBTP: -1.1 dBTP\n  PASS silence < 10% of length: 0.0 s in 0 gaps\n  PASS no silence at the very start: none\n  PASS black frames < 5%: 0.0 s\n  PASS frozen picture < 10% (picture must keep changing): 0.0 s\n  FAIL audio and video same length: video 25.21s audio 13.90s"
+    }
+   ],
+   "status": "failed"
+  }
+ ],
+ "status": "failed",
+ "blocker": "qc failed after 1 attempt(s)"
+}

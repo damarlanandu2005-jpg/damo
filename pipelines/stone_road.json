@@ -17,7 +17,7 @@
   },
   {
    "id": "preview",
-   "cmd": "CHROME=${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs stone_road frames 1,4,7,10,13,16,19,22,24 1 && node tools/quality/frame_gate.mjs films/stone_road/plan.json film3d/test",
+   "cmd": "rm -rf film3d/test && CHROME=${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs stone_road frames 1,4,7,10,13,16,19,22,24 1 && node tools/quality/frame_gate.mjs films/stone_road/plan.json film3d/test",
    "blocker": "look at film3d/test/*.jpg and fix the plan or the asset"
   },
   {

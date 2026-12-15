@@ -1,0 +1,48 @@
+{
+ "project": "stone_road",
+ "run_id": "2026-12-15T16-37-20-627Z",
+ "started": "2026-12-15T16:37:20.627Z",
+ "stages": [
+  {
+   "id": "plan",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "node tools/plan/validate_plan.mjs films/stone_road/plan.json",
+     "exit": 0,
+     "seconds": 0.1,
+     "tail": "WARN  shot s2: mani action \"jumpshock\" is not in the card's movement list (checked again at render time)\nWARN  shot s3: mani action \"point\" is not in the card's movement list (checked again at render time)\nWARN  shot s4: mani action \"bendover\" is not in the card's movement list (checked again at render time)\nWARN  shot s4: mani moves 0.9 m while doing \"bendover\"\nWARN  shot s5: mani action \"hips\" is not in the card's movement list (checked again at render time)\nWARN  shot s5: mani action \"facepalm\" is not in the card's movement list (checked again at render time)\nWARN  shot s6: mani action \"shrug\" is not in the card's movement list (checked again at render time)\nWARN  shot s6: boulder is not fully inside the safe frame at 0% of the shot (feet y=0.60, x=0.88)\nWARN  shot s7: cow moves 1.5 m while doing \"idle\"\nWARN  shot s7: mani action \"think\" is not in the card's movement list (checked again at render time)\nWARN  shot s8: mani action \"jumpshock\" is not in the card's movement list (checked again at render time)\nOK (14 warning(s))"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "glue",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "node tools/library/project_glue.mjs --check films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4",
+     "exit": 0,
+     "seconds": 0.1,
+     "tail": "OK films/stone_road/library_glue.js (3 approved assets)"
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "preview",
+   "attempts": [
+    {
+     "attempt": 1,
+     "cmd": "CHROME=${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs stone_road frames 1,4,7,10,13,16,19,22,24 1 && node tools/quality/frame_gate.mjs films/stone_road/plan.json film3d/test",
+     "exit": 1,
+     "seconds": 6.9,
+     "tail": "skip s6 396\nskip s6 420\nskip s7 444\nskip s7 468\nskip s7 492\nskip s8 521\nskip s8 554\nskip s8 588\nFAIL s2 frame 84: boulder has no visible shadow near the feet (0.0% shadow pixels, needs at least 1%)\nFAIL s2 frame 108: boulder has no visible shadow near the feet (0.0% shadow pixels, needs at least 1%)\nFAIL s2 frame 132: boulder has no visible shadow near the feet (0.0% shadow pixels, needs at least 1%)\n3 FAIL"
+    }
+   ],
+   "status": "failed"
+  }
+ ],
+ "status": "failed",
+ "blocker": "preview failed after 1 attempt(s): look at film3d/test/*.jpg and fix the plan or the asset"
+}
