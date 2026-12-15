@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "monkey",
+  "category": "animal",
+  "name": "Monkey (sitting, eating a yellow banana)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/animals.js",
+        "sha256": "70622a1a7e2604f4f83c4bcb04e83fa2751894f5ba94c3513b05d0222ea45906",
+        "last_commit": "83ecaf9",
+        "export": "monkey"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Macaca (rhesus-like monkey)",
+    "units": "metres, stands on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        0.5,
+        0.45,
+        0.28
+      ],
+      "max": [
+        1.1,
+        0.95,
+        0.6
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.9
+    }
+  },
+  "movements": [
+    {
+      "name": "look_around_and_eat",
+      "kind": "time",
+      "times": [
+        0,
+        0.4,
+        0.87,
+        1.3,
+        2.2,
+        3
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.05,
+      "note": "head looks around (sin(t*1.3)), one arm brings the banana up about every 3.5 s (sin(t*1.8)); sits, no legs/gait"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials",
+    "light": "standard lit",
+    "physics": "sits; no walk, climb or jump cycle exists",
+    "sound": "chatter (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 14,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T08:49:11.325Z",
+        "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Looked at the night sheet and numbers. Sits holding a banana; head turns and one arm lifts the banana about every 3.5 s. No walk or climb exists. Very dark at night (like the other assets, the figure is lit only by the dim night light)."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [
+    "station3d"
+  ],
+  "tags": [
+    "monkey",
+    "langur",
+    "india",
+    "banana",
+    "sitting"
+  ]
+}

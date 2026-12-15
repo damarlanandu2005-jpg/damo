@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "cow",
+  "category": "animal",
+  "name": "Cow (white with brown patches, red collar and bell)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/animals.js",
+        "sha256": "70622a1a7e2604f4f83c4bcb04e83fa2751894f5ba94c3513b05d0222ea45906",
+        "last_commit": "83ecaf9",
+        "export": "cow"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Bos taurus (Indian village cow)",
+    "units": "metres, stands on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        1.4,
+        1,
+        0.45
+      ],
+      "max": [
+        2.8,
+        1.9,
+        1
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 2
+    }
+  },
+  "movements": [
+    {
+      "name": "graze_and_tail_swish",
+      "kind": "time",
+      "times": [
+        0,
+        0.8,
+        1.6,
+        2.4,
+        3.5,
+        5
+      ],
+      "min_changed_nodes": 3,
+      "min_displacement_m": 0.3,
+      "static_below_frac": 0.25,
+      "note": "neck lowers to graze about every 14 s (sin(t*0.45)), tail swishes (sin(t*2.4)), tiny head nod; legs never move"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials, brown patches",
+    "light": "standard lit",
+    "physics": "static feet; no walk cycle exists",
+    "sound": "bell (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 15,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T08:49:02.005Z",
+        "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Looked at day sheet and movement sheet. Neck lowers a little to graze, tail swishes, legs stay still (no walk cycle exists). Cow reads clearly as a cow with patches, collar and bell. Head nod is tiny. Night/warm sheets not studied closely."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "what": "movement sheet showed only 6 cells; the 7th time overwrote the first frame (validator grid has 6 columns). Reduced declared times to 6.",
+      "found_by": "looking at the sheet"
+    }
+  ],
+  "used_in": [
+    "station3d"
+  ],
+  "tags": [
+    "cow",
+    "cattle",
+    "india",
+    "farm",
+    "grazing"
+  ]
+}

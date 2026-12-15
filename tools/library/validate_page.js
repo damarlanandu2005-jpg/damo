@@ -97,7 +97,16 @@ function movement(id, ver, light = 'day') {
         if (m.standing) { let low = 0; for (let yy = cv.height - 1; yy >= 0 && !low; yy--) for (let xx = 0; xx < cv.width; xx += 2) if (a[(yy * cv.width + xx) * 4 + 3] > 200) { low = yy; break; } if (Math.abs(low - inst.floorRow) > 25) feetOK = false; }
       }
     });
-    chk('finite_numbers', finite, finite); chk('bbox_sane', bboxOK, bboxOK);
+    chk('at_most_6_times_per_movement (sheet grid)', m.times.length <= cols, m.times.length); chk('finite_numbers', finite, finite); chk('bbox_sane', bboxOK, bboxOK);
+    if (m.kind === 'time') {   // time-driven animals/objects: update(t) must be a pure function of t, and any part declared static must not move (e.g. legs when there is no gait)
+      const t0 = m.times[Math.min(2, m.times.length - 1)]; inst.update(t0, cam); inst.object.updateMatrixWorld(true); const a = snap(inst.object); inst.update(m.times[m.times.length - 1] + 0.37, cam); inst.update(t0, cam); inst.object.updateMatrixWorld(true); const b = snap(inst.object);
+      chk('update_is_pure_function_of_time', a.every((x, i) => Math.abs(x - b[i]) < 1e-6), t0);
+      if (m.static_below_frac != null) {
+        const n0 = rest0.snap, cnt = n0.length / 17; let worst = 0, counted = 0;
+        for (let i = 0; i < cnt; i++) { if (n0[i * 17 + 13] < m.static_below_frac * size0.y) { counted++; for (const s of snaps) worst = Math.max(worst, q_disp(s, n0, i)); } }
+        chk('static_region_does_not_move (no gait)', counted > 0 && worst < 1e-5, {nodes_checked: counted, max_displacement_m: +worst.toFixed(6)});
+      }
+    }
     if (m.kind !== 'canvas') { chk('changes_nodes', changed >= (m.min_changed_nodes ?? 1), changed); if (m.min_displacement_m != null) chk('moves_enough_m', maxDisp >= m.min_displacement_m, +maxDisp.toFixed(4)); }
     else { const mx = Math.max(...diffFrac); chk('differs_from_idle', mx >= m.min_diff_fraction, +mx.toFixed(5)); chk('no_edge_clipping', !edge, !edge); if (m.standing) chk('feet_on_floor_row', feetOK, feetOK); }
     if (m.kind === 'pose') {   // back to rest restores everything; periodic motion repeats; mirrored parts mirror

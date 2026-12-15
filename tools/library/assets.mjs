@@ -37,4 +37,44 @@ export const ASSETS = {
     ],
     rules: {material: 'flat vector fill with thick ink outline, no lighting', light: 'unlit card: day/night/warm change only the world around it', physics: 'none; pose set by named actions', sound: 'voice (not part of this asset)'},
   },
+  cow: {
+    category: 'animal', name: 'Cow (white with brown patches, red collar and bell)', used_in: ['station3d'], tags: ['cow','cattle','india','farm','grazing'],
+    sources: [{path: 'assets3d/animals.js', export: 'cow'}],
+    meta: {kind: 'animal', species: 'Bos taurus (Indian village cow)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [1.4, 1.0, 0.45], max: [2.8, 1.9, 1.0]}, floor_contact: 'mesh', check: {anim: 2.0}},   // same inputs as station3d/objects.js (a_cow)
+    // species movement: ONE idle loop, driven by time, no walking gait (legs are static meshes). Declared per species, nothing shared.
+    movements: [
+      {name: 'graze_and_tail_swish', kind: 'time', times: [0, 0.8, 1.6, 2.4, 3.5, 5.0], min_changed_nodes: 3, min_displacement_m: 0.3, static_below_frac: 0.25, note: 'neck lowers to graze about every 14 s (sin(t*0.45)), tail swishes (sin(t*2.4)), tiny head nod; legs never move'},
+    ],
+    rules: {material: 'flat-colour lit materials, brown patches', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bell (not part of this asset)'},
+  },
+  dog: {
+    category: 'animal', name: 'Dog (brown street dog, red collar)', used_in: ['station3d'], tags: ['dog','street dog','india','tail wag'],
+    sources: [{path: 'assets3d/animals.js', export: 'dog'}],
+    meta: {kind: 'animal', species: 'Canis familiaris (Indian street dog)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [0.7, 0.45, 0.28], max: [1.5, 0.95, 0.6]}, floor_contact: 'mesh', check: {anim: 0.4}},   // same inputs as station3d/objects.js (a_dog)
+    // species movement: ONE idle loop, driven by time, no walking gait (legs are static meshes). Declared per species, nothing shared.
+    movements: [
+      {name: 'tail_wag_and_head_look', kind: 'time', times: [0, 0.07, 0.14, 0.5, 1.0, 2.2], min_changed_nodes: 2, min_displacement_m: 0.04, static_below_frac: 0.2, note: 'tail wags fast (sin(t*11)), head turns slowly left and right; legs never move'},
+    ],
+    rules: {material: 'flat-colour lit materials', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bark (not part of this asset)'},
+  },
+  monkey: {
+    category: 'animal', name: 'Monkey (sitting, eating a yellow banana)', used_in: ['station3d'], tags: ['monkey','langur','india','banana','sitting'],
+    sources: [{path: 'assets3d/animals.js', export: 'monkey'}],
+    meta: {kind: 'animal', species: 'Macaca (rhesus-like monkey)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [0.5, 0.45, 0.28], max: [1.1, 0.95, 0.6]}, floor_contact: 'mesh', check: {anim: 0.9}},   // same inputs as station3d/objects.js (a_monkey)
+    // species movement: ONE idle loop, driven by time, no walking gait (legs are static meshes). Declared per species, nothing shared.
+    movements: [
+      {name: 'look_around_and_eat', kind: 'time', times: [0, 0.4, 0.87, 1.3, 2.2, 3.0], min_changed_nodes: 2, min_displacement_m: 0.05, note: 'head looks around (sin(t*1.3)), one arm brings the banana up about every 3.5 s (sin(t*1.8)); sits, no legs/gait'},
+    ],
+    rules: {material: 'flat-colour lit materials', light: 'standard lit', physics: 'sits; no walk, climb or jump cycle exists', sound: 'chatter (not part of this asset)'},
+  },
+  goat: {
+    category: 'animal', name: 'Goat (cream coat, dark hindquarters)', used_in: ['station3d'], tags: ['goat','india','farm','grazing'],
+    sources: [{path: 'assets3d/animals.js', export: 'goat'}],
+    meta: {kind: 'animal', species: 'Capra hircus (goat)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [0.7, 0.65, 0.25], max: [1.5, 1.4, 0.55]}, floor_contact: 'mesh', check: {anim: 1.4}},   // same inputs as station3d/objects.js (a_goat)
+    // species movement: ONE idle loop, driven by time, no walking gait (legs are static meshes). Declared per species, nothing shared.
+    movements: [
+      {name: 'graze_and_chew', kind: 'time', times: [0, 0.5, 1.2, 2.6, 3.5, 5.2], min_changed_nodes: 2, min_displacement_m: 0.15, static_below_frac: 0.2, note: 'neck lowers to graze about every 10 s (sin(t*0.6)), head chews (sin(t*7)); legs never move'},
+    ],
+    rules: {material: 'flat-colour lit materials', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bleat (not part of this asset)'},
+  },
 };

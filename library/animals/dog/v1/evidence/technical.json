@@ -1,0 +1,230 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        1.077,
+        0.674,
+        0.422
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        34.06,
+        29.49,
+        31.23,
+        34.89,
+        43.14,
+        23.3,
+        52.88,
+        43.05,
+        39.41,
+        39.42,
+        39.45,
+        39.47
+      ]
+    },
+    "night": {
+      "size": [
+        1.077,
+        0.674,
+        0.422
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        8.26,
+        10.49,
+        9.26,
+        7.88,
+        35.25,
+        15.81,
+        36.69,
+        20.37,
+        33.22,
+        33.25,
+        33.26,
+        33.24
+      ]
+    },
+    "warm": {
+      "size": [
+        1.077,
+        0.674,
+        0.422
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        44.43,
+        14.46,
+        46.64,
+        34.56,
+        39.84,
+        24.68,
+        51.95,
+        28.88,
+        34.11,
+        34.12,
+        34.14,
+        34.16
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "tail_wag_and_head_look",
+      "kind": "time",
+      "checks": [
+        {
+          "name": "at_most_6_times_per_movement (sheet grid)",
+          "pass": true,
+          "value": 6
+        },
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "update_is_pure_function_of_time",
+          "pass": true,
+          "value": 0.14
+        },
+        {
+          "name": "static_region_does_not_move (no gait)",
+          "pass": true,
+          "value": {
+            "nodes_checked": 5,
+            "max_displacement_m": 0
+          }
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 14
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.1116
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 15,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T08:49:06.700Z",
+    "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "e55764e899f0"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          1.077,
+          0.674,
+          0.422
+        ],
+        "allowed": {
+          "min": [
+            0.7,
+            0.45,
+            0.28
+          ],
+          "max": [
+            1.5,
+            0.95,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 23.3,
+        "night": 7.88,
+        "warm": 14.46
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 30
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:at_most_6_times_per_movement (sheet grid)",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:update_is_pure_function_of_time",
+      "pass": true,
+      "value": 0.14
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:static_region_does_not_move (no gait)",
+      "pass": true,
+      "value": {
+        "nodes_checked": 5,
+        "max_displacement_m": 0
+      }
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:changes_nodes",
+      "pass": true,
+      "value": 14
+    },
+    {
+      "name": "movement:tail_wag_and_head_look:moves_enough_m",
+      "pass": true,
+      "value": 0.1116
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

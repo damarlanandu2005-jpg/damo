@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "goat",
+  "category": "animal",
+  "name": "Goat (cream coat, dark hindquarters)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/animals.js",
+        "sha256": "70622a1a7e2604f4f83c4bcb04e83fa2751894f5ba94c3513b05d0222ea45906",
+        "last_commit": "83ecaf9",
+        "export": "goat"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Capra hircus (goat)",
+    "units": "metres, stands on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        0.7,
+        0.65,
+        0.25
+      ],
+      "max": [
+        1.5,
+        1.4,
+        0.55
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 1.4
+    }
+  },
+  "movements": [
+    {
+      "name": "graze_and_chew",
+      "kind": "time",
+      "times": [
+        0,
+        0.5,
+        1.2,
+        2.6,
+        3.5,
+        5.2
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.15,
+      "static_below_frac": 0.2,
+      "note": "neck lowers to graze about every 10 s (sin(t*0.6)), head chews (sin(t*7)); legs never move"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials",
+    "light": "standard lit",
+    "physics": "static feet; no walk cycle exists",
+    "sound": "bleat (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 15,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T08:49:15.749Z",
+        "repo_commit": "ea8f7b4241ebedf922ac5e3c4eb0cb0adb7132dc",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Looked at day sheet. Reads as a goat (horns, beard, brown hindquarters); neck lowers to graze and the head chews; legs stay still. Proportions are simple/stylised (long thin neck)."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [
+    "station3d"
+  ],
+  "tags": [
+    "goat",
+    "india",
+    "farm",
+    "grazing"
+  ]
+}
