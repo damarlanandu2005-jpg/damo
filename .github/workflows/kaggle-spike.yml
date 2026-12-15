@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   github-baseline:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -35,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [gpu, cpu]
+        variant: [gpu-diag]
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -47,7 +48,7 @@ jobs:
           set -e
           d=kdir; mkdir -p $d out
           sed "s/__COMMIT__/${GITHUB_SHA}/; s/__BRANCH__/kaggle-spike/; s/__VARIANT__/${{ matrix.variant }}/" tools/kaggle_spike/kernel.py > $d/kernel.py
-          gpu=false; [ "${{ matrix.variant }}" = gpu ] && gpu=true
+          gpu=false; case "${{ matrix.variant }}" in gpu*) gpu=true;; esac
           printf '{"id": "%s/damo-render-spike-%s", "title": "damo render spike %s", "code_file": "kernel.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": %s, "enable_internet": true, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}\n' "$KAGGLE_USERNAME" "${{ matrix.variant }}" "${{ matrix.variant }}" "$gpu" > $d/kernel-metadata.json
           date +%s > pushed_at
           kaggle kernels push -p $d 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g"

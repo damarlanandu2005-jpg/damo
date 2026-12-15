@@ -14,6 +14,11 @@ def step(name, cmd, **kw):
 def save(): json.dump(R, open(f'{OUT}/result.json', 'w'), indent=1)
 R['env'] = {'nproc': sh('nproc', quiet=True)[1].strip(), 'mem': sh("free -g | sed -n 2p", quiet=True)[1].strip(), 'gpu': sh('nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader', quiet=True)[1].strip(), 'cpu': sh("lscpu | grep 'Model name'", quiet=True)[1].strip()}
 print(json.dumps(R['env'], indent=1), flush=True); save()
+
+if VARIANT == 'gpu-diag':
+    for c in ["nvidia-smi -L", "echo caps=$NVIDIA_DRIVER_CAPABILITIES", "ldconfig -p | grep -iE 'nvidia|libEGL|libGLX|libvulkan' | head -40", "ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d /usr/share/glvnd/egl_vendor.d 2>&1", "ls /dev/dri /dev/nvidia* 2>&1", "find / -iname '*nvidia*icd*' -o -iname 'libEGL_nvidia*' -o -iname 'libnvidia-glcore*' 2>/dev/null | head", "which vulkaninfo eglinfo"]:
+        rc, o, dt = sh(c, quiet=True); R['steps'][c[:40]] = o[-1500:]; print('>>', c, '\n', o[-1500:], flush=True)
+    save(); sys.exit(0)
 W = '/tmp/damo'; os.makedirs(W, exist_ok=True)
 step('clone', f'cd {W} && git init -q && git fetch -q --depth 1 https://github.com/damarlanandu2005-jpg/damo.git {COMMIT} && git checkout -q FETCH_HEAD')
 step('node', 'cd /tmp && curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz | tar -xJ && ls /tmp/node-v22.12.0-linux-x64/bin')
