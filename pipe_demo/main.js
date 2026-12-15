@@ -1,0 +1,31 @@
+// Film page driven entirely by plan.json (shot plan). Assets come only from library_glue.js (approved library versions).
+import * as THREE from 'three';
+import plan from './plan.json';
+import {get} from './library_glue.js';
+const [W, H] = plan.size, FPS = plan.fps, S = typeof SCALE === 'undefined' ? 1 : SCALE;   // SCALE is defined by the shared renderer (0.5 for test frames)
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W * S, H * S); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(plan.world.sky); scene.fog = new THREE.Fog(plan.world.sky, 18, 45);
+const LIGHT = {day: {hemi: ['#ffffff', '#b8a07c', 1.1], sun: ['#fff4dd', 2.2, [-4, 7, 5]]}, night: {hemi: ['#6f7fb8', '#2a2a40', 0.7], sun: ['#9db3ff', 0.9, [-4, 7, 5]]}, warm: {hemi: ['#ffe2bd', '#a07a55', 1.0], sun: ['#ffb36b', 2.0, [-6, 3, 5]]}}[plan.world.light];
+scene.add(new THREE.HemisphereLight(...LIGHT.hemi)); const sun = new THREE.DirectionalLight(LIGHT.sun[0], LIGHT.sun[1]); sun.position.set(...LIGHT.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.04;
+Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 7, bottom: -7, far: 40}); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({color: plan.world.floor})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); inst[a.as] = o; }
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 100), V = (a) => new THREE.Vector3(...a), ease = (k) => k * k * (3 - 2 * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const TOTAL = Math.round(plan.shots[plan.shots.length - 1].end * FPS);
+window.TOTAL = TOTAL; window.FPS = FPS;
+window.frame = (t) => {
+  const sh = plan.shots.find((s) => t >= s.start && t < s.end) ?? plan.shots[plan.shots.length - 1], k = Math.min(1, Math.max(0, (t - sh.start) / (sh.end - sh.start))), e = ease(k);
+  const c = sh.camera; cam.position.copy(V(lerp(c.from.pos, c.to.pos, e))); cam.lookAt(V(lerp(c.from.look, c.to.look, e))); cam.updateMatrixWorld(true);
+  const used = new Set();
+  for (const ac of sh.actors) {
+    const o = inst[ac.as]; used.add(ac.as); o.object.visible = true;
+    const p = ac.move ? lerp(ac.pos, ac.move.to, k) : ac.pos; o.object.position.set(...p);
+    if (ac.move) { const dx = ac.move.to[0] - ac.pos[0], dz = ac.move.to[2] - ac.pos[2]; if (ac.as !== 'mani') o.object.rotation.y = Math.atan2(-dz, dx) * 1 + (ac.yaw ?? 0); } else if (ac.as !== 'mani') o.object.rotation.y = ac.yaw ?? 0;
+    let act = ac.actions[0]; for (const x of ac.actions) if (t - sh.start >= x.at) act = x;
+    o.setAction(act.name, t - sh.start - act.at); if (o.update) o.update(t - sh.start - act.at, cam);
+  }
+  for (const n of Object.keys(inst)) if (!used.has(n)) inst[n].object.visible = false;
+  scene.updateMatrixWorld(true); renderer.render(scene, cam); return renderer.domElement.toDataURL('image/jpeg', 0.92);
+};
+window.frame(0); window.done = true;
