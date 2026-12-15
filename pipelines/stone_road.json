@@ -7,11 +7,16 @@
    "blocker": "fix the shot plan or finish the 3-round checks of its assets"
   },
   {
+   "id": "assets",
+   "cmd": "node tools/checks/tracker.mjs gate asset mani_person && node tools/checks/tracker.mjs gate asset cow_painted && node tools/checks/tracker.mjs gate asset boulder_painted && node tools/quality/auto_approve.mjs mani_person 2 && node tools/quality/auto_approve.mjs cow_painted 1 && node tools/quality/auto_approve.mjs boulder_painted 4",
+   "blocker": "an asset has no complete, fresh 3-round record or approval: run tools/checks/review_bundle.mjs"
+  },
+  {
    "id": "glue",
-   "cmd": "node tools/library/project_glue.mjs --check films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4",
+   "cmd": "node tools/library/project_glue.mjs --check films/stone_road/library_glue.js mani_person@2 cow_painted@1 boulder_painted@4",
    "retry": {
     "max": 1,
-    "repair": "node tools/library/project_glue.mjs films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4"
+    "repair": "node tools/library/project_glue.mjs films/stone_road/library_glue.js mani_person@2 cow_painted@1 boulder_painted@4"
    },
    "blocker": "an asset is not approved for production"
   },
