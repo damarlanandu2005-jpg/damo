@@ -1,0 +1,77 @@
+# Feasibility spike: does Chrome use a Kaggle GPU for WebGL, and is it faster than the GitHub runner? Not a render workflow.
+# Started by a push that edits .github/trigger/kaggle-spike.json. Needs repo secrets KAGGLE_USERNAME, KAGGLE_KEY (never printed).
+name: kaggle-spike
+on:
+  push:
+    branches: [kaggle-spike]
+    paths: [".github/trigger/kaggle-spike.json"]
+permissions:
+  contents: read
+jobs:
+  github-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Render the same 24 frames on the GitHub runner
+        run: |
+          s=$(date +%s)
+          cd weaver3d && npm ci --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          export CHROME="$(find "$HOME/cft" -type f -name chrome | head -1)"
+          e=$(date +%s); cd ..
+          T=$(python3 -c "print(','.join(str(i*2.5) for i in range(24)))")
+          node tools/render3d/render.mjs weaver3d frames $T 1 | tee base.txt
+          echo "setup_s=$((e-s)) total_s=$(( $(date +%s)-s ))" | tee -a base.txt
+          nproc | tee -a base.txt
+          mkdir -p base && cp -r weaver3d/test base/frames && cp base.txt base/
+      - uses: actions/upload-artifact@v4
+        with: {name: github-baseline, path: base, retention-days: 7}
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [gpu, cpu]
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Push the notebook
+        run: |
+          set -e
+          d=kdir; mkdir -p $d out
+          sed "s/__COMMIT__/${GITHUB_SHA}/; s/__BRANCH__/kaggle-spike/; s/__VARIANT__/${{ matrix.variant }}/" tools/kaggle_spike/kernel.py > $d/kernel.py
+          gpu=false; [ "${{ matrix.variant }}" = gpu ] && gpu=true
+          printf '{"id": "%s/damo-render-spike-%s", "title": "damo render spike %s", "code_file": "kernel.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": %s, "enable_internet": true, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}\n' "$KAGGLE_USERNAME" "${{ matrix.variant }}" "${{ matrix.variant }}" "$gpu" > $d/kernel-metadata.json
+          date +%s > pushed_at
+          kaggle kernels push -p $d 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g"
+      - name: Wait for the run, note queue and run time
+        run: |
+          id="$KAGGLE_USERNAME/damo-render-spike-${{ matrix.variant }}"; start=$(cat pushed_at); running=""
+          for i in $(seq 1 240); do
+            st=$(kaggle kernels status "$id" 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g"); echo "$(( $(date +%s)-start ))s $st"
+            [ -z "$running" ] && echo "$st" | grep -qi running && running=$(date +%s) && echo "queue_s=$((running-start))" | tee -a timing.txt
+            echo "$st" | grep -qiE "complete|error|cancel" && break
+            sleep 20
+          done
+          echo "wall_s=$(( $(date +%s)-start ))" | tee -a timing.txt
+      - name: Download output and log
+        if: always()
+        run: |
+          id="$KAGGLE_USERNAME/damo-render-spike-${{ matrix.variant }}"
+          kaggle kernels output "$id" -p out 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g" | tail -5 || true
+          cp timing.txt out/ 2>/dev/null || true
+          ls out | head -30; python3 -c "
+import json,sys
+try:
+  r=json.load(open('out/result.json')); print(json.dumps({k:r.get(k) for k in ('env','probe','steps')},indent=1)); print(json.dumps({k:{x:y for x,y in v.items() if x!='tail'} for k,v in r['runs'].items()},indent=1))
+except Exception as e: print('no result.json',e)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kaggle-${{ matrix.variant }}", path: out, retention-days: 7}
