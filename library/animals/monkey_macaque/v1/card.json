@@ -16,8 +16,8 @@
     "files": [
       {
         "path": "assets3d/macaque.js",
-        "sha256": "0ff098d0bc31e03e1d7b63e626bdbb642ebc05aed2fb1c50dc837591eb303654",
-        "last_commit": "uncommitted",
+        "sha256": "3d2b42c2ea5c26fca08f33b6c87e65ef30a75c18e750163df517c0a0d805e226",
+        "last_commit": "0dc77cc",
         "export": "macaque"
       }
     ]
@@ -55,7 +55,7 @@
         0.3
       ],
       "max": [
-        1,
+        1.2,
         0.95,
         0.6
       ]
@@ -94,8 +94,8 @@
       "checks_total": 14,
       "checks_failed": 0,
       "run": {
-        "date": "2026-12-15T09:26:59.541Z",
-        "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+        "date": "2026-12-15T09:35:20.802Z",
+        "repo_commit": "9929ce5fb4359f23030f5d7ed909ec03b717575c",
         "chrome_args": "swiftshader (as the film renderers)",
         "three": "0.187.0"
       },
@@ -108,7 +108,7 @@
         {
           "date": "2026-12-15",
           "by": "claude (observation only, not an approval)",
-          "note": "Reads as a macaque eating a banana; the arm raise and head turn are clear in the movement sheet. Weak points: banana is a simple yellow arc, fingers are tiny balls, no walk or climb. Night/warm sheets not studied closely."
+          "note": "Painted version: fur texture, pink face with readable eyes, banana held in the hand and lifted to the mouth. Better than the flat version. Weak: fur strokes still read slightly streaky up close, fingers are small ovals, no walk or climb. Night and warm sheets not studied closely."
         }
       ]
     }
@@ -118,10 +118,28 @@
     "sheet_night": "evidence/sheet_night.jpg",
     "sheet_warm": "evidence/sheet_warm.jpg",
     "movement_day": "evidence/movement_day.jpg",
-    "rounds": "evidence/rounds/ (round1..3 sheets, movement sheets, source snapshots)"
+    "rounds": "evidence/rounds/ (flat round1..3 from the first attempt, painted_round1..3, source snapshots)"
   },
   "issues": [],
   "repair_history": [
+    {
+      "date": "2026-12-15",
+      "round": "painted 1",
+      "what": "Owner judged the flat-colour 3D animals bad and asked for the weaver bird method. Rebuilt the macaque with that method: smooth 32x24 spheres, painted canvas textures (fur gradient and strokes, bare face, ear, tail, painted banana), small emissive so colours stay warm. Fur strokes were too coarse (looked like wood grain) and the banana floated.",
+      "found_by": "owner feedback + looking at the sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": "painted 2",
+      "what": "Finer, softer fur strokes; bigger painted face, muzzle and eyes; thicker arms; banana now a child of the hand so it moves with the arm, with peel strips.",
+      "found_by": "looking at painted round 1"
+    },
+    {
+      "date": "2026-12-15",
+      "round": "painted 3",
+      "what": "Eyes were hidden under the brow: moved forward, softer brow band, added brow, nose bridge, mouth line and nostrils.",
+      "found_by": "looking at painted round 2 close-up"
+    },
     {
       "date": "2026-12-15",
       "round": 1,

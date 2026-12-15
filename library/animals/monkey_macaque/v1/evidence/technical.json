@@ -2,71 +2,71 @@
   "reports": {
     "day": {
       "size": [
-        0.937,
+        1.081,
         0.785,
-        0.482
+        0.51
       ],
       "minY": -0.005,
       "floating": [],
       "cell_stddev": [
-        35.23,
-        30.75,
-        35.46,
-        36.9,
-        44.05,
-        23.55,
-        54.06,
-        44.91,
-        40.49,
-        40.55,
-        40.55,
-        40.43
+        34.83,
+        30.41,
+        32.73,
+        35.48,
+        43.66,
+        23.79,
+        52.98,
+        43.44,
+        39.88,
+        39.97,
+        40.03,
+        39.91
       ]
     },
     "night": {
       "size": [
-        0.937,
+        1.081,
         0.785,
-        0.482
+        0.51
       ],
       "minY": -0.005,
       "floating": [],
       "cell_stddev": [
-        7.75,
-        10.22,
-        9.5,
-        7.99,
-        36.42,
-        15.94,
-        37.76,
-        22.52,
-        34.75,
-        34.81,
-        34.77,
-        34.75
+        11.86,
+        14.33,
+        13.08,
+        11.18,
+        35.04,
+        15.59,
+        36.66,
+        18.66,
+        32.94,
+        32.98,
+        32.88,
+        33.07
       ]
     },
     "warm": {
       "size": [
-        0.937,
+        1.081,
         0.785,
-        0.482
+        0.51
       ],
       "minY": -0.005,
       "floating": [],
       "cell_stddev": [
-        45.14,
-        14.86,
-        47.15,
-        35.43,
-        40.64,
-        24.78,
-        52.86,
-        30.53,
-        35.08,
-        35.15,
-        35.14,
-        35.08
+        44.79,
+        15.36,
+        46.62,
+        34.62,
+        40.26,
+        24.83,
+        52.13,
+        30.24,
+        34.53,
+        34.66,
+        34.54,
+        34.61
       ]
     }
   },
@@ -98,12 +98,12 @@
         {
           "name": "changes_nodes",
           "pass": true,
-          "value": 29
+          "value": 59
         },
         {
           "name": "moves_enough_m",
           "pass": true,
-          "value": 0.2133
+          "value": 0.4607
         }
       ]
     }
@@ -112,8 +112,8 @@
   "checks_total": 14,
   "checks_failed": 0,
   "run": {
-    "date": "2026-12-15T09:26:59.541Z",
-    "repo_commit": "c94ab30d319b22e95d955122530c0bc5e1a07bc4",
+    "date": "2026-12-15T09:35:20.802Z",
+    "repo_commit": "9929ce5fb4359f23030f5d7ed909ec03b717575c",
     "chrome_args": "swiftshader (as the film renderers)",
     "three": "0.187.0"
   },
@@ -121,7 +121,7 @@
     {
       "name": "deterministic_render",
       "pass": true,
-      "value": "af815d6ca02d"
+      "value": "9d0a2e6e2928"
     },
     {
       "name": "builds_and_renders_without_error",
@@ -133,9 +133,9 @@
       "pass": true,
       "value": {
         "size": [
-          0.937,
+          1.081,
           0.785,
-          0.482
+          0.51
         ],
         "allowed": {
           "min": [
@@ -144,7 +144,7 @@
             0.3
           ],
           "max": [
-            1,
+            1.2,
             0.95,
             0.6
           ]
@@ -165,15 +165,15 @@
       "name": "no_blank_cells_all_lights",
       "pass": true,
       "value": {
-        "day": 23.55,
-        "night": 7.75,
-        "warm": 14.86
+        "day": 23.79,
+        "night": 11.18,
+        "warm": 15.36
       }
     },
     {
       "name": "movement_cells_not_blank",
       "pass": true,
-      "value": 33.99
+      "value": 30.65
     },
     {
       "name": "movement:look_eat_tail:at_most_6_times_per_movement (sheet grid)",
@@ -198,12 +198,12 @@
     {
       "name": "movement:look_eat_tail:changes_nodes",
       "pass": true,
-      "value": 29
+      "value": 59
     },
     {
       "name": "movement:look_eat_tail:moves_enough_m",
       "pass": true,
-      "value": 0.2133
+      "value": 0.4607
     },
     {
       "name": "page_errors_during_movement",

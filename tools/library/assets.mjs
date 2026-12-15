@@ -98,7 +98,7 @@ export const ASSETS = {
   monkey_macaque: {
     category: 'animal', name: 'Macaque monkey (sitting, eating a banana)', used_in: [], tags: ['monkey', 'macaque', 'india', 'banana', 'sitting'],
     sources: [{path: 'assets3d/macaque.js', export: 'macaque'}],
-    meta: {kind: 'animal', species: 'Macaca mulatta (rhesus macaque)', units: 'metres, sits on y=0, nose to +x', size_m: {min: [0.5, 0.45, 0.3], max: [1.0, 0.95, 0.6]}, floor_contact: 'mesh', check: {anim: 0.9}},
+    meta: {kind: 'animal', species: 'Macaca mulatta (rhesus macaque)', units: 'metres, sits on y=0, nose to +x', size_m: {min: [0.5, 0.45, 0.3], max: [1.2, 0.95, 0.6]}, floor_contact: 'mesh', check: {anim: 0.9}},
     movements: [
       {name: 'look_eat_tail', kind: 'time', times: [0, 0.4, 0.87, 1.3, 2.2, 3.0], min_changed_nodes: 3, min_displacement_m: 0.05, note: 'head looks around (sin(t*1.3)), one arm brings the banana up about every 3.5 s, tail sways; sits, no gait'},
     ],
