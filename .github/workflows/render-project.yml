@@ -109,7 +109,7 @@ jobs:
           path: result
           retention-days: 7
       - name: Hand the result to Kaggle and verify the download
-        if: needs.plan.outputs.kaggle == 'true'
+        if: ${{ always() && needs.plan.outputs.kaggle == 'true' && hashFiles('result/*.mp4') != '' }}   # a QC flag must not stop the save
         run: |
           pip install -q kaggle
           tools/render3d/kaggle_handoff.sh ${{ needs.plan.outputs.project }} result ${{ github.run_id }}
