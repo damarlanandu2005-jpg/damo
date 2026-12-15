@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "monkey_painted",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "owner (chat)",
+  "date": "2026-12-15",
+  "note": "Owner approved in chat 2026-12-15 after viewing the day sheet and movement sheet; round 1 by the builder, open notes in docs/animal_approach/ANIMAL_BUILD_APPROACH.md",
+  "manifest_sha256": "dd788346eb27801f3a7f960eee635b4a12598831e4b8b45db5ee78750c3c29d4"
+}

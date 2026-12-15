@@ -4,7 +4,7 @@ Written 2026-12-15. This file saves the METHOD only. The animals made with it ar
 
 ## 0. Status: what is done and what is not
 
-**Update (branch `animal-engine`, 2026-12-15):** the engine is joined to the library. Three animals exist as library DRAFTS in the painted look (weaver-bird style, no outline): `library/animals/{cow_painted,monkey_painted,elephant_painted}/v1`. They are registered and technically validated (cow 66/66, monkey 66/66, elephant 56/56 checks), but NOT frozen and NOT approved. Approval is the owner's decision.
+**Update (branch `animal-engine`, 2026-12-15):** the engine is joined to the library. Three animals exist as library DRAFTS in the painted look (weaver-bird style, no outline): `library/animals/{cow_painted,monkey_painted,elephant_painted}/v1`. They are registered, technically validated (cow 66/66, monkey 66/66, elephant 56/56 checks), frozen, and visually approved by the owner in chat on 2026-12-15 (records in `library/animals/*/approvals/v1.json`).
 
 **What was checked:** the library validator (12-cell sheets in day / night / warm light, a movement sheet per action, gait checks), and my own look at those sheets (Alone and In scene beside the cartoon man, and Moving). This is one round done by the builder, not three rounds with the owner.
 **What was NOT checked:** any comparison with reference photos (the script exists, no real photo was given), the animals in a finished film at full size, furniture and flicker checks, and the owner's eye on any of it.
