@@ -96,7 +96,7 @@
       "detail": ""
     },
     {
-      "name": "REAL library: no approval folder or record exists, index shows pending for all",
+      "name": "REAL library: approval records exactly as before this test (test wrote nothing there)",
       "pass": true,
       "detail": ""
     }

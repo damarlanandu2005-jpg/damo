@@ -43,7 +43,7 @@
     {
       "name": "approve exits 0",
       "pass": true,
-      "detail": "approval recorded: /tmp/libcli-6Rc3vm/library/objects/tea_stall/approvals/v1.json"
+      "detail": "approval recorded: /tmp/libcli-fbdvAr/library/objects/tea_stall/approvals/v1.json"
     },
     {
       "name": "approved_by is exactly the name given",
@@ -101,7 +101,7 @@
       "detail": ""
     },
     {
-      "name": "REAL library: no approvals folder, nothing approved",
+      "name": "REAL library: approval records exactly as before this test",
       "pass": true,
       "detail": ""
     }
