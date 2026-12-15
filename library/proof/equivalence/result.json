@@ -1,0 +1,104 @@
+{
+  "times": [
+    0,
+    0.6,
+    1.2
+  ],
+  "checks": [
+    {
+      "name": "library scene imports no asset source file",
+      "pass": true,
+      "detail": "only kit, fonts, look and the generated library glue"
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "frames byte-identical (9 = 3 shots x 3 times)",
+      "pass": true,
+      "detail": "9/9"
+    },
+    {
+      "name": "scene-graph digests equal at every time (tea, bird, mani transforms)",
+      "pass": true,
+      "detail": {
+        "0": {
+          "tea": 2489430778,
+          "bird": 105331776,
+          "mani": 1449892579
+        },
+        "0.6": {
+          "tea": 3486383504,
+          "bird": 1161777020,
+          "mani": 1449892579
+        },
+        "1.2": {
+          "tea": 3087683450,
+          "bird": 3736531992,
+          "mani": 1449892579
+        }
+      }
+    },
+    {
+      "name": "scene actually moves over time (digests differ between t)",
+      "pass": true,
+      "detail": "bird/tea digests change with t"
+    },
+    {
+      "name": "mani action names equal",
+      "pass": true,
+      "detail": "44 actions"
+    },
+    {
+      "name": "bird: every direct action exists in the library list",
+      "pass": true,
+      "detail": [
+        "rest",
+        "flap",
+        "head_scan",
+        "sing",
+        "blink",
+        "puff",
+        "tail_bob",
+        "carry_strip",
+        "alive"
+      ]
+    }
+  ],
+  "lib_digests": {
+    "0": {
+      "tea": 2489430778,
+      "bird": 105331776,
+      "mani": 1449892579
+    },
+    "0.6": {
+      "tea": 3486383504,
+      "bird": 1161777020,
+      "mani": 1449892579
+    },
+    "1.2": {
+      "tea": 3087683450,
+      "bird": 3736531992,
+      "mani": 1449892579
+    }
+  },
+  "direct_digests": {
+    "0": {
+      "tea": 2489430778,
+      "bird": 105331776,
+      "mani": 1449892579
+    },
+    "0.6": {
+      "tea": 3486383504,
+      "bird": 1161777020,
+      "mani": 1449892579
+    },
+    "1.2": {
+      "tea": 3087683450,
+      "bird": 3736531992,
+      "mani": 1449892579
+    }
+  }
+}

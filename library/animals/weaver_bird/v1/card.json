@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "id": "weaver_bird",
+  "category": "animal",
+  "name": "Baya weaver (small 3D bird)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "branch": "library-proof"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "weaver3d/bird.js",
+        "sha256": "e85ee8c30982a0274608232e4e80802d92a53a949acf6eff3c12904e0b1fba87",
+        "last_commit": "83ecaf9",
+        "export": "weaver"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "weaver3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Ploceus philippinus (baya weaver)",
+    "units": "metres, nose to +x, feet at y=0",
+    "size_m": {
+      "min": [
+        0.15,
+        0.1,
+        0.1
+      ],
+      "max": [
+        0.45,
+        0.25,
+        0.3
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.45,
+      "viewScale": 0.2,
+      "sceneViewScale": 0.55,
+      "sceneLook": "object"
+    }
+  },
+  "movements": [
+    {
+      "name": "flap",
+      "kind": "pose",
+      "times": [
+        0,
+        0.035,
+        0.07,
+        0.105,
+        0.14,
+        0.175
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.03,
+      "periodic": 0.20944,
+      "mirror": [
+        "wingL",
+        "wingR"
+      ],
+      "note": "film uses flap = t*28..34 rad/s"
+    },
+    {
+      "name": "head_scan",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.01,
+      "periodic": 1.25
+    },
+    {
+      "name": "sing",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.003,
+      "periodic": 0.3333
+    },
+    {
+      "name": "blink",
+      "kind": "pose",
+      "times": [
+        0,
+        0.05,
+        0.1,
+        0.2,
+        0.6,
+        1.2
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0
+    },
+    {
+      "name": "puff",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.002
+    },
+    {
+      "name": "tail_bob",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.002,
+      "periodic": 0.5
+    },
+    {
+      "name": "carry_strip",
+      "kind": "pose",
+      "times": [
+        0,
+        0.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0
+    }
+  ],
+  "rules": {
+    "material": "painted canvas textures on spheres (yellow cap and breast, dark mask, streaked back)",
+    "light": "standard lit materials, emissive 0.22",
+    "physics": "flight and perch are driven by the film, not by the asset",
+    "sound": "chirps (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 48,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T07:05:00.686Z",
+        "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Looked at sheet_day, sheet_warm and movement_day. Wing flap shows both wings opening symmetrically; head scan, tail bob and blink are visible; the sing beak opening is very small; the legs are pale and thin next to the body; the toes sit about 1.5 cm below y=0 (inside the 2 cm tolerance used for large props, which is loose for a 20 cm bird). No walking gait exists in this asset: it is a perched or flying bird."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "version": 1,
+      "entry": "validator fix (tool, not the asset): the first movement sheet was all black because the renderer was resized back before the canvas was copied, yet every number check passed. Added a blank-cell check for the movement sheet; also scene shots for small animals now use their own distance (sceneViewScale) and look at the animal (sceneLook=object), because the first sheet framed only the man's arm."
+    }
+  ],
+  "used_in": [
+    "weaver3d"
+  ],
+  "tags": [
+    "bird",
+    "weaver",
+    "baya",
+    "yellow",
+    "perch",
+    "flight"
+  ]
+}

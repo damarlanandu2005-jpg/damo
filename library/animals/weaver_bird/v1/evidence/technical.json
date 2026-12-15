@@ -1,0 +1,590 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        0.366,
+        0.214,
+        0.226
+      ],
+      "minY": -0.015,
+      "floating": [],
+      "cell_stddev": [
+        45.71,
+        43.93,
+        40.19,
+        50.42,
+        43.35,
+        31.16,
+        49.76,
+        51.46,
+        39.71,
+        39.69,
+        39.66,
+        39.78
+      ]
+    },
+    "night": {
+      "size": [
+        0.366,
+        0.214,
+        0.226
+      ],
+      "minY": -0.015,
+      "floating": [],
+      "cell_stddev": [
+        22.31,
+        26.58,
+        24.17,
+        20.38,
+        15.94,
+        27.88,
+        18.64,
+        33.06,
+        14.87,
+        14.89,
+        14.8,
+        14.82
+      ]
+    },
+    "warm": {
+      "size": [
+        0.366,
+        0.214,
+        0.226
+      ],
+      "minY": -0.015,
+      "floating": [],
+      "cell_stddev": [
+        26.47,
+        24.86,
+        26.72,
+        27.34,
+        33.18,
+        28.4,
+        46.56,
+        38.88,
+        27.44,
+        27.39,
+        27.36,
+        27.46
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "flap",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 6
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.1141
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "periodic_repeats",
+          "pass": true,
+          "value": 0.20944
+        },
+        {
+          "name": "left_right_mirror",
+          "pass": true,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "head_scan",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 13
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.0822
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "periodic_repeats",
+          "pass": true,
+          "value": 1.25
+        }
+      ]
+    },
+    {
+      "name": "sing",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 13
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.0192
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "periodic_repeats",
+          "pass": true,
+          "value": 0.3333
+        }
+      ]
+    },
+    {
+      "name": "blink",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 8
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.018
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "puff",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 25
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.0182
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "tail_bob",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 4
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.0133
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "periodic_repeats",
+          "pass": true,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "carry_strip",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 13
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.0144
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 48,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T07:05:00.686Z",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "cd649b8fafa1"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          0.366,
+          0.214,
+          0.226
+        ],
+        "allowed": {
+          "min": [
+            0.15,
+            0.1,
+            0.1
+          ],
+          "max": [
+            0.45,
+            0.25,
+            0.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": -0.015
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 31.16,
+        "night": 14.8,
+        "warm": 24.86
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 20.39
+    },
+    {
+      "name": "movement:flap:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:flap:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:flap:changes_nodes",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:flap:moves_enough_m",
+      "pass": true,
+      "value": 0.1141
+    },
+    {
+      "name": "movement:flap:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:flap:periodic_repeats",
+      "pass": true,
+      "value": 0.20944
+    },
+    {
+      "name": "movement:flap:left_right_mirror",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "movement:head_scan:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:head_scan:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:head_scan:changes_nodes",
+      "pass": true,
+      "value": 13
+    },
+    {
+      "name": "movement:head_scan:moves_enough_m",
+      "pass": true,
+      "value": 0.0822
+    },
+    {
+      "name": "movement:head_scan:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:head_scan:periodic_repeats",
+      "pass": true,
+      "value": 1.25
+    },
+    {
+      "name": "movement:sing:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sing:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sing:changes_nodes",
+      "pass": true,
+      "value": 13
+    },
+    {
+      "name": "movement:sing:moves_enough_m",
+      "pass": true,
+      "value": 0.0192
+    },
+    {
+      "name": "movement:sing:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sing:periodic_repeats",
+      "pass": true,
+      "value": 0.3333
+    },
+    {
+      "name": "movement:blink:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:blink:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:blink:changes_nodes",
+      "pass": true,
+      "value": 8
+    },
+    {
+      "name": "movement:blink:moves_enough_m",
+      "pass": true,
+      "value": 0.018
+    },
+    {
+      "name": "movement:blink:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:puff:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:puff:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:puff:changes_nodes",
+      "pass": true,
+      "value": 25
+    },
+    {
+      "name": "movement:puff:moves_enough_m",
+      "pass": true,
+      "value": 0.0182
+    },
+    {
+      "name": "movement:puff:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_bob:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_bob:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_bob:changes_nodes",
+      "pass": true,
+      "value": 4
+    },
+    {
+      "name": "movement:tail_bob:moves_enough_m",
+      "pass": true,
+      "value": 0.0133
+    },
+    {
+      "name": "movement:tail_bob:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:tail_bob:periodic_repeats",
+      "pass": true,
+      "value": 0.5
+    },
+    {
+      "name": "movement:carry_strip:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:carry_strip:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:carry_strip:changes_nodes",
+      "pass": true,
+      "value": 13
+    },
+    {
+      "name": "movement:carry_strip:moves_enough_m",
+      "pass": true,
+      "value": 0.0144
+    },
+    {
+      "name": "movement:carry_strip:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

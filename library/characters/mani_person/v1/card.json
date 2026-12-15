@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "mani_person",
+  "category": "character",
+  "name": "Mani (family member, Mani rig person \"mani\")",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "branch": "library-proof"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "characters/mani/rig.js",
+        "sha256": "94c4fd68af9724f68e32104f7bf552a81c56610ef9c47fb768627cd818198866",
+        "last_commit": "20cf43e",
+        "export": "globalThis.RIG (R.person, R.pose, R.paint)"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "character",
+    "rig": "Mani rig, flat 2D drawing on a camera-facing card",
+    "units": "metres, Mani as drawn (hair spikes included) = 1.70 m, feet on y=0",
+    "size_m": {
+      "min": [
+        0.5,
+        1.5,
+        0
+      ],
+      "max": [
+        1.6,
+        2.4,
+        0.1
+      ]
+    },
+    "floor_contact": "feet_row",
+    "height_m": {
+      "min": 1.5,
+      "max": 1.9
+    },
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "walk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.004,
+      "standing": true
+    },
+    {
+      "name": "talk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0005,
+      "standing": true
+    },
+    {
+      "name": "wave",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.004,
+      "standing": true
+    },
+    {
+      "name": "laugh",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0005,
+      "standing": true
+    },
+    {
+      "name": "sit",
+      "kind": "canvas",
+      "times": [
+        0.5,
+        1,
+        1.5
+      ],
+      "min_diff_fraction": 0.01,
+      "standing": false
+    }
+  ],
+  "rules": {
+    "material": "flat vector fill with thick ink outline, no lighting",
+    "light": "unlit card: day/night/warm change only the world around it",
+    "physics": "none; pose set by named actions",
+    "sound": "voice (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 33,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T07:06:40.833Z",
+        "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Looked at sheet_day and movement_day. The figure reads as the flat cartoon character on a camera-facing card; walk, talk, wave, laugh and sit all change the picture. Walk looks small (feet shuffle, little stride); the card is unlit so day/night/warm change only the background; at a side camera the card still faces the camera (by design, like the live 3D films)."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "version": 1,
+      "entry": "found by the checks, repaired in the adapter before freezing: (1) the card was too short, the hair spikes were cut off at the top (edge-clipping check); (2) the card was too narrow, walking and waving arms touched the sides; (3) the README says a person is about 2000 units tall, measured 2460 units with hair, so the scale was changed to 0.69 mm per unit to give Mani 1.70 m; (4) the card had no update hook for station-style sheets, so the first sheet showed the card edge-on at 90 degrees; (5) feet and height are measured on solid pixels (alpha above 200) because the soft floor shadow reaches 60 px below the feet; (6) card size limit widened to 1.6 x 2.4 m because the declared limit was for the figure, not the card. The figure-height check (1.5 to 1.9 m) is unchanged."
+    }
+  ],
+  "used_in": [
+    "live3d (sleepwalker)",
+    "characters/mani sheets"
+  ],
+  "tags": [
+    "mani",
+    "person",
+    "family",
+    "2d-on-card"
+  ]
+}
