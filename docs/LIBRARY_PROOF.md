@@ -19,7 +19,7 @@ Visual quality: NOT approved for any asset (see card notes).
 |---|---|---|---|
 | **Technically validated** | The automatic checks passed (size, floating, lights, movement, deterministic render). Says nothing about looks. | `validate.mjs` | `card.json` > `validation.technical` |
 | **Frozen** | The version is an immutable candidate: files read-only, `MANIFEST.sha256` written. Needs technical pass. Does NOT mean approved. | `cli.mjs freeze` | `MANIFEST.sha256` in the version folder |
-| **Visually approved** | A person looked at the evidence and accepted the asset for production. | `cli.mjs approve <id> <ver> "<note>" "<name>"` | `library/<cat>/<id>/approvals/v<N>.json` (outside the frozen folder, bound to the manifest hash) |
+| **Visually approved** | Accepted for production: either by a person (`cli.mjs approve`, owner approval) or automatically by the evidence gate (`tools/quality/auto_approve.mjs`, by `auto-gate:checks-1`) after three independent review rounds; see PINNED/blueprint/02_checks.md. | `cli.mjs approve <id> <ver> "<note>" "<name>"` | `library/<cat>/<id>/approvals/v<N>.json` (outside the frozen folder, bound to the manifest hash) |
 
 Production retrieval (`retrieve(id,{version})`) requires all five: frozen, manifest identical, no source drift, technical pass, visual approval. If the frozen files ever differ, the approval stops counting. A new version always starts pending (no approval record, card says `pending_review`). Approval is per version and can be revoked (`cli.mjs revoke`).
 

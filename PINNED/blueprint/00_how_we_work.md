@@ -17,10 +17,10 @@
 ## Pipeline (3D live-film method, current)
 1. Script (English + Telugu line for line) -> owner sends voice mp3.
 2. Shot and camera plan (short, for the owner to approve when the story needs new places or characters). List what each scene reuses from `library/` and 2-3 small living details (fan, steam, passer-by).
-3. Build from library objects. New objects go through the 3-round check first (see 02_checks.md).
+3. Build from library objects (retrieved only if frozen, hash-matching and approved). New objects go through the 3 mandatory rounds and automatic evidence-based approval first (see 02_checks.md); the shot plan is validated by `tools/plan/validate_plan.mjs` in strict mode.
 4. Check stills, rough preview, then ONE full render on GitHub (split render, 20 parts).
 5. Sound: voice + meme sounds + music + effects by code; -14 LUFS. Never commit third-party clips.
-6. Review (see 02_checks.md), send the video, update `videos/MANIFEST.csv` and `content/tracker.csv`.
+6. Final film review (see 02_checks.md section 4: story, composition and pacing are judged on the finished film, separately from asset approval), send the video, update `videos/MANIFEST.csv` and `content/tracker.csv`.
 Older engines (2D Python in `src/`, per-video 3D folders) are kept and still work; see 05_engines_map.md.
 
 ## Git rules
