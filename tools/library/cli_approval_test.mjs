@@ -9,11 +9,13 @@ const T = mkdtempSync(join(tmpdir(), 'libcli-')), TL = join(T, 'tools/library');
 cpSync(join(ROOT, 'library'), join(T, 'library'), {recursive: true});
 for (const f of ['cli.mjs', 'lib.mjs', 'assets.mjs', 'package-lock.json', 'package.json']) cpSync(join(ROOT, 'tools/library', f), join(TL, f));
 symlinkSync(join(ROOT, 'tools/library/node_modules'), join(TL, 'node_modules'));
+for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});   // the temp copy starts un-approved
 execSync('git init -q', {cwd: T});
 const card = JSON.parse(readFileSync(join(ROOT, 'library/objects/tea_stall/v1/card.json'), 'utf8'));
 for (const f of [...card.source.files, ...card.dependencies.files]) { mkdirSync(dirname(join(T, f.path)), {recursive: true}); cpSync(join(ROOT, f.path), join(T, f.path)); }
 const cli = (...a) => { const r = spawnSync('node', [join(TL, 'cli.mjs'), ...a], {cwd: TL, encoding: 'utf8'}); return {code: r.status, out: r.stdout, err: r.stderr}; };
 const rows = []; const rec = (n, p, d = '') => { rows.push({name: n, pass: !!p, detail: String(d).slice(0, 160)}); console.log(p ? 'PASS' : 'FAIL', n, String(d).slice(0, 160)); };
+const snapReal = () => JSON.stringify(['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person'].map((p) => { const f = join(ROOT, 'library', p, 'approvals/v1.json'); return existsSync(f) ? readFileSync(f, 'utf8') : null; })), realBefore = snapReal();
 const rj = (p) => JSON.parse(readFileSync(p, 'utf8')), ap = join(T, 'library/objects/tea_stall/approvals/v1.json');
 const NOTE = 'Looked at all 3 lights; "awning" is fine, ok?', NAME = 'Anandu D.';   // spaces, quotes and punctuation on purpose
 // missing / wrong arguments
@@ -44,7 +46,7 @@ rec('index shows the tampered approved asset as pending_review, not approved', (
 const d = cli('new-version', 'tea_stall', '1'); cli('approve', 'tea_stall', '2', 'n', 'm');
 rec('a draft v2 cannot be approved through the CLI', /not frozen/.test(cli('approve', 'tea_stall', '2', 'n', 'm').err));
 // real library untouched
-rec('REAL library: no approvals folder, nothing approved', !['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person'].some((p) => existsSync(join(ROOT, 'library', p, 'approvals'))));
+rec('REAL library: approval records exactly as before this test', snapReal() === realBefore);
 try { execSync(`chmod -R u+w ${T}`); } catch {} rmSync(T, {recursive: true, force: true});
 writeJson(join(ROOT, 'library/proof/cli_approval.json'), {checks: rows});
 process.exit(rows.every((r) => r.pass) ? 0 : 1);

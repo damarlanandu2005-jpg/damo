@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "mani_person",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "damo owner (chat approval)",
+  "date": "2026-12-15",
+  "note": "Owner reviewed day, night, warm and movement sheets in chat on 2026-12-15 and approved v1 for production.",
+  "manifest_sha256": "3ec6b5f0652491597ad18551807fade3e759710debbfc339451bc9f2cc8ee1d9"
+}

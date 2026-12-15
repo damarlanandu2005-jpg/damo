@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "weaver_bird",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "damo owner (chat approval)",
+  "date": "2026-12-15",
+  "note": "Owner reviewed day, night, warm and movement sheets in chat on 2026-12-15 and approved v1 for production.",
+  "manifest_sha256": "8d8f3d438060ea799cf64ce764df62d6f70abe31723b610c75a1b46ce4b76725"
+}

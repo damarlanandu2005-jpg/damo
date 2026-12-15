@@ -7,12 +7,13 @@ import {execSync} from 'node:child_process';
 import {ROOT, writeJson} from './lib.mjs';
 const T = mkdtempSync(join(tmpdir(), 'libappr-')); mkdirSync(join(T, 'tools/library'), {recursive: true});
 cpSync(join(ROOT, 'library'), join(T, 'library'), {recursive: true}); cpSync(join(ROOT, 'tools/library/lib.mjs'), join(T, 'tools/library/lib.mjs'));
+for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});   // the temp copy starts un-approved
 const real = JSON.parse(readFileSync(join(ROOT, 'library/objects/tea_stall/v1/card.json'), 'utf8'));
 for (const f of [...real.source.files, ...real.dependencies.files]) { mkdirSync(dirname(join(T, f.path)), {recursive: true}); cpSync(join(ROOT, f.path), join(T, f.path)); }   // faithful source copies => no drift
 const L = await import(join(T, 'tools/library/lib.mjs') + '?t=' + Date.now());
 const rows = []; const rec = (n, p, d = '') => { rows.push({name: n, pass: !!p, detail: d}); console.log(p ? 'PASS' : 'FAIL', n, d); };
 const err = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
-const E = (id, v) => L.find(id, v), realIdx = readFileSync(join(ROOT, 'library/index.json'), 'utf8');
+const approvalsBefore = JSON.stringify(['objects/tea_stall','animals/weaver_bird','characters/mani_person'].map((p) => existsSync(join(ROOT, 'library', p, 'approvals/v1.json')) ? readFileSync(join(ROOT, 'library', p, 'approvals/v1.json'), 'utf8') : null)), E = (id, v) => L.find(id, v), realIdx = readFileSync(join(ROOT, 'library/index.json'), 'utf8');
 const id = 'tea_stall';
 // A. pending blocks production
 rec('frozen + manifest ok + no drift + technical pass, but visual pending: production retrieval BLOCKED', /not visually approved/.test(err(() => L.retrieve(id, {version: 1}))), err(() => L.retrieve(id, {version: 1})));
@@ -52,7 +53,7 @@ rec('source drift blocked in production (approved version)', /source changed/.te
 // H. revoke
 L.revokeApproval(id, 1, {by: 'test-reviewer', note: 'x'}); rec('a revoked approval blocks production again (after drift is ignored)', /not visually approved/.test(err(() => L.retrieve(id, {version: 1, allowDrift: true}))));
 // I. real library untouched
-rec('REAL library: no approval folder or record exists, index shows pending for all', !existsSync(join(ROOT, 'library/objects/tea_stall/approvals')) && JSON.parse(realIdx).assets.every((a) => !a.frozen || a.visual !== 'approved'));
+rec('REAL library: approval records exactly as before this test (test wrote nothing there)', approvalsBefore === JSON.stringify(['objects/tea_stall','animals/weaver_bird','characters/mani_person'].map((p) => existsSync(join(ROOT, 'library', p, 'approvals/v1.json')) ? readFileSync(join(ROOT, 'library', p, 'approvals/v1.json'), 'utf8') : null)));
 try { execSync(`chmod -R u+w ${T}`); } catch {} rmSync(T, {recursive: true, force: true});
 mkdirSync(join(ROOT, 'library/proof'), {recursive: true}); writeJson(join(ROOT, 'library/proof/approval_gate.json'), {checks: rows});
 process.exit(rows.every((r) => r.pass) ? 0 : 1);

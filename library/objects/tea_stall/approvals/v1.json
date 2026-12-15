@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "tea_stall",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "damo owner (chat approval)",
+  "date": "2026-12-15",
+  "note": "Owner reviewed day, night, warm and movement sheets in chat on 2026-12-15 and approved v1 for production.",
+  "manifest_sha256": "0c4665b85b638828e22a1eec8e777baa66d9c912016f28b3f5289ecaf2dfa569"
+}

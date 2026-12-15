@@ -9,7 +9,7 @@
       "parent": null,
       "frozen": true,
       "technical": "pass",
-      "visual": "pending_review",
+      "visual": "approved",
       "path": "library/characters/mani_person/v1"
     },
     {
@@ -19,7 +19,7 @@
       "parent": null,
       "frozen": true,
       "technical": "pass",
-      "visual": "pending_review",
+      "visual": "approved",
       "path": "library/objects/tea_stall/v1"
     },
     {
@@ -29,7 +29,7 @@
       "parent": null,
       "frozen": true,
       "technical": "pass",
-      "visual": "pending_review",
+      "visual": "approved",
       "path": "library/animals/weaver_bird/v1"
     }
   ]
