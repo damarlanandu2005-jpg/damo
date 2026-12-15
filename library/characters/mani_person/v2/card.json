@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "id": "mani_person",
+  "category": "character",
+  "name": "Mani (family member, Mani rig person \"mani\")",
+  "version": 2,
+  "parent": 1,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "branch": "library-proof"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "characters/mani/rig.js",
+        "sha256": "94c4fd68af9724f68e32104f7bf552a81c56610ef9c47fb768627cd818198866",
+        "last_commit": "20cf43e",
+        "export": "globalThis.RIG (R.person, R.pose, R.paint)"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "character",
+    "rig": "Mani rig, flat 2D drawing on a camera-facing card",
+    "units": "metres, Mani as drawn (hair spikes included) = 1.70 m, feet on y=0",
+    "size_m": {
+      "min": [
+        0.5,
+        1.5,
+        0
+      ],
+      "max": [
+        1.6,
+        2.4,
+        0.9
+      ]
+    },
+    "floor_contact": "feet_row",
+    "height_m": {
+      "min": 1.5,
+      "max": 1.9
+    },
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "walk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.004,
+      "standing": true
+    },
+    {
+      "name": "talk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0005,
+      "standing": true
+    },
+    {
+      "name": "wave",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.004,
+      "standing": true
+    },
+    {
+      "name": "laugh",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0005,
+      "standing": true
+    },
+    {
+      "name": "sit",
+      "kind": "canvas",
+      "times": [
+        0.5,
+        1,
+        1.5
+      ],
+      "min_diff_fraction": 0.01,
+      "standing": false
+    }
+  ],
+  "rules": {
+    "material": "flat vector fill with thick ink outline, no lighting",
+    "light": "unlit card: day/night/warm change only the world around it",
+    "physics": "none; pose set by named actions",
+    "sound": "voice (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 33,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T23:37:15.615Z",
+        "repo_commit": "92c2d4775af6337763571fddaa31b51e884492d9",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "version": 2,
+      "entry": "draft created from v1; v1 untouched"
+    }
+  ],
+  "used_in": [
+    "live3d (sleepwalker)",
+    "characters/mani sheets"
+  ],
+  "tags": [
+    "mani",
+    "person",
+    "family",
+    "2d-on-card"
+  ]
+}

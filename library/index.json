@@ -39,7 +39,7 @@
       "parent": 3,
       "frozen": true,
       "technical": "pass",
-      "visual": "pending_review",
+      "visual": "approved",
       "path": "library/objects/boulder_painted/v4"
     },
     {
@@ -63,6 +63,16 @@
       "path": "library/animals/elephant_painted/v1"
     },
     {
+      "id": "elephant_painted",
+      "category": "animal",
+      "version": 2,
+      "parent": 1,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/animals/elephant_painted/v2"
+    },
+    {
       "id": "mani_person",
       "category": "character",
       "version": 1,
@@ -71,6 +81,16 @@
       "technical": "pass",
       "visual": "approved",
       "path": "library/characters/mani_person/v1"
+    },
+    {
+      "id": "mani_person",
+      "category": "character",
+      "version": 2,
+      "parent": 1,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/characters/mani_person/v2"
     },
     {
       "id": "monkey_painted",

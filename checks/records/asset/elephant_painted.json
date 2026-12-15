@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "elephant_painted",
+ "subject": "elephant_painted@2:3f7542caf69718b5e1b2c5914fd4742c3ea48085516a709a2f507d4f7e3ab648",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-elephant_painted-v2",
+    "evidence": [
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_day.jpg",
+      "sha256": "ad083244fc04172f7b680a53acd7a243bef62ccd5eff512c5b04b51f22d2689a"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_night.jpg",
+      "sha256": "29bc2659c29cc25abc8c58660f1b87b5b0eefc80f1a2202e1c93274bbdb01bd8"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_warm.jpg",
+      "sha256": "a8346742d9b2c4a496d3deaf32f5b11698fb2ff6d47f8b724b86e0cda926676f"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The tail is still thin and stiff: in the three-quarter view and some walk frames it shows as a straight vertical rod above the back with no visible tuft, although side-view strips show it attached at the rump with a dark tuft."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Front and side cell labels are swapped."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night light makes the ear interiors almost black."
+     }
+    ],
+    "note": "Reads clearly as a cartoon elephant in every view; consistent proportions; no stretching or seams; three lights differ as intended. The tail is the main residual doubt. | doubts: Tail thickness and stiffness in three-quarter and rear-biased views; may read as a rod.; Walk minY of -0.056 marginally past the stated tolerance. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:40:52.230Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-elephant_painted-v2",
+    "evidence": [
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_day.jpg",
+      "sha256": "ad083244fc04172f7b680a53acd7a243bef62ccd5eff512c5b04b51f22d2689a"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_night.jpg",
+      "sha256": "29bc2659c29cc25abc8c58660f1b87b5b0eefc80f1a2202e1c93274bbdb01bd8"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/sheet_warm.jpg",
+      "sha256": "a8346742d9b2c4a496d3deaf32f5b11698fb2ff6d47f8b724b86e0cda926676f"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Close detail: ear fills the frame (framing)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Far view: small and low-contrast against the floor but readable."
+     }
+    ],
+    "note": "Believable size next to the man, shadows grounded and consistent, no gap, ring, floating or sinking. | doubts: Tail thickness and stiffness in three-quarter and rear-biased views; may read as a rod.; Walk minY of -0.056 marginally past the stated tolerance. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:40:52.233Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-elephant_painted-v2",
+    "evidence": [
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/movement_day.jpg",
+      "sha256": "811f541c1df359bff94ee54cbed7051f47812ab13ec555a20209b1293824745e"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/hop_follow_strip.jpg",
+      "sha256": "c09ba5dced8f8d21fc75a73fe748301f5837296840631ea479c7384e0d71f343"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/run_follow_strip.jpg",
+      "sha256": "fe298580fe1317bc206dd5fc874d47467cf51e4747e40c567dbe02a3c7e22903"
+     },
+     {
+      "path": "library/animals/elephant_painted/v2/evidence/walk_follow_strip.jpg",
+      "sha256": "868a6118a2dcef07be036076c7be5b4e9d07d3699faa2cb11a4d7fc7f618574b"
+     },
+     {
+      "path": "checks/evidence/elephant_painted/hop_follow_strip.jpg",
+      "sha256": "b8420a8a9e7c5eeffa59d5f5d3be6e6bbf857f60e817b02b0a34d44ea04fc053"
+     },
+     {
+      "path": "checks/evidence/elephant_painted/run_follow_strip.jpg",
+      "sha256": "f693ffa353a27db2c6b8d71a10815769c3956fcf329b3dab1c4675d5d07873dc"
+     },
+     {
+      "path": "checks/evidence/elephant_painted/walk_follow_strip.jpg",
+      "sha256": "810d813d8cfb80ca7c2e76d6d9258f3ec9c3437e8be4bd30f092dd81a814c867"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Walk strip minY down to -0.056 at t=0.833, slightly past the stated tolerance, foot dip not visible as sinking."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Run strip minY dips to -0.043 at t=0.417, minor."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Walk and run leg motion is subtle at this scale; no sliding or popping seen."
+     }
+    ],
+    "note": "Real motion across walk, run, trumpet, hop, scared, lookBack; constant size and shape; tail and ears stay attached across the follow strips; hop lifts to 0.185 m and returns to 0. | doubts: Tail thickness and stiffness in three-quarter and rear-biased views; may read as a rod.; Walk minY of -0.056 marginally past the stated tolerance. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:40:52.237Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "elephant_painted@1:876c98a5742598d7e4ddc269875b78e7e9c419614c8318e2933f36de9029aa38",
+   "date": "2026-12-15T23:40:52.229Z"
+  }
+ ]
+}

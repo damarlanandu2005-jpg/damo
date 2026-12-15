@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "elephant_painted",
+  "version": 2,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-15",
+  "note": "all 3 rounds passed for elephant_painted@2:3f7542caf69718b5e1b2c5914fd4742c3ea48085516a709a2f507d4f7e3ab648; reviewers: independent-review-elephant_painted-v2; tracker record sha c3749ef8800fb050",
+  "manifest_sha256": "3f7542caf69718b5e1b2c5914fd4742c3ea48085516a709a2f507d4f7e3ab648"
+}

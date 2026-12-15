@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "cow_painted",
+ "subject": "cow_painted@1:cc863893b67c059e4f458a54dcad6e8407b246802f45f82bfe0a5cc0b1bb9360",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cow_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "b996a83fb18541d3f75849546d5dc21a81cd17262f500512c67f16e16ebfd4ea"
+     },
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "a01827b0865a9d8431a6b4110ce26ecbe9c3ede1ed5b52e7170864d68ced98c2"
+     },
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "092493b0fd2ff0ec42c7b244cad700adf19f10cb53de4e93e25b6cae84939e52"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The view labels do not match the views (cell labelled front shows a side profile). Labelling only."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The legs look like stubby fluffy cylinders with little hoof detail."
+     }
+    ],
+    "note": "Recognisable brown-and-white spotted cow with horns, pink muzzle, red collar and udder. Patches continuous, no seams. Day, night and warm differ clearly and stay readable. | doubts: Foot sliding in walk and run cannot be confirmed from stills.; Scared action sampled over only 0.25 s. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:03.121Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cow_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "b996a83fb18541d3f75849546d5dc21a81cd17262f500512c67f16e16ebfd4ea"
+     },
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "a01827b0865a9d8431a6b4110ce26ecbe9c3ede1ed5b52e7170864d68ced98c2"
+     },
+     {
+      "path": "library/animals/cow_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "092493b0fd2ff0ec42c7b244cad700adf19f10cb53de4e93e25b6cae84939e52"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The cow is roughly man-height, small for a real cow; acceptable in a stylised world."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW In the night beside-man cell the man's shadow is a very thin line."
+     }
+    ],
+    "note": "Cow sits on the floor with a soft shadow under the hooves in every in-scene cell, no floating, sinking or pale ring. Light direction matches the man's. | doubts: Foot sliding in walk and run cannot be confirmed from stills.; Scared action sampled over only 0.25 s. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:03.124Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cow_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cow_painted/v1/evidence/movement_day.jpg",
+      "sha256": "d2cdf19f516de7171ff8cbe32066609adc5e227b6b061eab34c8a55535968d19"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The scared action covers only 0.25 s and shows little change."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW In lookBack the face is hidden by the turn; intended, neck and collar stay connected."
+     }
+    ],
+    "note": "Eight actions (walk, run, moo, graze, hop, lookBack, buck, scared) show real motion, constant size and shape, no detached limbs, feet planted except in airborne actions. | doubts: Foot sliding in walk and run cannot be confirmed from stills.; Scared action sampled over only 0.25 s. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:03.125Z"
+   }
+  ]
+ },
+ "repairs": []
+}

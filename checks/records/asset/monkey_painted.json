@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "monkey_painted",
+ "subject": "monkey_painted@1:dd788346eb27801f3a7f960eee635b4a12598831e4b8b45db5ee78750c3c29d4",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-monkey_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "83d2a24532d1e7c112e543e4b7cd35a784d633327219ea799c2c18126fb8671a"
+     },
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "c593f991c7d0e848b74d785b2048f85b1e719fffbba934722ab9957821efc5e0"
+     },
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "ba7a7007270676d55b82af607b0987646942d2ac8f7f2b4100a71492ee603410"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM View labels do not match the images and the sheet has no clean back view, so back fur and seams cannot be judged."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Faint flat grey backdrop in the alone views."
+     }
+    ],
+    "note": "Reads clearly as a cartoon monkey: round head, pink ears, cream face and belly, tuft, curled tail. Painted fur consistent, no stretching or seams in visible views. Three lights differ and stay readable. | doubts: No true back view, so back fur and seams are unverified.; Floor sliding in walk and run cannot be judged from sparse frames. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:20.716Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-monkey_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "83d2a24532d1e7c112e543e4b7cd35a784d633327219ea799c2c18126fb8671a"
+     },
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "c593f991c7d0e848b74d785b2048f85b1e719fffbba934722ab9957821efc5e0"
+     },
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "ba7a7007270676d55b82af607b0987646942d2ac8f7f2b4100a71492ee603410"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Close-detail cell crops the feet at the bottom edge (framing)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Monkey faces away from the man in every in-scene cell (placement)."
+     }
+    ],
+    "note": "About 60-65 percent of the man's height, believable. Shadow grounded and follows the light in all three lights, no float, sink or pale ring. | doubts: No true back view, so back fur and seams are unverified.; Floor sliding in walk and run cannot be judged from sparse frames. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:20.719Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-monkey_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/monkey_painted/v1/evidence/movement_day.jpg",
+      "sha256": "107bc67e50cb1bbf2a93e171d33375f2a5a98992c96900f038daa7101adc8eb5"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW In the jump frame at t=0.8 the head touches the top frame edge (framing)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Walk and run play in place so floor sliding cannot be judged."
+     }
+    ],
+    "note": "Walk, run, jump, wave, eat, scared, laugh, think all show real changes; constant shape and size, no detached limbs, feet on the floor in grounded actions. | doubts: No true back view, so back fur and seams are unverified.; Floor sliding in walk and run cannot be judged from sparse frames. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:36:20.720Z"
+   }
+  ]
+ },
+ "repairs": []
+}

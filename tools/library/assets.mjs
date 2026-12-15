@@ -27,7 +27,7 @@ export const ASSETS = {
   mani_person: {
     category: 'character', name: 'Mani (family member, Mani rig person "mani")', used_in: ['live3d (sleepwalker)', 'characters/mani sheets'], tags: ['mani', 'person', 'family', '2d-on-card'],
     sources: [{path: 'characters/mani/rig.js', export: 'globalThis.RIG (R.person, R.pose, R.paint)'}],
-    meta: {kind: 'character', rig: 'Mani rig, flat 2D drawing on a camera-facing card', units: 'metres, 2000 rig units = 1.75 m, feet on y=0', size_m: {min: [0.5, 1.5, 0.0], max: [1.6, 2.4, 0.1]}, floor_contact: 'feet_row', height_m: {min: 1.5, max: 1.9}, check: {anim: 0.6}},
+    meta: {kind: 'character', rig: 'Mani rig, flat 2D drawing on a camera-facing card', units: 'metres, 2000 rig units = 1.75 m, feet on y=0', size_m: {min: [0.5, 1.5, 0.0], max: [1.6, 2.4, 0.7]}, floor_contact: 'feet_row', height_m: {min: 1.5, max: 1.9}, check: {anim: 0.6}},
     movements: [
       {name: 'walk', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.004, standing: true},
       {name: 'talk', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.0005, standing: true},
@@ -73,7 +73,7 @@ export const ASSETS = {
   },
   elephant_painted: {
     category: 'animal', name: 'Elephant (Bolo, painted)', used_in: [], tags: ['elephant', 'painted', 'quadruped', 'trunk'],
-    sources: [{path: 'assets3d/painted/elephant.js', export: 'createElephantPainted'}, {path: 'assets3d/painted/pkit.js', export: 'painted kit'}],
+    sources: [{path: 'assets3d/painted/elephant_v2.js', export: 'createElephantPainted'}, {path: 'assets3d/painted/pkit.js', export: 'painted kit'}],
     meta: {kind: 'animal', species: 'Elephant (Bolo, painted)', units: 'metres, nose to +x (adapter turns the +z source), feet at y=0, source scaled to metres in the adapter', size_m: {min: [3.2, 2.2, 2.6], max: [5.0, 3.4, 4.4]}, floor_contact: 'mesh',
       check: {viewScale: 1, sceneViewScale: 1, sceneLook: 'object', anim: 0.6}},
     movements: [

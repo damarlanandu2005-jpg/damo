@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Shot-plan validator. A plan is the one shared language between planning, the scene builder, the camera and the checks (spec: docs/SHOT_PLAN.md).
-//   node tools/plan/validate_plan.mjs <plan.json> [--require-tracker] [--json]     exit 1 on any ERROR
-// ERROR = the film would be wrong. WARN = a human should look. --require-tracker turns "asset has no 3-round record" from WARN into ERROR.
+//   node tools/plan/validate_plan.mjs <plan.json> [--lenient] [--json]     exit 1 on any ERROR
+// ERROR = the film would be wrong. WARN = a human should look. A missing, incomplete or stale 3-round record is an ERROR (strict is the default); --lenient makes it a WARN and is only for sketching, pipelines must not use it.
 import {readFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {retrieve, ROOT} from '../library/lib.mjs';
 import {load as loadRecord, state as recState, assetSubject} from '../checks/tracker.mjs';
+import {findException} from '../checks/exceptions.mjs';
 const THREE = createRequire(join(ROOT, 'tools/library/package.json'))('three');
 const num3 = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 const SAFE = {left: 0.04, right: 0.88, top: 0.04, bottom: 0.78};   // Shorts app covers the bottom fifth and a strip on the right (blueprint 01_look.md)
-export function validatePlan(plan, {requireTracker = false, root = ROOT} = {}) {
+export function validatePlan(plan, {lenient = false, root = ROOT, today = new Date().toISOString().slice(0, 10)} = {}) {   // STRICT by default: an asset without a complete, fresh 3-round record is an ERROR. lenient is for sketching only; production pipelines must not use it
   const E = [], W = [], err = (m) => E.push(m), warn = (m) => W.push(m);
   if (plan.schema !== 1) err('schema must be 1'); for (const k of ['id', 'fps', 'size', 'assets', 'world', 'shots']) if (!(k in plan)) err('missing "' + k + '"'); if (E.length) return {errors: E, warnings: W};
   if (!(plan.fps > 0) || !Array.isArray(plan.size) || plan.size.length !== 2) err('fps/size wrong'); const [PW, PH] = plan.size, aspect = PW / PH;
@@ -21,9 +22,14 @@ export function validatePlan(plan, {requireTracker = false, root = ROOT} = {}) {
     const card = r.card, size = card.meta.size_m, tech = (() => { try { return JSON.parse(readFileSync(join(r.dir, 'evidence/technical.json'), 'utf8')); } catch { return null; } })();
     const gait = {}; for (const m of tech?.movement ?? []) for (const c of m.checks ?? []) if (c.name === 'gait:speed_measured_mps' && typeof c.value === 'number') gait[m.name] = c.value;
     assets[a.as] = {card, names: new Set(['rest', 'idle', ...(card.movements ?? []).map((m) => m.name)]), radius: 0.4 * Math.max(size.min[0], size.min[2]), height: size.max[1], gait};
-    let rec = null; try { rec = loadRecord('asset', a.id); } catch {}
-    const st = rec?.rounds ? recState(rec, (() => { try { return assetSubject(a.id); } catch { return null; } })()) : null;
-    if (!st || !st.ok) (requireTracker ? err : warn)(`asset ${a.id}: no complete 3-round check record (${st ? st.reasons.join('; ') : 'none'})`);
+    let rec = null; try { rec = loadRecord('asset', a.id, root); } catch {}
+    const subj = (() => { try { return assetSubject(a.id, ROOT, a.version); } catch { return null; } })();
+    const st = rec?.rounds ? recState(rec, subj) : null;
+    if (!st || !st.ok) {
+      const why = st ? st.reasons.join('; ') : 'no record', ex = findException(a.id, subj, today, root);
+      if (ex) warn(`asset ${a.id}@${a.version}: EXCEPTION in use (${why}); approved by ${ex.approved_by} on ${ex.approved_on}, expires ${ex.expires}: ${ex.reason}`);
+      else (lenient ? warn : err)(`asset ${a.id}@${a.version}: no complete 3-round check record (${why}); review it (tools/checks/review_bundle.mjs) or ask the owner for a documented exception`);
+    }
   }
   let prevEnd = 0; const seenShots = new Set(), total = plan.shots.at(-1)?.end ?? 0;
   if (total > 60) err(`film is ${total}s, a Short is at most 60s`); else if (total > 58) warn(`film is ${total}s, close to the 60s limit`);
@@ -63,8 +69,8 @@ export function validatePlan(plan, {requireTracker = false, root = ROOT} = {}) {
   return {errors: E, warnings: W};
 }
 if (resolve(process.argv[1] ?? '') === resolve(new URL(import.meta.url).pathname)) {
-  const a = process.argv.slice(2), file = a.find((x) => !x.startsWith('--')); if (!file) { console.error('usage: validate_plan.mjs <plan.json> [--require-tracker] [--json]'); process.exit(2); }
-  const r = validatePlan(JSON.parse(readFileSync(file, 'utf8')), {requireTracker: a.includes('--require-tracker')});
+  const a = process.argv.slice(2), file = a.find((x) => !x.startsWith('--')); if (!file) { console.error('usage: validate_plan.mjs <plan.json> [--lenient] [--json]'); process.exit(2); }
+  const r = validatePlan(JSON.parse(readFileSync(file, 'utf8')), {lenient: a.includes('--lenient')});
   if (a.includes('--json')) console.log(JSON.stringify(r, null, 1)); else { r.errors.forEach((m) => console.log('ERROR', m)); r.warnings.forEach((m) => console.log('WARN ', m)); console.log(r.errors.length ? `${r.errors.length} error(s), ${r.warnings.length} warning(s)` : `OK (${r.warnings.length} warning(s))`); }
   process.exit(r.errors.length ? 1 : 0);
 }

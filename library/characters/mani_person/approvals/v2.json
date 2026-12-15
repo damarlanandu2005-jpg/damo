@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "mani_person",
+  "version": 2,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-15",
+  "note": "all 3 rounds passed for mani_person@2:9626561596a305cc25fb3d4b4151e86917e95a09eaaa0d37c4d857ad09f207b3; reviewers: independent-review-mani_person-v2; tracker record sha 598b1060393c898b",
+  "manifest_sha256": "9626561596a305cc25fb3d4b4151e86917e95a09eaaa0d37c4d857ad09f207b3"
+}

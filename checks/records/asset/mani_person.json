@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "mani_person",
+ "subject": "mani_person@2:9626561596a305cc25fb3d4b4151e86917e95a09eaaa0d37c4d857ad09f207b3",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-mani_person-v2",
+    "evidence": [
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_day.jpg",
+      "sha256": "5e52e13dee5c6437b5b0f31c3fd6c0c140c7a2ca9512b4dac932ddfd705b060b"
+     },
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_night.jpg",
+      "sha256": "6b2dd2d3106f268d998da586221dd0127636cce97ef80c871f45daa973ea9eda"
+     },
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_warm.jpg",
+      "sha256": "5ccee507931c043edc310154f5d691ac392f27e9239ae07a2d515f8107b9f3bb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The back view shows the same front-facing face; fits a camera-facing card."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night sheet looks nearly identical to day; expected for an unlit card."
+     }
+    ],
+    "note": "Clearly a cartoon boy with spiky dark hair, orange plaid shirt, blue jeans, dark shoes. Consistent proportions, clean painting, no seams or stretching, readable in all three lights. | doubts: Walk follow-strip frames are small so a real step cycle cannot be confirmed.; Whether the chair overlap in the sit pose is intended draw order or a layering error. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:38:33.050Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-mani_person-v2",
+    "evidence": [
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_day.jpg",
+      "sha256": "5e52e13dee5c6437b5b0f31c3fd6c0c140c7a2ca9512b4dac932ddfd705b060b"
+     },
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_night.jpg",
+      "sha256": "6b2dd2d3106f268d998da586221dd0127636cce97ef80c871f45daa973ea9eda"
+     },
+     {
+      "path": "library/characters/mani_person/v2/evidence/sheet_warm.jpg",
+      "sha256": "5ccee507931c043edc310154f5d691ac392f27e9239ae07a2d515f8107b9f3bb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW In close detail his feet touch the bottom frame edge (framing)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The man's shadow is much longer at night and warm than Mani's small soft oval; shadow direction only loosely consistent."
+     }
+    ],
+    "note": "Believable scale beside the man, soft contact shadow under his shoes, no floating, sinking, pale ring or lit gap, nothing blocking. | doubts: Walk follow-strip frames are small so a real step cycle cannot be confirmed.; Whether the chair overlap in the sit pose is intended draw order or a layering error. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:38:33.053Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-mani_person-v2",
+    "evidence": [
+     {
+      "path": "library/characters/mani_person/v2/evidence/movement_day.jpg",
+      "sha256": "46a81de2a660f2ce1fab38ad237192a324990941500a6b863433328964f520ab"
+     },
+     {
+      "path": "library/characters/mani_person/v2/evidence/walk_follow_strip.jpg",
+      "sha256": "3fbe2eed634bddb64d73ae20845aa64e9678c96041558a6aef0242a1b333ff75"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The walk is subtle: small arm and leg change and a slight sway, feet barely alternate, more shuffle than stride. No clear sliding in the follow strip."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM In the sit frames the chair posts and slats overlap his torso and legs; it still reads as seated on a small chair and the three frames are identical as expected for a held pose."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Wave, talk and laugh show real changes; the body is a rigid card so motion is limited to painted variations."
+     }
+    ],
+    "note": "Shape and size constant, feet planted with the shadow attached, minY -0.103 in all frames is the transparent padding below the feet. No popping, detached limbs or floating. | doubts: Walk follow-strip frames are small so a real step cycle cannot be confirmed.; Whether the chair overlap in the sit pose is intended draw order or a layering error. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T23:38:33.054Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "mani_person@1:3ec6b5f0652491597ad18551807fade3e759710debbfc339451bc9f2cc8ee1d9",
+   "date": "2026-12-15T23:38:33.046Z"
+  }
+ ]
+}

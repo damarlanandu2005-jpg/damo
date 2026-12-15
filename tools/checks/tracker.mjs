@@ -16,10 +16,10 @@ export const RULESET = 'checks-1';
 export const KINDS = ['asset', 'scene', 'shot', 'camera'], ROUND_NAMES = {1: 'alone', 2: 'in_scene', 3: 'moving'}, MAX_ATTEMPTS = 3;
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 export const recPath = (kind, id, root = ROOT) => join(root, 'checks/records', kind, id + '.json');
-export function assetSubject(id, root = ROOT) {   // manifest hash of the newest frozen version of a library asset
+export function assetSubject(id, root = ROOT, version = null) {   // version given: that exact frozen version; else the newest   // manifest hash of the newest frozen version of a library asset
   const find = (cat) => join(root, 'library', cat, id); for (const cat of ['animals', 'characters', 'objects', 'kits', 'materials', 'effects', 'styles', 'sounds']) {
     const d = find(cat); if (!existsSync(d)) continue; const vs = []; for (let v = 1; v < 50; v++) if (existsSync(join(d, 'v' + v, 'MANIFEST.sha256'))) vs.push(v); if (!vs.length) throw new Error(id + ' has no frozen version');
-    const v = Math.max(...vs); return `${id}@${v}:` + sha(readFileSync(join(d, 'v' + v, 'MANIFEST.sha256')));
+    const v = version ?? Math.max(...vs); if (!vs.includes(+v)) throw new Error(`${id} v${v} is not frozen`); return `${id}@${v}:` + sha(readFileSync(join(d, 'v' + v, 'MANIFEST.sha256')));
   } throw new Error('asset not found in library: ' + id);
 }
 export const load = (kind, id, root = ROOT) => { const p = recPath(kind, id, root); return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {schema: 1, ruleset: RULESET, kind, id, subject: null, rounds: {1: [], 2: [], 3: []}, repairs: []}; };

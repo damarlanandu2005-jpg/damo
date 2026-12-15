@@ -8,6 +8,8 @@
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs'; import {spawnSync} from 'node:child_process'; import {join, resolve, dirname} from 'node:path'; import {fileURLToPath} from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export function runPipeline(cfg, {from = null, only = null, root = ROOT, runId = new Date().toISOString().replace(/[:.]/g, '-'), log = console.log} = {}) {
+  // production pipelines must stay strict: refuse a pipeline that switches the tracker check off (unless it is explicitly marked draft: true)
+  if (!cfg.draft) for (const st of cfg.stages) if (/--lenient\b/.test(st.cmd)) throw new Error(`stage "${st.id}" uses --lenient: strict tracker enforcement cannot be switched off in a production pipeline`);
   const runDir = join('runs', cfg.project, runId), rec = {project: cfg.project, run_id: runId, started: new Date().toISOString(), stages: [], status: 'running'}; mkdirSync(join(root, runDir), {recursive: true});
   const sub = (c) => c.replaceAll('{project}', cfg.project).replaceAll('{run_dir}', runDir), save = () => writeFileSync(join(root, runDir, 'run.json'), JSON.stringify(rec, null, 1) + '\n');
   const sh = (cmd) => { const t = Date.now(), r = spawnSync('bash', ['-c', sub(cmd)], {cwd: root, encoding: 'utf8', maxBuffer: 64 << 20}); return {exit: r.status ?? 1, seconds: +((Date.now() - t) / 1000).toFixed(1), tail: ((r.stdout ?? '') + (r.stderr ?? '')).trim().split('\n').slice(-12).join('\n')}; };

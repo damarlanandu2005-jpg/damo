@@ -1,0 +1,12 @@
+import {mkdtempSync, mkdirSync, cpSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join} from 'node:path';
+import {addException, findException, loadExceptions} from './exceptions.mjs'; import {ROOT, assetSubject} from './tracker.mjs';
+let bad = 0; const t = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) bad++; }, throws = (f) => { try { f(); return false; } catch { return true; } };
+const root = mkdtempSync(join(tmpdir(), 'exc-')); mkdirSync(join(root, 'library'), {recursive: true}); cpSync(join(ROOT, 'library/objects/boulder_painted'), join(root, 'library/objects/boulder_painted'), {recursive: true});
+t('an agent cannot approve an exception', throws(() => addException('boulder_painted', 4, {reason: 'x', approvedBy: 'claude', root})));
+t('a reason is required', throws(() => addException('boulder_painted', 4, {approvedBy: 'Owner', root})));
+t('more than 30 days is refused', throws(() => addException('boulder_painted', 4, {reason: 'x', approvedBy: 'Owner', days: 45, root})));
+const e = addException('boulder_painted', 4, {reason: 'one-off test', approvedBy: 'Owner Name', days: 10, root});
+t('a valid exception is stored and found', loadExceptions(root).length === 1 && !!findException('boulder_painted', e.subject, e.approved_on, root));
+t('it is bound to the manifest hash', e.subject === assetSubject('boulder_painted', root, 4) && !findException('boulder_painted', 'boulder_painted@4:other', e.approved_on, root));
+t('it expires', !findException('boulder_painted', e.subject, '2099-01-01', root));
+process.exit(bad ? 1 : 0);
