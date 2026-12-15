@@ -3,7 +3,10 @@
   "folder": "weaver3d",
   "entry": "main.js",
   "engine": "three.js in headless Chrome (SwiftShader, no GPU), one window.frame(t) per frame",
-  "esbuild_flags": ["--bundle", "--format=iife"],
+  "esbuild_flags": [
+    "--bundle",
+    "--format=iife"
+  ],
   "scale_define": "SCALE",
   "env_hooks": [],
   "width": 1080,
@@ -14,9 +17,25 @@
   "frame_digits": 4,
   "parts": 20,
   "chrome_version": "158.0.8127.88",
-  "chrome_args": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
-  "video": {"name": "silent.mp4", "codec": "libx264", "preset": "slow", "crf": 20, "maxrate": "11M", "bufsize": "22M", "pix_fmt": "yuv420p"},
+  "chrome_args": [
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--allow-file-access-from-files"
+  ],
+  "video": {
+    "name": "silent.mp4",
+    "codec": "libx264",
+    "preset": "slow",
+    "crf": 20,
+    "maxrate": "11M",
+    "bufsize": "22M",
+    "pix_fmt": "yuv420p"
+  },
   "audio": null,
   "flicker_check": true,
-  "verified": []
+  "verified": [
+    "frames byte-identical to original render.mjs (8 frames, scale 0.5)",
+    "slice: 72 frames full size identical to original at 4 frames; GitHub workflow run 49473120974 (4 parts, join, checks, Kaggle handoff) passed"
+  ]
 }
