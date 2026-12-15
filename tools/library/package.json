@@ -1,0 +1,14 @@
+{
+  "name": "damo-library-proof",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Library proof: retrieval, validation, equivalence and immutability tests. Independent of every film folder.",
+  "scripts": {"proof": "bash run_proof.sh"},
+  "dependencies": {
+    "@fontsource/baloo-tammudu-2": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
+    "three": "^0.187.0"
+  }
+}

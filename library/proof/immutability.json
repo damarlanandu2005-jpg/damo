@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "name": "v1 verifies against its manifest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "new-version creates v2 as a draft next to v1",
+      "pass": true,
+      "detail": "<tmp>/library/objects/tea_stall/v2"
+    },
+    {
+      "name": "v1 untouched after creating v2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "editing v2 leaves v1 identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "freezing v2 without technical pass is refused",
+      "pass": true,
+      "detail": "tea_stall v2: technical validation has not passed; not freezing"
+    },
+    {
+      "name": "v2 frozen with its own manifest, v1 manifest unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retrieve v1 and v2 give different adapters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "writing into frozen v1 is refused by file permissions (running as root: permissions do not apply, manifest check below is the guard)",
+      "pass": true,
+      "detail": "allowed (root)"
+    },
+    {
+      "name": "tampered v1 is detected by the manifest",
+      "pass": true,
+      "detail": "changed or missing: adapter.js"
+    },
+    {
+      "name": "tampered v1 is refused at retrieval",
+      "pass": true,
+      "detail": "tea_stall v1 no longer matches its manifest: changed or missing: adapter.js"
+    },
+    {
+      "name": "v2 still retrievable while v1 is tampered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a file added into v1 is detected",
+      "pass": true,
+      "detail": "changed or missing: adapter.js; added: extra.txt"
+    },
+    {
+      "name": "missing version refused",
+      "pass": true,
+      "detail": "library: tea_stall has no version 3"
+    },
+    {
+      "name": "a draft (v3) is not retrievable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source drift is reported when registered source files differ or are missing",
+      "pass": true,
+      "detail": "missing assets3d/props.js; missing assets3d/kit.js"
+    },
+    {
+      "name": "no drift when source copies equal the registered hashes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "one changed source byte is reported as drift",
+      "pass": true,
+      "detail": "changed assets3d/props.js"
+    },
+    {
+      "name": "REAL library v1 manifest unchanged and verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "REAL library has no v2",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

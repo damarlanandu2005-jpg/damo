@@ -1,0 +1,427 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        1.38,
+        2.208,
+        0
+      ],
+      "minY": -0.103,
+      "floating": [],
+      "cell_stddev": [
+        30.76,
+        28.45,
+        31.34,
+        28.66,
+        32.58,
+        21.82,
+        41.18,
+        48.27,
+        29.06,
+        29.06,
+        28.88,
+        29.1
+      ]
+    },
+    "night": {
+      "size": [
+        1.38,
+        2.208,
+        0
+      ],
+      "minY": -0.103,
+      "floating": [],
+      "cell_stddev": [
+        22.55,
+        23.27,
+        23.03,
+        22.6,
+        25.34,
+        13.06,
+        29.27,
+        43.67,
+        24.21,
+        24.15,
+        24.05,
+        24.06
+      ]
+    },
+    "warm": {
+      "size": [
+        1.38,
+        2.208,
+        0
+      ],
+      "minY": -0.103,
+      "floating": [],
+      "cell_stddev": [
+        44.57,
+        16.83,
+        47.5,
+        34.98,
+        32.97,
+        25.7,
+        45.02,
+        41.59,
+        27.31,
+        27.29,
+        27.19,
+        27.28
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "walk",
+      "kind": "canvas",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "differs_from_idle",
+          "pass": true,
+          "value": 0.07636
+        },
+        {
+          "name": "no_edge_clipping",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "feet_on_floor_row",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "talk",
+      "kind": "canvas",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "differs_from_idle",
+          "pass": true,
+          "value": 0.03443
+        },
+        {
+          "name": "no_edge_clipping",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "feet_on_floor_row",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "wave",
+      "kind": "canvas",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "differs_from_idle",
+          "pass": true,
+          "value": 0.04677
+        },
+        {
+          "name": "no_edge_clipping",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "feet_on_floor_row",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "laugh",
+      "kind": "canvas",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "differs_from_idle",
+          "pass": true,
+          "value": 0.05823
+        },
+        {
+          "name": "no_edge_clipping",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "feet_on_floor_row",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "sit",
+      "kind": "canvas",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "differs_from_idle",
+          "pass": true,
+          "value": 0.0996
+        },
+        {
+          "name": "no_edge_clipping",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 33,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T07:06:40.833Z",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "80ccb66c2a89"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          1.38,
+          2.208,
+          0
+        ],
+        "allowed": {
+          "min": [
+            0.5,
+            1.5,
+            0
+          ],
+          "max": [
+            1.6,
+            2.4,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 21.82,
+        "night": 13.06,
+        "warm": 16.83
+      }
+    },
+    {
+      "name": "figure_height_m",
+      "pass": true,
+      "value": {
+        "height_m": 1.7,
+        "width_m": 0.723,
+        "feet_row_delta_px": 11
+      }
+    },
+    {
+      "name": "feet_on_floor",
+      "pass": true,
+      "value": 11
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 25.53
+    },
+    {
+      "name": "movement:walk:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:differs_from_idle",
+      "pass": true,
+      "value": 0.07636
+    },
+    {
+      "name": "movement:walk:no_edge_clipping",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:feet_on_floor_row",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:talk:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:talk:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:talk:differs_from_idle",
+      "pass": true,
+      "value": 0.03443
+    },
+    {
+      "name": "movement:talk:no_edge_clipping",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:talk:feet_on_floor_row",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:wave:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:wave:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:wave:differs_from_idle",
+      "pass": true,
+      "value": 0.04677
+    },
+    {
+      "name": "movement:wave:no_edge_clipping",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:wave:feet_on_floor_row",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:laugh:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:laugh:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:laugh:differs_from_idle",
+      "pass": true,
+      "value": 0.05823
+    },
+    {
+      "name": "movement:laugh:no_edge_clipping",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:laugh:feet_on_floor_row",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sit:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sit:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sit:differs_from_idle",
+      "pass": true,
+      "value": 0.0996
+    },
+    {
+      "name": "movement:sit:no_edge_clipping",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}
