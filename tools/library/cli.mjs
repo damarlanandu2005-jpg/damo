@@ -33,6 +33,9 @@ if (cmd === 'register') {
   if (extra !== undefined) { console.error(`${cmd}: too many arguments (quote the note and the name). ${usage}`); process.exit(2); }
   if (!/^\d+$/.test(ver)) { console.error(`${cmd}: version must be a number, got "${ver}". ${usage}`); process.exit(2); }
   try { console.log(cmd === 'approve' ? 'approval recorded:' : 'revocation recorded:', (cmd === 'approve' ? approve : revokeApproval)(id, +ver, {by: name, note})); } catch (e) { console.error(`${cmd}: ${e.message}`); process.exit(1); }
+} else if (cmd === 'rehash') {   // DRAFTS ONLY: after you edit a source file you are still building, refresh the hashes the card holds for it
+  const e = find(id, +ver); if (isFrozen(e.dir)) throw new Error('frozen versions are never rehashed; make a new version'); const p = join(e.dir, 'card.json'), c = readJson(p);
+  for (const f of [...c.source.files, ...c.dependencies.files]) { f.sha256 = sha256(join(ROOT, f.path)); f.last_commit = git(`log -1 --format=%h -- ${f.path}`) || 'uncommitted'; } writeJson(p, c); console.log('rehashed draft', id, 'v' + ver);
 } else if (cmd === 'index') { console.table(writeIndex());
 } else if (cmd === 'verify') { let bad = 0; for (const e of allVersions()) { if (!isFrozen(e.dir)) { console.log(`${e.id} v${e.version}: draft`); continue; } const d = verifyFrozen(e.dir); console.log(`${e.id} v${e.version}: ${d.length ? 'CHANGED ' + d.join('; ') : 'identical to its manifest'}`); bad += d.length; } process.exit(bad ? 1 : 0);
 } else if (cmd === 'repair') { const e = find(id, +ver); if (isFrozen(e.dir)) throw new Error('frozen: add a new version instead'); const p = join(e.dir, 'card.json'), c = readJson(p); c.repair_history.push({date: new Date().toISOString().slice(0, 10), version: +ver, entry: text}); writeJson(p, c);

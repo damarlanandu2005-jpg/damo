@@ -1,0 +1,230 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        2.365,
+        1.599,
+        0.833
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        36.37,
+        30.76,
+        34.26,
+        38.4,
+        37.18,
+        22.95,
+        46.21,
+        45.58,
+        34.02,
+        34.13,
+        34.09,
+        33.7
+      ]
+    },
+    "night": {
+      "size": [
+        2.365,
+        1.599,
+        0.833
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        17.29,
+        17.19,
+        10.28,
+        10.18,
+        27.42,
+        13.49,
+        28.55,
+        25.73,
+        25.87,
+        25.83,
+        25.8,
+        25.75
+      ]
+    },
+    "warm": {
+      "size": [
+        2.365,
+        1.599,
+        0.833
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        45.77,
+        18.58,
+        47.33,
+        36.51,
+        35.14,
+        25.35,
+        47.24,
+        34.24,
+        29.63,
+        29.63,
+        29.71,
+        29.46
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "graze_and_tail_swish",
+      "kind": "time",
+      "checks": [
+        {
+          "name": "at_most_6_times_per_movement (sheet grid)",
+          "pass": true,
+          "value": 6
+        },
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "update_is_pure_function_of_time",
+          "pass": true,
+          "value": 1.6
+        },
+        {
+          "name": "static_region_does_not_move (no gait)",
+          "pass": true,
+          "value": {
+            "nodes_checked": 9,
+            "max_displacement_m": 0
+          }
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 29
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.4331
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 15,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T09:06:12.539Z",
+    "repo_commit": "0abc25abc86147aeb2bd8bca86891306190b1bfb",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "18ab3ffa1f93"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          2.365,
+          1.599,
+          0.833
+        ],
+        "allowed": {
+          "min": [
+            1.4,
+            1.1,
+            0.5
+          ],
+          "max": [
+            2.8,
+            1.9,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 22.95,
+        "night": 10.18,
+        "warm": 18.58
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 26.5
+    },
+    {
+      "name": "movement:graze_and_tail_swish:at_most_6_times_per_movement (sheet grid)",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:graze_and_tail_swish:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:graze_and_tail_swish:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:graze_and_tail_swish:update_is_pure_function_of_time",
+      "pass": true,
+      "value": 1.6
+    },
+    {
+      "name": "movement:graze_and_tail_swish:static_region_does_not_move (no gait)",
+      "pass": true,
+      "value": {
+        "nodes_checked": 9,
+        "max_displacement_m": 0
+      }
+    },
+    {
+      "name": "movement:graze_and_tail_swish:changes_nodes",
+      "pass": true,
+      "value": 29
+    },
+    {
+      "name": "movement:graze_and_tail_swish:moves_enough_m",
+      "pass": true,
+      "value": 0.4331
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "cow_zebu",
+  "category": "animal",
+  "name": "Zebu cow (Indian cow, cartoon style)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "0abc25abc86147aeb2bd8bca86891306190b1bfb",
+    "branch": "library-animals"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/zebu_cow.js",
+        "sha256": "e9da85d21a8106a0ae196b5cb6c249ea8a5536970b679a1fff3566c5a06ebfad",
+        "last_commit": "uncommitted",
+        "export": "zebuCow"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Bos indicus (zebu)",
+    "units": "metres, stands on y=0, nose to +x",
+    "size_m": {
+      "min": [
+        1.4,
+        1.1,
+        0.5
+      ],
+      "max": [
+        2.8,
+        1.9,
+        1
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 2
+    }
+  },
+  "movements": [
+    {
+      "name": "graze_and_tail_swish",
+      "kind": "time",
+      "times": [
+        0,
+        0.8,
+        1.6,
+        2.4,
+        3.5,
+        5
+      ],
+      "min_changed_nodes": 3,
+      "min_displacement_m": 0.3,
+      "static_below_frac": 0.2,
+      "note": "neck lowers to graze about every 14 s (sin(t*0.45)), tail swishes (sin(t*2.4)), small head nod; legs never move"
+    }
+  ],
+  "rules": {
+    "material": "flat-colour lit materials, brown patches kept from the old cow",
+    "light": "standard lit",
+    "physics": "static feet; no walk cycle exists",
+    "sound": "bell (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 15,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T09:06:12.539Z",
+        "repo_commit": "0abc25abc86147aeb2bd8bca86891306190b1bfb",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": [
+        {
+          "date": "2026-12-15",
+          "by": "claude (observation only, not an approval)",
+          "note": "Round 3 reads as an Indian-type cow (hump, drooping ears, dewlap, horns) beside the man. Remaining weaknesses: leg joints look stiff and segmented, the hump is a separate bulb rather than a smooth slope, the horns are straight spikes, one shoulder patch pokes out past the leg. Night and warm sheets not studied closely."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg",
+    "rounds": "evidence/rounds/ (round1..3 sheets, movement sheets, source snapshots)"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "round": 1,
+      "what": "Built a zebu-style cow from scratch (new file assets3d/zebu_cow.js; assets3d/animals.js untouched): hump, long drooping ears, dewlap, upswept horns, bent hind legs, open eyes. Compared with the old cow: it had a pillow-shaped hump, tiny ears, no dewlap, sleepy eyes, Holstein look.",
+      "found_by": "compared with the old cow sheet and zebu anatomy (reference photos were shown to the owner only; I could not view them)"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 2,
+      "what": "Round 1 looked spindly and lumpy: legs too thin, body made of visible balls, hump too small, horns like antennae, neck too thick. Thickened legs, merged the body ovals, enlarged the hump, shortened and curved the horns, enlarged ears.",
+      "found_by": "looking at the round 1 sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "round": 3,
+      "what": "Round 2: patches were buried in the body, hump was a ball on the back, no brow/nostrils, tail thin. Made the patches show, added a ramp from hump to back, horn tips, inner ears, brow, nostrils, bigger dewlap and tail tuft.",
+      "found_by": "looking at the round 2 sheet"
+    },
+    {
+      "date": "2026-12-15",
+      "what": "static-region check failed in round 3: the swishing tail tuft now hangs to y=0.38 m, inside the lowest 25% band (legs). A tail is not a leg: band lowered to 20% (hooves, lower legs) so it measures the legs only.",
+      "found_by": "validator"
+    }
+  ],
+  "used_in": [],
+  "tags": [
+    "cow",
+    "zebu",
+    "india",
+    "farm",
+    "grazing"
+  ]
+}

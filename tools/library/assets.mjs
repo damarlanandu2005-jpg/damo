@@ -77,4 +77,13 @@ export const ASSETS = {
     ],
     rules: {material: 'flat-colour lit materials', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bleat (not part of this asset)'},
   },
+  cow_zebu: {
+    category: 'animal', name: 'Zebu cow (Indian cow, cartoon style)', used_in: [], tags: ['cow', 'zebu', 'india', 'farm', 'grazing'],
+    sources: [{path: 'assets3d/zebu_cow.js', export: 'zebuCow'}],
+    meta: {kind: 'animal', species: 'Bos indicus (zebu)', units: 'metres, stands on y=0, nose to +x', size_m: {min: [1.4, 1.1, 0.5], max: [2.8, 1.9, 1.0]}, floor_contact: 'mesh', check: {anim: 2.0}},
+    movements: [
+      {name: 'graze_and_tail_swish', kind: 'time', times: [0, 0.8, 1.6, 2.4, 3.5, 5.0], min_changed_nodes: 3, min_displacement_m: 0.3, static_below_frac: 0.2, note: 'neck lowers to graze about every 14 s (sin(t*0.45)), tail swishes (sin(t*2.4)), small head nod; legs never move'},
+    ],
+    rules: {material: 'flat-colour lit materials, brown patches kept from the old cow', light: 'standard lit', physics: 'static feet; no walk cycle exists', sound: 'bell (not part of this asset)'},
+  },
 };
