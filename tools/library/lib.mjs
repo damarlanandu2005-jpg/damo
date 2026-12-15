@@ -62,7 +62,7 @@ export function approve(id, version, {by, note}) {   // a person's decision; ref
   const card = readJson(join(e.dir, 'card.json')); if (card.validation?.technical?.status !== 'pass') throw new Error(`${id} v${version}: technical validation has not passed`);
   const p = approvalPath(e); mkdirSync(dirname(p), {recursive: true}); writeJson(p, {schema: 1, id, version: e.version, status: 'approved', approved_by: by, date: new Date().toISOString().slice(0, 10), note, manifest_sha256: manifestHash(e.dir)}); return p;
 }
-export function revokeApproval(id, version, {by, note}) { const e = find(id, version), p = approvalPath(e); writeJson(p, {schema: 1, id, version: e.version, status: 'revoked', revoked_by: by, date: new Date().toISOString().slice(0, 10), note}); return p; }
+export function revokeApproval(id, version, {by, note}) { const e = find(id, version), p = approvalPath(e); if (!existsSync(p)) throw new Error(`${id} v${version} has no approval record to revoke`); if (!by || !note) throw new Error('revocation needs a name and a note'); writeJson(p, {schema: 1, id, version: e.version, status: 'revoked', revoked_by: by, date: new Date().toISOString().slice(0, 10), note}); return p; }
 // Production retrieval needs ALL of: frozen, manifest identical, no source drift, technical pass, explicit visual approval.
 // previewUnapproved:true (proof scenes / previews only, never a default) waives ONLY the visual-approval condition; the other four still apply.
 export function retrieve(id, {version, allowDrift = false, previewUnapproved = false} = {}) {

@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "name": "rejected clearly: no id/ver/note/name",
+      "pass": true,
+      "detail": "exit 2: approve: missing argument(s). usage: node cli.mjs approve <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "rejected clearly: no note and name",
+      "pass": true,
+      "detail": "exit 2: approve: missing argument(s). usage: node cli.mjs approve <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "rejected clearly: no name",
+      "pass": true,
+      "detail": "exit 2: approve: missing argument(s). usage: node cli.mjs approve <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "rejected clearly: too many args",
+      "pass": true,
+      "detail": "exit 2: approve: too many arguments (quote the note and the name). usage: node cli.mjs approve <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "rejected clearly: non-numeric version",
+      "pass": true,
+      "detail": "exit 2: approve: version must be a number, got \"x\". usage: node cli.mjs approve <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "rejected clearly: revoke no name",
+      "pass": true,
+      "detail": "exit 2: revoke: missing argument(s). usage: node cli.mjs revoke <id> <ver> \"<note>\" \"<name>\""
+    },
+    {
+      "name": "revoke with no approval on record is rejected",
+      "pass": true,
+      "detail": "revoke: tea_stall v1 has no approval record to revoke"
+    },
+    {
+      "name": "approve of an unknown version fails with the library message",
+      "pass": true,
+      "detail": "approve: library: tea_stall has no version 99"
+    },
+    {
+      "name": "approve exits 0",
+      "pass": true,
+      "detail": "approval recorded: /tmp/libcli-6Rc3vm/library/objects/tea_stall/approvals/v1.json"
+    },
+    {
+      "name": "approved_by is exactly the name given",
+      "pass": true,
+      "detail": "Anandu D."
+    },
+    {
+      "name": "note is exactly the note given",
+      "pass": true,
+      "detail": "Looked at all 3 lights; \"awning\" is fine, ok?"
+    },
+    {
+      "name": "record has status approved, id, version and the manifest hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frozen files still verify against their manifests after approving",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revoke exits 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revoked_by is exactly the name given",
+      "pass": true,
+      "detail": "Second Reviewer"
+    },
+    {
+      "name": "revocation note is exactly the note given",
+      "pass": true,
+      "detail": "Awning too deep, redo"
+    },
+    {
+      "name": "status is revoked and the old approver field is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tampering after approval is still detected by verify",
+      "pass": true,
+      "detail": "mani_person v1: identical to its manifest"
+    },
+    {
+      "name": "index shows the tampered approved asset as pending_review, not approved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a draft v2 cannot be approved through the CLI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "REAL library: no approvals folder, nothing approved",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

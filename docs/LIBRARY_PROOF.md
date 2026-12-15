@@ -25,7 +25,7 @@ Production retrieval (`retrieve(id,{version})`) requires all five: frozen, manif
 
 Preview/test only: `retrieve(id,{version, previewUnapproved:true})` (glue: `makeGlue(specs,{previewUnapproved:true})`) waives ONLY the visual-approval condition; frozen, manifest, drift and technical pass are still enforced. It is never a default; only the proof scene (`equivalence.mjs`) uses it. None of the three real assets is approved; `library/index.json` shows `pending_review` for all.
 
-Tests: `tools/library/approval_test.mjs` (20 checks, temp copy) writes `library/proof/approval_gate.json`.
+Tests (temp copies): `approval_test.mjs` -> `library/proof/approval_gate.json`; `cli_approval_test.mjs` runs the real CLI (argument order `approve|revoke <id> <ver> "<note>" "<name>"`, missing/extra arguments rejected) -> `library/proof/cli_approval.json`.
 
 ## Limitations
 - Bird floor tolerance is the original +-0.02 m (about 7% of a 0.2 m bird); toes sit about 1.5 cm below y=0.
