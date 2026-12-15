@@ -55,7 +55,8 @@ n, d = (int(x) for x in s['r_frame_rate'].split('/'))
 check((int(s['width']), int(s['height'])) == (C['width'], C['height']), 'size', f"{s['width']}x{s['height']}")
 check(n / d == C['fps'], 'frame rate', s['r_frame_rate'])
 check(int(s['nb_read_frames']) == want, 'video frame count = frames rendered', f"{s['nb_read_frames']} (duration {want / C['fps']:.3f}s)")
-check(s['pix_fmt'] == V['pix_fmt'], 'pixel format', s['pix_fmt'])
+# ffmpeg builds differ: the one on GitHub tags JPEG input as full range (yuvj420p); the original render-weaver3d workflow produced the same (checked on its published silent.mp4)
+check(s['pix_fmt'] in (V['pix_fmt'], V['pix_fmt'].replace('yuv', 'yuvj')), 'pixel format', f"{s['pix_fmt']} (config {V['pix_fmt']})")
 run['video'] = {'file': V['name'], 'frames': int(s['nb_read_frames']), 'seconds': want / C['fps'], 'full_film': want == total}
 if C['flicker_check'] and want == total and '--no-flicker' not in a:
     f = sh([sys.executable, os.path.join(root, 'tools/qc/flicker_check.py'), out, '--out', os.path.join(res, 'flicker')] + (['--seen', os.path.join(root, C['folder'], 'flicker_seen.txt')] if os.path.exists(os.path.join(root, C['folder'], 'flicker_seen.txt')) else []))
