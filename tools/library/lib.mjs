@@ -44,12 +44,36 @@ export function sourceDrift(card) {
   const bad = []; for (const f of [...card.source.files, ...card.dependencies.files]) { const p = join(ROOT, f.path); if (!existsSync(p)) bad.push(`missing ${f.path}`); else if (sha256(p) !== f.sha256) bad.push(`changed ${f.path}`); }
   return bad;
 }
-export function retrieve(id, {version, allowDrift = false} = {}) {
+// Visual approval is a SEPARATE record, stored next to the version folder (library/<cat>/<id>/approvals/v<N>.json), so a frozen version never changes
+// when it is approved. The record is bound to the version's manifest hash: if the frozen files ever differ, the approval no longer counts.
+export const manifestHash = (dir) => createHash('sha256').update(readFileSync(join(dir, 'MANIFEST.sha256'))).digest('hex');
+export const approvalPath = (e) => join(dirname(e.dir), 'approvals', `v${e.version}.json`);
+export function approvalStatus(e) {   // {approved, reason}
+  const p = approvalPath(e); if (!existsSync(p)) return {approved: false, reason: 'no visual approval recorded'};
+  const a = readJson(p); if (a.status !== 'approved') return {approved: false, reason: `visual status is "${a.status}"`};
+  if (!isFrozen(e.dir)) return {approved: false, reason: 'version is not frozen'};
+  if (verifyFrozen(e.dir).length) return {approved: false, reason: 'approval was given for different files (frozen files no longer match the manifest)'};
+  if (a.manifest_sha256 !== manifestHash(e.dir)) return {approved: false, reason: 'approval was given for different files (manifest hash differs)'};
+  return {approved: true, reason: 'approved by ' + a.approved_by + ' on ' + a.date, record: a};
+}
+export function approve(id, version, {by, note}) {   // a person's decision; refuses unless the version is frozen and technically passed
+  const e = find(id, version); if (!isFrozen(e.dir)) throw new Error(`${id} v${version} is not frozen: cannot approve`);
+  if (!by || !note) throw new Error('approval needs a name and a note');
+  const card = readJson(join(e.dir, 'card.json')); if (card.validation?.technical?.status !== 'pass') throw new Error(`${id} v${version}: technical validation has not passed`);
+  const p = approvalPath(e); mkdirSync(dirname(p), {recursive: true}); writeJson(p, {schema: 1, id, version: e.version, status: 'approved', approved_by: by, date: new Date().toISOString().slice(0, 10), note, manifest_sha256: manifestHash(e.dir)}); return p;
+}
+export function revokeApproval(id, version, {by, note}) { const e = find(id, version), p = approvalPath(e); writeJson(p, {schema: 1, id, version: e.version, status: 'revoked', revoked_by: by, date: new Date().toISOString().slice(0, 10), note}); return p; }
+// Production retrieval needs ALL of: frozen, manifest identical, no source drift, technical pass, explicit visual approval.
+// previewUnapproved:true (proof scenes / previews only, never a default) waives ONLY the visual-approval condition; the other four still apply.
+export function retrieve(id, {version, allowDrift = false, previewUnapproved = false} = {}) {
   const e = find(id, version), card = readJson(join(e.dir, 'card.json'));
   if (!isFrozen(e.dir)) throw new Error(`${id} v${e.version} is a draft (not frozen): not retrievable`);
   const bad = verifyFrozen(e.dir); if (bad.length) throw new Error(`${id} v${e.version} no longer matches its manifest: ${bad.join('; ')}`);
   const drift = sourceDrift(card); if (drift.length && !allowDrift) throw new Error(`${id} v${e.version}: source changed since registration (${drift.join('; ')}); make a new version`);
-  return {card, dir: e.dir, adapter: join(e.dir, card.adapter), version: e.version, drift};
+  if (card.validation?.technical?.status !== 'pass') throw new Error(`${id} v${e.version}: technical validation has not passed`);
+  const ap = approvalStatus(e);
+  if (!ap.approved && !previewUnapproved) throw new Error(`${id} v${e.version}: not visually approved (${ap.reason}); production retrieval refused. Preview only: pass {previewUnapproved:true}`);
+  return {card, dir: e.dir, adapter: join(e.dir, card.adapter), version: e.version, drift, visual_approved: ap.approved, preview_only: !ap.approved};
 }
 export function newVersion(id, from) {
   const src = find(id, from), all = allVersions().filter((x) => x.id === id), next = Math.max(...all.map((x) => x.version)) + 1, dest = join(dirname(src.dir), `v${next}`);
@@ -60,6 +84,6 @@ export function newVersion(id, from) {
   writeJson(join(dest, 'card.json'), c); return {dir: dest, version: next};
 }
 export function writeIndex() {
-  const rows = allVersions().map((e) => { const c = readJson(join(e.dir, 'card.json')); return {id: e.id, category: e.category, version: e.version, parent: c.parent, frozen: isFrozen(e.dir), technical: c.validation?.technical?.status, visual: c.validation?.visual?.status, path: relative(ROOT, e.dir)}; });
+  const rows = allVersions().map((e) => { const c = readJson(join(e.dir, 'card.json')); return {id: e.id, category: e.category, version: e.version, parent: c.parent, frozen: isFrozen(e.dir), technical: c.validation?.technical?.status, visual: isFrozen(e.dir) ? (approvalStatus(e).approved ? 'approved' : 'pending_review') : 'pending_review', path: relative(ROOT, e.dir)}; });
   writeJson(join(LIB, 'index.json'), {schema: 1, note: 'generated by tools/library/cli.mjs index', assets: rows}); return rows;
 }

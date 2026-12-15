@@ -5,11 +5,11 @@ import {join, relative, dirname} from 'node:path';
 import {build} from 'esbuild';
 import {ROOT, find, isFrozen, retrieve, readJson, sourceDrift} from './lib.mjs';
 export const WORK = join(ROOT, 'tools/library/.work');
-export async function makeGlue(specs, {allowDraft = false, entry, outfile, extra = {}} = {}) {
+export async function makeGlue(specs, {allowDraft = false, previewUnapproved = false, entry, outfile, extra = {}} = {}) {
   mkdirSync(WORK, {recursive: true});
   const items = specs.map(({id, version}) => {
     const e = find(id, version);
-    if (isFrozen(e.dir)) { const r = retrieve(id, {version: e.version}); return {id, version: e.version, card: r.card, adapter: r.adapter, frozen: true}; }
+    if (isFrozen(e.dir)) { const r = retrieve(id, {version: e.version, previewUnapproved}); return {id, version: e.version, card: r.card, adapter: r.adapter, frozen: true}; }
     if (!allowDraft) throw new Error(`${id} v${e.version} is a draft; retrieval needs a frozen version`);
     const card = readJson(join(e.dir, 'card.json')), drift = sourceDrift(card); if (drift.length) throw new Error(`${id}: source drift ${drift.join('; ')}`);
     return {id, version: e.version, card, adapter: join(e.dir, card.adapter), frozen: false};

@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "name": "frozen + manifest ok + no drift + technical pass, but visual pending: production retrieval BLOCKED",
+      "pass": true,
+      "detail": "tea_stall v1: not visually approved (no visual approval recorded); production retrieval refused. Preview only: pass {previewUnapproved:true}"
+    },
+    {
+      "name": "preview-only retrieval loads the pending asset and says so",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "preview is never implicit: default option is off (no flag => blocked)",
+      "pass": true,
+      "detail": "allowDrift does not waive approval"
+    },
+    {
+      "name": "a new version starts with visual approval pending (card + no approval record)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a draft cannot be approved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "approval without a name or note is refused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "explicitly approved version: production retrieval ALLOWED",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "approving does not change a single file of the frozen version",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "freezing did not imply approval: the same version was blocked before approve() and the frozen card still says pending_review",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 (new version) is not approved by v1 approval",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "frozen v2 candidate: production blocked, preview allowed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a draft cannot be retrieved even in preview",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered frozen asset blocked in preview",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered frozen asset blocked even though it was approved (production)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "approval no longer counts once the files differ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "restored bytes: approval valid again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source drift blocked in preview",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source drift blocked in production (approved version)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a revoked approval blocks production again (after drift is ignored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "REAL library: no approval folder or record exists, index shows pending for all",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

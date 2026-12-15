@@ -4,7 +4,7 @@ import {writeFileSync, readFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join, relative} from 'node:path';
 import {build} from 'esbuild';
 import {ASSETS} from './assets.mjs';
-import {ROOT, find, dirOf, isFrozen, verifyFrozen, freeze, newVersion, writeIndex, allVersions, readJson, writeJson, sha256, git} from './lib.mjs';
+import {approve, revokeApproval, approvalStatus, ROOT, find, dirOf, isFrozen, verifyFrozen, freeze, newVersion, writeIndex, allVersions, readJson, writeJson, sha256, git} from './lib.mjs';
 const [cmd, id, ver, text] = process.argv.slice(2);
 const pkg = readJson(join(ROOT, 'tools/library/package-lock.json')).packages;
 if (cmd === 'register') {
@@ -27,6 +27,8 @@ if (cmd === 'register') {
   writeJson(join(dir, 'card.json'), card); console.log('registered', id, 'v1: sources', card.source.files.length, 'dependencies', card.dependencies.files.length, 'commit', head.slice(0, 7));
 } else if (cmd === 'freeze') { const e = freeze(id, +ver); console.log('frozen', id, 'v' + ver, '(files read-only, MANIFEST.sha256 written)'); writeIndex();
 } else if (cmd === 'new-version') { const n = newVersion(id, +ver); console.log('created draft', relative(ROOT, n.dir), 'from v' + ver);
+} else if (cmd === 'approve') { console.log('approval recorded:', approve(id, +ver, {by: process.argv[5], note: text}));   // node cli.mjs approve <id> <ver> "<note>" "<your name>"
+} else if (cmd === 'revoke') { console.log('written:', revokeApproval(id, +ver, {by: process.argv[5], note: text}));
 } else if (cmd === 'index') { console.table(writeIndex());
 } else if (cmd === 'verify') { let bad = 0; for (const e of allVersions()) { if (!isFrozen(e.dir)) { console.log(`${e.id} v${e.version}: draft`); continue; } const d = verifyFrozen(e.dir); console.log(`${e.id} v${e.version}: ${d.length ? 'CHANGED ' + d.join('; ') : 'identical to its manifest'}`); bad += d.length; } process.exit(bad ? 1 : 0);
 } else if (cmd === 'repair') { const e = find(id, +ver); if (isFrozen(e.dir)) throw new Error('frozen: add a new version instead'); const p = join(e.dir, 'card.json'), c = readJson(p); c.repair_history.push({date: new Date().toISOString().slice(0, 10), version: +ver, entry: text}); writeJson(p, c);

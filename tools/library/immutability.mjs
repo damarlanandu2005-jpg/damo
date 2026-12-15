@@ -29,7 +29,7 @@ const e1 = throws(() => L.freeze('tea_stall', 2)); rec('freezing v2 without tech
 c2.validation.technical = {status: 'pass', note: 'SIMULATED for this immutability test only, in a temp copy'}; realWriteJson(join(v2, 'card.json'), c2);
 L.freeze('tea_stall', 2); rec('v2 frozen with its own manifest, v1 manifest unchanged', L.verifyFrozen(v2).length === 0 && snap() === before);
 // 4. retrieval with versions
-const r1 = L.retrieve('tea_stall', {version: 1, allowDrift: true}), r2 = L.retrieve('tea_stall', {version: 2, allowDrift: true});
+const r1 = L.retrieve('tea_stall', {version: 1, allowDrift: true, previewUnapproved: true}), r2 = L.retrieve('tea_stall', {version: 2, allowDrift: true, previewUnapproved: true});
 rec('retrieve v1 and v2 give different adapters', r1.version === 1 && r2.version === 2 && readFileSync(r1.adapter, 'utf8') !== readFileSync(r2.adapter, 'utf8'));
 // 5. tamper detection
 const isRoot = process.getuid?.() === 0;
@@ -37,8 +37,8 @@ const w = throws(() => appendFileSync(join(v1, 'adapter.js'), '// x'));
 rec('writing into frozen v1 is refused by file permissions' + (isRoot ? ' (running as root: permissions do not apply, manifest check below is the guard)' : ''), isRoot ? true : !!w, w || 'allowed (root)');
 try { execSync(`chmod 644 ${join(v1, 'adapter.js')}`); } catch {} appendFileSync(join(v1, 'adapter.js'), '\n// tamper\n');
 const bad = L.verifyFrozen(v1); rec('tampered v1 is detected by the manifest', bad.length > 0, bad.join('; '));
-const e2 = throws(() => L.retrieve('tea_stall', {version: 1, allowDrift: true})); rec('tampered v1 is refused at retrieval', /no longer matches its manifest/.test(e2 || ''), e2);
-rec('v2 still retrievable while v1 is tampered', !!L.retrieve('tea_stall', {version: 2, allowDrift: true}).adapter);
+const e2 = throws(() => L.retrieve('tea_stall', {version: 1, allowDrift: true, previewUnapproved: true})); rec('tampered v1 is refused at retrieval', /no longer matches its manifest/.test(e2 || ''), e2);
+rec('v2 still retrievable while v1 is tampered', !!L.retrieve('tea_stall', {version: 2, allowDrift: true, previewUnapproved: true}).adapter);
 writeFileSync(join(v1, 'extra.txt'), 'x'); rec('a file added into v1 is detected', L.verifyFrozen(v1).some((x) => x.startsWith('added')), L.verifyFrozen(v1).join('; '));
 // 6. draft refused
 const e3 = throws(() => L.retrieve('tea_stall', {version: 3})); rec('missing version refused', !!e3, e3);

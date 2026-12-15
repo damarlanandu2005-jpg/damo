@@ -14,6 +14,19 @@ Branch `library-proof`. Added files only; no film folder, engine, `station3d/*` 
 
 Visual quality: NOT approved for any asset (see card notes).
 
+## Three separate states (v1.1)
+| State | Meaning | Who/what sets it | Where it lives |
+|---|---|---|---|
+| **Technically validated** | The automatic checks passed (size, floating, lights, movement, deterministic render). Says nothing about looks. | `validate.mjs` | `card.json` > `validation.technical` |
+| **Frozen** | The version is an immutable candidate: files read-only, `MANIFEST.sha256` written. Needs technical pass. Does NOT mean approved. | `cli.mjs freeze` | `MANIFEST.sha256` in the version folder |
+| **Visually approved** | A person looked at the evidence and accepted the asset for production. | `cli.mjs approve <id> <ver> "<note>" "<name>"` | `library/<cat>/<id>/approvals/v<N>.json` (outside the frozen folder, bound to the manifest hash) |
+
+Production retrieval (`retrieve(id,{version})`) requires all five: frozen, manifest identical, no source drift, technical pass, visual approval. If the frozen files ever differ, the approval stops counting. A new version always starts pending (no approval record, card says `pending_review`). Approval is per version and can be revoked (`cli.mjs revoke`).
+
+Preview/test only: `retrieve(id,{version, previewUnapproved:true})` (glue: `makeGlue(specs,{previewUnapproved:true})`) waives ONLY the visual-approval condition; frozen, manifest, drift and technical pass are still enforced. It is never a default; only the proof scene (`equivalence.mjs`) uses it. None of the three real assets is approved; `library/index.json` shows `pending_review` for all.
+
+Tests: `tools/library/approval_test.mjs` (20 checks, temp copy) writes `library/proof/approval_gate.json`.
+
 ## Limitations
 - Bird floor tolerance is the original +-0.02 m (about 7% of a 0.2 m bird); toes sit about 1.5 cm below y=0.
 - Bird has no walking gait; only perched/flying actions are checked.
