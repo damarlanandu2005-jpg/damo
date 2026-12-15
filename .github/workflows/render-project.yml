@@ -1,0 +1,115 @@
+# One render workflow for the per-video three.js folders. Settings come from projects/<project>.json (strict, nothing defaulted).
+# Run: Actions > render-project > Run workflow (project name; optional limit = first N frames only, parts, kaggle).
+# GitHub only offers the manual button for workflows on the default branch; on a branch the same run is started by editing
+# .github/trigger/render-project.json (push). Old per-project render-*.yml files stay untouched.
+name: render-project
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: "project name = projects/<name>.json", required: true}
+      limit: {description: "slice test: render only the first N frames (empty = whole film)", required: false, default: ""}
+      parts: {description: "slice test only: number of parts (empty = value in the config)", required: false, default: ""}
+      kaggle: {description: "also upload the result to the private Kaggle dataset and verify it", required: false, default: "false"}
+  push:
+    branches: [shared-tools]
+    paths: [".github/trigger/render-project.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      project: ${{ steps.p.outputs.project }}
+      folder: ${{ steps.p.outputs.folder }}
+      chrome: ${{ steps.p.outputs.chrome }}
+      limit: ${{ steps.p.outputs.limit }}
+      parts: ${{ steps.p.outputs.parts }}
+      kaggle: ${{ steps.p.outputs.kaggle }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: p
+        env:
+          IN_PROJECT: ${{ github.event.inputs.project }}
+          IN_LIMIT: ${{ github.event.inputs.limit }}
+          IN_PARTS: ${{ github.event.inputs.parts }}
+          IN_KAGGLE: ${{ github.event.inputs.kaggle }}
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "push" ]; then
+            f=.github/trigger/render-project.json
+            IN_PROJECT=$(jq -r .project $f); IN_LIMIT=$(jq -r '.limit // ""' $f); IN_PARTS=$(jq -r '.parts // ""' $f); IN_KAGGLE=$(jq -r '.kaggle // "false"' $f)
+          fi
+          [[ "$IN_PROJECT" =~ ^[a-z0-9_]+$ ]] || { echo "bad project name"; exit 1; }
+          [[ -z "$IN_LIMIT" || "$IN_LIMIT" =~ ^[0-9]+$ ]] || { echo "bad limit"; exit 1; }
+          [[ -z "$IN_PARTS" || "$IN_PARTS" =~ ^[0-9]+$ ]] || { echo "bad parts"; exit 1; }
+          node tools/render3d/render.mjs "$IN_PROJECT" plan > plan.json
+          n=$IN_PARTS; [ -n "$n" ] || n=$(jq .parts plan.json)
+          echo "project=$IN_PROJECT" >> $GITHUB_OUTPUT
+          echo "folder=$(jq -r .folder plan.json)" >> $GITHUB_OUTPUT
+          echo "chrome=$(jq -r .chrome_version plan.json)" >> $GITHUB_OUTPUT
+          echo "limit=$IN_LIMIT" >> $GITHUB_OUTPUT
+          echo "parts=$n" >> $GITHUB_OUTPUT
+          echo "kaggle=$IN_KAGGLE" >> $GITHUB_OUTPUT
+          echo "matrix=$(jq -c -n --argjson n $n '[range(0;$n)]')" >> $GITHUB_OUTPUT
+          cat plan.json
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Same libraries, same browser
+        working-directory: ${{ needs.plan.outputs.folder }}
+        run: |
+          npm ci --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@${{ needs.plan.outputs.chrome }} --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Render this part
+        run: node tools/render3d/render.mjs ${{ needs.plan.outputs.project }} part ${{ matrix.part }} ${{ needs.plan.outputs.parts }} ${{ needs.plan.outputs.limit != '' && format('--limit {0}', needs.plan.outputs.limit) || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: ${{ needs.plan.outputs.folder }}/out
+          retention-days: 3
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: out, merge-multiple: true}
+      - name: Tools for the checks
+        run: |
+          which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          pip install -q numpy opencv-python-headless
+      - name: Join the parts and run the checks
+        run: |
+          python3 tools/render3d/assemble.py ${{ needs.plan.outputs.project }} out result ${{ needs.plan.outputs.limit != '' && format('--limit {0} --parts {1}', needs.plan.outputs.limit, needs.plan.outputs.parts) || '' }}
+      - name: Keep the result (also when a check failed, so run.json is there)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ needs.plan.outputs.project }}-${{ github.run_id }}
+          path: result
+          retention-days: 7
+      - name: Hand the result to Kaggle and verify the download
+        if: needs.plan.outputs.kaggle == 'true'
+        run: |
+          pip install -q kaggle
+          tools/render3d/kaggle_handoff.sh ${{ needs.plan.outputs.project }} result ${{ github.run_id }}
