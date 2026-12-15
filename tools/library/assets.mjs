@@ -86,4 +86,11 @@ export const ASSETS = {
     ],
     rules: {material: 'painted skin texture (blue-grey dimpled hide, pink veined ears), no outline', light: 'standard lit materials with a small emissive map', physics: 'lateral-sequence gait with planted feet; trunk chain', sound: 'trumpet'},
   },
+  boulder_painted: {
+    category: 'object', name: 'Boulder (roadside stone, painted grey with moss)', used_in: [], tags: ['stone', 'boulder', 'rock', 'road', 'painted', 'rolls'],
+    sources: [{path: 'assets3d/painted/boulder_v4.js', export: 'createBoulder'}, {path: 'assets3d/painted/pkit.js', export: 'painted kit'}],
+    meta: {kind: 'object', units: 'metres, lowest point on y=0, base radius 0.45 m, about 1.25 m wide', size_m: {min: [0.9, 0.55, 0.9], max: [1.4, 1.0, 1.4]}, floor_contact: 'mesh', check: {anim: 0.6}},
+    movements: [{name: 'roll', kind: 'pose', times: [0, 0.3, 0.6, 0.9, 1.2, 1.5], min_changed_nodes: 1, min_displacement_m: 0.3}],
+    rules: {material: 'painted canvas stone texture (grey, moss on top, cracks), no outline', light: 'standard lit materials with small emissive map', physics: 'static, or rolls without slipping (distance = angle x radius), lowest point stays on the floor', sound: 'rumble (not part of this asset)'},
+  },
 };

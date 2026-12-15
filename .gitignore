@@ -3,3 +3,10 @@ __pycache__/
 bundle.js
 page.html
 node_modules/
+films/*/voice.mp3
+film3d/test/
+film3d/out/
+film3d/bundle.js
+film3d/page.html
+runs/*/*/render/
+runs/*/*/*.mp4

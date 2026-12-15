@@ -1,0 +1,619 @@
+{
+ "schema": 1,
+ "id": "stone_road",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "assets": [
+  {
+   "as": "mani",
+   "id": "mani_person",
+   "version": 1
+  },
+  {
+   "as": "cow",
+   "id": "cow_painted",
+   "version": 1
+  },
+  {
+   "as": "boulder",
+   "id": "boulder_painted",
+   "version": 4
+  }
+ ],
+ "world": {
+  "sky": "#cfe3f4",
+  "floor": "#c9b48a",
+  "light": "warm"
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 3,
+   "camera": {
+    "from": {
+     "pos": [
+      -1.2,
+      1.7,
+      13.5
+     ],
+     "look": [
+      -1.2,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      -0.2,
+      1.7,
+      13.5
+     ],
+     "look": [
+      -0.2,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      -2.6,
+      0,
+      -0.7
+     ],
+     "move": {
+      "to": [
+       -0.6,
+       0,
+       -0.7
+      ]
+     },
+     "actions": [
+      {
+       "at": 0,
+       "name": "walk"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 3,
+   "end": 6,
+   "camera": {
+    "from": {
+     "pos": [
+      0.3,
+      1.6,
+      10.5
+     ],
+     "look": [
+      0.3,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.2,
+      1.5,
+      9.5
+     ],
+     "look": [
+      0.2,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      -0.6,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "jumpshock"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 6,
+   "end": 9,
+   "camera": {
+    "from": {
+     "pos": [
+      0.5,
+      1.5,
+      10.5
+     ],
+     "look": [
+      0.5,
+      0.8,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.3,
+      1.6,
+      10.5
+     ],
+     "look": [
+      0.3,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      -0.6,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "point"
+      },
+      {
+       "at": 1.5,
+       "name": "talk"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 9,
+   "end": 12,
+   "camera": {
+    "from": {
+     "pos": [
+      0.4,
+      1.6,
+      10.5
+     ],
+     "look": [
+      0.4,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.6,
+      1.6,
+      10.5
+     ],
+     "look": [
+      0.6,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      -0.6,
+      0,
+      -0.7
+     ],
+     "move": {
+      "to": [
+       0.3,
+       0,
+       -0.7
+      ]
+     },
+     "actions": [
+      {
+       "at": 0,
+       "name": "walk"
+      },
+      {
+       "at": 2.0,
+       "name": "bendover"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start": 12,
+   "end": 15,
+   "camera": {
+    "from": {
+     "pos": [
+      0.7,
+      1.5,
+      10.5
+     ],
+     "look": [
+      0.7,
+      0.8,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.5,
+      1.6,
+      10.5
+     ],
+     "look": [
+      0.5,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      0.3,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "hips"
+      },
+      {
+       "at": 1.5,
+       "name": "facepalm"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "start": 15,
+   "end": 18,
+   "camera": {
+    "from": {
+     "pos": [
+      -0.8,
+      1.8,
+      13.5
+     ],
+     "look": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      -0.1,
+      1.7,
+      13.5
+     ],
+     "look": [
+      -0.1,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "cow",
+     "pos": [
+      -3.0,
+      0,
+      0.5
+     ],
+     "move": {
+      "to": [
+       -1.5,
+       0,
+       0.5
+      ]
+     },
+     "actions": [
+      {
+       "at": 0,
+       "name": "walk"
+      }
+     ]
+    },
+    {
+     "as": "mani",
+     "pos": [
+      0.3,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "shrug"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "start": 18,
+   "end": 21,
+   "camera": {
+    "from": {
+     "pos": [
+      -0.3,
+      1.8,
+      13.0
+     ],
+     "look": [
+      -0.3,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.5,
+      1.6,
+      12.0
+     ],
+     "look": [
+      0.5,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "cow",
+     "pos": [
+      -1.5,
+      0,
+      0.5
+     ],
+     "move": {
+      "to": [
+       0.0,
+       0,
+       0.5
+      ]
+     },
+     "actions": [
+      {
+       "at": 0,
+       "name": "walk"
+      },
+      {
+       "at": 2.6,
+       "name": "idle"
+      }
+     ]
+    },
+    {
+     "as": "mani",
+     "pos": [
+      0.3,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "think"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "start": 21,
+   "end": 25.2,
+   "camera": {
+    "from": {
+     "pos": [
+      0.5,
+      1.7,
+      13.0
+     ],
+     "look": [
+      0.5,
+      0.9,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      2.0,
+      1.7,
+      13.0
+     ],
+     "look": [
+      2.0,
+      0.9,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "cow",
+     "pos": [
+      0.0,
+      0,
+      0.5
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "buck"
+      },
+      {
+       "at": 1.2,
+       "name": "idle"
+      }
+     ]
+    },
+    {
+     "as": "mani",
+     "pos": [
+      0.3,
+      0,
+      -0.7
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "jumpshock"
+      },
+      {
+       "at": 2.0,
+       "name": "laugh"
+      }
+     ]
+    },
+    {
+     "as": "boulder",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "rest"
+      },
+      {
+       "at": 0.3,
+       "name": "roll"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

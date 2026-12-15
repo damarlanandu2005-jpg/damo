@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "boulder_painted",
+  "category": "object",
+  "name": "Boulder (roadside stone, painted grey with moss)",
+  "version": 4,
+  "parent": 3,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "58f4615fe7f9eb0d0569300835b375a18424ddcd",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/boulder_v4.js",
+        "sha256": "daabd8611ea56928fa31094235521eabb571a1bb3d8e11159cba788c33b51770",
+        "last_commit": "",
+        "export": "createBoulder"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "b2fbbb5",
+        "export": "painted kit"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "object",
+    "units": "metres, lowest point on y=0, base radius 0.45 m, about 1.25 m wide",
+    "size_m": {
+      "min": [
+        0.9,
+        0.55,
+        0.9
+      ],
+      "max": [
+        1.4,
+        1,
+        1.4
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "roll",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.3
+    }
+  ],
+  "rules": {
+    "material": "painted canvas stone texture (grey, moss on top, cracks), no outline",
+    "light": "standard lit materials with small emissive map",
+    "physics": "static, or rolls without slipping (distance = angle x radius), lowest point stays on the floor",
+    "sound": "rumble (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 13,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-15T16:36:15.837Z",
+        "repo_commit": "58f4615fe7f9eb0d0569300835b375a18424ddcd",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-15",
+      "version": 4,
+      "entry": "draft created from v3; v3 untouched"
+    }
+  ],
+  "used_in": [],
+  "tags": [
+    "stone",
+    "boulder",
+    "rock",
+    "road",
+    "painted",
+    "rolls"
+  ]
+}

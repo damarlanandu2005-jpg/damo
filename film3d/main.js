@@ -1,7 +1,7 @@
-// Film page driven entirely by plan.json (shot plan). Assets come only from library_glue.js (approved library versions).
+// Shared film page for every 3D film: driven entirely by the film's plan.json (shot plan, @plan) and its library_glue.js (approved library versions only, @glue). One copy for all films; each film's project config sets the two aliases.
 import * as THREE from 'three';
-import plan from './plan.json';
-import {get} from './library_glue.js';
+import plan from '@plan';
+import {get} from '@glue';
 const [W, H] = plan.size, FPS = plan.fps, S = typeof SCALE === 'undefined' ? 1 : SCALE;   // SCALE is defined by the shared renderer (0.5 for test frames)
 const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W * S, H * S); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);

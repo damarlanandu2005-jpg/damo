@@ -1,9 +1,15 @@
 {
   "project": "pipe_demo",
-  "folder": "pipe_demo",
+  "folder": "film3d",
   "entry": "main.js",
-  "engine": "three.js in headless Chrome (SwiftShader, no GPU), one window.frame(t) per frame; shot plan in plan.json; assets from approved library versions via library_glue.js",
-  "esbuild_flags": ["--bundle", "--format=iife", "--alias:three=./node_modules/three"],
+  "engine": "shared film page film3d/main.js (three.js in headless Chrome, SwiftShader), one window.frame(t) per frame; the film is films/<name>/plan.json plus its library_glue.js",
+  "esbuild_flags": [
+    "--bundle",
+    "--format=iife",
+    "--alias:three=./node_modules/three",
+    "--alias:@plan=../films/pipe_demo/plan.json",
+    "--alias:@glue=../films/pipe_demo/library_glue.js"
+  ],
   "scale_define": "SCALE",
   "env_hooks": [],
   "width": 1080,
@@ -14,8 +20,21 @@
   "frame_digits": 4,
   "parts": 4,
   "chrome_version": "158.0.8127.88",
-  "chrome_args": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
-  "video": {"name": "silent.mp4", "codec": "libx264", "preset": "slow", "crf": 20, "maxrate": "11M", "bufsize": "22M", "pix_fmt": "yuv420p"},
+  "chrome_args": [
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--allow-file-access-from-files"
+  ],
+  "video": {
+    "name": "silent.mp4",
+    "codec": "libx264",
+    "preset": "slow",
+    "crf": 20,
+    "maxrate": "11M",
+    "bufsize": "22M",
+    "pix_fmt": "yuv420p"
+  },
   "audio": null,
   "flicker_check": true,
   "verified": []

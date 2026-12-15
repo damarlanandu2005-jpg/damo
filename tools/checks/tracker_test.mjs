@@ -20,5 +20,8 @@ try {
   ok('gate fails when the subject hash changed (stale)', !gate('asset', 'x', 'h2', root).ok);
   writeFileSync(join(root, ev), 'changed'); ok('gate fails when evidence file changed', !gate('asset', 'x', 'h1', root).ok);
   writeFileSync(join(root, ev), 'evidence again'); record('asset', 'x', {...base, subject: 'h2', round: 1, result: 'pass'}, root); ok('new subject resets earlier rounds', gate('asset', 'x', 'h2', root).per_round[2] === 'not_run');
+  // a new subject cannot be used to dodge the limit: after 3 revisions the asset is blocked
+  for (const h of ['h3', 'h4']) record('asset', 'x', {...base, subject: h, round: 1, result: 'fail', issues: ['HIGH: x']}, root);
+  throws('4th revision of the same asset is refused', () => record('asset', 'x', {...base, subject: 'h5', round: 1, result: 'fail'}, root));
 } finally { rmSync(root, {recursive: true, force: true}); }
 console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);

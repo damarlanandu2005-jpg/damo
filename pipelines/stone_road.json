@@ -1,0 +1,53 @@
+{
+ "project": "stone_road",
+ "stages": [
+  {
+   "id": "plan",
+   "cmd": "node tools/plan/validate_plan.mjs films/stone_road/plan.json",
+   "blocker": "fix the shot plan or finish the 3-round checks of its assets"
+  },
+  {
+   "id": "glue",
+   "cmd": "node tools/library/project_glue.mjs --check films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4",
+   "retry": {
+    "max": 1,
+    "repair": "node tools/library/project_glue.mjs films/stone_road/library_glue.js mani_person@1 cow_painted@1 boulder_painted@4"
+   },
+   "blocker": "an asset is not approved for production"
+  },
+  {
+   "id": "preview",
+   "cmd": "CHROME=${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs stone_road frames 1,4,7,10,13,16,19,22,24 1 && node tools/quality/frame_gate.mjs films/stone_road/plan.json film3d/test",
+   "blocker": "look at film3d/test/*.jpg and fix the plan or the asset"
+  },
+  {
+   "id": "render",
+   "cmd": "node tools/orchestrate/gh_render.mjs stone_road pipeline {run_dir}/render",
+   "blocker": "GitHub render failed or a film check flagged a defect"
+  },
+  {
+   "id": "voice",
+   "cmd": "test -f films/stone_road/voice.mp3",
+   "needs": [
+    "films/stone_road/voice.mp3"
+   ],
+   "blocker": "the owner records the voice (a labelled synthetic stand-in is used for this test)"
+  },
+  {
+   "id": "align",
+   "cmd": "python3 tools/audio/align_words.py --script films/stone_road/script_te.txt --voice films/stone_road/voice.mp3 --out {run_dir}/words.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass --end 25.2"
+  },
+  {
+   "id": "mix",
+   "cmd": "python3 tools/audio/final_mix.py {run_dir}/render/silent.mp4 films/stone_road/voice.mp3 {run_dir}/final.mp4 --captions {run_dir}/captions.ass"
+  },
+  {
+   "id": "qc",
+   "cmd": "python3 tools/qc/qc_gate.py {run_dir}/final.mp4"
+  },
+  {
+   "id": "record",
+   "cmd": "node tools/orchestrate/record.mjs stone_road {run_dir}"
+  }
+ ]
+}

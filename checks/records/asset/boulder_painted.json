@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "boulder_painted",
+ "subject": "boulder_painted@4:979c32e52ea61e796ee24f8393309a7a5503dec3b82df906ed0310529a1d614c",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-agent-4",
+    "evidence": [
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_day.jpg",
+      "sha256": "6b612d0856cc3983e6ab511f7d9d42b07571f1bb6bad1869f733b811e92e826f"
+     },
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_night.jpg",
+      "sha256": "648092a942d1eee609b22fdbd89b2a8cda12d14aee74d15cf387d7915cb45fc8"
+     },
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_warm.jpg",
+      "sha256": "a9630eeca6b61baaa3afee7fb755659ae1ce491b39fe834594660aecd341229d"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW: see reviewer report (soft detail, dark night, silhouette change expected for lumpy stone)"
+     }
+    ],
+    "note": "",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T16:36:53.185Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-agent-4",
+    "evidence": [
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_day.jpg",
+      "sha256": "6b612d0856cc3983e6ab511f7d9d42b07571f1bb6bad1869f733b811e92e826f"
+     },
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_night.jpg",
+      "sha256": "648092a942d1eee609b22fdbd89b2a8cda12d14aee74d15cf387d7915cb45fc8"
+     },
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/sheet_warm.jpg",
+      "sha256": "a9630eeca6b61baaa3afee7fb755659ae1ce491b39fe834594660aecd341229d"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW: see reviewer report (soft detail, dark night, silhouette change expected for lumpy stone)"
+     }
+    ],
+    "note": "",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T16:36:53.228Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-agent-4",
+    "evidence": [
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/movement_day.jpg",
+      "sha256": "1e0763b3cbf0f6ec0652c916d28909490cbbc872926edda88468d2495423dee5"
+     },
+     {
+      "path": "library/objects/boulder_painted/v4/evidence/roll_follow_strip.jpg",
+      "sha256": "efcbde94874492021835c1aa5fb0a40902745db32ec7fbb54da87e3440f062ce"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW: see reviewer report (soft detail, dark night, silhouette change expected for lumpy stone)"
+     }
+    ],
+    "note": "",
+    "ruleset": "checks-1",
+    "date": "2026-12-15T16:36:53.276Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "boulder_painted@1:db084fb71d85d3db01b06ff2e399ed45a460ee9e44a418bbf3ef238a0344645b",
+   "date": "2026-12-15T16:33:12.828Z"
+  },
+  {
+   "superseded_subject": "boulder_painted@2:0d569df57b40fcabfd760d81517022d28cbe6f2549fa088c930945e4715877e3",
+   "date": "2026-12-15T16:34:57.384Z"
+  },
+  {
+   "superseded_subject": "boulder_painted@3:83da829fac7910299e29af341f9ab496665ccee682015ae574e06c61efb588cb",
+   "date": "2026-12-15T16:36:53.181Z"
+  }
+ ]
+}

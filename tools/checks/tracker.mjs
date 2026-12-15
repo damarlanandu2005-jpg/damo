@@ -37,6 +37,7 @@ export function record(kind, id, o, root = ROOT) {
   if (!KINDS.includes(kind)) throw new Error('kind must be one of ' + KINDS); const n = +o.round; if (![1, 2, 3].includes(n)) throw new Error('round must be 1, 2 or 3');
   if (!['pass', 'fail'].includes(o.result)) throw new Error('result must be pass or fail'); if (!o.builder || !o.reviewer) throw new Error('builder and reviewer are required');
   const r = load(kind, id, root); let subject = o.subject; if (subject === 'asset') subject = assetSubject(id, root); if (!subject) throw new Error('subject hash required');
+  if (r.subject && r.subject !== subject && (r.history?.length ?? 0) >= MAX_ATTEMPTS) throw new Error(`${kind} ${id} has already been revised ${MAX_ATTEMPTS} times after failed checks: blocked, the owner decides (a new subject does not reset this)`);
   if (r.subject && r.subject !== subject) { r.rounds = {1: [], 2: [], 3: []}; r.repairs = []; r.history = [...(r.history ?? []), {superseded_subject: r.subject, date: new Date().toISOString()}]; }   // new subject: earlier rounds no longer count
   r.subject = subject;
   if (n > 1 && r.rounds[n - 1].at(-1)?.result !== 'pass') throw new Error(`round ${n - 1} has not passed yet`);

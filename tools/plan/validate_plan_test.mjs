@@ -1,6 +1,6 @@
 // node tools/plan/validate_plan_test.mjs : each broken plan must produce its error; the good plan must have none.
 import {readFileSync} from 'node:fs'; import {validatePlan} from './validate_plan.mjs';
-const good = () => JSON.parse(readFileSync(new URL('../../pipe_demo/plan.json', import.meta.url), 'utf8')); let bad = 0;
+const good = () => JSON.parse(readFileSync(new URL('../../films/pipe_demo/plan.json', import.meta.url), 'utf8')); let bad = 0;
 const t = (name, mut, expect) => { const p = good(); mut(p); const r = validatePlan(p), hit = expect === null ? !r.errors.length : r.errors.some((e) => e.includes(expect)); console.log(hit ? 'PASS' : 'FAIL', name, hit ? '' : JSON.stringify(r.errors).slice(0, 200)); if (!hit) bad++; };
 t('good plan has no errors', () => {}, null);
 t('unapproved/unknown asset refused', (p) => { p.assets[1].id = 'no_such_animal'; }, 'not retrievable');

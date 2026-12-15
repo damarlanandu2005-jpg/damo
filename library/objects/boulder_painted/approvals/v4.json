@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "boulder_painted",
+  "version": 4,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-15",
+  "note": "all 3 rounds passed for boulder_painted@4:979c32e52ea61e796ee24f8393309a7a5503dec3b82df906ed0310529a1d614c; reviewers: independent-review-agent-4; tracker record sha 9c73f524d7518d6f",
+  "manifest_sha256": "979c32e52ea61e796ee24f8393309a7a5503dec3b82df906ed0310529a1d614c"
+}

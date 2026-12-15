@@ -56,8 +56,8 @@ for w in clean:
     x = say(w); starts.append(pos); syn.append(x); pos += len(x)
 S = mfcc(np.concatenate(syn))
 norm = lambda M, ref: (M - ref.mean(0)) / (ref.std(0) + 1e-6)
-A = norm(R[keep], R[keep]).astype(np.float32); B = norm(S, S).astype(np.float32)
-out = subprocess.run([DTW], input=np.array([len(A), len(B), 12], np.int32).tobytes() + A.tobytes() + B.tobytes(), capture_output=True, check=True).stdout.split()
+X = norm(R[keep], R[keep]).astype(np.float32); B = norm(S, S).astype(np.float32)
+out = subprocess.run([DTW], input=np.array([len(X), len(B), 12], np.int32).tobytes() + X.tobytes() + B.tobytes(), capture_output=True, check=True).stdout.split()
 first = np.array(out, int)
 t0 = [keep[first[min(s // HOP, len(B) - 1)]] / 100 for s in starts]
 res = []

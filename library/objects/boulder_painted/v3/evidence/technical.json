@@ -1,0 +1,204 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        1.35,
+        0.814,
+        1.35
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        39.52,
+        33.84,
+        41.28,
+        41.2,
+        44.08,
+        24.53,
+        54.86,
+        41.01,
+        40.13,
+        40.13,
+        40.16,
+        40.15
+      ]
+    },
+    "night": {
+      "size": [
+        1.35,
+        0.814,
+        1.35
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        12.66,
+        14.42,
+        11.72,
+        10.96,
+        34.19,
+        15.18,
+        35.18,
+        17.72,
+        32.03,
+        32.03,
+        32.03,
+        32.02
+      ]
+    },
+    "warm": {
+      "size": [
+        1.35,
+        0.814,
+        1.35
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        46.44,
+        15.67,
+        48.93,
+        36.69,
+        40.22,
+        25.17,
+        53.07,
+        27.39,
+        34.07,
+        34.07,
+        34.09,
+        34.08
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "roll",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 2
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 1.3501
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 13,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-15T16:33:18.924Z",
+    "repo_commit": "58f4615fe7f9eb0d0569300835b375a18424ddcd",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "842f3175b1aa"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          1.35,
+          0.814,
+          1.35
+        ],
+        "allowed": {
+          "min": [
+            0.9,
+            0.55,
+            0.9
+          ],
+          "max": [
+            1.4,
+            1,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 24.53,
+        "night": 10.96,
+        "warm": 15.67
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 20.67
+    },
+    {
+      "name": "movement:roll:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:roll:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:roll:changes_nodes",
+      "pass": true,
+      "value": 2
+    },
+    {
+      "name": "movement:roll:moves_enough_m",
+      "pass": true,
+      "value": 1.3501
+    },
+    {
+      "name": "movement:roll:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}
