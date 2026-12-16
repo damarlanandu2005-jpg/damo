@@ -1,0 +1,14 @@
+{
+  "id": "stone_road",
+  "title": "The Stone in the Road (pipeline test)",
+  "language": "te",
+  "bilingual": true,
+  "header": "TEST CONTENT, not for upload.",
+  "cast": {"mani": "mani_person", "cow": "cow_painted"},
+  "twist": ["cow"],
+  "lines": [
+    {"id": "l1", "speaker": "narrator", "dialogue": false, "en": "Mani saw a huge stone in the middle of the road.", "te": "మణికి రోడ్డు మధ్యలో పెద్ద రాయి కనిపించింది."},
+    {"id": "l2", "speaker": "narrator", "dialogue": false, "en": "He pushed with all his strength, but it would not move.", "te": "అతను గట్టిగా నెట్టాడు, కానీ అది కదలలేదు."},
+    {"id": "l3", "speaker": "narrator", "dialogue": false, "en": "Then the cow came walking by, and the stone rolled away!", "te": "అప్పుడు ఆవు నడుచుకుంటూ వచ్చింది, రాయి దొర్లిపోయింది!"}
+  ]
+}

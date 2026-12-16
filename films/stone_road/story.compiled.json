@@ -1,0 +1,29 @@
+{
+ "id": "stone_road",
+ "lines": [
+  {
+   "n": 1,
+   "id": "l1",
+   "speaker": "narrator",
+   "dialogue": false,
+   "words_en": 11,
+   "words_te": 6
+  },
+  {
+   "n": 2,
+   "id": "l2",
+   "speaker": "narrator",
+   "dialogue": false,
+   "words_en": 11,
+   "words_te": 6
+  },
+  {
+   "n": 3,
+   "id": "l3",
+   "speaker": "narrator",
+   "dialogue": false,
+   "words_en": 11,
+   "words_te": 6
+  }
+ ]
+}

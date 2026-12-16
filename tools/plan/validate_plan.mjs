@@ -8,12 +8,15 @@ import {createRequire} from 'node:module';
 import {retrieve, ROOT} from '../library/lib.mjs';
 import {load as loadRecord, state as recState, assetSubject} from '../checks/tracker.mjs';
 import {findException} from '../checks/exceptions.mjs';
+import {check as schemaCheck} from './schema_check.mjs';
+import {planSubjects} from './subjects.mjs';
 const THREE = createRequire(join(ROOT, 'tools/library/package.json'))('three');
 const num3 = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 const SAFE = {left: 0.04, right: 0.88, top: 0.04, bottom: 0.78};   // Shorts app covers the bottom fifth and a strip on the right (blueprint 01_look.md)
 export function validatePlan(plan, {lenient = false, root = ROOT, today = new Date().toISOString().slice(0, 10)} = {}) {   // STRICT by default: an asset without a complete, fresh 3-round record is an ERROR. lenient is for sketching only; production pipelines must not use it
   const E = [], W = [], err = (m) => E.push(m), warn = (m) => W.push(m);
-  if (plan.schema !== 1) err('schema must be 1'); for (const k of ['id', 'fps', 'size', 'assets', 'world', 'shots']) if (!(k in plan)) err('missing "' + k + '"'); if (E.length) return {errors: E, warnings: W};
+  if (![1, 2].includes(plan.schema)) err('schema must be 1 or 2'); for (const k of ['id', 'fps', 'size', 'assets', 'world', 'shots']) if (!(k in plan)) err('missing "' + k + '"'); if (E.length) return {errors: E, warnings: W};
+  { const sch = JSON.parse(readFileSync(join(ROOT, 'docs/shot_plan.schema.json'), 'utf8')); for (const m of schemaCheck(sch, plan)) err('schema: ' + m); if (E.length) return {errors: E, warnings: W}; }
   if (!(plan.fps > 0) || !Array.isArray(plan.size) || plan.size.length !== 2) err('fps/size wrong'); const [PW, PH] = plan.size, aspect = PW / PH;
   const assets = {};
   for (const a of plan.assets) {
@@ -34,6 +37,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
   let prevEnd = 0; const seenShots = new Set(), total = plan.shots.at(-1)?.end ?? 0;
   if (total > 60) err(`film is ${total}s, a Short is at most 60s`); else if (total > 58) warn(`film is ${total}s, close to the 60s limit`);
   const proj = (cam, p) => { const v = new THREE.Vector3(...p).project(cam); return {x: (v.x + 1) / 2, y: (1 - v.y) / 2, z: v.z}; };
+  const STYLE = JSON.parse(readFileSync(join(ROOT, 'library/styles/damo_look.json'), 'utf8'));   // the same lens as the film page
   for (const sh of plan.shots) {
     const at = `shot ${sh.id}`; if (seenShots.has(sh.id)) err(`duplicate shot id ${sh.id}`); seenShots.add(sh.id);
     if (!(sh.end > sh.start)) err(`${at}: end must be after start`); if (Math.abs(sh.start - prevEnd) > 1e-6) err(`${at}: starts at ${sh.start}, previous shot ended at ${prevEnd} (shots must follow each other, no gap or overlap)`); prevEnd = sh.end;
@@ -42,7 +46,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     const move = Math.hypot(...c.from.pos.map((v, i) => c.to.pos[i] - v)) + Math.hypot(...c.from.look.map((v, i) => c.to.look[i] - v));
     if (move < 1e-6) warn(`${at}: camera does not move (blueprint: always gently moving)`); const speed = move / dur; if (speed > 6) err(`${at}: camera moves ${speed.toFixed(1)} units/s, too fast`);
     if (Math.min(c.from.pos[1], c.to.pos[1]) < 0.3) err(`${at}: camera below 0.3 m, it would be at the floor`);
-    const cam = new THREE.PerspectiveCamera(38, aspect, 0.1, 100), actors = (sh.actors ?? []), names = new Set();
+    const cam = new THREE.PerspectiveCamera(STYLE.camera.fov, aspect, STYLE.camera.near, STYLE.camera.far), actors = (sh.actors ?? []), names = new Set();
     const at2 = (a, k) => a.move ? a.pos.map((v, i) => v + (a.move.to[i] - v) * k) : a.pos;
     for (const a of actors) {
       const A = assets[a.as]; if (!A) { err(`${at}: actor "${a.as}" is not in plan.assets`); continue; } if (names.has(a.as)) err(`${at}: actor "${a.as}" listed twice`); names.add(a.as);
@@ -65,6 +69,31 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
         if (dist < 1.5) err(`${at}: camera is ${dist.toFixed(1)} m from ${a.as} at t=${k}`);
         if (f.z > 1 || h.x < SAFE.left || h.x > SAFE.right || h.y < SAFE.top || f.y > SAFE.bottom) warn(`${at}: ${a.as} is not fully inside the safe frame at ${Math.round(k * 100)}% of the shot (feet y=${f.y.toFixed(2)}, x=${h.x.toFixed(2)})`); }
     }
+  }
+  // ---- schema 2: scenes, transitions, voice/dialogue, sound, scene/shot/camera records
+  const shotIds = plan.shots.map((x) => x.id);
+  if (plan.schema === 2 && !plan.scenes) err('schema 2 needs "scenes"');
+  if (plan.scenes) { const seen = new Map(); for (const sc of plan.scenes) for (const id of sc.shots) { if (!shotIds.includes(id)) err(`scene ${sc.id}: unknown shot ${id}`); if (seen.has(id)) err(`shot ${id} is in two scenes (${seen.get(id)} and ${sc.id})`); seen.set(id, sc.id); } for (const id of shotIds) if (!seen.has(id)) err(`shot ${id} belongs to no scene`); }
+  let story = null; if (plan.story) { try { story = JSON.parse(readFileSync(join(ROOT, plan.story), 'utf8')); } catch (e) { err(`story file ${plan.story} unreadable: ${e.message}`); } }
+  const lineOf = new Map((story?.lines ?? []).map((l) => [l.id, l]));
+  for (const sh of plan.shots) {
+    const at = `shot ${sh.id}`, tr = sh.transition;
+    if (tr?.type === 'fade' && tr.reason !== 'time_jump') err(`${at}: a fade is only for time jumps (blueprint 01_look); set transition.reason "time_jump" or use travel/cut`);
+    if (tr?.type === 'travel' && !(Math.hypot(...sh.camera.from.pos.map((v, i) => sh.camera.to.pos[i] - v)) > 0.5)) warn(`${at}: transition "travel" but the camera hardly moves`);
+    for (const so of sh.sound ?? []) { if (/whoosh|swoosh/i.test(so.name)) err(`${at}: sound "${so.name}" is banned (no whoosh sounds)`); if (!(so.at < sh.end - sh.start)) err(`${at}: sound ${so.name} at ${so.at} is outside the shot`); }
+    const speakers = new Set();
+    for (const v of sh.voice ?? []) {
+      const l = lineOf.get(v.line); if (story && !l) err(`${at}: voice line "${v.line}" is not in the story file`);
+      const a = sh.actors.find((x) => x.as === v.speaker), isDia = v.dialogue ?? l?.dialogue ?? false;
+      if (l && l.speaker !== v.speaker) err(`${at}: line ${v.line} is spoken by "${l.speaker}" in the story, not "${v.speaker}"`);
+      if (isDia) { if (!a) err(`${at}: dialogue line ${v.line} by ${v.speaker}, but ${v.speaker} is not an actor in the shot`); speakers.add(v.speaker); }
+    }
+    for (const a of sh.actors) for (const x of a.actions) if (x.name === 'talk' && !speakers.has(a.as)) (plan.story || plan.schema === 2 ? err : warn)(`${at}: ${a.as} does "talk" but no quoted-dialogue line by ${a.as} is in this shot (mouths move only in quoted dialogue)`);
+  }
+  const vr = plan.validation ?? {}, subj = planSubjects(plan);
+  for (const kind of ['scene', 'shot', 'camera']) if (vr[kind + '_records']) {
+    let rec = null; try { rec = loadRecord(kind, plan.id, root); } catch {} const st = rec?.rounds ? recState(rec, subj[kind]) : null;
+    if (!st || !st.ok) (lenient ? warn : err)(`${kind} records for plan ${plan.id}: no complete, fresh 3-round record (${st ? st.reasons.join('; ') : 'none'}); review them (tools/checks/review_plan.mjs) or set validation.${kind}_records false`);
   }
   return {errors: E, warnings: W};
 }

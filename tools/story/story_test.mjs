@@ -1,0 +1,15 @@
+import {compile} from './compile_story.mjs'; import {lineTimes, syncCheck} from './line_times.mjs';
+let bad = 0; const t = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) bad++; };
+const S = () => ({id: 'x', title: 'The road', bilingual: true, cast: {mani: 'mani_person'}, twist: ['cow'], lines: [{id: 'a', speaker: 'narrator', en: 'One two three.', te: 'ఒకటి రెండు.'}, {id: 'b', speaker: 'mani', dialogue: true, en: 'Hello.', te: 'హలో.'}]});
+t('good story compiles', compile(S()).length === 0);
+t('missing Telugu in a bilingual story is an error', compile({...S(), lines: [{id: 'a', speaker: 'narrator', en: 'x'}]}).some((m) => /Telugu/.test(m)));
+t('duplicate line id is an error', compile({...S(), lines: [S().lines[0], S().lines[0]]}).some((m) => /duplicate/.test(m)));
+t('unknown speaker is an error', compile({...S(), lines: [{id: 'a', speaker: 'ghost', en: 'x', te: 'y'}]}).some((m) => /ghost/.test(m)));
+t('dialogue by the narrator is an error', compile({...S(), lines: [{id: 'a', speaker: 'narrator', dialogue: true, en: 'x', te: 'y'}]}).some((m) => /dialogue line needs/.test(m)));
+t('twist word in the title is an error', compile({...S(), title: 'The cow did it'}).some((m) => /twist/.test(m)));
+const words = [['ఒకటి', 0, 1], ['రెండు.', 1, 2], ['హలో.', 2, 3]];
+const tm = lineTimes(S(), words, 'te'); t('line times follow the word counts', tm.a.end === 2 && tm.b.start === 2);
+t('a recording with extra words is rejected', (() => { try { lineTimes(S(), [...words, ['x', 3, 4]], 'te'); return false; } catch (e) { return /does not match/.test(e.message); } })());
+t('a line spoken inside its shot passes', syncCheck({shots: [{id: 's1', start: 0, end: 2, voice: [{line: 'a'}]}, {id: 's2', start: 2, end: 4, voice: [{line: 'b'}]}]}, tm).length === 0);
+t('a line spoken in another shot fails', syncCheck({shots: [{id: 's1', start: 0, end: 1.5, voice: [{line: 'b'}]}]}, tm).length === 1);
+process.exit(bad ? 1 : 0);

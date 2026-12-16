@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "id": "stone_road",
  "fps": 24,
  "size": [
@@ -95,6 +95,13 @@
       }
      ]
     }
+   ],
+   "voice": [
+    {
+     "line": "l1",
+     "speaker": "narrator",
+     "dialogue": false
+    }
    ]
   },
   {
@@ -156,6 +163,13 @@
       }
      ]
     }
+   ],
+   "voice": [
+    {
+     "line": "l2",
+     "speaker": "narrator",
+     "dialogue": false
+    }
    ]
   },
   {
@@ -203,7 +217,7 @@
       },
       {
        "at": 1.5,
-       "name": "talk"
+       "name": "hips"
       }
      ]
     },
@@ -292,6 +306,13 @@
        "name": "rest"
       }
      ]
+    }
+   ],
+   "voice": [
+    {
+     "line": "l3",
+     "speaker": "narrator",
+     "dialogue": false
     }
    ]
   },
@@ -440,7 +461,10 @@
       }
      ]
     }
-   ]
+   ],
+   "transition": {
+    "type": "cut"
+   }
   },
   {
    "id": "s7",
@@ -602,7 +626,41 @@
       }
      ]
     }
+   ],
+   "sound": [
+    {
+     "name": "stone_rumble",
+     "at": 0.3
+    }
    ]
   }
- ]
+ ],
+ "story": "films/stone_road/story.json",
+ "scenes": [
+  {
+   "id": "sc1",
+   "place": "the road with the stone",
+   "shots": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ]
+  },
+  {
+   "id": "sc2",
+   "place": "the cow arrives",
+   "shots": [
+    "s6",
+    "s7",
+    "s8"
+   ]
+  }
+ ],
+ "validation": {
+  "scene_records": false,
+  "shot_records": false,
+  "camera_records": false
+ }
 }
