@@ -1,3 +1,5 @@
+> **Status note (2026-12-16).** This file is background reading from the first 3D videos. Where it disagrees with `PINNED/blueprint/` or `docs/PRODUCTION.md`, those win. Superseded here: "the earlier rule-heavy pipelines and gates ... do not rebuild them" (the library, checks and orchestrator now exist); "do not use Gemini" stays true (no credits); "ask the owner before pushing" is replaced by: work on branch `pipeline`, never merge to `main` without the owner's yes. The current production path is `tools/produce/produce.mjs`; the requirement-by-requirement status is `compliance/COMPLIANCE.md`.
+
 > NOTE (2026-12-12): the 5-person Nandu cast and the `nandutalks` folder were removed. The 3D folders draw the original stickman again; the Mani cast is the 18-person rig in `characters/mani/`. The merged blueprint is `PINNED/blueprint/`. This file is kept as background reading.
 
 # 3D story videos: how we work and why
