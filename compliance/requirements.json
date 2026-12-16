@@ -2173,20 +2173,25 @@
     {
      "file": "tools/plan/validate_plan.mjs",
      "what": "collision, grounding, gait"
+    },
+    {
+     "file": "tools/plan/placement_fix.mjs",
+     "what": "detects placement errors and corrects them with bounded (3 passes, 1.2 m actor, 2.5 m camera), logged, deterministic moves; refuses a fix that adds a new error; otherwise UNRESOLVED exit 1"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
-     "contains": "render_project"
+     "contains": "placement_fix.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Placement inside environments (bounds, furniture, camera outside walls) is now validated. No automatic follow-camera and no continuity check across shots.",
+   "status": "Implemented",
+   "remaining": "Placement correction (actor outside floor, inside furniture, camera inside walls) is done and unit tested, and runs as the first film3d plan stage with its log in the run folder; the stage has not run in a real production. Still missing: automatic follow-camera and continuity across shots (a character's position at the end of one shot vs the start of the next). Only environment-kit scenes are covered; open-air scenes have no bounds to correct against.",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs",
-    "node tools/plan/environment_test.mjs"
+    "node tools/plan/placement_fix_test.mjs",
+    "node tools/plan/environment_test.mjs",
+    "node tools/produce/produce_test.mjs"
    ]
   },
   {

@@ -2,8 +2,8 @@
 //  compatibility: actors stand inside the room bounds and not inside furniture; the camera stays outside the cut-away walls (in front of the open side); details exist in the kit's catalog.
 //  richness (ERROR for film3d plans): >= 3 catalog details switched on in the scene, >= 2 moving things in every shot (moving details + actors that move or act), 1-2 jokes in the scene.
 // Exports checkEnvironments(plan, assets) -> {errors, warnings}; assets = map as-name -> {card}. The kit layout comes from the kit card (meta.layout).
-const inBox = (p, b, m = 0) => p[0] >= b.x[0] + m && p[0] <= b.x[1] - m && p[2] >= b.z[0] + m && p[2] <= b.z[1] - m;
-const inSolid = (p, s, m = 0.12) => p[0] > s.x[0] - m && p[0] < s.x[1] + m && p[2] > s.z[0] - m && p[2] < s.z[1] + m;
+export const inBox = (p, b, m = 0) => p[0] >= b.x[0] + m && p[0] <= b.x[1] - m && p[2] >= b.z[0] + m && p[2] <= b.z[1] - m;
+export const inSolid = (p, s, m = 0.12) => p[0] > s.x[0] - m && p[0] < s.x[1] + m && p[2] > s.z[0] - m && p[2] < s.z[1] + m;
 export function checkEnvironments(plan, assets) {
   const E = [], W = [], byId = {}; for (const a of plan.assets) byId[a.id] = assets[a.as];
   const strict = plan.authoring !== 'engine' && (plan.engine ?? 'film3d') === 'film3d';
