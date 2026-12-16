@@ -2,10 +2,10 @@
 
 Generated from `compliance/requirements.json` by `node tools/compliance/check.mjs --write`. Do not edit by hand. Status words: **Missing / In progress / Implemented / Integrated / Blocked**. *Integrated* means the orchestrator, an engine adapter or a workflow really calls it (checked by the tool). Implemented and Integrated say the capability exists and its fast tests pass; they do **not** say it is production-verified (see the limits at the end).
 
-**Requirements: 83** (77 code, 6 doc/process/owner). Status: Missing 4, In progress 14, Implemented 14, Integrated 50, Blocked 1.
+**Requirements: 84** (78 code, 6 doc/process/owner). Status: Missing 4, In progress 14, Implemented 15, Integrated 50, Blocked 1.
 
-**Blueprint implementation (code requirements Implemented or Integrated): 59 of 77 = 76.6%.**
-**Pipeline integration (pipeline requirements Integrated): 50 of 69 = 72.5%.**
+**Blueprint implementation (code requirements Implemented or Integrated): 60 of 78 = 76.9%.**
+**Pipeline integration (pipeline requirements Integrated): 50 of 70 = 71.4%.**
 Of the implemented code requirements, 13 carry no open remark; the others list what is still weak.
 
 | ID | Blueprint source | Required capability | Implementation (files) | Orchestrator connection | Status | Remaining work | Dependency | Evidence |
@@ -93,6 +93,7 @@ Of the implemented code requirements, 13 carry no open remark; the others list w
 | BR-O1 | Brief area O | Skills and docs describe the implemented workflow; conflicting instructions aligned; nothing documented as complete before it exists | `skill/damo-shorts/SKILL.md` (workflow) | - | **In progress** | Repo skill (skill/damo-shorts/SKILL.md and its zip), docs/PRODUCTION.md, docs/SHOT_PLAN.md, docs/DELIVERY.md, docs/CHARACTER_ANIMAL_REVIEW_LOG.md and CLAUDE.md are updated. The account copy (anthropic-skills:damo-shorts) lives outside the repo and still has the old text; it can be replaced from the repo zip once the owner agrees. The four PINNED edits wait for the owner (docs/PINNED_UPDATES_PROPOSED.md). | - | - |
 | ST-07 | PINNED/blueprint/04_storage.md (private files stay private) | A film with the owner's voice never travels in readable form over the public repo | `tools/delivery/crypto.mjs` (hybrid encryption for the owner's public key); `tools/delivery/bundle.mjs` (manifest + encrypted bundle + verify/open) | `tools/engines/adapters.mjs` ~ "bundle.mjs make" | **Integrated** | Tested with throwaway keys. The owner's real key pair does not exist yet (owner input), so no real bundle can be made. | - | `bash tools/delivery/delivery_test.sh` |
 | CK-21 | PINNED/blueprint/02_checks.md (round 3 must see every action) | Contact sheets of all 44 actions of a character rig, so a reviewer sees every action, not only a few | `tools/checks/action_sheets.mjs` (renders one row per action, five frames, as evidence); `tools/checks/review_bundle.mjs` (adds the sheets to the reviewer prompt as round-3 evidence) | - | **Implemented** | No unit test: ran for stickman_person (6 sheets reviewed) and the Mani rig; not part of an automated pre-check, the reviewer must be started by hand. | - | - |
+| EF-01 | owner's efficiency rule, 2026-12-16 (reuse approved evidence; deterministic first; record AI usage) | Review-reuse gate (approved + unchanged manifest = no new AI review), approximate AI-usage ledger, static dependency trace that lists the files the production pipeline needs | `tools/efficiency/review_needed.mjs` (REUSE / REVIEW / NOT_FROZEN per asset version); `tools/efficiency/usage.mjs` (usage/ledger.jsonl by phase and stage); `tools/efficiency/trace_deps.mjs` (production/REQUIRED.json (112 of 1176 files)) | - | **Implemented** | Not yet called by produce.mjs (the check stage should print REUSE/REVIEW for the cast). Token counts are self-reported estimates, not measured. The static trace misses files loaded by name at run time, so REQUIRED.json is a lower bound. | - | `node tools/efficiency/efficiency_test.mjs` |
 
 ## Limits of this tracker
 - Counts are by requirement, not by effort; one Missing item (environment kits) is larger than many Integrated ones.

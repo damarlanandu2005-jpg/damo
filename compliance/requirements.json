@@ -2345,6 +2345,34 @@
    "remaining": "No unit test: ran for stickman_person (6 sheets reviewed) and the Mani rig; not part of an automated pre-check, the reviewer must be started by hand.",
    "dependency": "",
    "evidence": []
+  },
+  {
+   "id": "EF-01",
+   "source": "owner's efficiency rule, 2026-12-16 (reuse approved evidence; deterministic first; record AI usage)",
+   "capability": "Review-reuse gate (approved + unchanged manifest = no new AI review), approximate AI-usage ledger, static dependency trace that lists the files the production pipeline needs",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/efficiency/review_needed.mjs",
+     "what": "REUSE / REVIEW / NOT_FROZEN per asset version"
+    },
+    {
+     "file": "tools/efficiency/usage.mjs",
+     "what": "usage/ledger.jsonl by phase and stage"
+    },
+    {
+     "file": "tools/efficiency/trace_deps.mjs",
+     "what": "production/REQUIRED.json (112 of 1176 files)"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Not yet called by produce.mjs (the check stage should print REUSE/REVIEW for the cast). Token counts are self-reported estimates, not measured. The static trace misses files loaded by name at run time, so REQUIRED.json is a lower bound.",
+   "dependency": "",
+   "evidence": [
+    "node tools/efficiency/efficiency_test.mjs"
+   ]
   }
  ]
 }

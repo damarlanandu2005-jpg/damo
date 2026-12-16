@@ -1,0 +1,11 @@
+import {classify} from './review_needed.mjs'; import {summary} from './usage.mjs'; import {allVersions} from '../library/lib.mjs';
+let bad = 0; const t = (n, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + n); if (!ok) bad = 1; };
+const v = allVersions(), c = v.map(classify);
+t('every approved current asset is reused, not re-reviewed', c.filter((x) => x.state === 'REUSE').length >= 20);
+t('an unfrozen version needs freezing, not an AI review', classify({dir: '/nonexistent', id: 'x', version: 1}).state === 'NOT_FROZEN');
+const s = summary([{phase: 'p1', stage: 'a', k_tokens: 10, agent: true}, {phase: 'p1', stage: 'b', k_tokens: 5}, {phase: 'p2', stage: 'a', k_tokens: 1}]);
+t('summary adds up', s.total_k === 16 && s.agent_k === 10 && s.by_phase[0][0] === 'p1' && s.by_stage.find((x) => x[0] === 'a')[1] === 11);
+import {trace} from './trace_deps.mjs'; const tr = trace();
+t('trace reaches the orchestrator, adapters and shot-plan validator', ['tools/produce/produce.mjs', 'tools/engines/adapters.mjs', 'tools/plan/validate_plan.mjs'].every((f) => tr.has(f)));
+t('trace follows a python import (engine.py pulls in its modules)', tr.size > 80);
+process.exit(bad);

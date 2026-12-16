@@ -1,0 +1,8 @@
+// AI usage ledger (approximate, self-reported: the tool cannot read real token counts). One JSON line per entry in usage/ledger.jsonl.
+//   node tools/efficiency/usage.mjs add <phase> <stage> <approx_k_tokens> "<note>" [--agent]   |   node tools/efficiency/usage.mjs summary
+import {appendFileSync, readFileSync, existsSync} from 'node:fs'; import {resolve, dirname} from 'node:path'; import {fileURLToPath} from 'node:url';
+const F = resolve(dirname(fileURLToPath(import.meta.url)), '../../usage/ledger.jsonl');
+export const read = () => existsSync(F) ? readFileSync(F, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+export function add({phase, stage, k_tokens, note = '', agent = false}) { if (!phase || !stage || !(k_tokens >= 0)) throw new Error('usage: phase, stage and k_tokens (number) are required'); appendFileSync(F, JSON.stringify({date: new Date().toISOString().slice(0, 10), phase, stage, k_tokens, agent, note, approximate: true}) + '\n'); }
+export function summary(rows = read()) { const by = (k) => Object.entries(rows.reduce((a, r) => (a[r[k]] = (a[r[k]] ?? 0) + r.k_tokens, a), {})).sort((a, b) => b[1] - a[1]); return {total_k: rows.reduce((s, r) => s + r.k_tokens, 0), by_phase: by('phase'), by_stage: by('stage'), agent_k: rows.filter((r) => r.agent).reduce((s, r) => s + r.k_tokens, 0)}; }
+if (process.argv[1].endsWith('usage.mjs')) { const [c, ...a] = process.argv.slice(2); if (c === 'add') { add({phase: a[0], stage: a[1], k_tokens: +a[2], note: a[3], agent: a.includes('--agent')}); console.log('recorded'); } else console.log(JSON.stringify(summary(), null, 1)); }
