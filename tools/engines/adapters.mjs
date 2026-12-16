@@ -7,12 +7,20 @@ import {existsSync, readFileSync} from 'node:fs'; import {join, resolve, dirname
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const have = (f, root = ROOT) => existsSync(join(root, f));
 
+const sh = (t) => "'" + String(t).replace(/'/g, "'\\''") + "'", LANG3 = {te: 'tel', en: 'eng', hi: 'hin'};
+// brand (logo, title pill, watermark, end card from channels/<channel>/channel.json; owner-input elements are skipped, never invented) -> shared mixer (voice + plan sound cues + music + ducking + -14 LUFS, optional 2nd language track)
+export function mixCmd(p, voice) {
+  const pic = p.channel ? '{run_dir}/render/branded.mp4' : '{run_dir}/render/silent.mp4', lang = p.lang ?? 'en';
+  const brand = p.channel ? `node tools/brand/brand.mjs apply ${p.channel} {run_dir}/render/silent.mp4 ${pic} --lang ${lang}${p.title_heading ? ' --title ' + sh(p.title_heading) : ''} && ` : '';
+  const alt = p.alt_voice ? ` --alt-voice ${p.alt_voice} --alt-lang ${p.alt_lang ?? LANG3[lang === 'te' ? 'en' : 'te']}` : '';
+  return `${brand}python3 tools/audio/mix_plan.py --video ${pic} --voice ${voice} --lang ${LANG3[lang] ?? lang}${alt}${p.plan ? ' --plan ' + p.plan : ''} --captions {run_dir}/captions.ass --out {run_dir}/final.mp4 --report {run_dir}/mix_report.json${p.no_music ? ' --no-music' : ''}`;
+}
 export function audioStages(p) {   // voice -> words -> captions -> mix -> qc -> record (owner's recording is an expected input; a missing file is a BLOCKER, never faked)
   const d = `films/${p.id}`, te = p.lang === 'te', script = p.script_for_alignment ?? (te ? `${d}/script_te.txt` : `${d}/script_en.txt`), voice = p.voice ?? `${d}/voice.mp3`;
   return [
     {id: 'voice', cmd: `test -f ${voice}`, needs: [voice], blocker: "the owner records the voice (ElevenLabs) and puts the mp3 here; a synthetic stand-in is only for labelled test content"},
     {id: 'align', cmd: `python3 tools/audio/align_words.py --script ${script} --voice ${voice} --out {run_dir}/words.json && node tools/story/line_times.mjs ${p.story} {run_dir}/words.json --lang ${p.lang ?? 'en'} --plan ${p.plan} --out {run_dir}/line_times.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass${p.captions_end ? ' --end ' + p.captions_end : ''}`, blocker: 'the aligned words do not match the script, or a line is spoken outside its shot: fix the script/voice or retime the plan'},
-    {id: 'mix', cmd: `python3 tools/audio/final_mix.py {run_dir}/render/silent.mp4 ${voice} {run_dir}/final.mp4 --captions {run_dir}/captions.ass`},
+    {id: 'mix', cmd: mixCmd(p, voice), blocker: 'branding or the final mix failed (a voice longer than the film, a banned or unknown sound cue, or ffmpeg)'},
     {id: 'qc', cmd: 'python3 tools/qc/qc_gate.py {run_dir}/final.mp4'},
   ];
 }

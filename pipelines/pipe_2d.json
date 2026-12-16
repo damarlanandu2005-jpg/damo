@@ -46,7 +46,8 @@
   },
   {
    "id": "mix",
-   "cmd": "python3 tools/audio/final_mix.py {run_dir}/render/silent.mp4 films/pipe_2d/voice.mp3 {run_dir}/final.mp4 --captions {run_dir}/captions.ass"
+   "cmd": "node tools/brand/brand.mjs apply mani {run_dir}/render/silent.mp4 {run_dir}/render/branded.mp4 --lang en && python3 tools/audio/mix_plan.py --video {run_dir}/render/branded.mp4 --voice films/pipe_2d/voice.mp3 --lang eng --plan films/pipe_2d/plan.json --captions {run_dir}/captions.ass --out {run_dir}/final.mp4 --report {run_dir}/mix_report.json",
+   "blocker": "branding or the final mix failed (a voice longer than the film, a banned or unknown sound cue, or ffmpeg)"
   },
   {
    "id": "qc",

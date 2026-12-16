@@ -82,7 +82,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     const at = `shot ${sh.id}`, tr = sh.transition;
     if (tr?.type === 'fade' && tr.reason !== 'time_jump') err(`${at}: a fade is only for time jumps (blueprint 01_look); set transition.reason "time_jump" or use travel/cut`);
     if (tr?.type === 'travel' && !(Math.hypot(...sh.camera.from.pos.map((v, i) => sh.camera.to.pos[i] - v)) > 0.5)) warn(`${at}: transition "travel" but the camera hardly moves`);
-    for (const so of sh.sound ?? []) { if (/whoosh|swoosh/i.test(so.name)) err(`${at}: sound "${so.name}" is banned (no whoosh sounds)`); if (!(so.at < sh.end - sh.start)) err(`${at}: sound ${so.name} at ${so.at} is outside the shot`); }
+    for (const so of sh.sound ?? []) { if (/whoosh|swoosh/i.test(so.name)) err(`${at}: sound "${so.name}" is banned (no whoosh sounds)`); else if (!existsSync(join(root, 'library/sounds', so.name, 'card.json'))) err(`${at}: sound "${so.name}" is not in library/sounds (see python3 tools/audio/sounds.py list)`); if (!(so.at < sh.end - sh.start)) err(`${at}: sound ${so.name} at ${so.at} is outside the shot`); }
     const speakers = new Set();
     for (const v of sh.voice ?? []) {
       const l = lineOf.get(v.line); if (story && !l) err(`${at}: voice line "${v.line}" is not in the story file`);

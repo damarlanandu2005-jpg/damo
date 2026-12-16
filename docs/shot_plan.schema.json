@@ -140,12 +140,16 @@
           },
           "details": {
             "type": "array",
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "description": "environment kit detail ids switched on in this scene (the kit card lists them); moving ones animate"
           },
           "jokes": {
             "type": "array",
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "description": "background gags or visual jokes in this scene (1-2 per scene, a few words each)"
           }
         }
@@ -267,6 +271,10 @@
                 "at": {
                   "type": "number",
                   "minimum": 0
+                },
+                "db": {
+                  "type": "number",
+                  "description": "level in dB for this cue; default -8 for meme sounds, -10 for effects"
                 }
               }
             }

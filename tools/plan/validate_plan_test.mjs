@@ -13,6 +13,8 @@ t('bodies overlap', (p) => { p.shots[0].actors[0].pos = [0, 0, 0.2]; }, 'overlap
 t('camera too fast', (p) => { p.shots[0].camera.to.pos = [80, 1.6, 11]; }, 'too fast');
 t('camera too close to an actor', (p) => { p.shots[0].camera = {from: {pos: [0, 0.8, 0.7], look: [0, 1, 0]}, to: {pos: [0.1, 0.8, 0.7], look: [0, 1, 0]}}; }, 'camera is');
 t('action outside the shot', (p) => { p.shots[0].actors[0].actions.push({at: 9, name: 'wave'}); }, 'outside the shot');
+t('sound not in the library is an error', (p) => { p.shots[0].sound = [{name: 'kazoo', at: 0.5}]; }, 'not in library/sounds');
+t('library sound is accepted', (p) => { p.shots[0].sound = [{name: 'boing', at: 0.5}]; }, null);
 console.log(bad ? bad + ' FAILED' : 'all passed'); 
 // strict tracker enforcement (records looked up in an empty temp root, so no asset has any)
 { const {mkdtempSync, mkdirSync, writeFileSync} = await import('node:fs'), {tmpdir} = await import('node:os'), {join} = await import('node:path'), {assetSubject} = await import('../checks/tracker.mjs');

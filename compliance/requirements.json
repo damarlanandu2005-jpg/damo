@@ -451,18 +451,36 @@
     {
      "file": "tools/audio/standin_voice.py",
      "what": "test voice"
+    },
+    {
+     "file": "tools/audio/sounds.py",
+     "what": "sound library generator, cards, checks"
+    },
+    {
+     "file": "tools/audio/mix_plan.py",
+     "what": "plan-driven mixer"
+    },
+    {
+     "file": "library/sounds/boing/card.json",
+     "what": "sound cards"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
-     "contains": "final_mix.py"
+     "contains": "mix_plan.py"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "mix_plan.py"
     }
    ],
-   "status": "In progress",
-   "remaining": "Voice, captions and loudness are done. Meme sounds, music and effects are NOT mixed: plan.sound entries are validated but final_mix.py does not place them; library/sounds is scaffolding",
+   "status": "Integrated",
+   "remaining": "Voice, 23 original library sounds (11 meme, 12 effect; none from a third party, no whoosh), a code-made music bed, ducking and -14 LUFS are mixed by the shared mixer from plan.sound cues. Tested with a synthetic voice only; never run on a real film or the owner's recording. Sounds have objective checks only (an agent cannot listen): the owner listens before upload.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "bash tools/audio/audio_test.sh"
+   ]
   },
   {
    "id": "HW-18",
@@ -766,13 +784,24 @@
     {
      "file": "channels/mani/channel.json",
      "what": "logo and watermark fields"
+    },
+    {
+     "file": "tools/brand/brand.mjs",
+     "what": "channel overlay"
     }
    ],
-   "orchestrator": [],
-   "status": "Missing",
-   "remaining": "The channel config holds the fields, but no stage overlays logo/watermark on the film3d output (final_mix.py has captions only)",
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "brand.mjs apply"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Logo, title pill and watermark are overlaid at fixed positions (same numbers the live-3D film used). Stickman logo and watermark are owner inputs and are skipped, never invented. Tested on a still and a 1.5 s plain clip, not on a real film.",
    "dependency": "owner (stickman logo/watermark)",
-   "evidence": []
+   "evidence": [
+    "node tools/brand/brand_test.mjs"
+   ]
   },
   {
    "id": "LK-10",
@@ -1266,10 +1295,11 @@
    ],
    "orchestrator": [],
    "status": "In progress",
-   "remaining": "Characters, animals, objects (incl. 7 furniture pieces), kits (kitchen_room, bedroom_room), materials and styles have content. Effects and sounds are still empty scaffolding; scenes are plan scenes, not library entries.",
+   "remaining": "Characters, animals, objects (incl. 7 furniture pieces), kits, materials, sounds (23 original, code-made) and styles have content. Effects are still empty scaffolding; scenes are plan scenes, not library entries.",
    "dependency": "",
    "evidence": [
-    "node tools/library/categories_test.mjs"
+    "node tools/library/categories_test.mjs",
+    "bash tools/audio/audio_test.sh"
    ]
   },
   {
@@ -1623,18 +1653,28 @@
     {
      "file": "channels/stickman/channel.json",
      "what": "end_card field"
+    },
+    {
+     "file": "tools/brand/brand.mjs",
+     "what": "end card overlay"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/produce/produce.mjs",
      "contains": "end_card"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "brand.mjs apply"
     }
    ],
-   "status": "In progress",
-   "remaining": "Fields exist (TBD by owner); no stage renders an end card; old folders still say 'SUBSCRIBE to Nandutalks!'",
+   "status": "Integrated",
+   "remaining": "End card is read from channels/<name>/channel.json (object {text, seconds}) and drawn over the last seconds. Both channels still say 'TBD by owner', so no end card is drawn until the owner supplies the text; old production folders keep their old end card (not touched).",
    "dependency": "owner",
-   "evidence": []
+   "evidence": [
+    "node tools/brand/brand_test.mjs"
+   ]
   },
   {
    "id": "EN-06",
@@ -1659,18 +1699,28 @@
     {
      "file": "tools/audio/final_mix.py",
      "what": "two-pass loudnorm I=-14 TP=-1.3, voice"
+    },
+    {
+     "file": "tools/audio/mix_plan.py",
+     "what": "ducking + loudnorm"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
-     "contains": "final_mix.py"
+     "contains": "mix_plan.py"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "mix_plan.py"
     }
    ],
-   "status": "In progress",
-   "remaining": "Voice and loudness done; effects ducking not built (no effects mixed)",
+   "status": "Integrated",
+   "remaining": "Voice, music and effects are mixed with ducking (music about 30-45% and effects about 75% while the voice speaks) and loudnorm to -14 LUFS, true peak -1.3 dB. Measured on synthetic test audio only.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "bash tools/audio/audio_test.sh"
+   ]
   },
   {
    "id": "B3-02",
@@ -1687,7 +1737,7 @@
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
-     "contains": "final_mix.py"
+     "contains": "mix_plan.py"
     }
    ],
    "status": "Integrated",
@@ -1722,18 +1772,28 @@
     {
      "file": "tools/story/line_times.mjs",
      "what": "TE timing"
+    },
+    {
+     "file": "tools/audio/mix_plan.py",
+     "what": "second audio track"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
      "contains": "line_times.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "mix_plan.py"
     }
    ],
-   "status": "In progress",
-   "remaining": "The Telugu track is the one mixed; no second (English) audio track is produced for film3d, and the YouTube multi-audio upload is manual in Studio",
+   "status": "Integrated",
+   "remaining": "The shared mixer produces a second audio track (production fields alt_voice, alt_lang) with language tags and one m4a per language. Needs the owner's two recordings; the YouTube multi-audio upload is still manual in Studio; tested with synthetic voices only.",
    "dependency": "owner",
-   "evidence": []
+   "evidence": [
+    "bash tools/audio/audio_test.sh"
+   ]
   },
   {
    "id": "BR-A1",
@@ -1885,7 +1945,7 @@
     }
    ],
    "status": "In progress",
-   "remaining": "Environments (2 rooms), furniture (7 objects), kits, materials, characters, animals, styles have content. Building elements, outdoor environments, effects and sounds are empty.",
+   "remaining": "Environments (2 rooms), furniture (7), kits, materials, sounds (23), characters, animals, styles have content. Building elements, outdoor environments and effects are empty.",
    "dependency": "",
    "evidence": [
     "node tools/library/categories_test.mjs"
@@ -2068,19 +2128,28 @@
     {
      "file": "tools/audio/final_mix.py",
      "what": "mix"
+    },
+    {
+     "file": "tools/audio/mix_plan.py",
+     "what": "mix"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
      "contains": "line_times.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "mix_plan.py"
     }
    ],
-   "status": "In progress",
-   "remaining": "SFX, music and ducking are not built (see HW-17)",
+   "status": "Integrated",
+   "remaining": "Recordings (owner input), alignment, dialogue timing, captions, SFX, music, ducking and loudness all run in the audio stages. Real A/V sync was only checked in the earlier stone_road proof with a stand-in voice; the new mixer has not seen a real recording.",
    "dependency": "",
    "evidence": [
-    "node tools/story/story_test.mjs"
+    "node tools/story/story_test.mjs",
+    "bash tools/audio/audio_test.sh"
    ]
   },
   {
