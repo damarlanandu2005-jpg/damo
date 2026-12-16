@@ -29,6 +29,7 @@ lightning3d
 node_modules
 photo3d
 pipelines
+production
 productions
 projects
 puppet2d
@@ -45,6 +46,7 @@ story3d
 tools
 traffic3d
 train3d
+usage
 vehicles3d
 videos
 weaver3d
