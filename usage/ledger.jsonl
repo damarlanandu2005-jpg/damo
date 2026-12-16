@@ -4,3 +4,7 @@
 {"date":"2026-12-16","phase":"lb-02","stage":"settings","k_tokens":40,"agent":false,"note":"estimate; compute: one headless Chrome validation of fridge_old v2 (about 1 min, local)","approximate":true}
 {"date":"2026-12-16","phase":"br-j1","stage":"placement-fix","k_tokens":30,"agent":false,"note":"estimate","approximate":true}
 {"date":"2026-12-16","phase":"lk-04-br-i1","stage":"shared-look","k_tokens":60,"agent":false,"note":"estimate; compute: 2 headless stills + 1 headless validation, local","approximate":true}
+{"date":"2026-12-16","phase":"w29-nallamaddi","stage":"study","k_tokens":70,"agent":false,"note":"rough estimate, not a meter reading: repo, blueprint, engines","approximate":true}
+{"date":"2026-12-16","phase":"w29-nallamaddi","stage":"voice-and-facts","k_tokens":40,"agent":false,"note":"rough estimate: voice options, timing, web search","approximate":true}
+{"date":"2026-12-16","phase":"w29-nallamaddi","stage":"build","k_tokens":70,"agent":false,"note":"rough estimate: world, characters, shots, sound code","approximate":true}
+{"date":"2026-12-16","phase":"w29-nallamaddi","stage":"render-qc","k_tokens":110,"agent":false,"note":"rough estimate, incl. contact-sheet images; compute about 45 min local render, 2 CPU, no agents, no paid services","approximate":true}

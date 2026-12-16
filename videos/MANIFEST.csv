@@ -20,3 +20,4 @@ haircut,Barber shop haircut,B 3D folder,haircut,,uploaded,reference
 w26,Sleepwalker eats curd rice next door (Telugu),C live 3D,src/live3d + src/w26,mani,"built, review 7/10, not uploaded yet",
 "w01-w25, s1-s3, t1-t5",2D stories (see content/tracker.csv),A 2D Python,src/,,uploaded,
 stone_road,stone_road (pipeline test),D shared film page + library,film3d + films/stone_road,,"built by the pipeline; test content, not uploaded",
+w29,Nallamaddi water tree (Telugu),D film page per film + shared renderer,films/nallamaddi,mani,"built with stand-in voice, not uploaded",
