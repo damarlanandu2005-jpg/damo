@@ -1,0 +1,2120 @@
+{
+ "schema": 1,
+ "note": "Blueprint compliance tracker. Source of truth; COMPLIANCE.md is generated from it by tools/compliance/check.mjs --write. Status words: Missing / In progress / Implemented / Integrated / Blocked. Integrated needs a verified orchestrator connection.",
+ "requirements": [
+  {
+   "id": "HW-01",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Owner's firm wishes'",
+   "capability": "Never commit third-party files, voice recordings or big files (public repo)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "scan()"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": ".github/workflows/shared-copy-check.yml",
+     "contains": "check_storage.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Originality of content itself cannot be machine-checked; the owner judges it",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_storage_test.mjs",
+    "node tools/ci/check_storage.mjs"
+   ]
+  },
+  {
+   "id": "HW-02",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Owner's firm wishes'",
+   "capability": "No paid services or sign-ups without asking",
+   "kind": "process",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "CLAUDE.md",
+     "what": "standing rule"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Policy only; no technical enforcement is possible. Every adapter uses free tools only",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "HW-03",
+   "source": "PINNED/blueprint/00_how_we_work.md + PINNED/blueprint/01_look.md",
+   "capability": "No whoosh sounds",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "sound name check"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-04",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "Mouths move only in quoted dialogue",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "talk only with a dialogue line by that actor"
+    },
+    {
+     "file": "tools/story/compile_story.mjs",
+     "what": "dialogue flag + speaker"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "compile_story.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Plans without a story file only get a warning (schema 1); new productions use schema 2 where it is an error",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs",
+    "node tools/story/story_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-05",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "The owner records the voice; a production voice is never faked",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "what": "audioStages: voice stage needs the mp3"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "needs: [voice]"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Owner supplies the recording for every real film",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-06",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "Title and thumbnail never show the twist",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/story/compile_story.mjs",
+     "what": "title twist-word check"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "compile_story.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Title is checked; the thumbnail tool (src/thumbnail.py, engine A) is not gated and no thumbnail step exists for film3d",
+   "dependency": "",
+   "evidence": [
+    "node tools/story/story_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-07",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "Do not touch already-uploaded videos",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/orchestrate/record.mjs",
+     "what": "replaces only its own MANIFEST/tracker row"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "record.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "No automated test proves other rows are untouched; no merge or move of old folders is done by any tool",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "HW-08",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "Plain words, answer first, honest about what was checked",
+   "kind": "process",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "skill/damo-shorts/SKILL.md",
+     "what": "working rules"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Behaviour of the assistant, not code",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "HW-09",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "Work in the cloud session, not on the owner's computer",
+   "kind": "process",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "CLAUDE.md",
+     "what": "standing rule"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "HW-10",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Two channels'",
+   "capability": "Two channels (mani, stickman) share one set of engines; channel config holds only logo, watermark, title heading, end card, character set",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "channels/mani/channel.json",
+     "what": "config"
+    },
+    {
+     "file": "channels/stickman/channel.json",
+     "what": "config"
+    },
+    {
+     "file": "tools/produce/produce.mjs",
+     "what": "check(): channel config + character rule"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "channels/${p.channel}/channel.json"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "stickman watermark, logo and end card are owner inputs (reported as warnings, never invented); mani end card too",
+   "dependency": "owner",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-11",
+   "source": "PINNED/blueprint/00_how_we_work.md",
+   "capability": "At the start of every video the owner says Mani or stickman; if not said, ask",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "what": "error text 'ask if unsaid' when the channel is missing"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Asking is the assistant's behaviour; the tool only refuses an unknown channel",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-12",
+   "source": "PINNED/blueprint/00_how_we_work.md + PINNED/blueprint/05_engines_map.md",
+   "capability": "Both characters use the same 44 action names so one scene works with either",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "characters/stickman/rig.js",
+     "what": "STICK_RIG.X"
+    },
+    {
+     "file": "characters/stickman/parity_test.mjs",
+     "what": "parity test"
+    },
+    {
+     "file": "library/characters/stickman_person/v1/card.json",
+     "what": "asset"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "library_character"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Independent review looked at 7 of the 44 actions only; the other 37 are unreviewed (no reviewer evidence for them)",
+   "dependency": "",
+   "evidence": [
+    "node characters/stickman/parity_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-13",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Pipeline' step 1",
+   "capability": "Script English + Telugu line for line, owner sends voice mp3",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/story/compile_story.mjs",
+     "what": "one story file -> script_en.txt + script_te.txt + line index"
+    },
+    {
+     "file": "tools/story/line_times.mjs",
+     "what": "line timing"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "compile_story.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "line_times.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Telugu wording needs the owner's review (placeholder lines in the proof film are not reviewed); script planning itself is done by the assistant",
+   "dependency": "owner",
+   "evidence": [
+    "node tools/story/story_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-14",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Pipeline' step 2",
+   "capability": "Shot and camera plan with reuse list and 2-3 small living details",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "docs/shot_plan.schema.json",
+     "what": "schema 2"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "validator"
+    },
+    {
+     "file": "docs/SHOT_PLAN.md",
+     "what": "format doc"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "The reuse list is derived from plan.assets; the 'living details' (2+ things moving, 3 local details, 1-2 jokes) are not machine-checked",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-15",
+   "source": "PINNED/blueprint/00_how_we_work.md step 3 + PINNED/blueprint/03_library.md",
+   "capability": "Build from library objects retrieved only if frozen, hash-matching, technically valid and approved; new objects go through 3 rounds and automatic approval",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/library/project_glue.mjs",
+     "what": "only approved assets"
+    },
+    {
+     "file": "tools/quality/auto_approve.mjs",
+     "what": "approval gate"
+    },
+    {
+     "file": "tools/produce/produce.mjs",
+     "what": "assetStatus(): library first"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "project_glue.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/quality/auto_approve_test.mjs",
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-16",
+   "source": "PINNED/blueprint/00_how_we_work.md step 4",
+   "capability": "Check stills, rough preview, then ONE full render on GitHub (20 parts)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/quality/frame_gate.mjs",
+     "what": "preview gate"
+    },
+    {
+     "file": "tools/orchestrate/gh_render.mjs",
+     "what": "dispatches render-project (20 parts)"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "gh_render.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "frame_gate.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Proven end to end in the stone_road runs; not re-run in this phase (no video tests requested)",
+   "dependency": "",
+   "evidence": [
+    "bash tools/quality/frame_gate_test.sh"
+   ]
+  },
+  {
+   "id": "HW-17",
+   "source": "PINNED/blueprint/00_how_we_work.md step 5",
+   "capability": "Sound: voice + meme sounds + music + effects by code, -14 LUFS",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/audio/final_mix.py",
+     "what": "voice + loudnorm -14 two-pass, captions"
+    },
+    {
+     "file": "tools/audio/standin_voice.py",
+     "what": "test voice"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "final_mix.py"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Voice, captions and loudness are done. Meme sounds, music and effects are NOT mixed: plan.sound entries are validated but final_mix.py does not place them; library/sounds is scaffolding",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "HW-18",
+   "source": "PINNED/blueprint/00_how_we_work.md step 6",
+   "capability": "Final film review (separate, human-judged), send video, update MANIFEST and tracker",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/orchestrate/record.mjs",
+     "what": "MANIFEST + tracker rows"
+    },
+    {
+     "file": "tools/produce/deliver.mjs",
+     "what": "delivery record, upload_ready false for test content"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "record.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "deliver.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "The final film review itself is the owner's judgement and is never automated",
+   "dependency": "owner",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-19",
+   "source": "PINNED/blueprint/00_how_we_work.md 'Git rules'",
+   "capability": "main is the truth; one short branch per video; text and small previews in git; never commit a big file and delete it later",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "size and media guard"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Branch-per-video is a working habit; current work is on branch pipeline, main untouched",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_storage_test.mjs"
+   ]
+  },
+  {
+   "id": "HW-20",
+   "source": "PINNED/blueprint/00_how_we_work.md + PINNED/blueprint/04_storage.md",
+   "capability": "A path check fails if files land outside the agreed folders",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "media/size guard"
+    },
+    {
+     "file": "tools/ci/check_shared_copies.mjs",
+     "what": "shared file copies"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": ".github/workflows/shared-copy-check.yml",
+     "contains": "check_shared_copies.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Guards size, media and shared-file copies; there is no allow-list of top-level folders yet",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_shared_copies_test.mjs",
+    "node tools/ci/check_storage_test.mjs"
+   ]
+  },
+  {
+   "id": "LK-01",
+   "source": "PINNED/blueprint/01_look.md 'The look'",
+   "capability": "2D cartoon people inside a code-built 3D toon world, 9:16",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/characters/mani_person/v2/adapter.js",
+     "what": "painted card character"
+    },
+    {
+     "file": "film3d/main.js",
+     "what": "shared film page"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "render_project"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs.",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LK-02",
+   "source": "PINNED/blueprint/01_look.md 'Character'",
+   "capability": "Character look rules (big rounded head, glossy eyes, thick outline); do not change a face unless asked",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "characters/mani/rig.js",
+     "what": "unchanged Mani rig"
+    },
+    {
+     "file": "library/characters/mani_person/v2/adapter.js",
+     "what": "wraps it"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. Rig is wrapped, not edited; nothing checks that a face stays unchanged other than the frozen hash",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LK-03",
+   "source": "PINNED/blueprint/01_look.md 'World'",
+   "capability": "World with near/middle/far layers, real rooms with furniture and wall/floor detail",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "The shared film page has a sky colour, a flat floor and library assets only. No room, wall, furniture, building or environment builder exists; kits are scaffolding. Needed: environment kits (first: one kitchen kit) built and 3-round checked",
+   "dependency": "library kits",
+   "evidence": []
+  },
+  {
+   "id": "LK-04",
+   "source": "PINNED/blueprint/01_look.md 'Light'",
+   "capability": "One clear light idea per place; soft shadow under feet; shine on metal and glass",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/styles/damo_look.json",
+     "what": "light/shadow/fog presets"
+    },
+    {
+     "file": "film3d/main.js",
+     "what": "reads the style"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "contains": "damo_look.json"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Day/night/warm presets and contact shadows exist. Per-place light idea (lamp, fire, tube light), characters' own tint, and shine on metal/glass are not implemented",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "LK-05",
+   "source": "PINNED/blueprint/01_look.md 'Colour'",
+   "capability": "Colour mood per place; watch for a scene turning into one colour",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/quality/frame_gate.mjs",
+     "what": "exposure and colour-spread measure"
+    },
+    {
+     "file": "tools/quality/frame_stats.py",
+     "what": "stats"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "frame_gate.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Measures spread only; cannot judge mood or composition",
+   "dependency": "",
+   "evidence": [
+    "bash tools/quality/frame_gate_test.sh"
+   ]
+  },
+  {
+   "id": "LK-06",
+   "source": "PINNED/blueprint/01_look.md 'Camera'",
+   "capability": "Camera always gently moving; new picture every 2-3 s; soft fade only for time jumps",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "static camera warn, speed error, shot length warn, fade needs time_jump"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Follow-the-walker and orbit paths are authored by hand in the plan; no automatic camera-path generator",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "LK-07",
+   "source": "PINNED/blueprint/01_look.md 'Richness'",
+   "capability": "2+ things moving in every shot, 3 details only this place would have, 1-2 small jokes",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "No richness check or generator exists",
+   "dependency": "environment kits",
+   "evidence": []
+  },
+  {
+   "id": "LK-08",
+   "source": "PINNED/blueprint/01_look.md 'Captions'",
+   "capability": "One word at a time captions, bold white with thin black outline, faces above the caption band",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/captions/captions_ass.py",
+     "what": "word-by-word .ass"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "captions_ass.py"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. Face-above-caption is only covered by the validator's bottom-fifth safe frame",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LK-09",
+   "source": "PINNED/blueprint/01_look.md 'Captions'",
+   "capability": "Logo and watermark at the same height in every video",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "channels/mani/channel.json",
+     "what": "logo and watermark fields"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "The channel config holds the fields, but no stage overlays logo/watermark on the film3d output (final_mix.py has captions only)",
+   "dependency": "owner (stickman logo/watermark)",
+   "evidence": []
+  },
+  {
+   "id": "LK-10",
+   "source": "PINNED/blueprint/01_look.md 'Shorts app'",
+   "capability": "Keep faces and key words clear of the bottom fifth and the right strip",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "safe-frame projection check"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-01",
+   "source": "PINNED/blueprint/02_checks.md section 1",
+   "capability": "Three mandatory rounds (alone, in scene, moving) for every character, object, creature, scene, shot and camera move",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "kinds asset/scene/shot/camera"
+    },
+    {
+     "file": "tools/checks/review_bundle.mjs",
+     "what": "asset review"
+    },
+    {
+     "file": "tools/checks/review_plan.mjs",
+     "what": "scene/shot/camera review"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "tracker.mjs gate asset"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Scene/shot/camera records are enforced only when plan.validation.<kind>_records is true; no production plan has them yet (the tooling is tested, not used on a real film)",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs",
+    "node tools/checks/review_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-02",
+   "source": "PINNED/blueprint/02_checks.md section 1",
+   "capability": "Rounds run in order; a round never passes early; at most 3 failed attempts then BLOCKED; a new version does not reset the limit (after 3 revisions the owner decides)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "order, attempts, revision limit"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "tracker.mjs gate asset"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-03",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "Objective checks first (technical validation stops everything on a fail)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/library/validate.mjs",
+     "what": "43 technical checks"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/cli_approval_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-04",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "Independent reviewer context; reviewer must differ from builder",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/review_bundle.mjs",
+     "what": "fresh reviewer prompt"
+    },
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "builder != reviewer"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Reviewers are same-family Claude agents (documented limit); no other provider is allowed without owner approval of cost",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-05",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "Evidence-backed records with sha256, severities, HIGH/CRITICAL cannot pass",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "evidence hashes, issues"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "tracker.mjs gate asset"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-06",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "Hash binding and automatic revocation (changed files make records STALE)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "assetSubject"
+    },
+    {
+     "file": "tools/plan/subjects.mjs",
+     "what": "scene/shot/camera subjects"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs",
+    "node tools/checks/review_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-07",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "Safe blocking: failed, uncertain, missing evidence, stale, open HIGH, missing record all block",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "state()"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "strict default"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs",
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-08",
+   "source": "PINNED/blueprint/02_checks.md section 2",
+   "capability": "auto_approve writes the approval only when all conditions hold; owner can revoke; written owner exception is the only way around a missing record",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/quality/auto_approve.mjs",
+     "what": "gate"
+    },
+    {
+     "file": "tools/checks/exceptions.mjs",
+     "what": "expiring exceptions"
+    },
+    {
+     "file": "tools/library/cli.mjs",
+     "what": "revoke"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/quality/auto_approve_test.mjs",
+    "node tools/checks/exceptions_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-09",
+   "source": "PINNED/blueprint/02_checks.md section 3",
+   "capability": "State the limits plainly (same-family reviewers, sampled stills, asset approval is not film quality)",
+   "kind": "doc",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "PINNED/blueprint/02_checks.md",
+     "what": "section 3"
+    },
+    {
+     "file": "docs/QUALITY_GATE.md",
+     "what": "limits"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "CK-10",
+   "source": "PINNED/blueprint/02_checks.md section 4",
+   "capability": "Final film review separate from asset approval; owner names seconds that look wrong",
+   "kind": "owner_input",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "PINNED/blueprint/02_checks.md",
+     "what": "section 4"
+    },
+    {
+     "file": "tools/produce/deliver.mjs",
+     "what": "upload_ready is a record check only"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "Always a human judgement on the moving film",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "CK-11",
+   "source": "PINNED/blueprint/02_checks.md section 4",
+   "capability": "Furniture check: nobody walks through a table, chair or wall",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "body overlap between actors"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "what": "live3d adapter: shoot.mjs --check"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "shoot.mjs --check"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Actor-vs-actor overlap is checked. Furniture and walls are not in plans yet (no environment kit); live3d --check is only generated, not run here",
+   "dependency": "environment kits",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-12",
+   "source": "PINNED/blueprint/02_checks.md section 4",
+   "capability": "Flicker check on every full render (PASS required)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/orchestrate/gh_render.mjs",
+     "what": "film check job result"
+    },
+    {
+     "file": "assets3d/flicker_check.py",
+     "what": "detector"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "gh_render.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. Runs on full renders only (slice runs skip it); last proven in the 25 s proof run, not repeated now",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "CK-13",
+   "source": "PINNED/blueprint/02_checks.md section 4",
+   "capability": "qc gate on every final video (9:16, loudness, silence, black and frozen frames)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/qc/qc_gate.py",
+     "what": "gate"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "qc_gate.py"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs.",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "CK-14",
+   "source": "PINNED/blueprint/02_checks.md section 5",
+   "capability": "A reused approved item gets one fit-check in the new scene; else save a new variant",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/review_plan.mjs",
+     "what": "scene round covers fit"
+    },
+    {
+     "file": "tools/library/cli.mjs",
+     "what": "new-version"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "No dedicated fit step; relies on scene records, which are not yet required in a real production",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/review_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-15",
+   "source": "PINNED/blueprint/02_checks.md section 6",
+   "capability": "Creatures are real 3D with action lists; round 3 checks gait or flap cycle",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/animals/cow_painted/v1/card.json",
+     "what": "cow"
+    },
+    {
+     "file": "library/animals/monkey_painted/v1/card.json",
+     "what": "monkey"
+    },
+    {
+     "file": "library/animals/elephant_painted/v2/card.json",
+     "what": "elephant"
+    },
+    {
+     "file": "tools/library/validate.mjs",
+     "what": "gait checks"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "assetStatus"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Cow, monkey and elephant approved. weaver_bird has no 3-round record; cat, snake and other birds are not built. Elephant tail and a small floor dip are recorded MEDIUM issues",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "CK-16",
+   "source": "PINNED/blueprint/02_checks.md section 7",
+   "capability": "External model review (Gemini) only if the key works",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Blocked",
+   "remaining": "No credits (owner rule: do not use Gemini); the in-repo independent reviewer replaces it, with the same-family limit",
+   "dependency": "owner (credits)",
+   "evidence": []
+  },
+  {
+   "id": "LB-01",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "Levels object -> kit -> style -> scene",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "library/categories.json",
+     "what": "category rules"
+    },
+    {
+     "file": "library/styles/damo_look.json",
+     "what": "style"
+    },
+    {
+     "file": "docs/shot_plan.schema.json",
+     "what": "scenes"
+    }
+   ],
+   "orchestrator": [],
+   "status": "In progress",
+   "remaining": "Objects and one style exist; kits are scaffolding only; scenes are plan scenes, not library entries",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/categories_test.mjs"
+   ]
+  },
+  {
+   "id": "LB-02",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "One file per object with settings instead of copies (poor/rich kitchen use the same stove)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "Existing adapters take options (size, who) but no settings system such as fridge({age, colour, dents}) is built",
+   "dependency": "kits",
+   "evidence": []
+  },
+  {
+   "id": "LB-03",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "Shared materials in library/materials, not redefined inside objects",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/materials/README.md",
+     "what": "scaffolding"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "Painted materials still live inside assets3d/painted/pkit.js; library/materials is empty scaffolding",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LB-04",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "Card fields (name, settings, looks_checked, rules, checks, used_in, tags)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/library/validate.mjs",
+     "what": "card validation"
+    },
+    {
+     "file": "library/card.example.json",
+     "what": "example"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Cards carry movement, size and evidence hashes; the rules (material, light reaction, physics, sound name), used_in and tags fields are not enforced",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/approval_test.mjs"
+   ]
+  },
+  {
+   "id": "LB-05",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "Start small: one kitchen kit (10-15 objects), 3 styles, 3 different scenes",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "Not started. This is the largest remaining content job",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LB-06",
+   "source": "PINNED/blueprint/03_library.md + PINNED/blueprint/00_how_we_work.md",
+   "capability": "Look in the library before building anything (library-first retrieval)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "what": "assetStatus(): needs_creation when absent"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "needs_creation"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "LB-07",
+   "source": "PINNED/blueprint/03_library.md",
+   "capability": "Harvest existing code into the library (assets3d street/bus/hall/props/metro/train/animals/goods, rooms.py, weaver3d)",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "tools/library/assets.mjs",
+     "what": "registry of harvested assets"
+    }
+   ],
+   "orchestrator": [],
+   "status": "In progress",
+   "remaining": "Harvested: mani, stickman, cow, monkey, elephant, boulder, tea_stall, weaver_bird. Not harvested: street, bus, hall, metro, train, goods, rooms",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "LB-08",
+   "source": "PINNED/blueprint/03_library.md + PINNED/blueprint/02_checks.md",
+   "capability": "Library entries are immutable once frozen; changes are new versions; approval bound to the manifest",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/library/lib.mjs",
+     "what": "freeze, verifyFrozen, approvalStatus"
+    },
+    {
+     "file": "tools/library/cli.mjs",
+     "what": "new-version"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "project_glue.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/approval_test.mjs"
+   ]
+  },
+  {
+   "id": "ST-01",
+   "source": "PINNED/blueprint/04_storage.md",
+   "capability": "Code, cards and small previews in GitHub; videos, voice, big textures, old renders in private Kaggle datasets",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "git guard"
+    },
+    {
+     "file": "tools/produce/deliver.mjs",
+     "what": "records in_git false + Kaggle rule"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "deliver.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Nothing uploads the final film to Kaggle from the orchestrator; the model is .github/workflows/backup-to-kaggle.yml (on branch kaggle-test). Needs an owner-approved upload stage using the existing GitHub secrets",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_storage_test.mjs"
+   ]
+  },
+  {
+   "id": "ST-02",
+   "source": "PINNED/blueprint/04_storage.md",
+   "capability": "Render results go to a Kaggle dataset or a temporary result branch, never into code branches",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/orchestrate/gh_render.mjs",
+     "what": "result via workflow artifacts/result branch"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "gh_render.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. Proven in the proof runs",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "ST-03",
+   "source": "PINNED/blueprint/04_storage.md",
+   "capability": "Repo growth guard (the repo was 1.4 GB once)",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "1 MB and media guard"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": ".github/workflows/shared-copy-check.yml",
+     "contains": "check_storage.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_storage_test.mjs"
+   ]
+  },
+  {
+   "id": "EN-01",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "Keep three engines (2D Python, per-video 3D folders, live 3D) and connect them without rewriting",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "what": "film3d, python2d, live3d adapters"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "ENGINES[p.engine]"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "film3d (and the older per-video folders via render-project) work end to end. python2d and live3d adapters only GENERATE the documented commands: not run, and they do not read the shot plan",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "EN-02",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "Per-video 3D folders keep working (regression)",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": ".github/workflows/render-project.yml",
+     "what": "shared render, unchanged"
+    },
+    {
+     "file": "projects/weaver3d.json",
+     "what": "existing project"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. A regression slice of weaver3d passed earlier; not repeated in this phase",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "EN-03",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "Known mess: stick.js, audio.py, render.mjs copies must become one shared file each",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/ci/check_shared_copies.mjs",
+     "what": "blocks NEW copies"
+    },
+    {
+     "file": "tools/ci/shared_copies_baseline.txt",
+     "what": "51 legacy copies"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": ".github/workflows/shared-copy-check.yml",
+     "contains": "check_shared_copies.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "51 legacy copies remain by design (old production folders are not moved or deleted without the owner); new copies are blocked",
+   "dependency": "",
+   "evidence": [
+    "node tools/ci/check_shared_copies_test.mjs"
+   ]
+  },
+  {
+   "id": "EN-04",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "Stickman rig with the same 44 action names",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "characters/stickman/rig.js",
+     "what": "rig"
+    },
+    {
+     "file": "library/characters/stickman_person/v1/adapter.js",
+     "what": "library asset"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "library_character"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Review saw 7 of 44 actions; sit reads weakly (small chair, hidden legs). Old per-video drawStickman is untouched",
+   "dependency": "",
+   "evidence": [
+    "node characters/stickman/parity_test.mjs"
+   ]
+  },
+  {
+   "id": "EN-05",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "End cards belong in channels/<name>/channel.json",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "channels/mani/channel.json",
+     "what": "end_card field"
+    },
+    {
+     "file": "channels/stickman/channel.json",
+     "what": "end_card field"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "end_card"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Fields exist (TBD by owner); no stage renders an end card; old folders still say 'SUBSCRIBE to Nandutalks!'",
+   "dependency": "owner",
+   "evidence": []
+  },
+  {
+   "id": "EN-06",
+   "source": "PINNED/blueprint/05_engines_map.md",
+   "capability": "Rewire haircut/legacy_char to the 18-person rig, then delete that folder",
+   "kind": "code",
+   "pipeline": false,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "Not touched: old production folders are not changed or deleted in this work",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "B3-01",
+   "source": "BLUEPRINT_3D.md 'Render, sound, deliver'",
+   "capability": "Voice mix: voice loudnorm, effects ducked under the voice, final -14 LUFS, true peak about -1.5",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/audio/final_mix.py",
+     "what": "two-pass loudnorm I=-14 TP=-1.3, voice"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "final_mix.py"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Voice and loudness done; effects ducking not built (no effects mixed)",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "B3-02",
+   "source": "BLUEPRINT_3D.md",
+   "capability": "Mux libx264 crf 21-23, aac 192k, faststart",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/audio/final_mix.py",
+     "what": "libx264, aac"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "final_mix.py"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs.",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "B3-03",
+   "source": "BLUEPRINT_3D.md 'Lessons'",
+   "capability": "Check text fits its texture; signs seen from behind; geometry really appears",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [],
+   "orchestrator": [],
+   "status": "Missing",
+   "remaining": "Frame gate measures exposure and colour only; no text-fit or missing-geometry check",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "B3-04",
+   "source": "BLUEPRINT_3D.md 'Lessons'",
+   "capability": "Bilingual: English picture + Telugu audio track",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/story/compile_story.mjs",
+     "what": "EN and TE scripts line for line"
+    },
+    {
+     "file": "tools/story/line_times.mjs",
+     "what": "TE timing"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "line_times.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "The Telugu track is the one mixed; no second (English) audio track is produced for film3d, and the YouTube multi-audio upload is manual in Studio",
+   "dependency": "owner",
+   "evidence": []
+  },
+  {
+   "id": "BR-A1",
+   "source": "Brief area A",
+   "capability": "Central production orchestrator over config, story, assets, plan, validation, build, render, audio, gates, repair, manifests, delivery; understands dependencies; replaces no engine",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "what": "check/generatePipeline/run"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "what": "engine adapters"
+    },
+    {
+     "file": "tools/orchestrate/run.mjs",
+     "what": "stage runner"
+    },
+    {
+     "file": "productions/stone_road.json",
+     "what": "production config"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "runPipeline"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Proven structurally by tests and a generated pipeline equal in content to the proven stone_road pipeline; the generated pipeline was not re-run end to end (no video tests this phase)",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs",
+    "node tools/orchestrate/run_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-C1",
+   "source": "Brief area C",
+   "capability": "One machine-readable shot-plan format with schema, validator and adapters for existing engines",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "docs/shot_plan.schema.json",
+     "what": "JSON schema"
+    },
+    {
+     "file": "tools/plan/schema_check.mjs",
+     "what": "schema checker"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "validator"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "plan"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Plan is consumed by film3d only. No converter from the plan to a Python 2D story module or to live3d film.js",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-D1",
+   "source": "Brief area D",
+   "capability": "Stickman rig implemented and connected",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "characters/stickman/rig.js",
+     "what": "rig"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "library_character"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "see EN-04",
+   "dependency": "",
+   "evidence": [
+    "node characters/stickman/parity_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-E1",
+   "source": "Brief area E",
+   "capability": "Animals full 3D with species-specific rigs and actions, foot contact, grounding, evidence, scene compatibility",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/animals/cow_painted/v1/card.json",
+     "what": "cow"
+    },
+    {
+     "file": "library/animals/monkey_painted/v1/card.json",
+     "what": "monkey"
+    },
+    {
+     "file": "library/animals/elephant_painted/v2/card.json",
+     "what": "elephant"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "assetStatus"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Three species done; birds, cats, snakes, dogs not built; weaver_bird unchecked",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "BR-F1",
+   "source": "Brief area F",
+   "capability": "Objects, environments, furniture, props, building elements, scene kits, effects, sounds, materials, styles: library-first, build missing structures",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/categories.json",
+     "what": "structure for every category"
+    },
+    {
+     "file": "tools/library/categories_test.mjs",
+     "what": "structure test"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "assetStatus"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Structure exists; only characters, animals, 3 objects and 1 style have content. Environments, furniture, building elements, kits, effects, sounds, materials are empty",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/categories_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-G1",
+   "source": "Brief area G",
+   "capability": "Three-round validation for assets AND scene, shot, camera with evidence, issues, versions, reviewer results, repair history",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/tracker.mjs",
+     "what": "records"
+    },
+    {
+     "file": "tools/checks/review_plan.mjs",
+     "what": "plan review"
+    },
+    {
+     "file": "tools/repair/classify.mjs",
+     "what": "repair history"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Plan review tool is tested with synthetic images only; not yet used on a real plan",
+   "dependency": "",
+   "evidence": [
+    "node tools/checks/tracker_test.mjs",
+    "node tools/checks/review_plan_test.mjs",
+    "node tools/repair/classify_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-H1",
+   "source": "Brief area H",
+   "capability": "Automatic approval complete (independent reviewer, validators, three-round evidence, blocking, hash binding, revocation, bounded repair, audit); same-family limit documented; no paid reviewers",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/quality/auto_approve.mjs",
+     "what": "gate"
+    },
+    {
+     "file": "docs/QUALITY_GATE.md",
+     "what": "limits"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "auto_approve.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "",
+   "dependency": "",
+   "evidence": [
+    "node tools/quality/auto_approve_test.mjs",
+    "node tools/checks/tracker_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-I1",
+   "source": "Brief area I",
+   "capability": "Shared visual-quality system: materials, lighting, shadows, shine, surface, outlines, style, colour consistency, scene integration",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "library/styles/damo_look.json",
+     "what": "light, shadow, fog, lens"
+    },
+    {
+     "file": "assets3d/painted/pkit.js",
+     "what": "shared painted kit"
+    },
+    {
+     "file": "tools/quality/frame_gate.mjs",
+     "what": "measures"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "contains": "damo_look.json"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Light/shadow/fog/lens are shared. Shine and surface materials, outline rules for new assets, and scene-integration checks are not a system yet",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-J1",
+   "source": "Brief area J",
+   "capability": "Scene construction and animation: builders, placement, camera execution, actions, collision/grounding, continuity",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "film3d/main.js",
+     "what": "builds a scene from the plan"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "collision, grounding, gait"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "render_project"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "No environment/furniture placement, no automatic follow-camera, no continuity check across shots",
+   "dependency": "",
+   "evidence": [
+    "node tools/plan/validate_plan_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-K1",
+   "source": "Brief area K",
+   "capability": "Keep the 20-part GitHub render; generate jobs from project config; retry failed parts; verify completeness; assemble",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": ".github/workflows/render-project.yml",
+     "what": "20-part matrix"
+    },
+    {
+     "file": "tools/orchestrate/gh_render.mjs",
+     "what": "dispatch, retry once, collect"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "gh_render.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "No unit test: status rests on the earlier end-to-end proof runs. Proven in the proof runs; not run this phase",
+   "dependency": "",
+   "evidence": []
+  },
+  {
+   "id": "BR-L1",
+   "source": "Brief area L",
+   "capability": "Audio and voice: recordings, alignment, dialogue timing, captions, SFX, music, ducking, loudness, A/V sync",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/audio/align_words.py",
+     "what": "alignment"
+    },
+    {
+     "file": "tools/story/line_times.mjs",
+     "what": "dialogue timing vs shots"
+    },
+    {
+     "file": "tools/captions/captions_ass.py",
+     "what": "captions"
+    },
+    {
+     "file": "tools/audio/final_mix.py",
+     "what": "mix"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "line_times.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "SFX, music and ducking are not built (see HW-17)",
+   "dependency": "",
+   "evidence": [
+    "node tools/story/story_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-M1",
+   "source": "Brief area M",
+   "capability": "Quality gates and repair: identify failing stage, record exact issue, keep evidence, classify, repair, new asset version, re-run, stop at retry limit",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/repair/classify.mjs",
+     "what": "classify, recordFailure, resolveOpen"
+    },
+    {
+     "file": "tools/orchestrate/run.mjs",
+     "what": "calls recordFailure"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/orchestrate/run.mjs",
+     "contains": "recordFailure"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Classification is rule-based; an unmatched failure is 'unknown' and left to a person",
+   "dependency": "",
+   "evidence": [
+    "node tools/repair/classify_test.mjs",
+    "node tools/orchestrate/run_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-N1",
+   "source": "Brief area N",
+   "capability": "Storage, delivery and project records: configs, manifests, check trackers, repair history, render outputs, delivery records, GitHub + Kaggle rules",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/produce/deliver.mjs",
+     "what": "delivery record"
+    },
+    {
+     "file": "videos/MANIFEST.csv",
+     "what": "manifest"
+    },
+    {
+     "file": "repairs/",
+     "what": "repair history"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "deliver.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Kaggle upload stage not built (see ST-01)",
+   "dependency": "",
+   "evidence": [
+    "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "BR-O1",
+   "source": "Brief area O",
+   "capability": "Skills and docs describe the implemented workflow; conflicting instructions aligned; nothing documented as complete before it exists",
+   "kind": "doc",
+   "pipeline": false,
+   "implementation": [
+    {
+     "file": "skill/damo-shorts/SKILL.md",
+     "what": "workflow"
+    }
+   ],
+   "orchestrator": [],
+   "status": "In progress",
+   "remaining": "Being updated in this phase; the account copy of the skill (anthropic-skills:damo-shorts) is not changed by this repo",
+   "dependency": "",
+   "evidence": []
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+import {ingest, prepare} from './review_plan.mjs'; import {planSubjects} from '../plan/subjects.mjs'; import {load, state} from './tracker.mjs'; import {mkdtempSync, mkdirSync, writeFileSync, readFileSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join, dirname} from 'node:path'; import {fileURLToPath, } from 'node:url'; import {execFileSync} from 'node:child_process';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..'); let bad = 0; const t = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) bad++; };
+const plan = JSON.parse(readFileSync(join(ROOT, 'films/stone_road/plan.json'), 'utf8')), root = mkdtempSync(join(tmpdir(), 'rp-')), frames = join(root, 'frames'); mkdirSync(frames);
+for (const n of [1, 2]) execFileSync('convert', ['-size', '90x160', 'xc:#88aa66', join(frames, `f${n}.jpg`)]);
+const out = prepare(join(ROOT, 'films/stone_road/plan.json'), frames, join(root, 'bundle')); t('prepare writes images and a prompt that names the plan', readFileSync(join(out, 'PROMPT.md'), 'utf8').includes('stone_road'));
+const pass = {reviewer: 'indep-1', round1: {result: 'pass', issues: ['LOW: x']}, round2: {result: 'pass'}, round3: {result: 'pass'}}, f = join(root, 'pass.json'); writeFileSync(f, JSON.stringify(pass));
+const planFile = join(ROOT, 'films/stone_road/plan.json');
+t('ingest records all three rounds for scene, shot and camera', ingest(planFile, f, {bundle: out, root}) === true && ['scene', 'shot', 'camera'].every((k) => state(load(k, 'stone_road', root), planSubjects(plan)[k], root).ok));
+t('a changed plan makes the records stale', (() => { const p2 = JSON.parse(JSON.stringify(plan)); p2.shots[0].camera.to.pos[0] += 1; return !state(load('camera', 'stone_road', root), planSubjects(p2).camera, root).ok; })());
+t('the same reviewer as builder is refused', (() => { try { ingest(planFile, f, {bundle: out, builder: 'indep-1', root: mkdtempSync(join(tmpdir(), 'rp2-'))}); return false; } catch (e) { return /must not be the builder/.test(e.message); } })());
+const unc = join(root, 'unc.json'); writeFileSync(unc, JSON.stringify({reviewer: 'indep-2', round1: {result: 'uncertain'}, round2: {result: 'pass'}, round3: {result: 'pass'}}));
+t('an uncertain round blocks (counts as failed)', (() => { const r2 = mkdtempSync(join(tmpdir(), 'rp3-')); const ok = ingest(planFile, unc, {bundle: out, root: r2}); return ok === false && !state(load('scene', 'stone_road', r2), planSubjects(plan).scene, r2).ok; })());
+t('a pass without evidence is refused', (() => { try { ingest(planFile, f, {root: mkdtempSync(join(tmpdir(), 'rp4-'))}); return false; } catch (e) { return /evidence/.test(e.message); } })());
+process.exit(bad ? 1 : 0);

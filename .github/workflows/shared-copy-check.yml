@@ -16,3 +16,6 @@ jobs:
         with: {node-version: 20}
       - run: node tools/ci/check_shared_copies_test.mjs
       - run: node tools/ci/check_shared_copies.mjs
+      - run: node tools/ci/check_storage_test.mjs
+      - run: node tools/ci/check_storage.mjs
+      - run: node tools/compliance/check.mjs
