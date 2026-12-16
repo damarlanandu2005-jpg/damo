@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "tea_stall",
+ "subject": "tea_stall@3:23ae122ec8ec5259d80ce2594c2eea51413035b752d74a85f9834fa210b0e695",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-tea_stall-v3",
+    "evidence": [
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_day.jpg",
+      "sha256": "70462be43d1512546d838c25cae2d05d70bfc7b26c844554183701972f232553"
+     },
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_night.jpg",
+      "sha256": "23b732f9e9d49e968f597b20362cc5ffd298f3c03899251036dc3aa956e2c6ed"
+     },
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_warm.jpg",
+      "sha256": "828df5f09c52e3fe43f756a3d3ea3b5e8453193f0b929f80bee659cdc2d7709e"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The third word on the sign is Urdu script (chai); intended in assets3d/props.js, but reads oddly beside Telugu."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night side and back views almost black."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Side view is thin."
+     }
+    ],
+    "note": "Reads clearly as a chai stall; three lights differ. | doubts: Whether the third sign word is meant to be Urdu (it is, per source). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:56:28.731Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-tea_stall-v3",
+    "evidence": [
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_day.jpg",
+      "sha256": "70462be43d1512546d838c25cae2d05d70bfc7b26c844554183701972f232553"
+     },
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_night.jpg",
+      "sha256": "23b732f9e9d49e968f597b20362cc5ffd298f3c03899251036dc3aa956e2c6ed"
+     },
+     {
+      "path": "library/objects/tea_stall/v3/evidence/sheet_warm.jpg",
+      "sha256": "828df5f09c52e3fe43f756a3d3ea3b5e8453193f0b929f80bee659cdc2d7709e"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Close-detail crops the sign top (framing)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Cast shadow faint by day."
+     }
+    ],
+    "note": "Believable scale, grounded, consistent light. | doubts: Whether the third sign word is meant to be Urdu (it is, per source). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:56:28.733Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-tea_stall-v3",
+    "evidence": [
+     {
+      "path": "library/objects/tea_stall/v3/evidence/movement_day.jpg",
+      "sha256": "2ab90a2db947240d2fee5ccc5a4d9d64d2b672db9851646a78976a13ad49ab64"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW kettle looks slightly larger at t=0.04 (tilt or perspective)."
+     }
+    ],
+    "note": "kettle_rattle and stall_wobble show real motion; base planted; nothing pops or detaches. | doubts: Whether the third sign word is meant to be Urdu (it is, per source). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:56:28.733Z"
+   }
+  ]
+ },
+ "repairs": []
+}

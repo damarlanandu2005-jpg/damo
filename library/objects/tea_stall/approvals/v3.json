@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "tea_stall",
+  "version": 3,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for tea_stall@3:23ae122ec8ec5259d80ce2594c2eea51413035b752d74a85f9834fa210b0e695; reviewers: independent-review-tea_stall-v3; tracker record sha b58ce8bd821fe2ac",
+  "manifest_sha256": "23ae122ec8ec5259d80ce2594c2eea51413035b752d74a85f9834fa210b0e695"
+}

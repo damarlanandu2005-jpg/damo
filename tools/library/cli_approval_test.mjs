@@ -9,7 +9,9 @@ const T = mkdtempSync(join(tmpdir(), 'libcli-')), TL = join(T, 'tools/library');
 cpSync(join(ROOT, 'library'), join(T, 'library'), {recursive: true});
 for (const f of ['cli.mjs', 'lib.mjs', 'assets.mjs', 'package-lock.json', 'package.json']) cpSync(join(ROOT, 'tools/library', f), join(TL, f));
 symlinkSync(join(ROOT, 'tools/library/node_modules'), join(TL, 'node_modules'));
-for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});   // the temp copy starts un-approved
+mkdirSync(join(T, 'assets3d/painted'), {recursive: true}); cpSync(join(ROOT, 'assets3d/painted/room_layouts.js'), join(T, 'assets3d/painted/room_layouts.js'));   // assets.mjs imports the room layouts
+for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});
+for (const v of ['v2', 'v3']) rmSync(join(T, 'library/objects/tea_stall', v), {recursive: true, force: true});   // the test makes its own v2 from v1   // the temp copy starts un-approved
 execSync('git init -q', {cwd: T});
 const card = JSON.parse(readFileSync(join(ROOT, 'library/objects/tea_stall/v1/card.json'), 'utf8'));
 for (const f of [...card.source.files, ...card.dependencies.files]) { mkdirSync(dirname(join(T, f.path)), {recursive: true}); cpSync(join(ROOT, f.path), join(T, f.path)); }

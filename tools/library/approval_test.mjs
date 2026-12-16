@@ -8,6 +8,7 @@ import {ROOT, writeJson} from './lib.mjs';
 const T = mkdtempSync(join(tmpdir(), 'libappr-')); mkdirSync(join(T, 'tools/library'), {recursive: true});
 cpSync(join(ROOT, 'library'), join(T, 'library'), {recursive: true}); cpSync(join(ROOT, 'tools/library/lib.mjs'), join(T, 'tools/library/lib.mjs'));
 for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});   // the temp copy starts un-approved
+for (const v of ['v2', 'v3']) rmSync(join(T, 'library/objects/tea_stall', v), {recursive: true, force: true});   // the test makes its own v2 from v1
 const real = JSON.parse(readFileSync(join(ROOT, 'library/objects/tea_stall/v1/card.json'), 'utf8'));
 for (const f of [...real.source.files, ...real.dependencies.files]) { mkdirSync(dirname(join(T, f.path)), {recursive: true}); cpSync(join(ROOT, f.path), join(T, f.path)); }   // faithful source copies => no drift
 const L = await import(join(T, 'tools/library/lib.mjs') + '?t=' + Date.now());

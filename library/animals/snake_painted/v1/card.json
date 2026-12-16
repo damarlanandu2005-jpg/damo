@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "id": "snake_painted",
+  "category": "animal",
+  "name": "Snake (Nagu, green, painted)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-16",
+    "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/snake.js",
+        "sha256": "032a75982f3297d5e96f3c3fb8cd10b79d7501867c097c5e4149409e8d17a25d",
+        "last_commit": "",
+        "export": "createSnakePainted"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "b2fbbb5",
+        "export": "painted kit"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Snake (Nagu, painted)",
+    "units": "metres, head to +x (adapter turns the +z source), belly on y=0, source scaled to metres in the adapter",
+    "size_m": {
+      "min": [
+        0.3,
+        0.05,
+        0.1
+      ],
+      "max": [
+        2,
+        1.1,
+        2
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "viewScale": 1,
+      "sceneViewScale": 0.6,
+      "sceneLook": "object",
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "slither",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.02
+    },
+    {
+      "name": "rear_up",
+      "kind": "pose",
+      "times": [
+        0,
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.05
+    },
+    {
+      "name": "hiss",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.05
+    },
+    {
+      "name": "strike",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.05
+    }
+  ],
+  "rules": {
+    "material": "painted scale texture (green with dark diamonds, yellow belly), ink outline",
+    "light": "standard lit materials with a small emissive map (as the cow)",
+    "physics": "no legs: a chain of segments on a travelling sine wave; belly on the floor",
+    "sound": "hiss"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 28,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T03:06:49.957Z",
+        "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "snake",
+    "painted",
+    "legless",
+    "reptile",
+    "india"
+  ]
+}

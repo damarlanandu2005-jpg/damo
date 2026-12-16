@@ -16,7 +16,7 @@ const A = {
   talk: (t) => P({face: talkFace(t), hA: [0.3 + 0.06 * sin(t, 1.3), 0.62 + 0.06 * cos(t, 1.7)], hB: [-0.28, 0.5], tilt: 0.04 * sin(t, 0.8)}),
   namaste: (t) => P({hA: [0.05, 0.78], hB: [-0.05, 0.78], lean: 0.08, face: FACE.calm, eA: -1, eB: 1}),
   point: (t) => P({hA: [0.56, 0.82 + 0.02 * sin(t, 1)], face: FACE.talkB, lean: 0.05}),
-  cheer: (t) => P({hip: [0, 0.46 + 0.05 * Math.abs(sin(t, 2))], hA: [0.34, 1.12 + 0.05 * sin(t, 3)], hB: [-0.34, 1.12 - 0.05 * sin(t, 3)], face: FACE.shout, ...stride(t, 2, 0.04, 0.06)}),
+  cheer: (t) => P({hip: [0, 0.46 + 0.05 * Math.abs(sin(t, 2))], hA: [0.42, 1.34 + 0.05 * sin(t, 3)], hB: [-0.42, 1.34 - 0.05 * sin(t, 3)], face: FACE.shout, ...stride(t, 2, 0.04, 0.06)}),
   clap: (t) => P({hA: [0.04 + 0.12 * Math.abs(sin(t, 2.5)), 0.74], hB: [-0.04 - 0.12 * Math.abs(sin(t, 2.5)), 0.74], face: FACE.laugh}),
   jumpshock: (t) => { const u = clamp(t / 0.35); return P({hip: [0, 0.46 + 0.1 * Math.sin(Math.PI * u) * (t < 0.7 ? 1 : 0)], hA: [0.4, 1.0], hB: [-0.4, 1.0], fA: [0.2, 0.02 + 0.08 * Math.sin(Math.PI * u)], fB: [-0.2, 0.02 + 0.08 * Math.sin(Math.PI * u)], face: FACE.shock, lean: -0.05}); },
   scared: (t) => P({hip: [0.01 * sin(t, 9), 0.44], hA: [0.12, 0.98], hB: [-0.12, 0.98], face: FACE.scared, lean: -0.08, fA: [0.1, 0.02], fB: [-0.1, 0.02]}),
@@ -25,7 +25,7 @@ const A = {
   laugh: (t) => P({hA: [0.2, 0.56], hB: [-0.2, 0.56], face: FACE.laugh, hip: [0, 0.46 + 0.02 * Math.abs(sin(t, 3))], lean: -0.1 * Math.abs(sin(t, 1.5)), tilt: 0.06 * sin(t, 1.5)}),
   think: (t) => P({hA: [0.06, 0.95], hB: [-0.2, 0.62], face: FACE.flat, tilt: 0.1 + 0.02 * sin(t, 0.5), eA: -1}),
   shrug: (t) => P({hA: [0.5, 0.74], hB: [-0.5, 0.74], face: FACE.flat, tilt: 0.08, hip: [0, 0.46 + 0.01 * Math.sin(Math.PI * clamp(t / 0.5))]}),
-  facepalm: (t) => P({hA: [0.04, 1.06], face: FACE.sad, tilt: 0.12, lean: 0.05, hB: [-0.24, 0.5]}),
+  facepalm: (t) => P({hA: [0.04, 1.16], face: FACE.sad, tilt: 0.12, lean: 0.05, hB: [-0.24, 0.5]}),
   hips: (t) => P({hA: [0.24, 0.52], hB: [-0.24, 0.52], eA: 1, eB: -1, face: FACE.proud, tilt: 0.04 * sin(t, 0.5)}),
   folded: (t) => P({hA: [-0.06, 0.78], hB: [0.06, 0.74], face: FACE.smug, eA: 1, eB: -1}),
   beg: (t) => P({hA: [0.26, 0.74 + 0.02 * sin(t, 2)], hB: [-0.26, 0.74 + 0.02 * sin(t, 2)], face: FACE.sad, lean: 0.1, tilt: 0.1}),
@@ -43,11 +43,11 @@ const A = {
   offer: (t) => P({hA: [0.45, 0.66], face: FACE.talkB, lean: 0.05}),
   aarti: (t) => P({hA: [0.28 + 0.1 * cos(t, 0.8), 0.8 + 0.1 * sin(t, 0.8)], hB: [-0.12, 0.62], face: FACE.calm, props: [{k: 'plate', hand: 'A'}]}),
   carry: (t) => P({...stride(t, 1.4, 0.1, 0.05), hA: [0.14, 0.62], hB: [-0.14, 0.62], lean: -0.06, props: [{k: 'box', hand: 'AB'}]}),
-  umbrella: (t) => P({hA: [0.1, 1.12], face: FACE.calm, props: [{k: 'umbrella', hand: 'A'}]}),
+  umbrella: (t) => P({hA: [0.3, 0.62], face: FACE.calm, props: [{k: 'umbrella', hand: 'A'}]}),
   oldwalk: (t) => P({...stride(t, 0.9, 0.09, 0.04), hip: [0, 0.44], lean: 0.18, hA: [-0.1, 0.52], hB: [-0.2, 0.5], tilt: 0.06, face: FACE.calm}),
   throwball: (t) => { const u = (t % 2) / 2; return P({hA: [0.3 + 0.3 * Math.sin(Math.PI * clamp(u * 1.4)) - 0.35 * (u < 0.35), 0.9 + 0.2 * Math.sin(Math.PI * clamp(u * 1.4))], lean: 0.1 * Math.sin(Math.PI * clamp(u * 1.4)), face: FACE.shout, props: u < 0.45 ? [{k: 'ball', hand: 'A'}] : []}); },
   back: (t) => P({view: 'back', face: FACE.calm, ...stride(t, 1.6, 0.0, 0.0)}),
-  pickup: (t) => { const u = Math.sin(Math.PI * clamp((t % 2.5) / 2.5)); return P({hip: [0.06 * u, 0.46 - 0.12 * u], lean: 0.55 * u, hA: [0.22, 0.46 - 0.34 * u], hB: [-0.2, 0.46], face: FACE.flat}); },
+  pickup: (t) => { const u = Math.sin(Math.PI * clamp((t % 2.5) / 2.5)); return P({hip: [0.03 * u, 0.46 - 0.12 * u], lean: 0.4 * u, hA: [0.22, 0.46 - 0.34 * u], hB: [-0.2, 0.46], face: FACE.flat}); },
   give: (t) => P({hA: [0.46 + 0.06 * sin(t, 1.2), 0.7], face: FACE.talkB, lean: 0.06, props: [{k: 'box', hand: 'A'}]}),
   hold: (t) => P({hA: [0.2, 0.5], face: FACE.calm, props: [{k: 'bag', hand: 'A'}]}),
   holdboth: (t) => P({hA: [0.14, 0.66], hB: [-0.14, 0.66], face: FACE.calm, props: [{k: 'box', hand: 'AB'}]}),
@@ -57,15 +57,15 @@ const A = {
 const drawProp = (c, pr, pose, hands) => { // simple props at the hand targets (units of stick space, y up)
   const h = (pr.hand === 'B' ? hands.B : pr.hand === 'AB' ? [(hands.A[0] + hands.B[0]) / 2, (hands.A[1] + hands.B[1]) / 2] : hands.A), [x, y] = h, fill = (col, f) => { c.beginPath(); f(); c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = 0.02; c.strokeStyle = INK; c.stroke(); };
   c.save(); switch (pr.k) {
-    case 'phone': fill('#2b3340', () => c.roundRect(x - 0.03, y - 0.05, 0.06, 0.1, 0.01)); break;
-    case 'book': fill('#c8362c', () => c.rect(x - 0.1, y - 0.07, 0.2, 0.14)); break;
-    case 'cup': fill('#f4efe6', () => c.rect(x - 0.03, y - 0.04, 0.06, 0.08)); break;
+    case 'phone': fill('#9cc4f0', () => c.roundRect(x - 0.05, y - 0.08, 0.1, 0.16, 0.015)); break;
+    case 'book': fill('#f2d34e', () => c.rect(x - 0.15, y - 0.1, 0.3, 0.2)); break;
+    case 'cup': fill('#f4efe6', () => c.rect(x - 0.045, y - 0.06, 0.09, 0.12)); break;
     case 'cash': fill('#5fae5b', () => c.rect(x - 0.06, y - 0.03, 0.12, 0.06)); break;
     case 'box': fill('#c89a5a', () => c.rect(x - 0.12, y - 0.09, 0.24, 0.18)); break;
-    case 'bag': fill('#3a58b8', () => c.rect(x - 0.05, y - 0.17, 0.1, 0.12)); break;
+    case 'bag': fill('#3a58b8', () => c.rect(x - 0.07, y - 0.2, 0.14, 0.17)); c.beginPath(); c.moveTo(x - 0.04, y - 0.03); c.lineTo(x, y + 0.01); c.lineTo(x + 0.04, y - 0.03); c.lineWidth = 0.02; c.strokeStyle = INK; c.stroke(); break;
     case 'ball': fill('#e8a22a', () => c.arc(x, y, 0.04, 0, TAU)); break;
     case 'plate': fill('#d9b44a', () => c.ellipse(x, y, 0.09, 0.03, 0, 0, TAU)); break;
-    case 'umbrella': fill('#2f7a4a', () => { c.moveTo(x - 0.3, y + 0.04); c.quadraticCurveTo(x, y + 0.32, x + 0.3, y + 0.04); c.closePath(); }); c.beginPath(); c.moveTo(x, y + 0.04); c.lineTo(x, y - 0.1); c.lineWidth = 0.02; c.strokeStyle = INK; c.stroke(); break;
+    case 'umbrella': { const top = y + 0.62, cx = x - 0.3; c.beginPath(); c.moveTo(x, y - 0.05); c.lineTo(cx, top); c.lineWidth = 0.025; c.strokeStyle = INK; c.stroke(); fill('#2f7a4a', () => { c.moveTo(cx - 0.4, top); c.quadraticCurveTo(cx, top + 0.38, cx + 0.4, top); c.closePath(); }); break; }
     default: break;
   } c.restore();
 };

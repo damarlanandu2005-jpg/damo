@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "id": "cat_painted",
+  "category": "animal",
+  "name": "Cat (Mitti, orange tabby, painted)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-16",
+    "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/cat.js",
+        "sha256": "01825246290b36bc4290be37278f9f1fa12a7562c47c76f86b2d6a0dfd82f18d",
+        "last_commit": "",
+        "export": "createCatPainted"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "b2fbbb5",
+        "export": "painted kit"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "animal",
+    "species": "Cat (Mitti, painted)",
+    "units": "metres, nose to +x (adapter turns the +z source), feet at y=0, source scaled to metres in the adapter",
+    "size_m": {
+      "min": [
+        0.3,
+        0.2,
+        0.15
+      ],
+      "max": [
+        0.9,
+        0.8,
+        0.45
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "viewScale": 0.3,
+      "sceneViewScale": 0.35,
+      "sceneLook": "object",
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "walk",
+      "kind": "pose",
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.02,
+      "gait": {
+        "period": 0.7692,
+        "order": [
+          "BL",
+          "FL",
+          "BR",
+          "FR"
+        ],
+        "pairs": [
+          [
+            "FL",
+            "FR"
+          ],
+          [
+            "BL",
+            "BR"
+          ]
+        ],
+        "max_cv": 0.45,
+        "contact_y": 0.02,
+        "skate_y": 0.005,
+        "min_lift": 0.012,
+        "speed_mps": null
+      }
+    },
+    {
+      "name": "run",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 4,
+      "min_displacement_m": 0.02,
+      "gait": {
+        "period": 0.4545,
+        "order": [
+          "FL",
+          "FR",
+          "BL",
+          "BR"
+        ],
+        "pairs": [
+          [
+            "FL",
+            "FR"
+          ],
+          [
+            "BL",
+            "BR"
+          ]
+        ],
+        "max_cv": 0.45,
+        "contact_y": 0.02,
+        "skate_y": 0.005,
+        "min_lift": 0.012,
+        "speed_mps": null
+      }
+    },
+    {
+      "name": "sit",
+      "kind": "pose",
+      "times": [
+        0,
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.005
+    },
+    {
+      "name": "stretch",
+      "kind": "pose",
+      "times": [
+        0,
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.01
+    },
+    {
+      "name": "pounce",
+      "kind": "pose",
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.25
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.01
+    },
+    {
+      "name": "meow",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 1,
+      "min_displacement_m": 0.003
+    },
+    {
+      "name": "scared",
+      "kind": "pose",
+      "times": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25
+      ],
+      "min_changed_nodes": 2,
+      "min_displacement_m": 0.003
+    }
+  ],
+  "rules": {
+    "material": "painted fur textures (orange tabby stripes painted in), ink outline",
+    "light": "standard lit materials with a small emissive map (as the cow)",
+    "physics": "planted-foot diagonal gait; tail and ears swing; lowest body point grounded in sit/stretch",
+    "sound": "meow"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 61,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T03:04:15.500Z",
+        "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "cat",
+    "painted",
+    "quadruped",
+    "pet",
+    "india"
+  ]
+}

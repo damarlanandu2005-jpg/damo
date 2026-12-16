@@ -294,7 +294,7 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Independent review looked at 7 of the 44 actions only; the other 37 are unreviewed (no reviewer evidence for them)",
+   "remaining": "All 44 actions were judged by an independent reviewer from six action sheets (stickman_person v3: no HIGH defect). Weak but readable (MEDIUM): namaste, folded, thumbsup, beg, shy, pickup, umbrella (black hands on a black body). The Mani rig's 44 actions have the older record (not re-reviewed from action sheets). Same-family reviewers.",
    "dependency": "",
    "evidence": [
     "node characters/stickman/parity_test.mjs"
@@ -1256,7 +1256,7 @@
     }
    ],
    "status": "In progress",
-   "remaining": "Cow, monkey and elephant approved. weaver_bird has no 3-round record; cat, snake and other birds are not built. Elephant tail and a small floor dip are recorded MEDIUM issues",
+   "remaining": "Approved with 3-round records: cow, monkey, elephant, weaver_bird, cat (Mitti), snake (Nagu: slither, rear_up, hiss, strike; coil failed two reviews and is not offered). Gait checks on the cat use size-scaled thresholds. Other birds (crow, parrot, peacock), dog, buffalo, goat, hen are not built. Recorded MEDIUM issues: elephant tail and a small floor dip; cat legs crude, scared pose weak (no arched back), meow shows the mouth as a dot; snake rear_up has a stiff kink and slither barely travels. Same-family reviewers.",
    "dependency": "",
    "evidence": []
   },
@@ -1424,7 +1424,7 @@
    ],
    "orchestrator": [],
    "status": "In progress",
-   "remaining": "Harvested: mani, stickman, cow, monkey, elephant, boulder, tea_stall, weaver_bird. Not harvested: street, bus, hall, metro, train, goods, rooms",
+   "remaining": "Harvested: mani, stickman, cow, monkey, elephant, boulder, tea_stall (v3), weaver_bird, cat (new), snake (new), 7 furniture pieces, 2 room kits. Not harvested: street, bus, hall, metro, train, goods.",
    "dependency": "",
    "evidence": []
   },
@@ -1651,7 +1651,7 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Review saw 7 of 44 actions; sit reads weakly (small chair, hidden legs). Old per-video drawStickman is untouched",
+   "remaining": "Stickman rig v3: all 44 actions reviewed from action sheets by an independent reviewer (no HIGH). v2 review had found umbrella reading as a hat, cheer hands at the cheeks, facepalm over the mouth and pickup leaving the frame; fixed in v3. Open MEDIUM items listed in checks/records/asset/stickman_person.json. Old per-video drawStickman untouched. Same-family reviewers.",
    "dependency": "",
    "evidence": [
     "node characters/stickman/parity_test.mjs"
@@ -1936,9 +1936,11 @@
     }
    ],
    "status": "In progress",
-   "remaining": "Three species done; birds, cats, snakes, dogs not built; weaver_bird unchecked",
+   "remaining": "Species with rigs and actions in the library: cow, monkey, elephant, weaver_bird (bird), cat, snake. Each species has its own action list on its card and film3d plans are refused if they use an action the species does not have (compat.mjs, tested in engines_test.mjs). Not built: other birds, dog, buffalo, goat, hen, and the snake coil. Quality limits are recorded as MEDIUM issues in the review records.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "node tools/engines/engines_test.mjs"
+   ]
   },
   {
    "id": "BR-F1",
@@ -2280,6 +2282,28 @@
    "evidence": [
     "bash tools/delivery/delivery_test.sh"
    ]
+  },
+  {
+   "id": "CK-21",
+   "source": "PINNED/blueprint/02_checks.md (round 3 must see every action)",
+   "capability": "Contact sheets of all 44 actions of a character rig, so a reviewer sees every action, not only a few",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/checks/action_sheets.mjs",
+     "what": "renders one row per action, five frames, as evidence"
+    },
+    {
+     "file": "tools/checks/review_bundle.mjs",
+     "what": "adds the sheets to the reviewer prompt as round-3 evidence"
+    }
+   ],
+   "orchestrator": [],
+   "status": "Implemented",
+   "remaining": "No unit test: ran for stickman_person (6 sheets reviewed) and the Mani rig; not part of an automated pre-check, the reviewer must be started by hand.",
+   "dependency": "",
+   "evidence": []
   }
  ]
 }

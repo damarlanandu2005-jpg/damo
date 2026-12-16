@@ -3,7 +3,7 @@
  "ruleset": "checks-1",
  "kind": "asset",
  "id": "stickman_person",
- "subject": "stickman_person@1:79143ba287bf1dd6f23a7e9ab6ac945987225d1104aea389ed1e54b665238fe7",
+ "subject": "stickman_person@3:f8e2d196d9221516e285145008568c6b6e222f78d115ea0c13b43b62631bb179",
  "rounds": {
   "1": [
    {
@@ -12,38 +12,34 @@
     "name": "alone",
     "result": "pass",
     "builder": "claude-builder-session",
-    "reviewer": "independent-review-stickman_person-v1",
+    "reviewer": "independent-review-stickman_person-v3",
     "evidence": [
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_day.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_day.jpg",
       "sha256": "4f5b1bb2a42b4f9c423bb16d2f686e1ba2ccf4e4562f81288877c3ca90490b51"
      },
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_night.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_night.jpg",
       "sha256": "14e4b40fd9d2d38e48d3884b6c84d5dcad4ae496bc4ea61ef6d4d562d0e92d74"
      },
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_warm.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_warm.jpg",
       "sha256": "545c0eaa7607388331aac93b45c3d19b78d3ce05725e52fda29ee402a96b87e4"
      }
     ],
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "MEDIUM In night light the black body almost disappears against the dark navy background; the rig is unlit by design, so this is a contrast limit."
+      "severity": "LOW",
+      "text": "LOW The four alone views are identical by design (flat camera-facing card)."
      },
      {
       "severity": "LOW",
-      "text": "LOW The back view looks like the front view (camera-facing card)."
-     },
-     {
-      "severity": "LOW",
-      "text": "LOW The body is a thick black bean with thin stick limbs, not a classic thin line figure."
+      "text": "LOW At night the black body almost disappears against the dark background; the white head and legs still read."
      }
     ],
-    "note": "Reads as a flat cartoon stickman: round white head, simple face, black body, thin arms and legs. Clean line work, no seams or stretching. Day, night and warm look almost the same on the figure, as expected for an unlit card. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "note": "Reads at once as a stickman; proportions consistent in all lights; no stretching or seams. | doubts: Contact sheets are low resolution, so fine hand detail in namaste, clap, folded and facepalm is hard to confirm.; Foot sliding in walk and run cannot be judged from still frames. | independent agent of the same model family",
     "ruleset": "checks-1",
-    "date": "2026-12-16T00:25:41.450Z"
+    "date": "2026-12-16T03:01:15.861Z"
    }
   ],
   "2": [
@@ -53,34 +49,34 @@
     "name": "in_scene",
     "result": "pass",
     "builder": "claude-builder-session",
-    "reviewer": "independent-review-stickman_person-v1",
+    "reviewer": "independent-review-stickman_person-v3",
     "evidence": [
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_day.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_day.jpg",
       "sha256": "4f5b1bb2a42b4f9c423bb16d2f686e1ba2ccf4e4562f81288877c3ca90490b51"
      },
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_night.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_night.jpg",
       "sha256": "14e4b40fd9d2d38e48d3884b6c84d5dcad4ae496bc4ea61ef6d4d562d0e92d74"
      },
      {
-      "path": "library/characters/stickman_person/v1/evidence/sheet_warm.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/sheet_warm.jpg",
       "sha256": "545c0eaa7607388331aac93b45c3d19b78d3ce05725e52fda29ee402a96b87e4"
      }
     ],
     "issues": [
      {
       "severity": "LOW",
-      "text": "LOW The man's shadow differs in style from the stickman's soft round contact shadow."
+      "text": "LOW Stickman looks slightly larger and rounder-headed than the man (plausible for a different character)."
      },
      {
       "severity": "LOW",
-      "text": "LOW The stickman's head is slightly larger than the man's head."
+      "text": "LOW Night ground shadow very faint; no lit gap or pale ring."
      }
     ],
-    "note": "Stands on the floor with a soft contact shadow; no floating, sinking, pale ring or lit gap. Similar height to the man in near, far and low-eye shots. Nothing cut off or blocking. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "note": "Standing on the floor with a soft contact shadow; believable scale; light consistent. | doubts: Contact sheets are low resolution, so fine hand detail in namaste, clap, folded and facepalm is hard to confirm.; Foot sliding in walk and run cannot be judged from still frames. | independent agent of the same model family",
     "ruleset": "checks-1",
-    "date": "2026-12-16T00:25:41.452Z"
+    "date": "2026-12-16T03:01:15.864Z"
    }
   ],
   "3": [
@@ -90,36 +86,82 @@
     "name": "moving",
     "result": "pass",
     "builder": "claude-builder-session",
-    "reviewer": "independent-review-stickman_person-v1",
+    "reviewer": "independent-review-stickman_person-v3",
     "evidence": [
      {
-      "path": "library/characters/stickman_person/v1/evidence/movement_day.jpg",
+      "path": "library/characters/stickman_person/v3/evidence/movement_day.jpg",
       "sha256": "b823f4d37a220ea966862f9483c77c81778d811275f3ac5c2a27e01bb23116f1"
      },
      {
-      "path": "library/characters/stickman_person/v1/evidence/walk_follow_strip.jpg",
-      "sha256": "d57c98ba12376f2d86d0b73c31831ecb8a59889dea8e7725405f1e130408cdfe"
+      "path": "checks/evidence/stickman_person/01_actions_sheet.jpg",
+      "sha256": "062ac7c5a20ca4b565d599468590b5b013de2c37cc7c7fdabf76a883db85af16"
+     },
+     {
+      "path": "checks/evidence/stickman_person/02_actions_sheet.jpg",
+      "sha256": "9d56c89037aba612cf87bb49c4c8314c7fcd28742d9b9e1a2015db699f25d0b8"
+     },
+     {
+      "path": "checks/evidence/stickman_person/03_actions_sheet.jpg",
+      "sha256": "03bcae886deebd4cb9d29ad05156f2beb86d252648962baf4adde4061f9cff01"
+     },
+     {
+      "path": "checks/evidence/stickman_person/04_actions_sheet.jpg",
+      "sha256": "752d40296353c10e24989e467f63a3ad4c133a96c57e95703d9b6dfed52dee7c"
+     },
+     {
+      "path": "checks/evidence/stickman_person/05_actions_sheet.jpg",
+      "sha256": "54c0ea3cbea2d7d3bee957c1238a8bb8944db2ec33f2240e6a75b9231471f824"
+     },
+     {
+      "path": "checks/evidence/stickman_person/06_actions_sheet.jpg",
+      "sha256": "a15c451b0d26f4c453f5ba6af335f1a921c25fb3faabaffe9f841c773b5c1edd"
      }
     ],
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "MEDIUM In the sit frames the small chair sits in front of the feet, the legs are hidden and the three frames barely differ; sit reads weakly."
+      "text": "MEDIUM namaste: black hands on black body, barely legible, carried by face."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM folded: arms almost invisible black on black."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM thumbsup: arm out with a round hand, no visible thumb."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM beg: no clear pleading palms-out shape."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM shy: face reads sly or smug, no shy cue."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM pickup: no object shown, reads as bending."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM umbrella: canopy sits on the head and the pole crosses the face; still recognisable as an umbrella."
      },
      {
       "severity": "LOW",
-      "text": "LOW The wave arm is small and partly hidden behind the head and body."
-     },
-     {
-      "severity": "LOW",
-      "text": "LOW The follow strip reports minY=-0.103 in every frame (card padding below the feet); feet look planted."
+      "text": "LOW clap, facepalm, sit, sleep, crouch, aarti, throwball, jumpshock, run, laugh, talk, idle, angry, hips, offer, give: small motion or muddled hands, all readable."
      }
     ],
-    "note": "Walk, run, talk, laugh and dance each change the picture; size and shape constant across 12 follow frames, no popping or detached limbs, feet stay at the shadow. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "note": "All 44 actions judged from six action sheets plus the movement sheet. No HIGH defect: limbs stay attached and keep their length, nothing cut off, feet or seat on the ground line, props stay attached. | doubts: Contact sheets are low resolution, so fine hand detail in namaste, clap, folded and facepalm is hard to confirm.; Foot sliding in walk and run cannot be judged from still frames. | independent agent of the same model family",
     "ruleset": "checks-1",
-    "date": "2026-12-16T00:25:41.453Z"
+    "date": "2026-12-16T03:01:15.866Z"
    }
   ]
  },
- "repairs": []
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "stickman_person@1:79143ba287bf1dd6f23a7e9ab6ac945987225d1104aea389ed1e54b665238fe7",
+   "date": "2026-12-16T03:01:15.861Z"
+  }
+ ]
 }

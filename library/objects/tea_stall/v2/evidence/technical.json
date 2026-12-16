@@ -1,0 +1,240 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        2.55,
+        2.885,
+        2.389
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        60.38,
+        55.6,
+        50.92,
+        64.02,
+        49.41,
+        27.24,
+        63.34,
+        65.32,
+        46.77,
+        46.77,
+        46.79,
+        46.78
+      ]
+    },
+    "night": {
+      "size": [
+        2.55,
+        2.885,
+        2.389
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        17.21,
+        17.73,
+        11.04,
+        16.51,
+        23.62,
+        12.69,
+        23.88,
+        37.43,
+        23.02,
+        23.02,
+        23.01,
+        23.01
+      ]
+    },
+    "warm": {
+      "size": [
+        2.55,
+        2.885,
+        2.389
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        54.22,
+        28.86,
+        53.44,
+        52.11,
+        41.14,
+        29.49,
+        57.78,
+        46.61,
+        35.56,
+        35.56,
+        35.56,
+        35.56
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "kettle_rattle",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 17
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "bunting_sway",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 17
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 16,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-16T02:54:11.491Z",
+    "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "70462be43d15"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          2.55,
+          2.885,
+          2.389
+        ],
+        "allowed": {
+          "min": [
+            1.8,
+            2,
+            0.8
+          ],
+          "max": [
+            3.2,
+            3.2,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 27.24,
+        "night": 11.04,
+        "warm": 28.86
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 62.97
+    },
+    {
+      "name": "movement:kettle_rattle:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:kettle_rattle:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:kettle_rattle:changes_nodes",
+      "pass": true,
+      "value": 17
+    },
+    {
+      "name": "movement:kettle_rattle:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:bunting_sway:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:bunting_sway:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:bunting_sway:changes_nodes",
+      "pass": true,
+      "value": 17
+    },
+    {
+      "name": "movement:bunting_sway:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        0.83,
+        0.455,
+        0.25
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        43.6,
+        36.03,
+        41.62,
+        44.18,
+        41.77,
+        39.29,
+        54.14,
+        35.95,
+        40.1,
+        40.13,
+        40.16,
+        40.12
+      ]
+    },
+    "night": {
+      "size": [
+        0.83,
+        0.455,
+        0.25
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        32.29,
+        35.8,
+        32.07,
+        29.06,
+        20.89,
+        27.32,
+        24.28,
+        22.56,
+        20.38,
+        20.44,
+        20.44,
+        20.32
+      ]
+    },
+    "warm": {
+      "size": [
+        0.83,
+        0.455,
+        0.25
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        44.8,
+        22.32,
+        44.74,
+        33.79,
+        33.54,
+        30.41,
+        48.69,
+        28.18,
+        28.68,
+        28.69,
+        28.69,
+        28.62
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "walk",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 120
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.133
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "gait:feet_not_below_floor",
+          "pass": true,
+          "value": -0.001
+        },
+        {
+          "name": "gait:every_foot_touches_floor",
+          "pass": true,
+          "value": [
+            42,
+            43,
+            43,
+            43
+          ]
+        },
+        {
+          "name": "gait:feet_lift_in_swing",
+          "pass": true,
+          "value": [
+            0.102,
+            0.102,
+            0.102,
+            0.102
+          ]
+        },
+        {
+          "name": "gait:no_skating_on_floor",
+          "pass": true,
+          "value": {
+            "frames_forward_on_floor": 4,
+            "frames_on_floor": 152
+          }
+        },
+        {
+          "name": "gait:stance_speed_steady_cv",
+          "pass": true,
+          "value": 0.256
+        },
+        {
+          "name": "gait:speed_measured_mps",
+          "pass": true,
+          "value": 0.295
+        },
+        {
+          "name": "gait:no_leg_crossing",
+          "pass": true,
+          "value": [
+            [
+              "FL",
+              "FR"
+            ],
+            [
+              "BL",
+              "BR"
+            ]
+          ]
+        },
+        {
+          "name": "gait:lift_off_order",
+          "pass": true,
+          "value": {
+            "got": [
+              "BL",
+              "FL",
+              "BR",
+              "FR"
+            ],
+            "want": [
+              "BL",
+              "FL",
+              "BR",
+              "FR"
+            ]
+          }
+        },
+        {
+          "name": "gait:cycle_closes",
+          "pass": true,
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 120
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.1805
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "gait:feet_not_below_floor",
+          "pass": true,
+          "value": -0.002
+        },
+        {
+          "name": "gait:every_foot_touches_floor",
+          "pass": true,
+          "value": [
+            34,
+            34,
+            33,
+            33
+          ]
+        },
+        {
+          "name": "gait:feet_lift_in_swing",
+          "pass": true,
+          "value": [
+            0.149,
+            0.149,
+            0.149,
+            0.149
+          ]
+        },
+        {
+          "name": "gait:no_skating_on_floor",
+          "pass": true,
+          "value": {
+            "frames_forward_on_floor": 4,
+            "frames_on_floor": 114
+          }
+        },
+        {
+          "name": "gait:stance_speed_steady_cv",
+          "pass": true,
+          "value": 0.098
+        },
+        {
+          "name": "gait:speed_measured_mps",
+          "pass": true,
+          "value": 0.938
+        },
+        {
+          "name": "gait:no_leg_crossing",
+          "pass": true,
+          "value": [
+            [
+              "FL",
+              "FR"
+            ],
+            [
+              "BL",
+              "BR"
+            ]
+          ]
+        },
+        {
+          "name": "gait:lift_off_order",
+          "pass": true,
+          "value": {
+            "got": [
+              "FL",
+              "FR",
+              "BL",
+              "BR"
+            ],
+            "want": [
+              "FL",
+              "FR",
+              "BL",
+              "BR"
+            ]
+          }
+        },
+        {
+          "name": "gait:cycle_closes",
+          "pass": true,
+          "value": [
+            0,
+            0.0001,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sit",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 121
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.2924
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "stretch",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 121
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.3955
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "pounce",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 121
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.3297
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "meow",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 67
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.1358
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "scared",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 121
+        },
+        {
+          "name": "moves_enough_m",
+          "pass": true,
+          "value": 0.4504
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 61,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-16T03:04:15.500Z",
+    "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "434260575ae8"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          0.83,
+          0.455,
+          0.25
+        ],
+        "allowed": {
+          "min": [
+            0.3,
+            0.2,
+            0.15
+          ],
+          "max": [
+            0.9,
+            0.8,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 35.95,
+        "night": 20.32,
+        "warm": 22.32
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 18.98
+    },
+    {
+      "name": "movement:walk:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:changes_nodes",
+      "pass": true,
+      "value": 120
+    },
+    {
+      "name": "movement:walk:moves_enough_m",
+      "pass": true,
+      "value": 0.133
+    },
+    {
+      "name": "movement:walk:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:walk:gait:feet_not_below_floor",
+      "pass": true,
+      "value": -0.001
+    },
+    {
+      "name": "movement:walk:gait:every_foot_touches_floor",
+      "pass": true,
+      "value": [
+        42,
+        43,
+        43,
+        43
+      ]
+    },
+    {
+      "name": "movement:walk:gait:feet_lift_in_swing",
+      "pass": true,
+      "value": [
+        0.102,
+        0.102,
+        0.102,
+        0.102
+      ]
+    },
+    {
+      "name": "movement:walk:gait:no_skating_on_floor",
+      "pass": true,
+      "value": {
+        "frames_forward_on_floor": 4,
+        "frames_on_floor": 152
+      }
+    },
+    {
+      "name": "movement:walk:gait:stance_speed_steady_cv",
+      "pass": true,
+      "value": 0.256
+    },
+    {
+      "name": "movement:walk:gait:speed_measured_mps",
+      "pass": true,
+      "value": 0.295
+    },
+    {
+      "name": "movement:walk:gait:no_leg_crossing",
+      "pass": true,
+      "value": [
+        [
+          "FL",
+          "FR"
+        ],
+        [
+          "BL",
+          "BR"
+        ]
+      ]
+    },
+    {
+      "name": "movement:walk:gait:lift_off_order",
+      "pass": true,
+      "value": {
+        "got": [
+          "BL",
+          "FL",
+          "BR",
+          "FR"
+        ],
+        "want": [
+          "BL",
+          "FL",
+          "BR",
+          "FR"
+        ]
+      }
+    },
+    {
+      "name": "movement:walk:gait:cycle_closes",
+      "pass": true,
+      "value": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "movement:run:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:run:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:run:changes_nodes",
+      "pass": true,
+      "value": 120
+    },
+    {
+      "name": "movement:run:moves_enough_m",
+      "pass": true,
+      "value": 0.1805
+    },
+    {
+      "name": "movement:run:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:run:gait:feet_not_below_floor",
+      "pass": true,
+      "value": -0.002
+    },
+    {
+      "name": "movement:run:gait:every_foot_touches_floor",
+      "pass": true,
+      "value": [
+        34,
+        34,
+        33,
+        33
+      ]
+    },
+    {
+      "name": "movement:run:gait:feet_lift_in_swing",
+      "pass": true,
+      "value": [
+        0.149,
+        0.149,
+        0.149,
+        0.149
+      ]
+    },
+    {
+      "name": "movement:run:gait:no_skating_on_floor",
+      "pass": true,
+      "value": {
+        "frames_forward_on_floor": 4,
+        "frames_on_floor": 114
+      }
+    },
+    {
+      "name": "movement:run:gait:stance_speed_steady_cv",
+      "pass": true,
+      "value": 0.098
+    },
+    {
+      "name": "movement:run:gait:speed_measured_mps",
+      "pass": true,
+      "value": 0.938
+    },
+    {
+      "name": "movement:run:gait:no_leg_crossing",
+      "pass": true,
+      "value": [
+        [
+          "FL",
+          "FR"
+        ],
+        [
+          "BL",
+          "BR"
+        ]
+      ]
+    },
+    {
+      "name": "movement:run:gait:lift_off_order",
+      "pass": true,
+      "value": {
+        "got": [
+          "FL",
+          "FR",
+          "BL",
+          "BR"
+        ],
+        "want": [
+          "FL",
+          "FR",
+          "BL",
+          "BR"
+        ]
+      }
+    },
+    {
+      "name": "movement:run:gait:cycle_closes",
+      "pass": true,
+      "value": [
+        0,
+        0.0001,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "movement:sit:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sit:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:sit:changes_nodes",
+      "pass": true,
+      "value": 121
+    },
+    {
+      "name": "movement:sit:moves_enough_m",
+      "pass": true,
+      "value": 0.2924
+    },
+    {
+      "name": "movement:sit:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:stretch:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:stretch:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:stretch:changes_nodes",
+      "pass": true,
+      "value": 121
+    },
+    {
+      "name": "movement:stretch:moves_enough_m",
+      "pass": true,
+      "value": 0.3955
+    },
+    {
+      "name": "movement:stretch:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:pounce:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:pounce:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:pounce:changes_nodes",
+      "pass": true,
+      "value": 121
+    },
+    {
+      "name": "movement:pounce:moves_enough_m",
+      "pass": true,
+      "value": 0.3297
+    },
+    {
+      "name": "movement:pounce:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:meow:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:meow:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:meow:changes_nodes",
+      "pass": true,
+      "value": 67
+    },
+    {
+      "name": "movement:meow:moves_enough_m",
+      "pass": true,
+      "value": 0.1358
+    },
+    {
+      "name": "movement:meow:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:scared:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:scared:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:scared:changes_nodes",
+      "pass": true,
+      "value": 121
+    },
+    {
+      "name": "movement:scared:moves_enough_m",
+      "pass": true,
+      "value": 0.4504
+    },
+    {
+      "name": "movement:scared:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

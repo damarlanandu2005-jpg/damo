@@ -1,0 +1,133 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "cat_painted",
+ "subject": "cat_painted@1:81ea057e0d04e8c144d51d63527a081a5da3f23be8a021bc1de06fb4e1f4f44d",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cat_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "434260575ae8f5e74f9f12c6885c8e889e38e1449b1be983d86aeefe7949ccd6"
+     },
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "162321255a4cfb12438bf5665b162dec523df5596d9c22f1098059712b0bf633"
+     },
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "e8c885262dc0b12cb0d16bc5649f4aefa89a3322caac95e21e41d96168f68df0"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Leg construction is crude: striped upper capsule stacked on a plain orange lower cylinder with a visible seam; legs are short and stubby under a big barrel body."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Tail is a long thin tube with ring banding and a pale tip; looks stuck on."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Front and back views crop the head at the frame edge."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Paws are tiny cream blobs; stripe patches have hard edges."
+     }
+    ],
+    "note": "Reads as an orange tabby cat; ears, green eyes, pink nose, cream muzzle and chest, whiskers and stripes are clear; three lights differ; no stretching or artifacts. | doubts: Foot sliding in walk and run cannot be judged from stills.; Leg joint interpenetration at extreme bends is hard to see at thumbnail size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:05:34.950Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cat_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "434260575ae8f5e74f9f12c6885c8e889e38e1449b1be983d86aeefe7949ccd6"
+     },
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "162321255a4cfb12438bf5665b162dec523df5596d9c22f1098059712b0bf633"
+     },
+     {
+      "path": "library/animals/cat_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "e8c885262dc0b12cb0d16bc5649f4aefa89a3322caac95e21e41d96168f68df0"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Head cropped at the frame edge in beside-man and low-eye cells (camera framing, not the asset)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Cat is only about knee height next to the man (believable)."
+     }
+    ],
+    "note": "Sits on the floor with a soft grounded shadow; no floating, sinking or pale ring; light matches the man. | doubts: Foot sliding in walk and run cannot be judged from stills.; Leg joint interpenetration at extreme bends is hard to see at thumbnail size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:05:34.954Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cat_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/cat_painted/v1/evidence/movement_day.jpg",
+      "sha256": "db433bd6cf840881ef7ed57b1ff072f2a3e0b3264c177e3562ff6aee19b0971c"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM walk is subtle: small stiff leg changes, reads as walking."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM meow turns the head away so the mouth reads as a dark dot."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM scared has a raised tail and wide eyes but no arched back or puffed fur."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW sit is lumpy and static after settling."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW stretch is a play-bow; run limbs bunch."
+     }
+    ],
+    "note": "Shape and size constant; no popping or detached limbs; feet planted in walk, sit, stretch and meow; pounce shows a clear airborne frame with a separated shadow. | doubts: Foot sliding in walk and run cannot be judged from stills.; Leg joint interpenetration at extreme bends is hard to see at thumbnail size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:05:34.955Z"
+   }
+  ]
+ },
+ "repairs": []
+}

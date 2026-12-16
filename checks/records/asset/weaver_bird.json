@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "weaver_bird",
+ "subject": "weaver_bird@1:8d8f3d438060ea799cf64ce764df62d6f70abe31723b610c75a1b46ce4b76725",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-weaver_bird-v1",
+    "evidence": [
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_day.jpg",
+      "sha256": "cd649b8fafa114c028bb218fb00a9bb8d191cd1502509f167147e02da6102221"
+     },
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_night.jpg",
+      "sha256": "aed5cf5da0d196d5d67138d05b0095766f89bac979e5647e47942e68f3915717"
+     },
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_warm.jpg",
+      "sha256": "7898f9a337c688961568027bffb63c9488d2ee6a7c009c2244e30b8e88b493cb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM In the close alone and detail views the eye reads as a flat dark slit; the white-highlight eye shows only in movement frames."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Wing looks like a flat plate with stripe decals; crown cap looks like a separate disc (stylised, acceptable)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Legs and feet are very thin and almost vanish under night light."
+     }
+    ],
+    "note": "Reads clearly as a small yellow-headed brown-streaked weaver; proportions consistent over four angles; no stretching or seams; three lights differ. | doubts: Whether the sing beak and throat motion is visible at real playback scale.; Whether the carry_strip looks right in motion (two frames only). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:53:39.663Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-weaver_bird-v1",
+    "evidence": [
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_day.jpg",
+      "sha256": "cd649b8fafa114c028bb218fb00a9bb8d191cd1502509f167147e02da6102221"
+     },
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_night.jpg",
+      "sha256": "aed5cf5da0d196d5d67138d05b0095766f89bac979e5647e47942e68f3915717"
+     },
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/sheet_warm.jpg",
+      "sha256": "7898f9a337c688961568027bffb63c9488d2ee6a7c009c2244e30b8e88b493cb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The bird is very small next to the man and almost a speck in the far shot."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Contact shadow is faint in the day beside-man cell."
+     }
+    ],
+    "note": "Feet on the floor with shadow, no floating or sinking, light consistent. | doubts: Whether the sing beak and throat motion is visible at real playback scale.; Whether the carry_strip looks right in motion (two frames only). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:53:39.665Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-weaver_bird-v1",
+    "evidence": [
+     {
+      "path": "library/animals/weaver_bird/v1/evidence/movement_day.jpg",
+      "sha256": "a9a70dd03b1c295b592bf05d71dc5de60ec9593dd858456e6ee7039c4b40f867"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM sing action shows only a very subtle change across frames."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM tail_bob shows only slight motion."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW carry_strip: only two frames, grass strip crosses the legs."
+     }
+    ],
+    "note": "Flap, head_scan, blink and puff show real motion; feet stay planted; no popping, detaching or sliding. | doubts: Whether the sing beak and throat motion is visible at real playback scale.; Whether the carry_strip looks right in motion (two frames only). | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:53:39.665Z"
+   }
+  ]
+ },
+ "repairs": []
+}

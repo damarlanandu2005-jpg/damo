@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "id": "tea_stall",
+  "category": "object",
+  "name": "Tea stall (chai stall with kettle, glasses, jars, shelves)",
+  "version": 2,
+  "parent": 1,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-15",
+    "repo_commit": "3a460b96c69122ce3cbd9db9d1077c9538bce391",
+    "branch": "library-proof"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/props.js",
+        "sha256": "ec346bc80569c53f81cfa43a7a8a36daec6a60d32acfb42ab48b04e173b8e617",
+        "last_commit": "83ecaf9",
+        "export": "teaStall"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/signs.js",
+        "sha256": "1973f50bb463ac3812948c4ceb6ab6ad169bed5ef3ad80821c2184e83c97b870",
+        "last_commit": "83ecaf9"
+      },
+      {
+        "path": "assets3d/trackside.js",
+        "sha256": "5b86175c39d6b190dff1a2d29780acf367e7cf26e908e42b26a0e28dda019ce3",
+        "last_commit": "83ecaf9"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "object",
+    "units": "metres, stands on y=0, faces +z",
+    "size_m": {
+      "min": [
+        1.8,
+        2,
+        0.8
+      ],
+      "max": [
+        3.2,
+        3.2,
+        2.6
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.6,
+      "moveAz": -0.5
+    }
+  },
+  "movements": [
+    {
+      "name": "kettle_rattle",
+      "kind": "pose",
+      "times": [
+        0,
+        0.04,
+        0.08,
+        0.12,
+        0.16,
+        0.2
+      ],
+      "min_changed_nodes": 1
+    },
+    {
+      "name": "bunting_sway",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 1
+    }
+  ],
+  "rules": {
+    "material": "painted wood shell, steel kettle, glass",
+    "light": "lit by sun and sky like every station prop",
+    "physics": "static; steam rises and fades",
+    "sound": "kettle simmer (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 16,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T02:54:11.491Z",
+        "repo_commit": "c8a4fdd6ac078f697a3cf96d4c09173979705a7a",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [
+    {
+      "date": "2026-12-16",
+      "version": 2,
+      "entry": "draft created from v1; v1 untouched"
+    }
+  ],
+  "used_in": [
+    "station3d"
+  ],
+  "tags": [
+    "station",
+    "stall",
+    "india",
+    "tea",
+    "steam"
+  ]
+}

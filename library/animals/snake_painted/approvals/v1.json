@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "snake_painted",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for snake_painted@1:88880e00a3450ac56738f976711034e22f69c0ba05a1a106b1d9504948913e45; reviewers: independent-review-snake_painted-v1; tracker record sha 90a434b2c5d0cc54",
+  "manifest_sha256": "88880e00a3450ac56738f976711034e22f69c0ba05a1a106b1d9504948913e45"
+}

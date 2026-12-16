@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "snake_painted",
+ "subject": "snake_painted@1:88880e00a3450ac56738f976711034e22f69c0ba05a1a106b1d9504948913e45",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-snake_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "a2060a9344e0997a4e39518b1894f2b34132d3ea1eb3370aeaf86231db37525b"
+     },
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "db4aa30276bc43fec0c12d47e366b5ce4c7beb38a7b2c2bf7618b94e4e547f17"
+     },
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "b1fd88877bec014eb78e3277d23bf8281dcdf4d8563ca6fe4157c8a0bcfda57e"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Alone views are small in frame; the side view is a head-on blob."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Body reads as ridged dark-banded rings (caterpillar-like) rather than smooth scales."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night: dark green on dark blue, low contrast but readable."
+     }
+    ],
+    "note": "Reads as a green cartoon snake; head with yellow-ringed eyes, tapering tail; no stretching or seams; three lights differ. | doubts: Exact constancy of body length during the strike lunge.; Whether the slither wave propagates head to tail. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:07:35.139Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-snake_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "a2060a9344e0997a4e39518b1894f2b34132d3ea1eb3370aeaf86231db37525b"
+     },
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "db4aa30276bc43fec0c12d47e366b5ce4c7beb38a7b2c2bf7618b94e4e547f17"
+     },
+     {
+      "path": "library/animals/snake_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "b1fd88877bec014eb78e3277d23bf8281dcdf4d8563ca6fe4157c8a0bcfda57e"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Almost no visible contact shadow by day and in warm light in near shots; not floating."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Snake looks long next to the man's legs in near shots."
+     }
+    ],
+    "note": "Lies flat on the floor, no lit gap or pale ring; light direction matches the man's shadow. | doubts: Exact constancy of body length during the strike lunge.; Whether the slither wave propagates head to tail. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:07:35.141Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-snake_painted-v1",
+    "evidence": [
+     {
+      "path": "library/animals/snake_painted/v1/evidence/movement_day.jpg",
+      "sha256": "ffd75c3b49e5d894269bd68afede8f75a1f4cd519ff8e0d648c224004ab9e6fc"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM rear_up and hiss: the raised neck is a stiff, near-straight column with a sharp kink at the base."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM slither: small wave, head stays at the same screen position (undulates without travelling)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW hiss and strike mouth is a small crude red patch."
+     }
+    ],
+    "note": "Body stays one continuous chain; length looks constant; belly on the floor. The coil action failed two independent reviews and is not offered. | doubts: Exact constancy of body length during the strike lunge.; Whether the slither wave propagates head to tail. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T03:07:35.142Z"
+   }
+  ]
+ },
+ "repairs": []
+}

@@ -63,6 +63,16 @@
       "path": "library/objects/boulder_painted/v4"
     },
     {
+      "id": "cat_painted",
+      "category": "animal",
+      "version": 1,
+      "parent": null,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/animals/cat_painted/v1"
+    },
+    {
       "id": "chair_wood",
       "category": "object",
       "version": 1,
@@ -193,6 +203,16 @@
       "path": "library/animals/monkey_painted/v1"
     },
     {
+      "id": "snake_painted",
+      "category": "animal",
+      "version": 1,
+      "parent": null,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/animals/snake_painted/v1"
+    },
+    {
       "id": "stickman_person",
       "category": "character",
       "version": 1,
@@ -201,6 +221,26 @@
       "technical": "pass",
       "visual": "approved",
       "path": "library/characters/stickman_person/v1"
+    },
+    {
+      "id": "stickman_person",
+      "category": "character",
+      "version": 2,
+      "parent": 1,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "pending_review",
+      "path": "library/characters/stickman_person/v2"
+    },
+    {
+      "id": "stickman_person",
+      "category": "character",
+      "version": 3,
+      "parent": 2,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/characters/stickman_person/v3"
     },
     {
       "id": "stove_gas",
@@ -221,6 +261,26 @@
       "technical": "pass",
       "visual": "approved",
       "path": "library/objects/tea_stall/v1"
+    },
+    {
+      "id": "tea_stall",
+      "category": "object",
+      "version": 2,
+      "parent": 1,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "pending_review",
+      "path": "library/objects/tea_stall/v2"
+    },
+    {
+      "id": "tea_stall",
+      "category": "object",
+      "version": 3,
+      "parent": 2,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "approved",
+      "path": "library/objects/tea_stall/v3"
     },
     {
       "id": "weaver_bird",

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "cat_painted",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for cat_painted@1:81ea057e0d04e8c144d51d63527a081a5da3f23be8a021bc1de06fb4e1f4f44d; reviewers: independent-review-cat_painted-v1; tracker record sha 8ead816f9278384d",
+  "manifest_sha256": "81ea057e0d04e8c144d51d63527a081a5da3f23be8a021bc1de06fb4e1f4f44d"
+}
