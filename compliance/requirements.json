@@ -1800,12 +1800,33 @@
    "capability": "Check text fits its texture; signs seen from behind; geometry really appears",
    "kind": "code",
    "pipeline": true,
-   "implementation": [],
-   "orchestrator": [],
-   "status": "Missing",
-   "remaining": "Frame gate measures exposure and colour only; no text-fit or missing-geometry check",
+   "implementation": [
+    {
+     "file": "tools/quality/text_fit.py",
+     "what": "measures every caption line with the real font against the free width; missing font or glyphs BLOCK, never pass"
+    },
+    {
+     "file": "tools/quality/geometry_gate.mjs",
+     "what": "expected geometry from plan + asset manifests (assets load, clean technical record, size, actions exist, kit details exist); technical vs quality split; max N frames for one batched AI look"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "geometry_gate.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "text_fit.py"
+    }
+   ],
+   "status": "Implemented",
+   "remaining": "Wired as stages (film3d plan stage, caption text-fit before every mix) and unit tested, but the stages have not run inside a real production. Not covered: text drawn on 3D signs (textTex shrinks text to fit but nothing checks it stays legible), 'sign seen from behind', and kit details are checked against the catalog only (kit details carry no position, so a missing mesh in a rendered frame is caught only by frame_gate's per-actor checks). Telugu captions cannot be measured on this machine (no Noto Sans Telugu), so the check reports BLOCKED there, which is the intended safe result.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "node tools/quality/geometry_test.mjs",
+    "node tools/produce/produce_test.mjs"
+   ]
   },
   {
    "id": "B3-04",

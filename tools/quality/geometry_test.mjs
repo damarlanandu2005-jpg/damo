@@ -1,0 +1,17 @@
+import {expectedGeometry, classifyFrameFails} from './geometry_gate.mjs'; import {execFileSync, spawnSync} from 'node:child_process'; import {writeFileSync, mkdtempSync, readFileSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join} from 'node:path';
+let bad = 0; const t = (n, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + n); if (!ok) bad = 1; };
+const plan = JSON.parse(readFileSync(new URL('../../films/stone_road/plan.json', import.meta.url), 'utf8'));
+t('a real plan has all its expected geometry', expectedGeometry(plan).technical.length === 0);
+const p2 = structuredClone(plan); p2.shots[0].actors.push({as: 'ghost', pos: [0, 0, 0]}); t('an actor with no asset is a technical failure', expectedGeometry(p2).technical.some((m) => /ghost/.test(m)));
+const p3 = structuredClone(plan); p3.assets.push({as: 'cow2', id: 'cow_painted', version: 1}); p3.shots[0].actors.push({as: 'cow2', pos: [0, 0, 0], actions: [{at: 0, name: 'moonwalk'}]}); t('an action the card lacks is a technical failure (pose would be missing)', expectedGeometry(p3).technical.some((m) => /moonwalk/.test(m)));
+const p4 = structuredClone(plan); p4.assets.push({as: 'unicorn', id: 'unicorn_painted', version: 1}); t('an asset that cannot be loaded is a technical failure', expectedGeometry(p4).technical.some((m) => /unicorn/.test(m)));
+const ass = (txt, font = 'Inter') => `[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize\nStyle: C,${font},94,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,7,3,2,90,90,430,1\n[Events]\nDialogue: 0,0:00:00.00,0:00:01.00,C,,0,0,0,,${txt}\n`;
+const d = mkdtempSync(join(tmpdir(), 'tf-')), run = (txt, font) => { const f = join(d, 'c.ass'); writeFileSync(f, ass(txt, font)); const r = spawnSync('python3', ['tools/quality/text_fit.py', f, '--json'], {encoding: 'utf8', cwd: new URL('../..', import.meta.url).pathname}); return {code: r.status, j: JSON.parse(r.stdout)}; };
+const short = run('three short words'); t('short caption fits (exit 0)', short.code === 0 && short.j.lines === 1 && short.j.fails.length === 0);
+const long = run('this caption is far too long to fit on one line of a vertical short'); t('too-wide caption is a FAIL (exit 1)', long.code === 1 && long.j.fails.length === 1);
+const te = run('ఇది తెలుగు వాక్యం', 'Noto Sans Telugu'); t('Telugu with no Telugu font is BLOCKED, never reported as fitting', te.code === 1 && te.j.blocks.length > 0 && te.j.fails.length === 0);
+const q = classifyFrameFails(['s1 frame 12: mani is too dark (luma 20)', 's1 frame 12: mani brightness does not fit the world (0.3 x the floor)', 's2 frame 40: cow is outside the picture', 's3 frame 70: cow has no detail (std 3.0)', 's4 frame 90: cow is blown out (luma 230)']);
+t('technical and quality are separated', q.technical.length === 2 && q.quality.length === 3);
+t('only quality-flagged frames go to AI, worst first, none for technical-only', q.ai_frames[0] === 's1#12' && !q.ai_frames.includes('s2#40') && classifyFrameFails(['s2 frame 40: cow is outside the picture']).ai_frames.length === 0);
+t('AI frame count is capped', classifyFrameFails(Array.from({length: 30}, (_, i) => `s${i} frame ${i}: x is too dark (luma 1)`), {aiMax: 4}).ai_frames.length === 4);
+process.exit(bad);

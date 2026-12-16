@@ -21,4 +21,6 @@ t('current approved asset reuses its evidence', AS('cow_painted', 1).state === '
 t('a superseded unapproved version needs review, never ready', AS('tea_stall', 2).state !== 'ready' && CL(F('tea_stall', 2)).state === 'REVIEW');
 t('stale source (stickman v1 drifted) cannot be used', AS('stickman_person', 1).state !== 'ready');
 t('the requested version only: asking v3 does not touch v1/v2 review', AS('tea_stall', 3).state === 'ready');
+t('film3d plan stage runs the geometry gate; preview keeps the frame_gate exit status', (() => { const st = ENGINES.film3d.stages({id: 'x', plan: 'p.json', render_project: 'x', story: 's', channel: 'mani'}); return /geometry_gate\.mjs p\.json/.test(st.find((x) => x.id === 'plan').cmd) && /rc=\$\?.*test \$rc -eq 0/.test(st.find((x) => x.id === 'preview').cmd); })());
+t('audio stages include the caption text-fit stage before the mix', (() => { const ids = audioStages({id: 'x', plan: 'p.json', story: 's', voice: 'v.mp3', lang: 'te', channel: 'mani'}).map((x) => x.id); return ids.indexOf('textfit') > 0 && ids.indexOf('textfit') < ids.indexOf('mix'); })());
 process.exit(bad ? 1 : 0);
