@@ -11,7 +11,7 @@ const STYLE = styleJson, LIGHT = STYLE.light[plan.world.light];   // light, shad
 scene.add(new THREE.HemisphereLight(...LIGHT.hemi)); const sun = new THREE.DirectionalLight(LIGHT.sun[0], LIGHT.sun[1]); sun.position.set(...LIGHT.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(styleJson.shadow.map, styleJson.shadow.map); sun.shadow.normalBias = styleJson.shadow.normalBias;
 Object.assign(sun.shadow.camera, styleJson.shadow.box); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({color: plan.world.floor})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); o.assetId = a.id; o.asName = a.as; inst[a.as] = o; }
+const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({...(a.settings ?? {})}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); o.assetId = a.id; o.asName = a.as; inst[a.as] = o; }
 // environment kits: a plan.assets entry whose id is a library kit; the scene's `environment` names it, `details` lists which of its ambient details are on in that scene
 const kitOf = (envId) => Object.values(inst).find((o) => o.assetId === envId);
 const sceneOfShot = (id) => (plan.scenes ?? []).find((sc) => (sc.shots ?? []).includes(id));

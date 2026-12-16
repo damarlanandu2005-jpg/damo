@@ -57,6 +57,10 @@
           },
           "version": {
             "type": "number"
+          },
+          "settings": {
+            "type": "object",
+            "description": "asset settings declared by the card (card.settings); checked by validate_plan"
           }
         }
       }

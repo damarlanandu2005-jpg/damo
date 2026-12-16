@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 import {writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join, relative} from 'node:path';
-import {makeGlue, WORK} from './glue.mjs';
+import {makeGlue, WORK} from './glue.mjs'; import {checkSchema, extremes} from './settings.mjs';
 import {find, isFrozen, readJson, writeJson, ROOT, git, cardFieldProblems} from './lib.mjs';
 const [id, ver] = process.argv.slice(2); const e = find(id, +ver);
 if (isFrozen(e.dir)) throw new Error(`${id} v${ver} is frozen; validation writes into the version, so create a new version instead`);
@@ -23,6 +23,11 @@ for (const light of ['day', 'night', 'warm']) {
   const r = await page.evaluate(([i, v, l]) => window.sheet(i, v, l), [id, +ver, light]); const b = jpg(r.url); writeFileSync(join(ev, `sheet_${light}.jpg`), b); files[`sheet_${light}`] = `evidence/sheet_${light}.jpg`; reports[light] = r.report;
   if (light === 'day') { const r2 = await page.evaluate(([i, v]) => window.sheet(i, v, 'day'), [id, +ver]); chk('deterministic_render', sha(jpg(r2.url)) === sha(b), sha(b).slice(0, 12)); }
 }
+if (card.settings !== undefined) {   // declared settings: the schema is valid and EVERY extreme builds, keeps its size range and the floor
+  chk('settings_schema_valid', checkSchema(card.settings).length === 0, checkSchema(card.settings));
+  const bad = [], sz = card.meta.size_m; for (const x of extremes(card.settings)) { const r = await page.evaluate(([i, v, o]) => window.settingsBuild(i, v, o), [id, +ver, x.opts]);
+    if (!r.ok) bad.push(`${x.label}: ${r.error}`); else { if (r.nan || !r.meshes) bad.push(`${x.label}: ${r.meshes} meshes, ${r.nan} bad colours`); if (!r.size.every((v, i) => v >= sz.min[i] - 1e-9 && v <= sz.max[i] + 1e-9)) bad.push(`${x.label}: size ${r.size.map((v) => +v.toFixed(2))} outside the card range`); if (card.meta.floor_contact === 'mesh' && Math.abs(r.minY) > 0.02) bad.push(`${x.label}: off the floor (minY ${r.minY.toFixed(3)})`); } }
+  chk('settings_every_extreme_builds_in_range', bad.length === 0, bad.length ? bad : extremes(card.settings).map((x) => x.label)); }
 chk('card_fields_present', cardFieldProblems(card).length === 0, cardFieldProblems(card));
 chk('builds_and_renders_without_error', errors.length === 0, errors.slice(0, 3));
 const day = reports.day, sz = card.meta.size_m;

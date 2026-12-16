@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {execSync} from 'node:child_process';
 import {resolve, relative, join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {checkSchema} from './settings.mjs';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const LIB = join(ROOT, 'library');
 export const sha256 = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
@@ -90,7 +91,7 @@ export function writeIndex() {
 
 // Card fields every approved asset must carry (blueprint 03_library: name, settings, looks_checked, rules, checks, used_in, tags). Returns a list of problems, empty when fine.
 export function cardFieldProblems(card) {
-  const P = [], nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
+  const P = card.settings === undefined ? [] : checkSchema(card.settings).map((x) => 'settings: ' + x), nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
   if (!nonEmpty(card.name)) P.push('name is empty'); if (!Array.isArray(card.tags) || card.tags.length === 0 || !card.tags.every(nonEmpty)) P.push('tags must be a non-empty list of words');
   if (!Array.isArray(card.used_in)) P.push('used_in must be a list (the films that use the asset)');
   for (const k of ['material', 'light', 'physics', 'sound']) if (!nonEmpty(card.rules?.[k])) P.push(`rules.${k} is empty (material, light reaction, physics, sound name)`);

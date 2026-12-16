@@ -5,7 +5,7 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
-import {retrieve, ROOT} from '../library/lib.mjs';
+import {retrieve, ROOT} from '../library/lib.mjs'; import {resolve as resolveSettings} from '../library/settings.mjs';
 import {load as loadRecord, state as recState, assetSubject} from '../checks/tracker.mjs';
 import {findException} from '../checks/exceptions.mjs';
 import {check as schemaCheck} from './schema_check.mjs';
@@ -24,6 +24,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
   for (const a of plan.assets) {
     if (assets[a.as]) { err(`duplicate asset name "${a.as}"`); continue; }
     let r; try { r = retrieve(a.id, {version: a.version}); } catch (e) { err(`asset ${a.id}@${a.version} not retrievable for production: ${e.message}`); continue; }
+    const sr = resolveSettings(r.card.settings, a.settings); for (const m of sr.errors) err(`asset ${a.as} (${a.id}@${a.version}): ${m}`);   // settings must be declared by this exact version and inside its domain
     const card = r.card, size = card.meta.size_m, tech = (() => { try { return JSON.parse(readFileSync(join(r.dir, 'evidence/technical.json'), 'utf8')); } catch { return null; } })();
     const gait = {}; for (const m of tech?.movement ?? []) for (const c of m.checks ?? []) if (c.name === 'gait:speed_measured_mps' && typeof c.value === 'number') gait[m.name] = c.value;
     assets[a.as] = {card, names: new Set(['rest', 'idle', ...(card.movements ?? []).map((m) => m.name)]), radius: 0.4 * Math.max(size.min[0], size.min[2]), height: size.max[1], gait};

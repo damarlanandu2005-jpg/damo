@@ -7,7 +7,7 @@ import {spawnSync, execSync} from 'node:child_process';
 import {ROOT, writeJson} from './lib.mjs';
 const T = mkdtempSync(join(tmpdir(), 'libcli-')), TL = join(T, 'tools/library'); mkdirSync(TL, {recursive: true});
 cpSync(join(ROOT, 'library'), join(T, 'library'), {recursive: true});
-for (const f of ['cli.mjs', 'lib.mjs', 'assets.mjs', 'package-lock.json', 'package.json']) cpSync(join(ROOT, 'tools/library', f), join(TL, f));
+for (const f of ['cli.mjs', 'lib.mjs', 'settings.mjs', 'assets.mjs', 'package-lock.json', 'package.json']) cpSync(join(ROOT, 'tools/library', f), join(TL, f));
 symlinkSync(join(ROOT, 'tools/library/node_modules'), join(TL, 'node_modules'));
 mkdirSync(join(T, 'assets3d/painted'), {recursive: true}); cpSync(join(ROOT, 'assets3d/painted/room_layouts.js'), join(T, 'assets3d/painted/room_layouts.js'));   // assets.mjs imports the room layouts
 for (const p of ['objects/tea_stall', 'animals/weaver_bird', 'characters/mani_person']) rmSync(join(T, 'library', p, 'approvals'), {recursive: true, force: true});

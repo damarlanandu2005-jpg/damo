@@ -153,6 +153,16 @@
       "path": "library/objects/fridge_old/v1"
     },
     {
+      "id": "fridge_old",
+      "category": "object",
+      "version": 2,
+      "parent": 1,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "pending_review",
+      "path": "library/objects/fridge_old/v2"
+    },
+    {
       "id": "kitchen_room",
       "category": "kit",
       "version": 1,

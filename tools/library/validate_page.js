@@ -131,6 +131,7 @@ function movement(id, ver, light = 'day') {
 }
 const q_disp = (s, n0, i) => Math.hypot(s[i * 17 + 12] - n0[i * 17 + 12], s[i * 17 + 13] - n0[i * 17 + 13], s[i * 17 + 14] - n0[i * 17 + 14]);
 const _rest = {}; function restCanvas(E) { if (!_rest[E.card.id]) { const i = E.create(); i.setAction('idle', 0); const cv = i.canvas; _rest[E.card.id] = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; } return _rest[E.card.id]; }
+window.settingsBuild = (id, ver, opts) => { try { const E = entry(id, ver), inst = E.create(opts), b = new THREE.Box3().setFromObject(inst.object), sz = b.getSize(new THREE.Vector3()); let meshes = 0, nan = 0; inst.object.traverse((o) => { if (o.isMesh) { meshes++; if (o.material?.color && !Number.isFinite(o.material.color.r)) nan++; } }); return {ok: true, size: [sz.x, sz.y, sz.z], minY: b.min.y, meshes, nan}; } catch (e) { return {ok: false, error: String(e.message ?? e)}; } };
 window.sheet = sheet; window.movement = movement;
 window.hashSheet = (id, ver, light) => sheet(id, ver, light).url.length;
 fontReady.then(() => { window.ready = true; });

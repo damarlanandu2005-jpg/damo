@@ -1328,12 +1328,40 @@
    "capability": "One file per object with settings instead of copies (poor/rich kitchen use the same stove)",
    "kind": "code",
    "pipeline": true,
-   "implementation": [],
-   "orchestrator": [],
-   "status": "Missing",
-   "remaining": "Existing adapters take options (size, who) but no settings system such as fridge({age, colour, dents}) is built",
-   "dependency": "kits",
-   "evidence": []
+   "implementation": [
+    {
+     "file": "tools/library/settings.mjs",
+     "what": "card.settings schema check, resolve (defaults, unsupported/out-of-range rejected), extremes"
+    },
+    {
+     "file": "assets3d/painted/settings_look.js",
+     "what": "colour and age applied to one instance with cloned materials"
+    },
+    {
+     "file": "tools/library/validate.mjs",
+     "what": "every extreme of the declared settings must build, keep its size range and floor contact"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "plan asset settings checked against the exact version's card"
+    },
+    {
+     "file": "film3d/main.js",
+     "what": "film page passes asset settings to create()"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "contains": "resolveSettings"
+    }
+   ],
+   "status": "Implemented",
+   "remaining": "Only fridge_old v2 declares settings (colour, age); it is frozen and technically validated (15/15, every extreme builds) but NOT approved: the three review rounds (including the extreme looks) have not been run, so no production can use it yet. Settings are colour/age style looks only; geometry settings (dents) are not built. The film page passes settings but no film was rendered with them. python2d and live3d ignore plan settings. Old approved versions are untouched (same files, same hashes).",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/settings_test.mjs"
+   ]
   },
   {
    "id": "LB-03",
