@@ -7,7 +7,7 @@
 //   node tools/produce/produce.mjs list
 // productions/<id>.json: {id, channel: mani|stickman, engine: film3d|python2d|live3d, story, plan, render_project, voice?, lang: te|en, bilingual?, draft?, branch?, story_module? (python2d)}
 import {readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync} from 'node:fs'; import {join, resolve, dirname} from 'node:path'; import {fileURLToPath} from 'node:url';
-import {compile} from '../story/compile_story.mjs'; import {ENGINES} from '../engines/adapters.mjs'; import {runPipeline} from '../orchestrate/run.mjs'; import {classify} from '../efficiency/review_needed.mjs'; import {find as findAsset} from '../library/lib.mjs';
+import {compile} from '../story/compile_story.mjs'; import {ENGINES} from '../engines/adapters.mjs'; import {runPipeline} from '../orchestrate/run.mjs'; import {classify} from '../efficiency/review_needed.mjs'; import {loadLook, compatibleWithV1} from '../look/look.mjs'; import {find as findAsset} from '../library/lib.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), rj = (f, root = ROOT) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 const PLACEHOLDER = /^TBD/i;
 
@@ -39,6 +39,7 @@ export function check(id, root = ROOT) {
   }
   for (const a of plan?.assets ?? []) { const s = assetStatus(a.id, a.version, root); req.push({as: a.as, id: a.id, version: a.version, ...s}); if (s.state !== 'ready') E.push(`asset ${a.id}@${a.version}: ${s.state}: ${s.why}`); }
   info.assets = req; p.plan_assets = plan?.assets ?? [];
+  if (plan) { const L = loadLook(); info.look = `${L.id} v${L.version} (${compatibleWithV1(L) ? 'base light/shadow/fog/camera identical to v1: earlier scene/shot/camera records stay valid' : 'BASE CHANGED since v1: scene/shot/camera records are stale'}); light ideas used: ${[...new Set((plan.scenes ?? []).map((x) => x.light_idea).filter(Boolean))].join(', ') || 'none'}`; }
   if (ch) { const open = ['watermark_text', 'logo', 'end_card'].filter((k) => PLACEHOLDER.test(ch[k] ?? 'TBD')); if (open.length) W.push(`channel ${p.channel}: owner inputs still open: ${open.join(', ')} (not invented; the video gets no such element)`); if (ch.logo && !PLACEHOLDER.test(ch.logo) && !existsSync(join(root, ch.logo))) E.push(`channel logo file ${ch.logo} is missing`); }
   if (plan && story && plan.story && plan.story !== p.story) E.push(`plan.story (${plan.story}) differs from production.story (${p.story})`);
   info.stages = eng && !E.length ? eng.stages(p).map((s) => s.id) : null; return {errors: E, warnings: W, info};
@@ -55,6 +56,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = cmd === 'check' ? check(id) : generatePipeline(id);
   r.warnings.forEach((m) => console.log('WARN  ' + m)); r.errors.forEach((m) => console.log('ERROR ' + m));
   if (r.info.engine_status) console.log(`engine ${r.info.production.engine}: ${r.info.engine_status}`);
+  if (r.info.look) console.log('look ' + r.info.look);
   for (const a of r.info.assets ?? []) console.log(`asset ${a.id}@${a.version}: ${a.state}${a.review ? ' (' + a.review + ')' : ''}`);
   if (r.errors.length) { console.log(`${r.errors.length} error(s): nothing was run`); process.exit(1); }
   if (cmd === 'check') { console.log('production check OK; stages: ' + r.info.stages.join(' > ')); process.exit(0); }

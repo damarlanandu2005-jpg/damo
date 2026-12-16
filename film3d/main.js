@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import plan from '@plan';
 import styleJson from '../library/styles/damo_look.json';
 import {get} from '@glue';
+import {applySurfaces} from '../assets3d/painted/surfaces.js'; import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 const [W, H] = plan.size, FPS = plan.fps, S = typeof SCALE === 'undefined' ? 1 : SCALE;   // SCALE is defined by the shared renderer (0.5 for test frames)
 const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W * S, H * S); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
@@ -13,6 +14,9 @@ Object.assign(sun.shadow.camera, styleJson.shadow.box); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({color: plan.world.floor})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({...(a.settings ?? {})}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); o.assetId = a.id; o.asName = a.as; inst[a.as] = o; }
 // environment kits: a plan.assets entry whose id is a library kit; the scene's `environment` names it, `details` lists which of its ambient details are on in that scene
+// shared look: shine on tagged metal/glass meshes (assets3d/painted/surfaces.js) and ONE light idea per scene (look.places); both read library/styles/damo_look.json
+const ENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; for (const o of Object.values(inst)) applySurfaces(o.object, ENV);
+const PLACE_LIGHTS = {}; for (const sc of plan.scenes ?? []) if (sc.light_idea) { const P = STYLE.places[sc.light_idea], L = new THREE.PointLight(P.color, 0, P.distance, P.decay); L.position.set(...(sc.light_at ?? [0, P.height, 0])); L.visible = false; scene.add(L); PLACE_LIGHTS[sc.id] = {L, P}; }   // kits are centred on the origin
 const kitOf = (envId) => Object.values(inst).find((o) => o.assetId === envId);
 const sceneOfShot = (id) => (plan.scenes ?? []).find((sc) => (sc.shots ?? []).includes(id));
 const cam = new THREE.PerspectiveCamera(styleJson.camera.fov, W / H, styleJson.camera.near, styleJson.camera.far), V = (a) => new THREE.Vector3(...a), ease = (k) => k * k * (3 - 2 * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -31,6 +35,7 @@ window.frame = (t) => {
     let act = ac.actions[0]; for (const x of ac.actions) if (t - sh.start >= x.at) act = x;
     o.setAction(act.name, t - sh.start - act.at); if (o.update) o.update(t - sh.start - act.at, cam);
   }
+  for (const [id, {L, P}] of Object.entries(PLACE_LIGHTS)) { L.visible = id === sc?.id; L.intensity = P.intensity * (1 + P.flicker.amp * Math.sin(t * P.flicker.speed) * Math.sin(t * P.flicker.speed * 2.3 + 1)); }   // one light idea per scene, flicker is a pure function of time
   for (const n of Object.keys(inst)) if (!used.has(n)) inst[n].object.visible = false;
   scene.updateMatrixWorld(true); renderer.render(scene, cam); return renderer.domElement.toDataURL('image/jpeg', 0.92);
 };

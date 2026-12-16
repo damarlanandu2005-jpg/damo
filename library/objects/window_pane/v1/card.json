@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "window_pane",
+  "category": "object",
+  "name": "Window pane on a stand (metal frame, glass; swings open)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-16",
+    "repo_commit": "c3d1fc04a08d21f811ee9d1bce4df034c2640188",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/window_pane.js",
+        "sha256": "ac206ac1ebf6dca6a6af999e2726525c60811bf40d7644964a2dc56c00550bd3",
+        "last_commit": "",
+        "export": "windowPane"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "b2fbbb5",
+        "export": "painted kit"
+      },
+      {
+        "path": "assets3d/painted/materials.js",
+        "sha256": "37926b26f2b6ed40e436efcac6e108c983abaa3b3180971642e743a08d7d07cc",
+        "last_commit": "98088d7",
+        "export": "mat"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/painted/surfaces.js",
+        "sha256": "b61443948d2b13c8c84e450abec0447658673daef96872f1d6680d4b16c00920",
+        "last_commit": ""
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "object",
+    "units": "metres, stands on y=0, front +z",
+    "size_m": {
+      "min": [
+        0.8,
+        1.3,
+        0.1
+      ],
+      "max": [
+        1.2,
+        1.6,
+        0.8
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "open",
+      "kind": "pose",
+      "times": [
+        0,
+        0.3,
+        0.6,
+        0.9,
+        1.2,
+        1.5
+      ],
+      "min_changed_nodes": 1
+    }
+  ],
+  "rules": {
+    "material": "metal and glass come from the shared look (surfaces) through assets3d/painted/surfaces.js",
+    "light": "lit by sun and sky like every prop; own soft contact shadow",
+    "physics": "static unless an action is listed",
+    "sound": "(not part of this asset)"
+  },
+  "look": {
+    "uses": [
+      "surfaces"
+    ],
+    "sha": {
+      "surfaces": "1a3a5a1a7a7899e8977d09bdfa8a68fa071c199f03517f72b9a6cb29f890b866"
+    }
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 15,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T05:54:09.801Z",
+        "repo_commit": "c3d1fc04a08d21f811ee9d1bce4df034c2640188",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "furniture",
+    "room",
+    "painted",
+    "window",
+    "glass",
+    "metal"
+  ]
+}

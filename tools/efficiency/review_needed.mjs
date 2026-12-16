@@ -1,10 +1,11 @@
 // Which asset versions need an AI review? Deterministic: an approved version whose frozen manifest and source files are unchanged is REUSED (no new review).
 // Usage: node tools/efficiency/review_needed.mjs [--json]   (exit 0 always; lists REVIEW / REUSE / NOT_FROZEN)
-import {allVersions, approvalStatus, isFrozen, verifyFrozen, sourceDrift, readJson} from '../library/lib.mjs'; import {join} from 'node:path'; import {existsSync} from 'node:fs'; import {load, state, assetSubject, recPath} from '../checks/tracker.mjs';
+import {allVersions, approvalStatus, isFrozen, verifyFrozen, sourceDrift, readJson} from '../library/lib.mjs'; import {join} from 'node:path'; import {existsSync} from 'node:fs'; import {load, state, assetSubject, recPath} from '../checks/tracker.mjs'; import {assetLookStale} from '../look/look.mjs';
 export function classify(e) {
   if (!isFrozen(e.dir)) return {state: 'NOT_FROZEN', why: 'validate and freeze first (deterministic), review comes after'};
   const diff = verifyFrozen(e.dir); if (diff.length) return {state: 'REVIEW', why: 'frozen files differ: ' + diff.length};
   const card = readJson(join(e.dir, 'card.json')), drift = sourceDrift(card); if (drift.length) return {state: 'REVIEW', why: 'source drift: ' + drift.length + ' file(s)'};
+  const stale = assetLookStale(card); if (stale.length) return {state: 'REVIEW', why: stale.join('; ') + ' (re-validate, then review the look again)'};   // only assets whose card declares card.look.uses are bound to a look section
   const a = approvalStatus(e); if (!a.approved) return {state: 'REVIEW', why: a.reason};
   // the three-round evidence must exist and be fresh for exactly these files: an approval alone is not enough
   if (!existsSync(recPath('asset', e.id))) return {state: 'REVIEW', why: 'no three-round check record (checks/records)'};

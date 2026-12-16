@@ -149,7 +149,7 @@
  ],
  "files_by_area": {
   "films": 9,
-  "tools": 96,
+  "tools": 98,
   "assets3d": 25,
   "docs": 10,
   "characters": 3,
@@ -162,8 +162,8 @@
   ".github": 6,
   "channels": 3
  },
- "count": 274,
- "tracked_total": 1196,
+ "count": 276,
+ "tracked_total": 1198,
  "files": [
   ".github/trigger/render-project.json",
   ".github/workflows/kaggle-upload.yml",
@@ -410,6 +410,8 @@
   "tools/orchestrate/run_test.mjs",
   "tools/plan/environment_rules.mjs",
   "tools/plan/environment_test.mjs",
+  "tools/plan/placement_fix.mjs",
+  "tools/plan/placement_fix_test.mjs",
   "tools/plan/schema_check.mjs",
   "tools/plan/subjects.mjs",
   "tools/plan/validate_plan.mjs",

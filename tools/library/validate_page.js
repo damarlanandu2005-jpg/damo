@@ -2,7 +2,7 @@
 // Row 1 alone, row 2 in the world beside a stickman, row 3 moving. Added: three light conditions, assets come from window.LIB,
 // species/kind movement sheet, and the technical checks. With light 'day' and no viewScale the sheet is made exactly as station3d/check.js makes it.
 import './.work/glue.js';
-import {THREE, mat, add, box, group, canvasTex} from '../../assets3d/kit.js';
+import {THREE, mat, add, box, group, canvasTex} from '../../assets3d/kit.js'; import {applySurfaces, SURFACES} from '../../assets3d/painted/surfaces.js';
 import {person} from '../../assets3d/person.js';
 import {rest, face} from '../../assets3d/stick.js';
 import {fontReady} from '../../assets3d/fonts.js';
@@ -132,6 +132,9 @@ function movement(id, ver, light = 'day') {
 const q_disp = (s, n0, i) => Math.hypot(s[i * 17 + 12] - n0[i * 17 + 12], s[i * 17 + 13] - n0[i * 17 + 13], s[i * 17 + 14] - n0[i * 17 + 14]);
 const _rest = {}; function restCanvas(E) { if (!_rest[E.card.id]) { const i = E.create(); i.setAction('idle', 0); const cv = i.canvas; _rest[E.card.id] = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; } return _rest[E.card.id]; }
 window.settingsBuild = (id, ver, opts) => { try { const E = entry(id, ver), inst = E.create(opts), b = new THREE.Box3().setFromObject(inst.object), sz = b.getSize(new THREE.Vector3()); let meshes = 0, nan = 0; inst.object.traverse((o) => { if (o.isMesh) { meshes++; if (o.material?.color && !Number.isFinite(o.material.color.r)) nan++; } }); return {ok: true, size: [sz.x, sz.y, sz.z], minY: b.min.y, meshes, nan}; } catch (e) { return {ok: false, error: String(e.message ?? e)}; } };
+window.surfaceReport = (id, ver) => { const inst = entry(id, ver).create({}), tagged = []; inst.object.traverse((m) => { if (m.isMesh && m.userData.surface) tagged.push(m.userData.surface); }); const changed = applySurfaces(inst.object, null), bad = [];
+  inst.object.traverse((m) => { const k = m.userData?.surface; if (!m.isMesh || !k) return; const s = SURFACES[k], x = m.material; if (x.metalness !== s.metalness || x.roughness !== s.roughness || (s.opacity < 1) !== (x.transparent === true) || (s.opacity < 1 && x.opacity !== s.opacity)) bad.push(k); });
+  return {tagged: tagged.length, kinds: [...new Set(tagged)], changed, bad}; };
 window.sheet = sheet; window.movement = movement;
 window.hashSheet = (id, ver, light) => sheet(id, ver, light).url.length;
 fontReady.then(() => { window.ready = true; });

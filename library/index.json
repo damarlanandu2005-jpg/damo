@@ -301,6 +301,16 @@
       "technical": "pass",
       "visual": "approved",
       "path": "library/animals/weaver_bird/v1"
+    },
+    {
+      "id": "window_pane",
+      "category": "object",
+      "version": 1,
+      "parent": null,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "pending_review",
+      "path": "library/objects/window_pane/v1"
     }
   ]
 }

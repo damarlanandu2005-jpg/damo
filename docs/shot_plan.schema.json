@@ -155,6 +155,17 @@
               "type": "string"
             },
             "description": "background gags or visual jokes in this scene (1-2 per scene, a few words each)"
+          },
+          "light_idea": {
+            "type": "string"
+          },
+          "light_at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
           }
         }
       }

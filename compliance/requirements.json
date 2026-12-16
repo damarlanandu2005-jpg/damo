@@ -677,19 +677,32 @@
     {
      "file": "film3d/main.js",
      "what": "reads the style"
+    },
+    {
+     "file": "tools/look/look.mjs",
+     "what": "look validation, section hashes, light-idea plan rules, staleness"
+    },
+    {
+     "file": "assets3d/painted/surfaces.js",
+     "what": "metal and glass from the shared look, tagged meshes only"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/plan/validate_plan.mjs",
-     "contains": "damo_look.json"
+     "contains": "checkPlanLook"
+    },
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "compatibleWithV1"
     }
    ],
-   "status": "In progress",
-   "remaining": "Day/night/warm presets and contact shadows exist. Per-place light idea (lamp, fire, tube light), characters' own tint, and shine on metal/glass are not implemented",
+   "status": "Implemented",
+   "remaining": "Light ideas (lamp, fire, tube_light, window_sun; one per environment scene, checked by the plan stage) and metal/glass surfaces are in the shared look and the film page; a test still pair was rendered: the lamp raised mean brightness 170 -> 185 with no page errors. NOT done: no AI look review of the new lighting or of window_pane (window_pane is frozen and technically valid but unapproved, so no production can use shine yet); 'characters' own tint' is not built; open-air scenes have only the sky preset; the live3d film and python2d keep their own lighting (not connected to the shared look).",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/look/look_test.mjs",
+    "node tools/produce/produce_test.mjs"
    ]
   },
   {
@@ -2144,19 +2157,31 @@
     {
      "file": "tools/quality/frame_gate.mjs",
      "what": "measures"
+    },
+    {
+     "file": "tools/look/look.mjs",
+     "what": "versioned shared look with bounds and per-kind staleness"
+    },
+    {
+     "file": "tools/efficiency/review_needed.mjs",
+     "what": "asset look-stale check"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/plan/validate_plan.mjs",
-     "contains": "damo_look.json"
+     "contains": "checkPlanLook"
+    },
+    {
+     "file": "tools/efficiency/review_needed.mjs",
+     "contains": "assetLookStale"
     }
    ],
-   "status": "In progress",
-   "remaining": "Light/shadow/fog/lens are shared. Shine and surface materials, outline rules for new assets, and scene-integration checks are not a system yet",
+   "status": "Implemented",
+   "remaining": "Lighting, shadow, fog, lens, light ideas and metal/glass now live in one versioned file with deterministic bounds, and a look change reports exactly which scene/shot/camera records and which look-bound assets go stale (docs/LOOK.md); existing approved assets and records are unaffected (tested). Not done: outline rules for new assets are still the pkit convention (no check), a scene-integration check (does an asset fit the scene's light) is only the frame gate's brightness rule, and the 2D and live-3D engines are not connected to the shared look.",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/look/look_test.mjs"
    ]
   },
   {

@@ -31,4 +31,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
-      - run: for t in tools/plan/validate_plan_test.mjs tools/plan/environment_test.mjs tools/engines/engines_test.mjs tools/produce/produce_test.mjs tools/checks/tracker_test.mjs tools/library/categories_test.mjs tools/story/story_test.mjs; do node $t || exit 1; done
+      - run: for t in tools/plan/validate_plan_test.mjs tools/plan/environment_test.mjs tools/engines/engines_test.mjs tools/produce/produce_test.mjs tools/checks/tracker_test.mjs tools/library/categories_test.mjs tools/story/story_test.mjs tools/look/look_test.mjs tools/quality/geometry_test.mjs tools/plan/placement_fix_test.mjs tools/library/settings_test.mjs tools/efficiency/efficiency_test.mjs; do node $t || exit 1; done

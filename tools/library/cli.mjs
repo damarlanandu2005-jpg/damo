@@ -20,7 +20,7 @@ if (cmd === 'register') {
     registered: {mode: 'by_reference', date: new Date().toISOString().slice(0, 10), repo_commit: head, branch: git('rev-parse --abbrev-ref HEAD')},
     source: {files: A.sources.map((s) => ({...file(s.path), export: s.export}))},
     dependencies: {files: inputs.filter((p) => !srcPaths.includes(p)).map(file), npm: {three: pkg['node_modules/three'].version}},
-    meta: A.meta, movements: A.movements, rules: A.rules,
+    meta: A.meta, movements: A.movements, rules: A.rules, ...(A.look ? {look: A.look} : {}),
     validation: {technical: {status: 'not_run'}, visual: {status: 'pending_review', approved: false, notes: []}},
     evidence: {}, issues: [], repair_history: [], used_in: A.used_in, tags: A.tags,
   };

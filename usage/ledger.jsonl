@@ -3,3 +3,4 @@
 {"date":"2026-12-16","phase":"b3-03","stage":"text-fit-geometry","k_tokens":35,"agent":false,"note":"estimate","approximate":true}
 {"date":"2026-12-16","phase":"lb-02","stage":"settings","k_tokens":40,"agent":false,"note":"estimate; compute: one headless Chrome validation of fridge_old v2 (about 1 min, local)","approximate":true}
 {"date":"2026-12-16","phase":"br-j1","stage":"placement-fix","k_tokens":30,"agent":false,"note":"estimate","approximate":true}
+{"date":"2026-12-16","phase":"lk-04-br-i1","stage":"shared-look","k_tokens":60,"agent":false,"note":"estimate; compute: 2 headless stills + 1 headless validation, local","approximate":true}
