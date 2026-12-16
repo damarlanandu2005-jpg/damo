@@ -2363,15 +2363,21 @@
     },
     {
      "file": "tools/efficiency/trace_deps.mjs",
-     "what": "production/REQUIRED.json (112 of 1176 files)"
+     "what": "production/REQUIRED.json (266 of 1182 files; runtime seeds declared; unresolved dynamic loaders listed)"
     }
    ],
-   "orchestrator": [],
-   "status": "Implemented",
-   "remaining": "Not yet called by produce.mjs (the check stage should print REUSE/REVIEW for the cast). Token counts are self-reported estimates, not measured. The static trace misses files loaded by name at run time, so REQUIRED.json is a lower bound.",
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "classify(findAsset"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Wired into produce.mjs check/asset resolution for the real library: an asset is only ready when manifest, source files, approval and the fresh three-round record all match; otherwise needs_review (tested with changed file, stale approval, missing record, no approval). REQUIRED.json is a lower bound with 25 reached files that build paths at run time listed for a human to check. Token counts are self-reported estimates, never measured.",
    "dependency": "",
    "evidence": [
-    "node tools/efficiency/efficiency_test.mjs"
+    "node tools/efficiency/efficiency_test.mjs",
+    "node tools/produce/produce_test.mjs"
    ]
   }
  ]

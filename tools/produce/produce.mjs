@@ -7,7 +7,7 @@
 //   node tools/produce/produce.mjs list
 // productions/<id>.json: {id, channel: mani|stickman, engine: film3d|python2d|live3d, story, plan, render_project, voice?, lang: te|en, bilingual?, draft?, branch?, story_module? (python2d)}
 import {readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync} from 'node:fs'; import {join, resolve, dirname} from 'node:path'; import {fileURLToPath} from 'node:url';
-import {compile} from '../story/compile_story.mjs'; import {ENGINES} from '../engines/adapters.mjs'; import {runPipeline} from '../orchestrate/run.mjs';
+import {compile} from '../story/compile_story.mjs'; import {ENGINES} from '../engines/adapters.mjs'; import {runPipeline} from '../orchestrate/run.mjs'; import {classify} from '../efficiency/review_needed.mjs'; import {find as findAsset} from '../library/lib.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), rj = (f, root = ROOT) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 const PLACEHOLDER = /^TBD/i;
 
@@ -17,6 +17,11 @@ export function assetStatus(id, version, root = ROOT) {   // library first: foun
   const ap = join(root, e.path, '../approvals', `v${e.version}.json`); const approved = existsSync(ap);
   if (!e.frozen) return {state: 'needs_freeze', version: e.version, why: 'not frozen'}; if (e.technical !== 'pass') return {state: 'needs_validation', version: e.version, why: 'technical validation not passed'};
   if (!approved) return {state: 'needs_approval', version: e.version, why: 'no visual approval record: run the 3-round review (tools/checks/review_bundle.mjs) then tools/quality/auto_approve.mjs'};
+  if (root === ROOT) {   // the real library: approval file alone is not enough; hash, source drift and the fresh 3-round record are re-verified without any AI
+    let c; try { c = classify(findAsset(id, e.version)); } catch (x) { c = {state: 'REVIEW', why: x.message}; }
+    if (c.state !== 'REUSE') return {state: 'needs_review', version: e.version, why: 'three-round evidence cannot be reused: ' + c.why + ' (run tools/checks/review_bundle.mjs then tools/quality/auto_approve.mjs)'};
+    return {state: 'ready', version: e.version, approval: join(e.path, '../approvals', `v${e.version}.json`), review: 'reused (manifest hash, approval and 3-round record unchanged)'};
+  }
   return {state: 'ready', version: e.version, approval: join(e.path, '../approvals', `v${e.version}.json`)};
 }
 export function check(id, root = ROOT) {
@@ -50,7 +55,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = cmd === 'check' ? check(id) : generatePipeline(id);
   r.warnings.forEach((m) => console.log('WARN  ' + m)); r.errors.forEach((m) => console.log('ERROR ' + m));
   if (r.info.engine_status) console.log(`engine ${r.info.production.engine}: ${r.info.engine_status}`);
-  for (const a of r.info.assets ?? []) console.log(`asset ${a.id}@${a.version}: ${a.state}`);
+  for (const a of r.info.assets ?? []) console.log(`asset ${a.id}@${a.version}: ${a.state}${a.review ? ' (' + a.review + ')' : ''}`);
   if (r.errors.length) { console.log(`${r.errors.length} error(s): nothing was run`); process.exit(1); }
   if (cmd === 'check') { console.log('production check OK; stages: ' + r.info.stages.join(' > ')); process.exit(0); }
   r.pipeline.stages.forEach((s, i) => console.log(`${i + 1}. ${s.id}${s.needs ? ' (needs ' + s.needs.join(', ') + ')' : ''}`));

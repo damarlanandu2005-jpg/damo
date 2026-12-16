@@ -12,15 +12,31 @@ export function refs(file) {
   for (const m of src.matchAll(/(?:^|[^A-Za-z0-9_.\/-])((?:tools|src|library|channels|docs|assets3d|characters|films|film3d|brand|kits|\.github)\/[A-Za-z0-9_.\/-]*[A-Za-z0-9_]\.[a-z0-9]+)/g)) if (tracked.has(m[1])) out.add(m[1]);
   return out;
 }
-export function trace(entries = ENTRIES) {
-  const seen = new Set(), q = entries.filter((e) => tracked.has(e));
-  while (q.length) { const f = q.pop(); if (seen.has(f)) continue; seen.add(f); if (isCode(f)) for (const r of refs(f)) if (!seen.has(r)) q.push(r); }
+// Runtime-loaded things, seeded explicitly (declared, not guessed): library cards list their source files; productions name story/plan/project;
+// channels carry config and branding; the render workflows are named by the adapters. Each seed says WHY it is included.
+export function seeds() {
+  const why = {}, add = (f, w) => { if (tracked.has(f)) { why[f] ??= w; } };
+  for (const f of tracked) {
+    if (/^library\/[^/]+\/[^/]+\/v\d+\/card\.json$/.test(f)) { add(f, 'library card'); add(dirname(f) + '/adapter.js', 'library adapter');
+      try { const c = JSON.parse(readFileSync(join(ROOT, f), 'utf8')); for (const x of c.source?.files ?? []) add(x.path, 'source file named in ' + f); } catch {} }
+    if (/^productions\/[^/]+\.json$/.test(f)) { add(f, 'production'); try { const p = JSON.parse(readFileSync(join(ROOT, f), 'utf8')); for (const k of ['story', 'plan', 'story_module']) if (p[k]) add(p[k], k + ' of ' + f); for (const t of tracked) if (p.render_project && (t.startsWith(p.render_project + '/') || t.startsWith('films/' + p.render_project + '/')) && !/\.(mp3|mp4|wav|png|jpg)$/.test(t)) add(t, 'render project of ' + f); } catch {} }
+    if (/^channels\/[^/]+\/[^/]+\.(json|js|mjs)$/.test(f)) add(f, 'channel config');
+    if (/^(library\/(index|categories)\.json|docs\/shot_plan\.schema\.json|compliance\/requirements\.json|library\/styles\/.*\.json)$/.test(f)) add(f, 'shared config');
+    if (/^\.github\/workflows\/(render-project|kaggle-upload|shared-copy-check)\.yml$/.test(f)) add(f, '20-part render / delivery / guard workflow');
+  }
+  return why;
+}
+export const DYNAMIC = /import\(\s*[^'"\s)]|require\(\s*[^'"\s)]|readdirSync\(|\$\{[^}]*\}[^'"`\n]*\.(?:m?js|json|py)/;
+export function trace(entries = ENTRIES, extra = Object.keys(seeds())) {
+  const seen = new Set(), q = [...entries, ...extra].filter((e) => tracked.has(e));
+  while (q.length) { const f = q.pop(); if (seen.has(f)) continue; seen.add(f); if (isCode(f) || /\.(json|ya?ml)$/.test(f) && !/^library\/.*\/card\.json$/.test(f)) for (const r of refs(f)) if (!seen.has(r)) q.push(r); }
   return seen;
 }
 if (process.argv[1].endsWith('trace_deps.mjs')) {
   const need = trace(), all = [...tracked], area = (f) => f.split('/')[0], count = (list) => list.reduce((a, f) => (a[area(f)] = (a[area(f)] ?? 0) + 1, a), {});
   const legacyOnly = all.filter((f) => !need.has(f) && /^(src|assets3d|characters|content|review|docs)\//.test(f)).length;
-  const rec = {note: 'Static trace of files the production pipeline reaches from its entry points. A list only: nothing is moved or deleted. Dynamic loads (film pages, library adapters picked by id) are added through library/ and channels/ below.', entries: ENTRIES, files_by_area: count([...need]), count: need.size, tracked_total: all.length, files: [...need].sort()};
+  const dyn = [...need].filter((f) => isCode(f) && DYNAMIC.test(readFileSync(join(ROOT, f), 'utf8')));
+  const rec = {note: 'Trace of files the production pipeline reaches: entry points, imports, python imports, repo paths inside strings and command strings, plus declared runtime seeds (library cards and their source files, productions, channels, shared config, render workflows). A list only: nothing is moved or deleted.', uncertainty: 'LOWER BOUND. Files in this list are needed; files not in it may still be loaded at run time by a computed path. unresolved_dynamic lists the reached code files that build paths or imports at run time, so a human can check them if one of those loads fails. Not traced: shell steps inside .github workflows beyond named paths, and anything loaded from outside the repo.', entries: ENTRIES, seeds: seeds(), unresolved_dynamic: dyn, files_by_area: count([...need]), count: need.size, tracked_total: all.length, files: [...need].sort()};
   writeFileSync(join(ROOT, 'production/REQUIRED.json'), JSON.stringify(rec, null, 1) + '\n');
-  console.log('required', need.size, 'of', all.length, 'tracked;', JSON.stringify(rec.files_by_area)); console.log('legacy files not reached (src, assets3d, characters, content, review, docs):', legacyOnly);
+  console.log('unresolved dynamic loaders:', dyn.length); console.log('required', need.size, 'of', all.length, 'tracked;', JSON.stringify(rec.files_by_area)); console.log('legacy files not reached (src, assets3d, characters, content, review, docs):', legacyOnly);
 }

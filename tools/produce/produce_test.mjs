@@ -16,4 +16,9 @@ t('every adapter returns stages ending in qc/record', Object.entries(ENGINES).ev
 t('the voice stage is a blocker (needs the owner file), never faked', audioStages({id: 'x', story: 's', plan: 'p', lang: 'te'})[0].needs[0] === 'films/x/voice.mp3');
 t('python2d adapter compiles the story to a plan, validates it, aligns words, and renders with PLAN_FILE (engine A stays the renderer)', (() => { const c = ENGINES.python2d.stages({id: 'x', story: 's', story_module: 'story_w99', plan: 'p', bilingual: true, channel: 'mani', lang: 'te', plan_assets: []}).map((s) => s.cmd).join(' '); return /compile_story\.mjs/.test(c) && /validate_plan\.mjs/.test(c) && /align_words\.py/.test(c) && /timeline_2d\.mjs/.test(c) && /PLAN_FILE=/.test(c) && /brand\.mjs apply/.test(c) && /mix_plan\.py/.test(c); })());
 t('live3d adapter keeps the 20-part GitHub workflow as the render step', /gh_workflow\.mjs w26-live/.test(ENGINES.live3d.stages({id: 'x', story: 's'}).find((s) => s.id === 'render').cmd) && /20-part/.test(ENGINES.live3d.stages({id: 'x', story: 's'}).find((s) => s.id === 'render').blocker));
+import {assetStatus as AS} from './produce.mjs'; import {classify as CL} from '../efficiency/review_needed.mjs'; import {find as F} from '../library/lib.mjs';
+t('current approved asset reuses its evidence', AS('cow_painted', 1).state === 'ready' && /reused/.test(AS('cow_painted', 1).review));
+t('a superseded unapproved version needs review, never ready', AS('tea_stall', 2).state !== 'ready' && CL(F('tea_stall', 2)).state === 'REVIEW');
+t('stale source (stickman v1 drifted) cannot be used', AS('stickman_person', 1).state !== 'ready');
+t('the requested version only: asking v3 does not touch v1/v2 review', AS('tea_stall', 3).state === 'ready');
 process.exit(bad ? 1 : 0);
