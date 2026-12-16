@@ -1,0 +1,7 @@
+// Every card in the library carries the required fields; a card missing them is reported with the reason.
+import {readdirSync, readFileSync, existsSync} from 'node:fs'; import {join} from 'node:path'; import {ROOT, cardFieldProblems} from './lib.mjs';
+let bad = 0; const t = (n, ok, why = '') => { console.log((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' ' + why)); if (!ok) bad = 1; };
+let n = 0; for (const cat of readdirSync(join(ROOT, 'library'), {withFileTypes: true}).filter((d) => d.isDirectory() && d.name !== 'proof')) for (const id of existsSync(join(ROOT, 'library', cat.name)) ? readdirSync(join(ROOT, 'library', cat.name), {withFileTypes: true}).filter((d) => d.isDirectory()) : []) for (const v of readdirSync(join(ROOT, 'library', cat.name, id.name)).filter((x) => /^v\d+$/.test(x))) { const f = join(ROOT, 'library', cat.name, id.name, v, 'card.json'); if (!existsSync(f)) continue; n++; const p = cardFieldProblems(JSON.parse(readFileSync(f, 'utf8'))); t(`${id.name} ${v} has all card fields`, p.length === 0, p.join('; ')); }
+t('at least 25 cards were checked', n >= 25, String(n));
+const good = JSON.parse(readFileSync(join(ROOT, 'library/animals/cow_painted/v1/card.json'), 'utf8')); t('missing tags are reported', cardFieldProblems({...good, tags: []}).some((x) => /tags/.test(x))); t('an empty rule is reported', cardFieldProblems({...good, rules: {...good.rules, sound: ''}}).some((x) => /rules\.sound/.test(x)));
+process.exit(bad);

@@ -140,6 +140,10 @@
     {
      "file": "tools/story/compile_story.mjs",
      "what": "title twist-word check"
+    },
+    {
+     "file": "tools/story/compile_story.mjs",
+     "what": "thumbnail_text checked against twist words"
     }
    ],
    "orchestrator": [
@@ -148,8 +152,8 @@
      "contains": "compile_story.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Title is checked; the thumbnail tool (src/thumbnail.py, engine A) is not gated and no thumbnail step exists for film3d",
+   "status": "Integrated",
+   "remaining": "The title and the thumbnail TEXT (story.json thumbnail_text) are checked against the twist words at the story stage. The thumbnail picture itself is not read: the tool cannot see what a picture shows.",
    "dependency": "",
    "evidence": [
     "node tools/story/story_test.mjs"
@@ -165,6 +169,14 @@
     {
      "file": "tools/orchestrate/record.mjs",
      "what": "replaces only its own MANIFEST/tracker row"
+    },
+    {
+     "file": "tools/ci/check_uploaded_untouched.mjs",
+     "what": "fails if a protected uploaded-video file differs from the base"
+    },
+    {
+     "file": "docs/protected_uploaded.json",
+     "what": "the protected list"
     }
    ],
    "orchestrator": [
@@ -173,10 +185,12 @@
      "contains": "record.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "No automated test proves other rows are untouched; no merge or move of old folders is done by any tool",
+   "status": "Implemented",
+   "remaining": "Runs in CI (shared-copy-check.yml) against origin/main and by hand; it is not a produce.mjs stage because a production never edits those files. It lists 19 files; the uploaded w01, w09, w11 video code is not under their ids in this repo, only the scripts.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "node tools/ci/check_uploaded_untouched_test.mjs"
+   ]
   },
   {
    "id": "HW-08",
@@ -359,11 +373,12 @@
      "contains": "validate_plan.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "The reuse list is derived from plan.assets; the 'living details' (2+ things moving, 3 local details, 1-2 jokes) are not machine-checked",
+   "status": "Integrated",
+   "remaining": "Camera, reuse list and 'living details' (3+ local details, 2+ moving things per shot, 1-2 jokes) are checked by environment_rules.mjs inside the plan validator: errors for film3d plans, warnings for engine-authored plans. A joke's quality is a human judgement.",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/plan/validate_plan_test.mjs",
+    "node tools/plan/environment_test.mjs"
    ]
   },
   {
@@ -549,6 +564,10 @@
     {
      "file": "tools/ci/check_shared_copies.mjs",
      "what": "shared file copies"
+    },
+    {
+     "file": "tools/ci/check_storage.mjs",
+     "what": "top-level allow-list"
     }
    ],
    "orchestrator": [
@@ -557,12 +576,13 @@
      "contains": "check_shared_copies.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Guards size, media and shared-file copies; there is no allow-list of top-level folders yet",
+   "status": "Implemented",
+   "remaining": "Top-level names are checked against tools/ci/top_level_allowlist.txt (today's folders, incl. the legacy per-video 3D folders); a new top-level name fails CI. Deeper folder rules are the storage guard's size and media rules only. Runs in CI, not as a produce stage.",
    "dependency": "",
    "evidence": [
     "node tools/ci/check_shared_copies_test.mjs",
-    "node tools/ci/check_storage_test.mjs"
+    "node tools/ci/check_storage_test.mjs",
+    "node tools/ci/check_toplevel_test.mjs"
    ]
   },
   {
@@ -1357,6 +1377,10 @@
     {
      "file": "library/card.example.json",
      "what": "example"
+    },
+    {
+     "file": "tools/library/lib.mjs",
+     "what": "cardFieldProblems"
     }
    ],
    "orchestrator": [
@@ -1365,11 +1389,12 @@
      "contains": "auto_approve.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Cards carry movement, size and evidence hashes; the rules (material, light reaction, physics, sound name), used_in and tags fields are not enforced",
+   "status": "Implemented",
+   "remaining": "Name, tags, used_in, the four rules (material, light, physics, sound name), movements and recorded checks are required at validation and checked on all 29 cards. 'settings' (LB-02) does not exist yet. 'used_in' is a list that is not yet filled from the real films.",
    "dependency": "",
    "evidence": [
-    "node tools/library/approval_test.mjs"
+    "node tools/library/approval_test.mjs",
+    "node tools/library/card_fields_test.mjs"
    ]
   },
   {
@@ -1568,13 +1593,19 @@
     {
      "file": "tools/produce/produce.mjs",
      "contains": "ENGINES[p.engine]"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "gh_workflow.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "film3d (and the older per-video folders via render-project) work end to end. python2d and live3d adapters only GENERATE the documented commands: not run, and they do not read the shot plan",
+   "status": "Integrated",
+   "remaining": "The three engines stay in place and are reached through one orchestrator and one plan format (film3d, python2d, live3d, video3d adapters; compat checks; split render through gh_workflow.mjs and gh_render.mjs). Tested on plans, stills and unit tests only: no full film was rendered through python2d or live3d in this work; the live3d film still has 3 known furniture collisions and 5 long shots (pre-existing).",
    "dependency": "",
    "evidence": [
-    "node tools/produce/produce_test.mjs"
+    "node tools/produce/produce_test.mjs",
+    "bash tools/engines/engine2d_test.sh",
+    "bash tools/engines/live3d_test.sh"
    ]
   },
   {
@@ -1875,13 +1906,23 @@
     {
      "file": "tools/produce/produce.mjs",
      "contains": "plan"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "timeline_2d.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "live3d_plan.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Plan is consumed by film3d only. No converter from the plan to a Python 2D story module or to live3d film.js",
+   "status": "Integrated",
+   "remaining": "All three engines read or describe a shot plan: film3d renders from it; engine A draws from it (src/story_plan.py, tested on stills: 3 shot starts non-blank and different); engine C describes its own 16 shots as a plan that passes the validator (tested), and its inputs come from the story. No python2d or live3d video was rendered through the pipeline in this work (rendering was out of scope), so the 20-part runs for those two are wired and unexecuted.",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/plan/validate_plan_test.mjs",
+    "bash tools/engines/engine2d_test.sh",
+    "bash tools/engines/live3d_test.sh"
    ]
   },
   {
@@ -2250,7 +2291,7 @@
    ],
    "orchestrator": [],
    "status": "In progress",
-   "remaining": "Being updated in this phase; the account copy of the skill (anthropic-skills:damo-shorts) is not changed by this repo",
+   "remaining": "Repo skill (skill/damo-shorts/SKILL.md and its zip), docs/PRODUCTION.md, docs/SHOT_PLAN.md, docs/DELIVERY.md, docs/CHARACTER_ANIMAL_REVIEW_LOG.md and CLAUDE.md are updated. The account copy (anthropic-skills:damo-shorts) lives outside the repo and still has the old text; it can be replaced from the repo zip once the owner agrees. The four PINNED edits wait for the owner (docs/PINNED_UPDATES_PROPOSED.md).",
    "dependency": "",
    "evidence": []
   },

@@ -12,10 +12,23 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - run: node tools/ci/check_shared_copies_test.mjs
       - run: node tools/ci/check_shared_copies.mjs
       - run: node tools/ci/check_storage_test.mjs
       - run: node tools/ci/check_storage.mjs
+      - run: node tools/ci/check_toplevel_test.mjs
+      - run: node tools/ci/check_uploaded_untouched_test.mjs
+      - run: git fetch origin main:refs/remotes/origin/main || true
+      - run: node tools/ci/check_uploaded_untouched.mjs
       - run: node tools/compliance/check.mjs
+  unit-tests:                       # node-only focused tests (no render, no browser); the audio, engine A and engine C tests need python packages or a browser and are run by hand
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: for t in tools/plan/validate_plan_test.mjs tools/plan/environment_test.mjs tools/engines/engines_test.mjs tools/produce/produce_test.mjs tools/checks/tracker_test.mjs tools/library/categories_test.mjs tools/story/story_test.mjs; do node $t || exit 1; done

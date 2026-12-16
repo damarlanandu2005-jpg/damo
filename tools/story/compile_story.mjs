@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Story file -> scripts. One JSON file is the single source for the English and Telugu scripts, who speaks each line, and which lines are quoted dialogue.
 //   node tools/story/compile_story.mjs <story.json> [--out dir] [--gate]       (--gate also runs src/script_gate.py on the English text)
-// story.json: { id, title, language, bilingual, cast: {castKey: libraryAssetId}, twist: ["words never to show in title"], header?: "TEST CONTENT...", lines: [{id, speaker: castKey|"narrator", dialogue: bool, en, te}] }
+// story.json: { id, title, language, bilingual, cast: {castKey: libraryAssetId}, twist: ["words never to show in title or thumbnail"], thumbnail_text?: "the words printed on the thumbnail (checked against twist)", header?: "TEST CONTENT...", lines: [{id, speaker: castKey|"narrator", dialogue: bool, en, te}] }
 // Checks: unique line ids; every line has en (and te when bilingual); speaker is narrator or in cast; dialogue lines need a cast speaker; the title never contains a twist word.
 // Writes <out>/script_en.txt and <out>/script_te.txt (line N of one is line N of the other) and <out>/story.compiled.json (line index, word counts).
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'; import {resolve, dirname, join} from 'node:path'; import {spawnSync} from 'node:child_process'; import {fileURLToPath} from 'node:url';
@@ -16,6 +16,7 @@ export function compile(story) {
     if (l.dialogue && l.speaker === 'narrator') E.push(`${at}: a dialogue line needs a character speaker`);
     if (/[\n]/.test(l.en + (l.te ?? ''))) E.push(`${at}: one line must be one line (no line breaks)`);
   }
+  for (const w of story.twist ?? []) if (new RegExp('\\b' + w + '\\b', 'i').test(story.thumbnail_text ?? '')) E.push(`thumbnail text "${story.thumbnail_text}" contains the twist word "${w}" (never reveal the twist in a title or thumbnail)`);
   for (const w of story.twist ?? []) if (new RegExp('\\b' + w + '\\b', 'i').test(story.title ?? '')) E.push(`title "${story.title}" contains the twist word "${w}" (never reveal the twist in a title or thumbnail)`);
   return E;
 }

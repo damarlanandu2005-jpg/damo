@@ -1,6 +1,7 @@
 # Changes to PINNED files that need the owner's agreement (not made)
-PINNED files change only with the owner's agreement (02_checks.md was changed with it on 2026-12-16). These are proposed, not applied:
-1. `05_engines_map.md`, stickman line says "NO named action list yet". It now has one: `characters/stickman/rig.js` (the same 44 names as Mani, library asset `stickman_person`).
-2. `03_library.md`, last bullet "Not built yet": the library exists (`library/`, categories in `library/categories.json`) with characters, animals, objects and one style. Kits, materials, effects, sounds are scaffolding.
-3. `00_how_we_work.md`, step 5 says "voice + meme sounds + music + effects by code": today only voice, captions and loudness are mixed (see compliance HW-17).
-4. `04_storage.md`: add that `tools/ci/check_storage.mjs` guards the 1 MB / media rule in CI.
+PINNED files change only with the owner's agreement (02_checks.md was changed with it on 2026-12-16). Status on 2026-12-16 after the pipeline work: none of the four below has been applied; the owner has not answered. Each now has a tested basis in the repo:
+1. `05_engines_map.md`, stickman line says "NO named action list yet". It now has one: `characters/stickman/rig.js` (the same 44 names as Mani, library asset `stickman_person`, all 44 judged from action sheets, approval v3).
+2. `03_library.md`, last bullet "Not built yet": the library exists (`library/`, categories in `library/categories.json`) with characters, animals (cow, elephant, monkey, cat, snake, weaver bird), objects, kits, materials, sounds and one style. Card fields are enforced (`node tools/library/card_fields_test.mjs`).
+3. `00_how_we_work.md`, step 5 says "voice + meme sounds + music + effects by code": voice, captions, 23 original sounds, music and loudness are now mixed by `tools/audio/mix_plan.py` (second language track included). Kaggle delivery stage exists (`docs/DELIVERY.md`) but never ran.
+4. `04_storage.md`: add that `tools/ci/check_storage.mjs` guards the 1 MB / media rule and the top-level folder allow-list in CI, and that `tools/ci/check_uploaded_untouched.mjs` guards the uploaded videos.
+Approve with "apply the pinned updates" and I will make exactly these edits.

@@ -6,6 +6,7 @@ t('missing Telugu in a bilingual story is an error', compile({...S(), lines: [{i
 t('duplicate line id is an error', compile({...S(), lines: [S().lines[0], S().lines[0]]}).some((m) => /duplicate/.test(m)));
 t('unknown speaker is an error', compile({...S(), lines: [{id: 'a', speaker: 'ghost', en: 'x', te: 'y'}]}).some((m) => /ghost/.test(m)));
 t('dialogue by the narrator is an error', compile({...S(), lines: [{id: 'a', speaker: 'narrator', dialogue: true, en: 'x', te: 'y'}]}).some((m) => /dialogue line needs/.test(m)));
+t('twist word in the thumbnail text is an error', compile({...S(), thumbnail_text: 'The cow did it'}).some((m) => /thumbnail.*twist/.test(m)));
 t('twist word in the title is an error', compile({...S(), title: 'The cow did it'}).some((m) => /twist/.test(m)));
 const words = [['ఒకటి', 0, 1], ['రెండు.', 1, 2], ['హలో.', 2, 3]];
 const tm = lineTimes(S(), words, 'te'); t('line times follow the word counts', tm.a.end === 2 && tm.b.start === 2);

@@ -1,0 +1,9 @@
+{
+  "why": "The owner already uploaded these videos. Nothing about them may change (CLAUDE.md standing rule). tools/ci/check_uploaded_untouched.mjs fails if any of these paths differs from the base branch.",
+  "paths": [
+    "content/scripts/why_question/w01_round_manhole.txt", "content/scripts/rule_world/w09_walk_backwards_sundays.txt", "content/scripts/family_story/w11_amma_last_rupee.txt",
+    "stories/s1_silent_bell.txt", "stories/s2_robbed_merchant.txt", "stories/s3_red_cross.txt",
+    "stories/t1_round_manhole.txt", "stories/t2_eight_sided_sign.txt", "stories/t3_ball_in_tower.txt", "stories/t4_bump_on_the_bow.txt", "stories/t5_hole_in_parachute.txt",
+    "src/story_s1.py", "src/story_s2.py", "src/story_s3.py", "src/story_t1.py", "src/story_t2.py", "src/story_t3.py", "src/story_t4.py", "src/story_t5.py"
+  ]
+}
