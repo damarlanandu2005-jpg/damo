@@ -1,17 +1,18 @@
 // Shared film page for every 3D film: driven entirely by the film's plan.json (shot plan, @plan) and its library_glue.js (approved library versions only, @glue). One copy for all films; each film's project config sets the two aliases.
 import * as THREE from 'three';
 import plan from '@plan';
+import styleJson from '../library/styles/damo_look.json';
 import {get} from '@glue';
 const [W, H] = plan.size, FPS = plan.fps, S = typeof SCALE === 'undefined' ? 1 : SCALE;   // SCALE is defined by the shared renderer (0.5 for test frames)
 const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W * S, H * S); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
-const scene = new THREE.Scene(); scene.background = new THREE.Color(plan.world.sky); scene.fog = new THREE.Fog(plan.world.sky, 18, 45);
-const LIGHT = {day: {hemi: ['#ffffff', '#b8a07c', 1.1], sun: ['#fff4dd', 2.2, [-4, 7, 5]]}, night: {hemi: ['#6f7fb8', '#2a2a40', 0.7], sun: ['#9db3ff', 0.9, [-4, 7, 5]]}, warm: {hemi: ['#ffe2bd', '#a07a55', 1.0], sun: ['#ffb36b', 2.0, [-6, 3, 5]]}}[plan.world.light];
-scene.add(new THREE.HemisphereLight(...LIGHT.hemi)); const sun = new THREE.DirectionalLight(LIGHT.sun[0], LIGHT.sun[1]); sun.position.set(...LIGHT.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.04;
-Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 7, bottom: -7, far: 40}); scene.add(sun);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(plan.world.sky); scene.fog = new THREE.Fog(plan.world.sky, styleJson.fog.near, styleJson.fog.far);
+const STYLE = styleJson, LIGHT = STYLE.light[plan.world.light];   // light, shadow, fog and lens come from library/styles/damo_look.json (one shared look)
+scene.add(new THREE.HemisphereLight(...LIGHT.hemi)); const sun = new THREE.DirectionalLight(LIGHT.sun[0], LIGHT.sun[1]); sun.position.set(...LIGHT.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(styleJson.shadow.map, styleJson.shadow.map); sun.shadow.normalBias = styleJson.shadow.normalBias;
+Object.assign(sun.shadow.camera, styleJson.shadow.box); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({color: plan.world.floor})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); inst[a.as] = o; }
-const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 100), V = (a) => new THREE.Vector3(...a), ease = (k) => k * k * (3 - 2 * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const cam = new THREE.PerspectiveCamera(styleJson.camera.fov, W / H, styleJson.camera.near, styleJson.camera.far), V = (a) => new THREE.Vector3(...a), ease = (k) => k * k * (3 - 2 * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const TOTAL = Math.round(plan.shots[plan.shots.length - 1].end * FPS);
 window.TOTAL = TOTAL; window.FPS = FPS;
 window.frame = (t) => {

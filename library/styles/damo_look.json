@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "damo_look",
+  "version": 1,
+  "note": "Shared visual style of the shared film page (film3d/main.js reads it). Values are exactly the ones the page had hard-coded, so moving them here changes no picture. Change a value only with a new version of this file and a fresh look at the frames.",
+  "applies_to": ["film3d"],
+  "light": {
+    "day":   {"hemi": ["#ffffff", "#b8a07c", 1.1], "sun": ["#fff4dd", 2.2, [-4, 7, 5]]},
+    "night": {"hemi": ["#6f7fb8", "#2a2a40", 0.7], "sun": ["#9db3ff", 0.9, [-4, 7, 5]]},
+    "warm":  {"hemi": ["#ffe2bd", "#a07a55", 1.0], "sun": ["#ffb36b", 2.0, [-6, 3, 5]]}
+  },
+  "shadow": {"map": 2048, "normalBias": 0.04, "type": "PCFSoft", "box": {"left": -9, "right": 9, "top": 7, "bottom": -7, "far": 40}},
+  "fog": {"near": 18, "far": 45},
+  "camera": {"fov": 38, "near": 0.1, "far": 100},
+  "rules": {
+    "floor": "flat colour from plan.world.floor, receives shadows, no texture",
+    "outline": "painted assets carry their own ink outline (pkit); the page adds none",
+    "contact_shadow": "every standing asset has its own soft contact disc; checked in round 2 of the asset checks",
+    "colour_consistency": "assets use the shared palette in assets3d/painted/pkit.js; the frame gate (tools/quality/frame_gate.mjs) measures exposure and colour spread per shot"
+  }
+}
