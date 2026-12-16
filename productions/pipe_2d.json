@@ -1,0 +1,18 @@
+{
+  "id": "pipe_2d",
+  "channel": "mani",
+  "engine": "python2d",
+  "story": "films/pipe_2d/story.json",
+  "plan": "films/pipe_2d/plan.json",
+  "story_module": "story_plan",
+  "cast_2d": {
+    "mani": "citizen_m",
+    "friend": "citizen_w"
+  },
+  "voice": "films/pipe_2d/voice.mp3",
+  "lang": "en",
+  "bilingual": false,
+  "branch": "pipeline",
+  "note": "adapter test production for engine A (2D); test content, not for upload (script_gate off: too short for the Shorts script rules)",
+  "script_gate": false
+}

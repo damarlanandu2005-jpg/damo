@@ -2,27 +2,353 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Damo shot plan (schema 2; schema 1 files are the same without the optional fields)",
   "type": "object",
-  "required": ["schema", "id", "fps", "size", "assets", "world", "shots"],
+  "required": [
+    "schema",
+    "id",
+    "fps",
+    "size",
+    "assets",
+    "world",
+    "shots"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema": {"enum": [1, 2]},
-    "id": {"type": "string"},
-    "story": {"type": "string", "description": "path to the story file (lines, speakers, dialogue flags) this plan is timed against"},
-    "fps": {"type": "number", "minimum": 1},
-    "size": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
-    "assets": {"type": "array", "items": {"type": "object", "required": ["as", "id", "version"], "additionalProperties": false, "properties": {"as": {"type": "string"}, "id": {"type": "string"}, "version": {"type": "number"}}}},
-    "world": {"type": "object", "required": ["sky", "floor", "light"], "additionalProperties": true, "properties": {"sky": {"type": "string"}, "floor": {"type": "string"}, "light": {"enum": ["day", "night", "warm"]}, "style": {"type": "string"}, "environment": {"type": "string", "description": "library environment/kit id, when one is used"}}},
-    "validation": {"type": "object", "additionalProperties": false, "properties": {"scene_records": {"type": "boolean"}, "shot_records": {"type": "boolean"}, "camera_records": {"type": "boolean"}}, "description": "true = the tracker must hold complete, fresh 3-round records of that kind for this plan (strict gate)"},
-    "scenes": {"type": "array", "items": {"type": "object", "required": ["id", "shots"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "place": {"type": "string"}, "shots": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}},
-    "shots": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "start", "end", "camera", "actors"], "additionalProperties": false, "properties": {
-      "id": {"type": "string"}, "start": {"type": "number", "minimum": 0}, "end": {"type": "number", "minimum": 0},
-      "camera": {"type": "object", "required": ["from", "to"], "properties": {"from": {"type": "object", "required": ["pos", "look"]}, "to": {"type": "object", "required": ["pos", "look"]}}},
-      "transition": {"type": "object", "additionalProperties": false, "properties": {"type": {"enum": ["cut", "travel", "fade"]}, "reason": {"type": "string"}, "dur": {"type": "number", "minimum": 0}}, "description": "how this shot is entered; fade only with reason time_jump (blueprint 01_look); no whoosh"},
-      "voice": {"type": "array", "items": {"type": "object", "required": ["line", "speaker"], "additionalProperties": false, "properties": {"line": {"type": "string"}, "speaker": {"type": "string"}, "dialogue": {"type": "boolean"}, "at": {"type": "number", "minimum": 0}}}},
-      "sound": {"type": "array", "items": {"type": "object", "required": ["name", "at"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "at": {"type": "number", "minimum": 0}}}},
-      "actors": {"type": "array", "items": {"type": "object", "required": ["as", "pos", "actions"], "additionalProperties": false, "properties": {
-        "as": {"type": "string"}, "pos": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "yaw": {"type": "number"},
-        "move": {"type": "object", "required": ["to"], "properties": {"to": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}},
-        "actions": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["at", "name"], "properties": {"at": {"type": "number", "minimum": 0}, "name": {"type": "string"}}}}}}}}}}
+    "schema": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "story": {
+      "type": "string",
+      "description": "path to the story file (lines, speakers, dialogue flags) this plan is timed against"
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 1
+    },
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "as",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "as": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": [
+        "sky",
+        "floor",
+        "light"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "sky": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string"
+        },
+        "light": {
+          "enum": [
+            "day",
+            "night",
+            "warm"
+          ]
+        },
+        "style": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string",
+          "description": "library environment/kit id, when one is used"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scene_records": {
+          "type": "boolean"
+        },
+        "shot_records": {
+          "type": "boolean"
+        },
+        "camera_records": {
+          "type": "boolean"
+        }
+      },
+      "description": "true = the tracker must hold complete, fresh 3-round records of that kind for this plan (strict gate)"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "shots"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "environment": {
+            "type": "string",
+            "description": "library environment/kit id (film3d) or engine A scene name (python2d)"
+          },
+          "mode": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start",
+          "end",
+          "camera",
+          "actors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "camera": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "object",
+                "required": [
+                  "pos",
+                  "look"
+                ]
+              },
+              "to": {
+                "type": "object",
+                "required": [
+                  "pos",
+                  "look"
+                ]
+              }
+            }
+          },
+          "transition": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "cut",
+                  "travel",
+                  "fade"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "dur": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "description": "how this shot is entered; fade only with reason time_jump (blueprint 01_look); no whoosh"
+          },
+          "voice": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "line",
+                "speaker"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "dialogue": {
+                  "type": "boolean"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "word": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "python2d: start the shot at this word of the line (default 0)"
+                }
+              }
+            }
+          },
+          "sound": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "as",
+                "pos",
+                "actions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "as": {
+                  "type": "string"
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "yaw": {
+                  "type": "number"
+                },
+                "move": {
+                  "type": "object",
+                  "required": [
+                    "to"
+                  ],
+                  "properties": {
+                    "to": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "at",
+                      "name"
+                    ],
+                    "properties": {
+                      "at": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "engine": {
+      "enum": [
+        "film3d",
+        "python2d",
+        "live3d",
+        "video3d"
+      ],
+      "description": "engine this plan is written for (compat check: tools/engines/compat.mjs)"
+    },
+    "authoring": {
+      "enum": [
+        "plan",
+        "engine"
+      ],
+      "description": "plan = this file drives the engine; engine = the film's own code owns shots/cameras and the plan only records them (validation, review and tracking still apply)"
+    },
+    "format": {
+      "enum": [
+        "short",
+        "long"
+      ],
+      "description": "short (default, at most 60 s) or long"
+    }
   }
 }

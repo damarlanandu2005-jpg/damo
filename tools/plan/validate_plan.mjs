@@ -10,6 +10,7 @@ import {load as loadRecord, state as recState, assetSubject} from '../checks/tra
 import {findException} from '../checks/exceptions.mjs';
 import {check as schemaCheck} from './schema_check.mjs';
 import {planSubjects} from './subjects.mjs';
+import {engineCompat} from '../engines/compat.mjs';
 const THREE = createRequire(join(ROOT, 'tools/library/package.json'))('three');
 const num3 = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 const SAFE = {left: 0.04, right: 0.88, top: 0.04, bottom: 0.78};   // Shorts app covers the bottom fifth and a strip on the right (blueprint 01_look.md)
@@ -35,7 +36,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     }
   }
   let prevEnd = 0; const seenShots = new Set(), total = plan.shots.at(-1)?.end ?? 0;
-  if (total > 60) err(`film is ${total}s, a Short is at most 60s`); else if (total > 58) warn(`film is ${total}s, close to the 60s limit`);
+  if (plan.format === 'long') { if (total > 600) err(`film is ${total}s, even a long film is at most 10 minutes here`); } else if (total > 60) err(`film is ${total}s, a Short is at most 60s`); else if (total > 58) warn(`film is ${total}s, close to the 60s limit`);
   const proj = (cam, p) => { const v = new THREE.Vector3(...p).project(cam); return {x: (v.x + 1) / 2, y: (1 - v.y) / 2, z: v.z}; };
   const STYLE = JSON.parse(readFileSync(join(ROOT, 'library/styles/damo_look.json'), 'utf8'));   // the same lens as the film page
   for (const sh of plan.shots) {
@@ -49,7 +50,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     const cam = new THREE.PerspectiveCamera(STYLE.camera.fov, aspect, STYLE.camera.near, STYLE.camera.far), actors = (sh.actors ?? []), names = new Set();
     const at2 = (a, k) => a.move ? a.pos.map((v, i) => v + (a.move.to[i] - v) * k) : a.pos;
     for (const a of actors) {
-      const A = assets[a.as]; if (!A) { err(`${at}: actor "${a.as}" is not in plan.assets`); continue; } if (names.has(a.as)) err(`${at}: actor "${a.as}" listed twice`); names.add(a.as);
+      const A = assets[a.as]; if (!A) { if (plan.engine === 'python2d' || plan.authoring === 'engine') { names.add(a.as); continue; } err(`${at}: actor "${a.as}" is not in plan.assets`); continue; }   // engine A draws its own 2D characters (production.cast_2d); engine-authored films own their actors if (names.has(a.as)) err(`${at}: actor "${a.as}" listed twice`); names.add(a.as);
       if (!num3(a.pos) || (a.move && !num3(a.move.to))) { err(`${at}: ${a.as} pos/move.to must be [x,y,z]`); continue; } if (Math.abs(a.pos[1]) > 1e-6 || (a.move && Math.abs(a.move.to[1]) > 1e-6)) err(`${at}: ${a.as} must stand on y = 0`);
       if (!a.actions?.length || a.actions[0].at !== 0) err(`${at}: ${a.as} needs actions starting at 0`);
       for (const x of a.actions ?? []) { if (!(x.at >= 0 && x.at < dur)) err(`${at}: ${a.as} action ${x.name} at ${x.at} is outside the shot`); if (!A.names.has(x.name)) warn(`${at}: ${a.as} action "${x.name}" is not in the card's movement list (checked again at render time)`); }
@@ -99,7 +100,8 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
 }
 if (resolve(process.argv[1] ?? '') === resolve(new URL(import.meta.url).pathname)) {
   const a = process.argv.slice(2), file = a.find((x) => !x.startsWith('--')); if (!file) { console.error('usage: validate_plan.mjs <plan.json> [--lenient] [--json]'); process.exit(2); }
-  const r = validatePlan(JSON.parse(readFileSync(file, 'utf8')), {lenient: a.includes('--lenient')});
+  const plan0 = JSON.parse(readFileSync(file, 'utf8')), r = validatePlan(plan0, {lenient: a.includes('--lenient')});
+  const eng = a.includes('--engine') ? a[a.indexOf('--engine') + 1] : plan0.engine; if (eng) { const prod = a.includes('--production') ? JSON.parse(readFileSync(a[a.indexOf('--production') + 1], 'utf8')) : {}; const c = engineCompat(plan0, eng, prod); r.errors.push(...c.errors); r.warnings.push(...c.warnings); }
   if (a.includes('--json')) console.log(JSON.stringify(r, null, 1)); else { r.errors.forEach((m) => console.log('ERROR', m)); r.warnings.forEach((m) => console.log('WARN ', m)); console.log(r.errors.length ? `${r.errors.length} error(s), ${r.warnings.length} warning(s)` : `OK (${r.warnings.length} warning(s))`); }
   process.exit(r.errors.length ? 1 : 0);
 }

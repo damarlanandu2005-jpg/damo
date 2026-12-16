@@ -1,0 +1,17 @@
+{
+  "schema": 2, "id": "pipe_2d", "engine": "python2d", "story": "films/pipe_2d/story.json", "fps": 30, "size": [1080, 1920],
+  "assets": [], "world": {"sky": "#9ad", "floor": "#cb8", "light": "day"},
+  "validation": {"scene_records": false, "shot_records": false, "camera_records": false},
+  "scenes": [{"id": "sc1", "environment": "street", "mode": "day", "shots": ["a1", "a2", "a3"]}],
+  "shots": [
+    {"id": "a1", "start": 0, "end": 3, "camera": {"from": {"pos": [0, 1.3, 7], "look": [0, 1, 0]}, "to": {"pos": [0.4, 1.3, 6.5], "look": [0.3, 1, 0]}},
+     "voice": [{"line": "L01", "speaker": "narrator", "dialogue": false}],
+     "actors": [{"as": "mani", "pos": [-2, 0, 0], "move": {"to": [0.5, 0, 0]}, "actions": [{"at": 0, "name": "walk"}]}]},
+    {"id": "a2", "start": 3, "end": 6, "camera": {"from": {"pos": [0, 1.3, 7], "look": [0, 1, 0]}, "to": {"pos": [0, 1.3, 6.4], "look": [0, 1, 0]}},
+     "voice": [{"line": "L02", "speaker": "mani", "dialogue": true}],
+     "actors": [{"as": "mani", "pos": [-0.8, 0, 0], "actions": [{"at": 0, "name": "talk"}, {"at": 1, "name": "wave"}]}, {"as": "friend", "pos": [1.2, 0, 0.5], "actions": [{"at": 0, "name": "idle"}]}]},
+    {"id": "a3", "start": 6, "end": 9, "camera": {"from": {"pos": [0, 1.3, 7], "look": [0, 1, 0]}, "to": {"pos": [0, 1.3, 6.2], "look": [0, 1, 0]}},
+     "voice": [{"line": "L03", "speaker": "narrator", "dialogue": false}],
+     "actors": [{"as": "mani", "pos": [-0.8, 0, 0], "actions": [{"at": 0, "name": "laugh"}]}, {"as": "friend", "pos": [1.2, 0, 0.5], "actions": [{"at": 0, "name": "laugh"}]}]}
+  ]
+}

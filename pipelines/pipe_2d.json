@@ -1,0 +1,60 @@
+{
+ "project": "pipe_2d",
+ "generated_by": "tools/produce/produce.mjs",
+ "production": "productions/pipe_2d.json",
+ "stages": [
+  {
+   "id": "story",
+   "cmd": "node tools/story/compile_story.mjs films/pipe_2d/story.json",
+   "blocker": "fix the story file or the script gate FAIL lines"
+  },
+  {
+   "id": "plan",
+   "cmd": "node tools/plan/validate_plan.mjs films/pipe_2d/plan.json --engine python2d --production productions/pipe_2d.json",
+   "blocker": "the plan asks for something engine A cannot do (action, place, character) or is invalid"
+  },
+  {
+   "id": "voice",
+   "cmd": "test -f films/pipe_2d/voice.mp3",
+   "needs": [
+    "films/pipe_2d/voice.mp3"
+   ],
+   "blocker": "the owner records the voice (ElevenLabs) and puts the mp3 here; a synthetic stand-in is only for labelled test content"
+  },
+  {
+   "id": "align",
+   "cmd": "python3 tools/audio/align_words.py --script films/pipe_2d/script_en.txt --voice films/pipe_2d/voice.mp3 --out {run_dir}/words.json && node tools/story/line_times.mjs films/pipe_2d/story.json {run_dir}/words.json --lang en --plan films/pipe_2d/plan.json --out {run_dir}/line_times.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass",
+   "blocker": "the aligned words do not match the script, or a line is spoken outside its shot: fix the script/voice or retime the plan"
+  },
+  {
+   "id": "timeline",
+   "cmd": "node tools/engines/timeline_2d.mjs films/pipe_2d/story.json {run_dir}/words.json {run_dir}/a --lang en && python3 tools/audio/envelope.py films/pipe_2d/voice.mp3 {run_dir}/a/env30.json",
+   "blocker": "the aligned words do not match the story"
+  },
+  {
+   "id": "preview",
+   "cmd": "cd src && for t in $(echo 1,3,6 | tr ',' ' '); do PLAN_FILE=films/pipe_2d/plan.json PRODUCTION_FILE=productions/pipe_2d.json python3 engine.py story_plan ../{run_dir}/a --still $t ../{run_dir}/a/still_$t.png || exit 1; done && cd .. && python3 tools/quality/still_gate.py {run_dir}/a --min-count 1",
+   "blocker": "engine A failed on a still: read the traceback"
+  },
+  {
+   "id": "render",
+   "cmd": "mkdir -p {run_dir}/render && cd src && PLAN_FILE=films/pipe_2d/plan.json PRODUCTION_FILE=productions/pipe_2d.json python3 engine.py story_plan ../{run_dir}/a ../{run_dir}/render/silent.mp4",
+   "retry": {
+    "max": 1
+   },
+   "blocker": "engine A render failed (engine A renders on this machine: 2 cores, slow; the 20-part GitHub split is not available for it)"
+  },
+  {
+   "id": "mix",
+   "cmd": "python3 tools/audio/final_mix.py {run_dir}/render/silent.mp4 films/pipe_2d/voice.mp3 {run_dir}/final.mp4 --captions {run_dir}/captions.ass"
+  },
+  {
+   "id": "qc",
+   "cmd": "python3 tools/qc/qc_gate.py {run_dir}/final.mp4"
+  },
+  {
+   "id": "record",
+   "cmd": "node tools/orchestrate/record.mjs pipe_2d {run_dir} && node tools/produce/deliver.mjs pipe_2d {run_dir}"
+  }
+ ]
+}

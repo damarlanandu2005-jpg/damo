@@ -1,4 +1,4 @@
-// node shoot.mjs --still t,t OUTDIR | --range A B out.mp4 | --check
+// node shoot.mjs --still t,t OUTDIR | --range A B out.mp4 | --check | --describe out.json
 import { createRequire } from 'module';
 import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process';
 const require = createRequire(import.meta.url);
@@ -30,6 +30,7 @@ for (let i = 0; !(await page.evaluate('window.ready === true')); i++) { if (fail
 const shot = async t => Buffer.from((await page.evaluate(t => window.shot(t), t)).split(',')[1], 'base64');
 const [mode, a, b, c] = process.argv.slice(2), t0 = Date.now();
 if (mode === '--check') console.log(JSON.stringify(await page.evaluate(() => window.check())));
+else if (mode === '--describe') { fs.writeFileSync(a, JSON.stringify(await page.evaluate(() => window.describe()), null, 1)); console.log('described ->', a); }
 else if (mode === '--still') { fs.mkdirSync(b, { recursive: true }); for (const t of a.split(',')) fs.writeFileSync(`${b}/s_${t}.jpg`, await shot(+t)); console.log('ms per frame', (Date.now() - t0) / a.split(',').length); }
 else {
   const end = await page.evaluate('window.END'), f0 = Math.round(+a * 30), f1 = Math.round(Math.min(+b, end) * 30);

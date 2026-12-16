@@ -1,0 +1,29 @@
+{
+ "id": "pipe_2d",
+ "lines": [
+  {
+   "n": 1,
+   "id": "L01",
+   "speaker": "narrator",
+   "dialogue": false,
+   "words_en": 5,
+   "words_te": 0
+  },
+  {
+   "n": 2,
+   "id": "L02",
+   "speaker": "mani",
+   "dialogue": true,
+   "words_en": 3,
+   "words_te": 1
+  },
+  {
+   "n": 3,
+   "id": "L03",
+   "speaker": "narrator",
+   "dialogue": false,
+   "words_en": 3,
+   "words_te": 0
+  }
+ ]
+}

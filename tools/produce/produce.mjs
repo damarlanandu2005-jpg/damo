@@ -30,7 +30,7 @@ export function check(id, root = ROOT) {
   const req = []; let plan = null; if (p.plan && existsSync(join(root, p.plan))) plan = rj(p.plan, root);
   if (story && ch) for (const [key, aid] of Object.entries(story.cast ?? {})) {
     if (/_person$/.test(aid) && ch.library_character && aid !== ch.library_character) E.push(`cast "${key}" uses ${aid}, but channel ${p.channel} uses the character ${ch.library_character} (one scene works for either channel: swap the cast, not the plan)`);
-    const used = plan?.assets?.find((a) => a.id === aid); if (plan && !used) E.push(`cast "${key}" (${aid}) is not in the plan's assets`);
+    const used = plan?.assets?.find((a) => a.id === aid); if (plan && !used && p.engine === 'film3d') E.push(`cast "${key}" (${aid}) is not in the plan's assets`);
   }
   for (const a of plan?.assets ?? []) { const s = assetStatus(a.id, a.version, root); req.push({as: a.as, id: a.id, version: a.version, ...s}); if (s.state !== 'ready') E.push(`asset ${a.id}@${a.version}: ${s.state}: ${s.why}`); }
   info.assets = req; p.plan_assets = plan?.assets ?? [];

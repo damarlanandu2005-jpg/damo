@@ -1,0 +1,14 @@
+{
+  "id": "pipe_2d",
+  "title": "Two friends on the street (engine A adapter test)",
+  "language": "en",
+  "bilingual": false,
+  "header": "TEST CONTENT, not for upload.",
+  "cast": {"mani": "mani_person", "friend": "mani_person"},
+  "twist": [],
+  "lines": [
+    {"id": "L01", "speaker": "narrator", "dialogue": false, "en": "Mani walked down the street."},
+    {"id": "L02", "speaker": "mani", "dialogue": true, "en": "Hello my friend!", "te": "హలో"},
+    {"id": "L03", "speaker": "narrator", "dialogue": false, "en": "They both laughed."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "note": "Engine A (2D Python) capabilities as seen from a shot plan. Places are scenes6.py functions; actions map to (expression, arms) of render.py/engine.py; an action not listed here is NOT supported by python2d and the plan compat check says so. Projection: world x (m) -> 360 + 80*(x - look.x) px; depth z (m) lowers and shrinks the actor.",
+  "places": {"street": "street", "kitchen": "kitchen", "veranda": "veranda", "office": "office", "watch_shop": "watch_shop", "hospital": "hospital", "macro_table": "macro_table"},
+  "modes": ["day", "dawn", "dusk", "gold", "night"],
+  "actions": {
+    "idle": ["neutral", "down"], "talk": ["neutral", "down"], "wave": ["grin", "wave"], "namaste": ["grin", "clutch"], "point": ["neutral", "point"],
+    "cheer": ["cheer", "cheer"], "jumpshock": ["shock", "panic"], "scared": ["panic", "panic"], "angry": ["determined", "hips"], "cry": ["sad", "down"],
+    "laugh": ["cheer", "hips"], "think": ["confused", "cross"], "shrug": ["neutral", "shrug"], "hips": ["neutral", "hips"], "folded": ["neutral", "cross"],
+    "beg": ["beg", "beg"], "shy": ["sad", "cross"], "give": ["neutral", "reach"], "offer": ["neutral", "reach"], "hold": ["neutral", "carry"],
+    "holdboth": ["neutral", "carry"], "carry": ["neutral", "carry"], "walk": ["neutral", "down"], "run": ["worry", "down"]
+  },
+  "moving_actions": ["walk", "run"],
+  "frame": {"w": 720, "h": 1280, "floor_y": 1215, "px_per_m": 80, "base_h": 780}
+}

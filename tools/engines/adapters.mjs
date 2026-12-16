@@ -24,7 +24,7 @@ const film3d = {
   stages(p) {
     const glueArgs = (p.plan_assets ?? []).map((a) => `${a.id}@${a.version}`).join(' '), glue = `films/${p.id}/library_glue.js`;
     return [
-      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story} --gate`, blocker: 'fix the story file or the script gate FAIL lines'},
+      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
       {id: 'plan', cmd: `node tools/plan/validate_plan.mjs ${p.plan}`, blocker: 'fix the shot plan or finish the 3-round checks of its assets/scene/shots/camera'},
       {id: 'assets', cmd: (p.plan_assets ?? []).map((a) => `node tools/checks/tracker.mjs gate asset ${a.id} && node tools/quality/auto_approve.mjs ${a.id} ${a.version}`).join(' && ') || 'true', blocker: 'an asset has no complete fresh 3-round record or approval: node tools/checks/review_bundle.mjs prepare <id>'},
       {id: 'glue', cmd: `node tools/library/project_glue.mjs --check ${glue} ${glueArgs}`, retry: {max: 1, repair: `node tools/library/project_glue.mjs ${glue} ${glueArgs}`}, blocker: 'an asset is not approved for production'},
@@ -34,30 +34,46 @@ const film3d = {
   },
 };
 const python2d = {
-  status: 'adapter only: generates the documented src/ commands; not run in this phase',
-  check: (p) => [!p.story_module && 'python2d needs "story_module" (src/story_wNN.py, the engine A story module name)', p.story_module && !have(`src/${p.story_module}.py`) && `src/${p.story_module}.py is missing`].filter(Boolean),
+  status: 'executed: the generic plan-driven story module src/story_plan.py ran inside engine A (single still, unit test tools/engines/engine2d_test.sh); no video rendered in this phase',
+  check: (p) => [!p.plan && 'python2d needs "plan" (schema 2, engine python2d)', p.plan && !have(p.plan) && `plan file ${p.plan} is missing`, !p.cast_2d && 'python2d needs "cast_2d" (plan actor name -> engine A character spec)', !have('src/story_plan.py') && 'src/story_plan.py is missing'].filter(Boolean),
   stages(p) {
-    const m = p.story_module, voice = p.voice ?? `films/${p.id}/voice.mp3`, wd = '{run_dir}/a';
+    const [vo, al, mx, qc] = audioStages(p), env = `PLAN_FILE=${p.plan} PRODUCTION_FILE=productions/${p.id}.json`, wd = '{run_dir}/a', times = p.preview_times ?? '1,3,6', voice = p.voice ?? `films/${p.id}/voice.mp3`;
     return [
-      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story} --gate`},
-      {id: 'voice', cmd: `test -f ${voice}`, needs: [voice], blocker: 'the owner records the voice in ElevenLabs'},
-      {id: 'align', cmd: `mkdir -p ${wd} && cd src && STORY=${m} python3 align_el.py ../${voice} ../${wd}`, blocker: 'align_el.py failed: check the script lines against the recording'},
-      ...(p.bilingual ? [{id: 'bilingual', cmd: `cd src && python3 te_split.py ../${wd} && python3 bilingual_fit.py ../${wd}`}] : []),
-      {id: 'mix', cmd: `cd src && python3 mix_gen.py ${m} ../${wd}`},
-      {id: 'render', cmd: `cd src && python3 engine.py ${m} ../${wd} ../{run_dir}/final.mp4`, retry: {max: 1}, blocker: 'engine A render failed'},
-      {id: 'qc', cmd: 'python3 src/qc_gate.py {run_dir}/final.mp4'}, recordStage(p)];
+      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
+      {id: 'plan', cmd: `node tools/plan/validate_plan.mjs ${p.plan} --engine python2d --production productions/${p.id}.json`, blocker: 'the plan asks for something engine A cannot do (action, place, character) or is invalid'},
+      vo, al,
+      {id: 'timeline', cmd: `node tools/engines/timeline_2d.mjs ${p.story} {run_dir}/words.json ${wd} --lang ${p.lang ?? 'en'} && python3 tools/audio/envelope.py ${voice} ${wd}/env30.json`, blocker: 'the aligned words do not match the story'},
+      {id: 'preview', cmd: `cd src && for t in $(echo ${times} | tr ',' ' '); do ${env} python3 engine.py ${p.story_module ?? 'story_plan'} ../${wd} --still $t ../${wd}/still_$t.png || exit 1; done && cd .. && python3 tools/quality/still_gate.py ${wd} --min-count 1`, blocker: 'engine A failed on a still: read the traceback'},
+      {id: 'render', cmd: `mkdir -p {run_dir}/render && cd src && ${env} python3 engine.py ${p.story_module ?? 'story_plan'} ../${wd} ../{run_dir}/render/silent.mp4`, retry: {max: 1}, blocker: 'engine A render failed (engine A renders on this machine: 2 cores, slow; the 20-part GitHub split is not available for it)'},
+      mx, qc, recordStage(p)];
   },
 };
 const live3d = {
-  status: 'adapter only: generates the documented shoot.mjs / workflow commands; not run in this phase',
-  check: (p) => [!have('src/live3d/shoot.mjs') && 'src/live3d/shoot.mjs is missing'].filter(Boolean),
+  status: 'executed (partly): shoot.mjs --check, --describe and the plan extraction ran inside engine C here; inputs generator unit-tested; the 20-part w26-live render is dispatched by gh_workflow.mjs but was NOT run (no full renders this phase). A NEW live-3D story still needs its scenes written in src/live3d/film.js by hand (engine-owned).',
+  check: (p) => [!have('src/live3d/shoot.mjs') && 'src/live3d/shoot.mjs is missing', !have('.github/workflows/w26-live.yml') && 'the 20-part workflow w26-live.yml is missing'].filter(Boolean),
+  stages(p) {
+    const [vo, al, mx, qc] = audioStages(p), inp = 'src/live3d', voice = p.voice ?? `films/${p.id}/voice.mp3`;
+    return [
+      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
+      vo, al,
+      {id: 'inputs', cmd: `python3 tools/audio/envelope.py ${voice} {run_dir}/env30.json && node tools/engines/live3d_inputs.mjs ${p.story} {run_dir}/words.json {run_dir}/env30.json ${inp} --lang ${p.lang ?? 'te'}`, blocker: 'the aligned words do not match the story'},
+      {id: 'sets', cmd: `python3 ${inp}/record.py ${inp}/out/sets.json`},
+      {id: 'check3d', cmd: `cd ${inp} && node shoot.mjs --check | node -e "const b=JSON.parse(require('fs').readFileSync(0,'utf8'));if(b.length){console.log('furniture collisions:',JSON.stringify(b.slice(0,5)));process.exit(1)}console.log('no one stands inside furniture')"`, blocker: 'someone stands inside a piece of furniture (listed: time, room, who, position): fix the scene in film.js'},
+      {id: 'plan', cmd: `node tools/engines/live3d_plan.mjs {run_dir}/plan.json --id ${p.id} && node tools/plan/validate_plan.mjs {run_dir}/plan.json --engine live3d`, blocker: "the film's own shots/cameras break a plan rule (shot length, camera, safe frame)"},
+      {id: 'preview', cmd: `cd ${inp} && node shoot.mjs --still ${p.preview_times ?? '2,6,10'} ../../{run_dir}/stills && cd ../.. && python3 tools/quality/still_gate.py {run_dir}/stills`, blocker: 'look at the stills'},
+      {id: 'render', cmd: `node tools/orchestrate/gh_workflow.mjs w26-live ${p.branch ?? 'pipeline'} {run_dir}/render --branch w26-live-output --file w26_live.mp4`, retry: {max: 1}, blocker: 'the 20-part w26-live workflow failed (failed jobs are retried once inside the tool)'},
+      mx, qc, recordStage(p)];
+  },
+};
+const video3d = {
+  status: 'integrated for the shared render path: per-video Three.js folders render through the same 20-part render-project workflow (gh_render.mjs, regression-proven earlier on weaver3d); their shots and cameras live in each video\'s own main.js. Not re-run this phase.',
+  check: (p) => [!p.render_project && 'video3d needs "render_project" (projects/<name>.json of the per-video folder)', p.render_project && !have(`projects/${p.render_project}.json`) && `projects/${p.render_project}.json is missing`].filter(Boolean),
   stages(p) {
     return [
-      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story} --gate`},
-      {id: 'check3d', cmd: 'cd src/live3d && node shoot.mjs --check', blocker: 'live 3D self-check failed'},
-      {id: 'stills', cmd: `cd src/live3d && node shoot.mjs --still ${p.preview_times ?? '2,6,10'} ../../{run_dir}/stills`, blocker: 'look at the stills'},
-      {id: 'render', cmd: 'test -f {run_dir}/render/silent.mp4', needs: ['{run_dir}/render/silent.mp4'], blocker: 'live 3D renders on GitHub: dispatch .github/workflows/w26-render.yml (20 plate jobs + 20 animate jobs + join, output branch w26-output), then put the joined silent video at {run_dir}/render/silent.mp4 and continue with --from render'},
+      {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
+      ...(p.plan ? [{id: 'plan', cmd: `node tools/plan/validate_plan.mjs ${p.plan} --engine video3d`, blocker: "the recorded plan of the video's shots breaks a rule"}] : []),
+      {id: 'render', cmd: `node tools/orchestrate/gh_render.mjs ${p.render_project} ${p.branch ?? 'pipeline'} {run_dir}/render`, blocker: 'GitHub render failed or the film check flagged a defect'},
       ...audioStages(p), recordStage(p)];
   },
 };
-export const ENGINES = {film3d, python2d, live3d};
+export const ENGINES = {film3d, python2d, live3d, video3d};

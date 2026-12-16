@@ -660,4 +660,12 @@ window.check = () => {
   }
   ren.render = quiet; return bad;
 };
+// describe: the film's own shots and cameras as plain data (used by tools/engines/live3d_plan.mjs to record them in a shot plan; changes nothing in the picture)
+window.describe = () => {
+  const quiet = ren.render.bind(ren); ren.render = () => {}; const out = [], at = T => { frame(T); const f = new THREE.Vector3(); cam.getWorldDirection(f); const r = v => +v.toFixed(2); return { pos: [r(cam.position.x), r(cam.position.y), r(cam.position.z)], look: [r(cam.position.x + 3 * f.x), r(cam.position.y + 3 * f.y), r(cam.position.z + 3 * f.z)] }; };
+  let last = -1, startT = 0; const marks = [];
+  for (let f = 0; f <= END * FPS; f++) { const T = f / FPS, { t, hold } = clock(T); if (hold) continue; let i = SCENES.length - 1; while (SCENES[i][0] > t) i--; if (i !== last) { marks.push({ i, T }); last = i; } }
+  marks.forEach((m, k) => { const T0 = m.T, T1 = (marks[k + 1]?.T ?? END) - 1 / FPS; const from = at(T0 + 1 / FPS); const actors = walkers.map(w => ({ as: w.who, pos: [+w.x.toFixed(2), 0, +w.d.toFixed(2)] })); out.push({ id: 'sc' + (m.i + 1), start: +T0.toFixed(2), end: +(T1 + 1 / FPS).toFixed(2), camera: { from, to: at(T1) }, actors }); });
+  ren.render = quiet; return { fps: FPS, end: END, shots: out, holds: HOLDS.map(h => ({ t: h.t, dur: h.dur, who: h.who })) };
+};
 window.ready = true;
