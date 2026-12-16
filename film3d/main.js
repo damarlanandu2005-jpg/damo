@@ -11,14 +11,19 @@ const STYLE = styleJson, LIGHT = STYLE.light[plan.world.light];   // light, shad
 scene.add(new THREE.HemisphereLight(...LIGHT.hemi)); const sun = new THREE.DirectionalLight(LIGHT.sun[0], LIGHT.sun[1]); sun.position.set(...LIGHT.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(styleJson.shadow.map, styleJson.shadow.map); sun.shadow.normalBias = styleJson.shadow.normalBias;
 Object.assign(sun.shadow.camera, styleJson.shadow.box); scene.add(sun);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({color: plan.world.floor})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); inst[a.as] = o; }
+const inst = {}; for (const a of plan.assets) { const o = get(a.id, a.version)({}); o.object.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); o.object.visible = false; scene.add(o.object); o.assetId = a.id; o.asName = a.as; inst[a.as] = o; }
+// environment kits: a plan.assets entry whose id is a library kit; the scene's `environment` names it, `details` lists which of its ambient details are on in that scene
+const kitOf = (envId) => Object.values(inst).find((o) => o.assetId === envId);
+const sceneOfShot = (id) => (plan.scenes ?? []).find((sc) => (sc.shots ?? []).includes(id));
 const cam = new THREE.PerspectiveCamera(styleJson.camera.fov, W / H, styleJson.camera.near, styleJson.camera.far), V = (a) => new THREE.Vector3(...a), ease = (k) => k * k * (3 - 2 * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const TOTAL = Math.round(plan.shots[plan.shots.length - 1].end * FPS);
 window.TOTAL = TOTAL; window.FPS = FPS;
 window.frame = (t) => {
   const sh = plan.shots.find((s) => t >= s.start && t < s.end) ?? plan.shots[plan.shots.length - 1], k = Math.min(1, Math.max(0, (t - sh.start) / (sh.end - sh.start))), e = ease(k);
   const c = sh.camera; cam.position.copy(V(lerp(c.from.pos, c.to.pos, e))); cam.lookAt(V(lerp(c.from.look, c.to.look, e))); cam.updateMatrixWorld(true);
-  const used = new Set();
+  const used = new Set(), sc = sceneOfShot(sh.id), kit = sc?.environment ? kitOf(sc.environment) : null;
+  if (kit) { kit.object.visible = true; used.add(kit.asName); kit.setDetails?.(sc.details ?? []); kit.update(t - sh.start, cam); }
+  floor.position.y = kit ? -0.03 : 0;   // the kit has its own floor; the wide ground stays as the world outside the cut-away room
   for (const ac of sh.actors) {
     const o = inst[ac.as]; used.add(ac.as); o.object.visible = true;
     const p = ac.move ? lerp(ac.pos, ac.move.to, k) : ac.pos; o.object.position.set(...p);

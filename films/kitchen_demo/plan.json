@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "id": "kitchen_demo",
+ "fps": 24,
+ "size": [
+  1080,
+  1920
+ ],
+ "assets": [
+  {
+   "as": "mani",
+   "id": "mani_person",
+   "version": 2
+  },
+  {
+   "as": "kitchen",
+   "id": "kitchen_room",
+   "version": 1
+  }
+ ],
+ "world": {
+  "sky": "#cfe3f4",
+  "floor": "#c9b48a",
+  "light": "day"
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 3,
+   "camera": {
+    "from": {
+     "pos": [
+      -0.2,
+      2.2,
+      9.2
+     ],
+     "look": [
+      0.2,
+      1.2,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.1,
+      2.2,
+      8.8
+     ],
+     "look": [
+      0.2,
+      1.2,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      -0.5,
+      0,
+      1.4
+     ],
+     "move": {
+      "to": [
+       0.5,
+       0,
+       1.5
+      ]
+     },
+     "actions": [
+      {
+       "at": 0,
+       "name": "walk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 3,
+   "end": 6,
+   "camera": {
+    "from": {
+     "pos": [
+      0.6,
+      2.0,
+      8.4
+     ],
+     "look": [
+      0.4,
+      1.1,
+      0
+     ]
+    },
+    "to": {
+     "pos": [
+      0.4,
+      1.9,
+      8.0
+     ],
+     "look": [
+      0.4,
+      1.1,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "as": "mani",
+     "pos": [
+      0.5,
+      0,
+      1.5
+     ],
+     "actions": [
+      {
+       "at": 0,
+       "name": "wave"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "place": "a small kitchen",
+   "environment": "kitchen_room",
+   "shots": [
+    "s1",
+    "s2"
+   ],
+   "details": [
+    "stove_burn",
+    "lantern_flicker",
+    "curtain_sway",
+    "wall_calendar",
+    "floor_mat"
+   ],
+   "jokes": [
+    "the pot on the stove lid keeps rattling as if it wants to say something"
+   ]
+  }
+ ]
+}

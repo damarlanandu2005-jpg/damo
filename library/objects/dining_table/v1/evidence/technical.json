@@ -1,0 +1,194 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        1.95,
+        0.97,
+        1.28
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        42.32,
+        39.56,
+        40.54,
+        43.55,
+        44.85,
+        24.18,
+        54.67,
+        47.98,
+        41.7,
+        41.7,
+        41.72,
+        41.72
+      ]
+    },
+    "night": {
+      "size": [
+        1.95,
+        0.97,
+        1.28
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        11.7,
+        16.52,
+        11.44,
+        12.88,
+        32.36,
+        14.88,
+        32.57,
+        20.63,
+        30.46,
+        30.47,
+        30.46,
+        30.45
+      ]
+    },
+    "warm": {
+      "size": [
+        1.95,
+        0.97,
+        1.28
+      ],
+      "minY": 0,
+      "floating": [],
+      "cell_stddev": [
+        47.49,
+        18.91,
+        49.22,
+        37.73,
+        39.48,
+        24.99,
+        52.78,
+        31.25,
+        33.65,
+        33.65,
+        33.66,
+        33.66
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "rattle",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 13
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 12,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-16T02:39:26.026Z",
+    "repo_commit": "51a632a7d7fe047e4888e9078739de49a81bc825",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "9dce8ea16177"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          1.95,
+          0.97,
+          1.28
+        ],
+        "allowed": {
+          "min": [
+            1,
+            0.7,
+            0.6
+          ],
+          "max": [
+            2.4,
+            1.05,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 24.18,
+        "night": 11.44,
+        "warm": 18.91
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 31.24
+    },
+    {
+      "name": "movement:rattle:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:rattle:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:rattle:changes_nodes",
+      "pass": true,
+      "value": 13
+    },
+    {
+      "name": "movement:rattle:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

@@ -602,12 +602,28 @@
    "capability": "World with near/middle/far layers, real rooms with furniture and wall/floor detail",
    "kind": "code",
    "pipeline": true,
-   "implementation": [],
-   "orchestrator": [],
-   "status": "Missing",
-   "remaining": "The shared film page has a sky colour, a flat floor and library assets only. No room, wall, furniture, building or environment builder exists; kits are scaffolding. Needed: environment kits (first: one kitchen kit) built and 3-round checked",
+   "implementation": [
+    {
+     "file": "assets3d/painted/rooms.js",
+     "what": "room kit builder"
+    },
+    {
+     "file": "film3d/main.js",
+     "what": "builds the scene's environment kit per shot"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "In progress",
+   "remaining": "Rooms exist and are used through the shared film page (kitchen_room, bedroom_room: cut-away rooms with furniture and wall/floor detail, validated, 3-round approved, one focused still rendered). Still missing: a near/middle/far layer builder and outdoor environments (street, village, shop); only rooms are built.",
    "dependency": "library kits",
-   "evidence": []
+   "evidence": [
+    "node tools/plan/environment_test.mjs"
+   ]
   },
   {
    "id": "LK-04",
@@ -698,12 +714,24 @@
    "capability": "2+ things moving in every shot, 3 details only this place would have, 1-2 small jokes",
    "kind": "code",
    "pipeline": true,
-   "implementation": [],
-   "orchestrator": [],
-   "status": "Missing",
-   "remaining": "No richness check or generator exists",
+   "implementation": [
+    {
+     "file": "tools/plan/environment_rules.mjs",
+     "what": "details, moving things, jokes"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "The check covers scenes whose environment is a library kit (film3d plans: error; engine-authored plans: warning). No generator proposes details or jokes automatically; the planner writes them.",
    "dependency": "environment kits",
-   "evidence": []
+   "evidence": [
+    "node tools/plan/environment_test.mjs"
+   ]
   },
   {
    "id": "LK-08",
@@ -1065,19 +1093,28 @@
     {
      "file": "tools/engines/adapters.mjs",
      "what": "live3d adapter: shoot.mjs --check"
+    },
+    {
+     "file": "tools/plan/environment_rules.mjs",
+     "what": "bounds, solids, camera"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
      "contains": "shoot.mjs --check"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
     }
    ],
-   "status": "In progress",
-   "remaining": "Actor-vs-actor overlap is checked. Furniture and walls are not in plans yet (no environment kit); live3d --check is only generated, not run here",
+   "status": "Integrated",
+   "remaining": "Actor-vs-actor overlap, actors against room bounds and furniture solids, and camera against the cut-away walls are checked for film3d kit scenes. Per-video three.js folders and python2d are not covered by furniture checks; live3d --check ran once on the real film (3 collisions found, not fixed).",
    "dependency": "environment kits",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/plan/validate_plan_test.mjs",
+    "node tools/plan/environment_test.mjs"
    ]
   },
   {
@@ -1229,7 +1266,7 @@
    ],
    "orchestrator": [],
    "status": "In progress",
-   "remaining": "Objects and one style exist; kits are scaffolding only; scenes are plan scenes, not library entries",
+   "remaining": "Characters, animals, objects (incl. 7 furniture pieces), kits (kitchen_room, bedroom_room), materials and styles have content. Effects and sounds are still empty scaffolding; scenes are plan scenes, not library entries.",
    "dependency": "",
    "evidence": [
     "node tools/library/categories_test.mjs"
@@ -1258,13 +1295,23 @@
     {
      "file": "library/materials/README.md",
      "what": "scaffolding"
+    },
+    {
+     "file": "assets3d/painted/materials.js",
+     "what": "named painted materials"
+    },
+    {
+     "file": "library/materials/damo_painted/v1/adapter.js",
+     "what": "sample board"
     }
    ],
    "orchestrator": [],
-   "status": "Missing",
-   "remaining": "Painted materials still live inside assets3d/painted/pkit.js; library/materials is empty scaffolding",
+   "status": "Implemented",
+   "remaining": "Furniture and kits take every material from the library entry damo_painted (assets3d/painted/materials.js). The older animals, boulder and tea_stall still keep their painted materials inline (pkit.js) and have not been moved; no unit test for the sample board beyond the 3-round review.",
    "dependency": "",
-   "evidence": []
+   "evidence": [
+    "node tools/library/categories_test.mjs"
+   ]
   },
   {
    "id": "LB-04",
@@ -1838,7 +1885,7 @@
     }
    ],
    "status": "In progress",
-   "remaining": "Structure exists; only characters, animals, 3 objects and 1 style have content. Environments, furniture, building elements, kits, effects, sounds, materials are empty",
+   "remaining": "Environments (2 rooms), furniture (7 objects), kits, materials, characters, animals, styles have content. Building elements, outdoor environments, effects and sounds are empty.",
    "dependency": "",
    "evidence": [
     "node tools/library/categories_test.mjs"
@@ -1965,10 +2012,11 @@
     }
    ],
    "status": "In progress",
-   "remaining": "No environment/furniture placement, no automatic follow-camera, no continuity check across shots",
+   "remaining": "Placement inside environments (bounds, furniture, camera outside walls) is now validated. No automatic follow-camera and no continuity check across shots.",
    "dependency": "",
    "evidence": [
-    "node tools/plan/validate_plan_test.mjs"
+    "node tools/plan/validate_plan_test.mjs",
+    "node tools/plan/environment_test.mjs"
    ]
   },
   {

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "id": "dining_table",
+  "category": "object",
+  "name": "Dining table (painted wood, plate with bowl, jug; rattles)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-16",
+    "repo_commit": "51a632a7d7fe047e4888e9078739de49a81bc825",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "assets3d/painted/furniture_b.js",
+        "sha256": "86f147cb22277067c31be6b147bc5ee8097380d0b95d544bba7f331ef3843978",
+        "last_commit": "",
+        "export": "diningTable2"
+      },
+      {
+        "path": "assets3d/painted/pkit.js",
+        "sha256": "2f6a1382161c083f92e5a28bd29e646785cc5534640f4433979107f45abec9d9",
+        "last_commit": "b2fbbb5",
+        "export": "painted kit"
+      },
+      {
+        "path": "assets3d/painted/materials.js",
+        "sha256": "37926b26f2b6ed40e436efcac6e108c983abaa3b3180971642e743a08d7d07cc",
+        "last_commit": "",
+        "export": "mat"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "object",
+    "units": "metres, stands on y=0, front +z",
+    "size_m": {
+      "min": [
+        1,
+        0.7,
+        0.6
+      ],
+      "max": [
+        2.4,
+        1.05,
+        1.6
+      ]
+    },
+    "floor_contact": "mesh",
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "rattle",
+      "kind": "pose",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_changed_nodes": 1
+    }
+  ],
+  "rules": {
+    "material": "shared painted materials (assets3d/painted/materials.js)",
+    "light": "lit by sun and sky like every prop; own soft contact shadow",
+    "physics": "static unless an action is listed",
+    "sound": "(not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 12,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T02:39:26.026Z",
+        "repo_commit": "51a632a7d7fe047e4888e9078739de49a81bc825",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "furniture",
+    "room",
+    "painted",
+    "table",
+    "kitchen"
+  ]
+}

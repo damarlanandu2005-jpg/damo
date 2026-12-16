@@ -11,6 +11,7 @@ import {findException} from '../checks/exceptions.mjs';
 import {check as schemaCheck} from './schema_check.mjs';
 import {planSubjects} from './subjects.mjs';
 import {engineCompat} from '../engines/compat.mjs';
+import {checkEnvironments} from './environment_rules.mjs';
 const THREE = createRequire(join(ROOT, 'tools/library/package.json'))('three');
 const num3 = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 const SAFE = {left: 0.04, right: 0.88, top: 0.04, bottom: 0.78};   // Shorts app covers the bottom fifth and a strip on the right (blueprint 01_look.md)
@@ -96,6 +97,7 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     let rec = null; try { rec = loadRecord(kind, plan.id, root); } catch {} const st = rec?.rounds ? recState(rec, subj[kind]) : null;
     if (!st || !st.ok) (lenient ? warn : err)(`${kind} records for plan ${plan.id}: no complete, fresh 3-round record (${st ? st.reasons.join('; ') : 'none'}); review them (tools/checks/review_plan.mjs) or set validation.${kind}_records false`);
   }
+  { const r = checkEnvironments(plan, assets); E.push(...r.errors); W.push(...r.warnings); }   // environment kits: bounds, solids, camera, scene richness
   return {errors: E, warnings: W};
 }
 if (resolve(process.argv[1] ?? '') === resolve(new URL(import.meta.url).pathname)) {

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "dining_table",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for dining_table@1:2bcd103fc385e84b11c048969ec621c0b24527dbd723af3c436090883f1b433e; reviewers: independent-review-dining_table-v1; tracker record sha 51e90fbdf065c3cd",
+  "manifest_sha256": "2bcd103fc385e84b11c048969ec621c0b24527dbd723af3c436090883f1b433e"
+}

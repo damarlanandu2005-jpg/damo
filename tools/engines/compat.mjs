@@ -12,7 +12,7 @@ export function engineCompat(plan, engine, prod = {}, root = ROOT) {
   if (plan.engine && plan.engine !== engine) E.push(`plan is written for engine "${plan.engine}", production uses "${engine}"`);
   if (engine === 'film3d') {
     for (const a of acts(plan)) if (!ACTIONS44.includes(a.name)) E.push(`film3d: shot ${a.shot} ${a.as}: unknown action "${a.name}" (the 44 shared names)`);
-    const envs = environments(root); for (const sc of plan.scenes ?? []) if (sc.environment && !envs.includes(sc.environment)) E.push(`film3d: scene ${sc.id}: environment "${sc.environment}" is not a library kit (${envs.join(', ') || 'none built'})`);
+    const envs = environments(root); for (const sc of plan.scenes ?? []) if (sc.environment && envs.includes(sc.environment) && !(plan.assets ?? []).some((a) => a.id === sc.environment)) E.push(`film3d: scene ${sc.id}: environment "${sc.environment}" must also be listed in plan.assets (so it is retrieved, approved and put in the glue)`); for (const sc of plan.scenes ?? []) if (sc.environment && !envs.includes(sc.environment)) E.push(`film3d: scene ${sc.id}: environment "${sc.environment}" is not a library kit (${envs.join(', ') || 'none built'})`);
   } else if (engine === 'python2d') {
     const M = JSON.parse(readFileSync(join(root, 'src/plan2d_map.json'), 'utf8'));
     for (const a of acts(plan)) if (!(a.name in M.actions)) E.push(`python2d: shot ${a.shot} ${a.as}: action "${a.name}" is not supported by engine A (supported: ${Object.keys(M.actions).join(', ')})`);

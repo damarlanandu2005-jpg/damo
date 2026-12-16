@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "chair_wood",
+ "subject": "chair_wood@1:1749d18b2d8df4b26ef9ef47db4c6f1dea7141726f170fa0244cf9791c20f876",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-chair_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_day.jpg",
+      "sha256": "67b2d4f1b6da59c9725489823e106e1af9e8b8ac642fbe10a1479201f53a939b"
+     },
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_night.jpg",
+      "sha256": "83e817cb5ac78add46968bbd90dde08166c87f47b00a5b1c1fee6a0fa432590e"
+     },
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_warm.jpg",
+      "sha256": "692c23971ac6f3aed128a0033d910347c5e8dcbb4fdbb05a7ca24e78e7eb7361"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Cushion is a thin pad."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Plain wood."
+     }
+    ],
+    "note": "Ladder-back chair recognisable from every angle; no seams; lights differ. | doubts: Whether pull_out means chair from a table; frames are sparse. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.663Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-chair_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_day.jpg",
+      "sha256": "67b2d4f1b6da59c9725489823e106e1af9e8b8ac642fbe10a1479201f53a939b"
+     },
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_night.jpg",
+      "sha256": "83e817cb5ac78add46968bbd90dde08166c87f47b00a5b1c1fee6a0fa432590e"
+     },
+     {
+      "path": "library/objects/chair_wood/v1/evidence/sheet_warm.jpg",
+      "sha256": "692c23971ac6f3aed128a0033d910347c5e8dcbb4fdbb05a7ca24e78e7eb7361"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Low-eye shadow faint."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Close-detail crops legs."
+     }
+    ],
+    "note": "Believable next to the man; contact shadows; nothing floating or sunk. | doubts: Whether pull_out means chair from a table; frames are sparse. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.665Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-chair_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/chair_wood/v1/evidence/movement_day.jpg",
+      "sha256": "f96d3581f812cd93ac3cfd711191682d9a54aeed148eb6e78bdee338370333fc"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Pull-out is a slide and turn of the whole chair."
+     }
+    ],
+    "note": "Chair slides and turns toward the camera with its shadow; legs stay on floor; constant shape. | doubts: Whether pull_out means chair from a table; frames are sparse. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.666Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "chair_wood@1:7fa656b4b7362c3da04a7d75d5ed8af1d2c79e8847cd7576f1cd0db0f5a0cfd9",
+   "date": "2026-12-16T02:41:52.662Z"
+  }
+ ]
+}

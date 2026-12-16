@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "bed_cot",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for bed_cot@1:b29cc22d99319ca2218243b2bfb4191c56f3902a5bf3aed408f412aa4291182b; reviewers: independent-review-bed_cot-v1; tracker record sha 18330faf611738d0",
+  "manifest_sha256": "b29cc22d99319ca2218243b2bfb4191c56f3902a5bf3aed408f412aa4291182b"
+}

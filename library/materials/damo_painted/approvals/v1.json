@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "damo_painted",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for damo_painted@1:004c0c7740525e98d7b2a4b98896277d917c4d5fd34d4386261fcd02e2053823; reviewers: independent-review-damo_painted-v1; tracker record sha d5c286f28389e88d",
+  "manifest_sha256": "004c0c7740525e98d7b2a4b98896277d917c4d5fd34d4386261fcd02e2053823"
+}

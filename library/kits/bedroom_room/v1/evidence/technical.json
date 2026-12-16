@@ -1,0 +1,230 @@
+{
+  "reports": {
+    "day": {
+      "size": [
+        5.44,
+        2.72,
+        4.55
+      ],
+      "minY": -0.02,
+      "floating": [],
+      "cell_stddev": [
+        48.93,
+        33.37,
+        36.62,
+        42.06,
+        35.5,
+        26.36,
+        40.59,
+        43.22,
+        30.01,
+        30,
+        30.04,
+        30.03
+      ]
+    },
+    "night": {
+      "size": [
+        5.44,
+        2.72,
+        4.55
+      ],
+      "minY": -0.02,
+      "floating": [],
+      "cell_stddev": [
+        33.17,
+        33.53,
+        28.26,
+        30.53,
+        24,
+        13.31,
+        25.67,
+        37.14,
+        22.76,
+        22.77,
+        22.77,
+        22.75
+      ]
+    },
+    "warm": {
+      "size": [
+        5.44,
+        2.72,
+        4.55
+      ],
+      "minY": -0.02,
+      "floating": [],
+      "cell_stddev": [
+        49.3,
+        22.35,
+        39.08,
+        37.9,
+        35.01,
+        30.22,
+        42.22,
+        41.73,
+        29.09,
+        29.09,
+        29.1,
+        29.09
+      ]
+    }
+  },
+  "movement": [
+    {
+      "name": "ambient",
+      "kind": "time",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "door_open",
+      "kind": "pose",
+      "checks": [
+        {
+          "name": "finite_numbers",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "bbox_sane",
+          "pass": true,
+          "value": true
+        },
+        {
+          "name": "changes_nodes",
+          "pass": true,
+          "value": 9
+        },
+        {
+          "name": "reset_restores_rest",
+          "pass": true,
+          "value": true
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "checks_total": 15,
+  "checks_failed": 0,
+  "run": {
+    "date": "2026-12-16T02:43:12.375Z",
+    "repo_commit": "51a632a7d7fe047e4888e9078739de49a81bc825",
+    "chrome_args": "swiftshader (as the film renderers)",
+    "three": "0.187.0"
+  },
+  "checks": [
+    {
+      "name": "deterministic_render",
+      "pass": true,
+      "value": "63a8216a3a7f"
+    },
+    {
+      "name": "builds_and_renders_without_error",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "size_in_expected_range_m",
+      "pass": true,
+      "value": {
+        "size": [
+          5.44,
+          2.72,
+          4.55
+        ],
+        "allowed": {
+          "min": [
+            5,
+            2.5,
+            4
+          ],
+          "max": [
+            6.2,
+            3.4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "floor_contact_minY",
+      "pass": true,
+      "value": -0.02
+    },
+    {
+      "name": "no_floating_parts",
+      "pass": true,
+      "value": []
+    },
+    {
+      "name": "no_blank_cells_all_lights",
+      "pass": true,
+      "value": {
+        "day": 26.36,
+        "night": 13.31,
+        "warm": 22.35
+      }
+    },
+    {
+      "name": "movement_cells_not_blank",
+      "pass": true,
+      "value": 36.99
+    },
+    {
+      "name": "movement:ambient:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:ambient:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:ambient:changes_nodes",
+      "pass": true,
+      "value": 6
+    },
+    {
+      "name": "movement:door_open:finite_numbers",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:door_open:bbox_sane",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "movement:door_open:changes_nodes",
+      "pass": true,
+      "value": 9
+    },
+    {
+      "name": "movement:door_open:reset_restores_rest",
+      "pass": true,
+      "value": true
+    },
+    {
+      "name": "page_errors_during_movement",
+      "pass": true,
+      "value": []
+    }
+  ]
+}

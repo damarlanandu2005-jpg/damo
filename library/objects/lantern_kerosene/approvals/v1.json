@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "lantern_kerosene",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for lantern_kerosene@1:c88041152422c6921b850e568960edf1ce6028a8e8b47340c076e0446c175a2d; reviewers: independent-review-lantern_kerosene-v1; tracker record sha b33b5afc68455102",
+  "manifest_sha256": "c88041152422c6921b850e568960edf1ce6028a8e8b47340c076e0446c175a2d"
+}

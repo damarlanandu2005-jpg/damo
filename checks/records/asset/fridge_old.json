@@ -1,0 +1,129 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "fridge_old",
+ "subject": "fridge_old@1:bbea9e348d7a84ef4c88bea98ea37d9143c031d8e98ea81fb0ad968e3e473ce4",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-fridge_old-v1",
+    "evidence": [
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_day.jpg",
+      "sha256": "3f0bc1ea42fbfa80c9b7a5c4bf2c0d28659af9cd6b03b2857e6e85619a175954"
+     },
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_night.jpg",
+      "sha256": "936d8879dbf11b342fda491b51bd90063382f19cf662abe5739d5b73fc7ffaf4"
+     },
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_warm.jpg",
+      "sha256": "0ce6118a0a99f7b20ad908ed15bffb1513226aada3bee9d3107447a35164d0fb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Very plain model: a green box with one handle and a thin black seam line."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The seam line looks like a thin stripe that sticks out slightly past the door edge."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Side view is flat, back is a plain dark slab."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night light is very dark in the alone views."
+     }
+    ],
+    "note": "Clearly a tall green box with a vertical handle and door seam; a stranger would say refrigerator. Day, night and warm differ in tint and shadow. | doubts: Inside of the fridge not visible in any frame.; Contact sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.017Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-fridge_old-v1",
+    "evidence": [
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_day.jpg",
+      "sha256": "3f0bc1ea42fbfa80c9b7a5c4bf2c0d28659af9cd6b03b2857e6e85619a175954"
+     },
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_night.jpg",
+      "sha256": "936d8879dbf11b342fda491b51bd90063382f19cf662abe5739d5b73fc7ffaf4"
+     },
+     {
+      "path": "library/objects/fridge_old/v1/evidence/sheet_warm.jpg",
+      "sha256": "0ce6118a0a99f7b20ad908ed15bffb1513226aada3bee9d3107447a35164d0fb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Taller than the man and slim; stylised scale."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Perspective skew in low-eye view."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night close-up base edge hard to read."
+     }
+    ],
+    "note": "Base on the floor in every view with a contact shadow; shadows match the man's. | doubts: Inside of the fridge not visible in any frame.; Contact sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.020Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-fridge_old-v1",
+    "evidence": [
+     {
+      "path": "library/objects/fridge_old/v1/evidence/movement_day.jpg",
+      "sha256": "e130fa84d1a76081ea559d7032d689a0913761916989743f5e853ac7ad317e8a"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The opened door hides the cabinet front so the interior is never seen."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Door is a thin flat slab."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Black seam stays on the door as it opens."
+     }
+    ],
+    "note": "Smooth door swing from closed to wide open; body constant; no sliding. | doubts: Inside of the fridge not visible in any frame.; Contact sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.020Z"
+   }
+  ]
+ },
+ "repairs": []
+}

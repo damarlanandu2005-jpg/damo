@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kitchen_room",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for kitchen_room@1:c6e3c859baa2599fc004a6f089aa70b57c47c4580fbfee354196188a3c093bf6; reviewers: independent-review-kitchen_room-v1; tracker record sha 250cdf2e6bbdb47f",
+  "manifest_sha256": "c6e3c859baa2599fc004a6f089aa70b57c47c4580fbfee354196188a3c093bf6"
+}

@@ -52,7 +52,7 @@ function sheet(id, ver, light = 'day') {
   let sc = stage('alone', floor, S, D.floorAt, light); sc.add(D.make());
   [['front', 0, 8], ['three-quarter', 40, 18], ['side', 90, 6], ['back', 180, 12]].forEach(([l, az, el], i) => shot(sc, i, '1 ' + l, az, el, 1));
   sc = stage('world', floor, S + 4, D.floorAt, light); sc.add(D.make());
-  const man = person(MAN, idle, {facing: 0}); man.position.set(bb.min.x - 0.65, D.manY ?? D.floorAt ?? 0, Math.min(bb.max.z, mid.z + 0.3)); sc.add(man);
+  const man = person(MAN, idle, {facing: 0}); man.position.set(D.manPos ? D.manPos[0] : bb.min.x - 0.65, D.manY ?? D.floorAt ?? 0, D.manPos ? D.manPos[1] : Math.min(bb.max.z, mid.z + 0.3)); sc.add(man);
   const mid2 = mid.clone(); if (D.sceneLook === 'object') mid2.x -= 0.25; else { mid2.x -= 0.45; if (mid2.y < 0.8) mid2.y = 0.8; }
   shot(sc, 4, '2 beside man', 18, 12, 1.15, 0, mid2, sceneDist); shot(sc, 5, '2 far', -30, 14, 3, 0, mid2, sceneDist); shot(sc, 6, '2 low eye', 30, -4, 1.1, 0, mid2, sceneDist);
   shot(sc, 7, '2 close detail', D.detail?.[0] ?? 25, D.detail?.[1] ?? 14, D.detail?.[2] ?? 0.55, 0, D.detail?.[3] ? new THREE.Vector3(...D.detail[3]) : mid);
@@ -85,7 +85,7 @@ function movement(id, ver, light = 'day') {
       const s = snap(inst.object); snaps.push(s); if (!s.every(Number.isFinite)) finite = false;
       const bb = new THREE.Box3().setFromObject(inst.object), sz = bb.getSize(new THREE.Vector3()); if (![sz.x, sz.y, sz.z].every(Number.isFinite) || sz.length() > 3 * size0.length() + 0.5) bboxOK = false;
       if (m.kind !== 'canvas') { let ch2 = 0; const n1 = nodes(inst.object), n0 = rest0.snap; for (let i = 0; i < n1.length && i * 17 + 16 < n0.length; i++) { let dd = 0; for (let q = 0; q < 16; q++) dd = Math.max(dd, Math.abs(s[i * 17 + q] - n0[i * 17 + q])); if (dd > 1e-6) ch2++; if (q_disp(s, n0, i) > maxDisp) maxDisp = q_disp(s, n0, i); } changed = Math.max(changed, ch2); }
-      cam.position.set(mid.x + Math.sin(0.55) * d, Math.max(0.2, mid.y + d * 0.25), mid.z + Math.cos(0.55) * d); cam.lookAt(mid); cam.updateMatrixWorld();
+      cam.position.set(mid.x + Math.sin(E.card.meta.check?.moveAz ?? 0.55) * d, Math.max(0.2, mid.y + d * 0.25), mid.z + Math.cos(E.card.meta.check?.moveAz ?? 0.55) * d); cam.lookAt(mid); cam.updateMatrixWorld();
       renderer.setSize(cw, ch); renderer.render(sc, cam);
       const x = (k % cols) * cw, y = row * ch; c.drawImage(renderer.domElement, x, y, cw, ch); renderer.setSize(W, H);
       { const d = c.getImageData(x, y, cw, ch).data; let s1 = 0, s2 = 0, n = 0; for (let p = 0; p < d.length; p += 16) { const l = 0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2]; s1 += l; s2 += l * l; n++; } stds.push(Math.sqrt(Math.max(0, s2 / n - (s1 / n) ** 2))); } c.font = '13px sans-serif'; c.fillStyle = 'rgba(0,0,0,.65)'; const lab = `${m.name} t=${t}`; c.fillRect(x + 3, y + 3, c.measureText(lab).width + 8, 17); c.fillStyle = '#fff'; c.fillText(lab, x + 7, y + 16); c.strokeStyle = '#222'; c.strokeRect(x, y, cw, ch);

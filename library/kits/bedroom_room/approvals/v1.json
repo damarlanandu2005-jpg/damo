@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "bedroom_room",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for bedroom_room@1:f4555fa51bbe92d715c7dcb52e29c9f9b9c0a753c8d71030fe7090d09aba2b0b; reviewers: independent-review-bedroom_room-v1; tracker record sha 931c04ce0ea7b5d5",
+  "manifest_sha256": "f4555fa51bbe92d715c7dcb52e29c9f9b9c0a753c8d71030fe7090d09aba2b0b"
+}

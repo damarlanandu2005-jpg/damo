@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "fridge_old",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for fridge_old@1:bbea9e348d7a84ef4c88bea98ea37d9143c031d8e98ea81fb0ad968e3e473ce4; reviewers: independent-review-fridge_old-v1; tracker record sha 5b6841bf9d6ce280",
+  "manifest_sha256": "bbea9e348d7a84ef4c88bea98ea37d9143c031d8e98ea81fb0ad968e3e473ce4"
+}

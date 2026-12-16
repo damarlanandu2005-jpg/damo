@@ -1,0 +1,105 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "dining_table",
+ "subject": "dining_table@1:2bcd103fc385e84b11c048969ec621c0b24527dbd723af3c436090883f1b433e",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-dining_table-v1",
+    "evidence": [
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_day.jpg",
+      "sha256": "9dce8ea161770f91a633f18bb066ffd315c92ff4e2b73564e4e1106278cfd806"
+     },
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_night.jpg",
+      "sha256": "26c98cbef89212539f44a561e6da89700b8ad11927f807d30b691260e9fd32ea"
+     },
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_warm.jpg",
+      "sha256": "48c44c9b34a5ce9e63320feab74e1aeb6424622df7175e6061debc498330c509"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The jug is a plain cylinder with no handle or spout."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Night alone views are very dark."
+     }
+    ],
+    "note": "Clearly a wooden four-legged table with plate and jug; proportions consistent; lights differ. | doubts: Rattle judged from six stills only.; Kinked edge may be perspective. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.962Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-dining_table-v1",
+    "evidence": [
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_day.jpg",
+      "sha256": "9dce8ea161770f91a633f18bb066ffd315c92ff4e2b73564e4e1106278cfd806"
+     },
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_night.jpg",
+      "sha256": "26c98cbef89212539f44a561e6da89700b8ad11927f807d30b691260e9fd32ea"
+     },
+     {
+      "path": "library/objects/dining_table/v1/evidence/sheet_warm.jpg",
+      "sha256": "48c44c9b34a5ce9e63320feab74e1aeb6424622df7175e6061debc498330c509"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Low-eye tabletop outline looks kinked, probably perspective."
+     }
+    ],
+    "note": "Sits on the floor with a soft contact shadow; shadow direction matches the man; nothing cut off. | doubts: Rattle judged from six stills only.; Kinked edge may be perspective. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.964Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-dining_table-v1",
+    "evidence": [
+     {
+      "path": "library/objects/dining_table/v1/evidence/movement_day.jpg",
+      "sha256": "505987aa2f66e7016f1ac2281d81bfe43a1d7b47470bfe73af1361914f3465b0"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Rattle is subtle."
+     }
+    ],
+    "note": "Jug tilts and plate shifts across frames; legs fixed on floor; no sliding or detaching. | doubts: Rattle judged from six stills only.; Kinked edge may be perspective. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.965Z"
+   }
+  ]
+ },
+ "repairs": []
+}

@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "cupboard_wood",
+ "subject": "cupboard_wood@1:754e331d9f1a9b554a1f454babfe3c933846157a8f1c6bcf7840bc9fd32ee137",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cupboard_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_day.jpg",
+      "sha256": "c44469280c87c27a26a79d163bcd86460b9d645da7cb9b1a87ea844b174e9645"
+     },
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_night.jpg",
+      "sha256": "b342b14b4fbc1c5d9d2a2541c20f4b2fd4b5f9ef0d1838cf4fcd0077d513f9ab"
+     },
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_warm.jpg",
+      "sha256": "1c23502d4b5886c59e310b49580ac7f99631565976894eff63384087593c32bc"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Described as doors open but the alone views show closed doors."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Door knobs tiny."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Back and side views almost featureless."
+     }
+    ],
+    "note": "Reads as a tall two-door wooden wardrobe; consistent grain; lights differ believably. | doubts: Open interior has no visible shelves or depth.; Low resolution sheets. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.051Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cupboard_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_day.jpg",
+      "sha256": "c44469280c87c27a26a79d163bcd86460b9d645da7cb9b1a87ea844b174e9645"
+     },
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_night.jpg",
+      "sha256": "b342b14b4fbc1c5d9d2a2541c20f4b2fd4b5f9ef0d1838cf4fcd0077d513f9ab"
+     },
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/sheet_warm.jpg",
+      "sha256": "1c23502d4b5886c59e310b49580ac7f99631565976894eff63384087593c32bc"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Night shadow nearly invisible."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW A little short for a wardrobe."
+     }
+    ],
+    "note": "Sits flat on the floor with a contact shadow; light matches the man's. | doubts: Open interior has no visible shelves or depth.; Low resolution sheets. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.053Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-cupboard_wood-v1",
+    "evidence": [
+     {
+      "path": "library/objects/cupboard_wood/v1/evidence/movement_day.jpg",
+      "sha256": "ed89205230a5d85e7a1047cf37f1114e8968e14b54bf53914a5b8385db632471"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM When the doors are open the interior is a flat dark face with no shelves."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Left door edge-on at t=0.6."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Rest frames show closed doors."
+     }
+    ],
+    "note": "Both doors swing open progressively; body constant; base planted. | doubts: Open interior has no visible shelves or depth.; Low resolution sheets. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:40:49.054Z"
+   }
+  ]
+ },
+ "repairs": []
+}

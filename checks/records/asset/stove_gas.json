@@ -1,0 +1,109 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "stove_gas",
+ "subject": "stove_gas@1:401d2e318079433a1c1eafeeab848ae23811c94e0f2e24e441047d79ca77bfc2",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stove_gas-v1",
+    "evidence": [
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_day.jpg",
+      "sha256": "72027594f678024637301d40791618387fd00aa68ca109219f9c692587b57a06"
+     },
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_night.jpg",
+      "sha256": "583f6bc82296cbd1cbeb7fce57e02670bcd5fd2a24e4b7566a325ce2efd36286"
+     },
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_warm.jpg",
+      "sha256": "5f160cc18ba598a6a985918d45e68e2239fa1e3eebac3faa2c5b8ea34a71683a"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Back view is plain grey, a different tone from the cream front."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Side and back have little detail."
+     }
+    ],
+    "note": "Clearly a gas stove: four knobs, oven door with window and handle, grate, pot with lid and handle; lights differ. | doubts: Grey back may be lighting, not a missing texture.; Flame not checked in night or warm light. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:24.113Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stove_gas-v1",
+    "evidence": [
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_day.jpg",
+      "sha256": "72027594f678024637301d40791618387fd00aa68ca109219f9c692587b57a06"
+     },
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_night.jpg",
+      "sha256": "583f6bc82296cbd1cbeb7fce57e02670bcd5fd2a24e4b7566a325ce2efd36286"
+     },
+     {
+      "path": "library/objects/stove_gas/v1/evidence/sheet_warm.jpg",
+      "sha256": "5f160cc18ba598a6a985918d45e68e2239fa1e3eebac3faa2c5b8ea34a71683a"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Far shot small."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Close-up crops the pot."
+     }
+    ],
+    "note": "Hip height next to the man, soft contact shadow, grounded, nothing blocked. | doubts: Grey back may be lighting, not a missing texture.; Flame not checked in night or warm light. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:24.116Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stove_gas-v1",
+    "evidence": [
+     {
+      "path": "library/objects/stove_gas/v1/evidence/movement_day.jpg",
+      "sha256": "4a0bac2ed0b445fccdc04027c62df7af1dceaa8ce439892531da9f7351c7c0e5"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Flame is a flat cone; flicker subtle."
+     }
+    ],
+    "note": "Flame visibly changes shape across burn frames; body, pot and base constant; no sliding. | doubts: Grey back may be lighting, not a missing texture.; Flame not checked in night or warm light. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:24.116Z"
+   }
+  ]
+ },
+ "repairs": []
+}

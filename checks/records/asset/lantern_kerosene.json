@@ -1,0 +1,111 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "lantern_kerosene",
+ "subject": "lantern_kerosene@1:c88041152422c6921b850e568960edf1ce6028a8e8b47340c076e0446c175a2d",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-lantern_kerosene-v1",
+    "evidence": [
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_day.jpg",
+      "sha256": "431b41eca6e47d4b5b9a9ed0ecab87b762ef6de7cf9404be843739477ae1ef58"
+     },
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_night.jpg",
+      "sha256": "d0a96543f04dd5bc7910bcf85a4b73fd89f7b5364e406c79d3fd4d33576d06b3"
+     },
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_warm.jpg",
+      "sha256": "f9d1b445ad90c0c1c23e76de35dee3bebd66e76fa8e83009ab32660203a4d0d2"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM At night it does not look lit."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Flame is a flat cone."
+     }
+    ],
+    "note": "Recognisable lantern: brass cap and handle, glass chimney, flame, ring base; consistent views; lights differ. | doubts: Flicker not judged at video speed.; Night emission not clearly visible. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.808Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-lantern_kerosene-v1",
+    "evidence": [
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_day.jpg",
+      "sha256": "431b41eca6e47d4b5b9a9ed0ecab87b762ef6de7cf9404be843739477ae1ef58"
+     },
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_night.jpg",
+      "sha256": "d0a96543f04dd5bc7910bcf85a4b73fd89f7b5364e406c79d3fd4d33576d06b3"
+     },
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/sheet_warm.jpg",
+      "sha256": "f9d1b445ad90c0c1c23e76de35dee3bebd66e76fa8e83009ab32660203a4d0d2"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Far shot tiny."
+     }
+    ],
+    "note": "Quarter of the man's height, base on the floor with contact shadow, nothing cut off. | doubts: Flicker not judged at video speed.; Night emission not clearly visible. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.811Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-lantern_kerosene-v1",
+    "evidence": [
+     {
+      "path": "library/objects/lantern_kerosene/v1/evidence/movement_day.jpg",
+      "sha256": "a839e9285e61ba43f5b7e6c41aff4beed85a52087b082cbe68988200a910caa3"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Flicker subtle, scale only."
+     }
+    ],
+    "note": "Flame height and width change and the glow pulses; base and glass constant; no sliding. | doubts: Flicker not judged at video speed.; Night emission not clearly visible. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.812Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "lantern_kerosene@1:78272dc10628904831be44cdafcd59ab3b6c5ceb828da42c4d6b2771bc52615c",
+   "date": "2026-12-16T02:41:52.808Z"
+  }
+ ]
+}

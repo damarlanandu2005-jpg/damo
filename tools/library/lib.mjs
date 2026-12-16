@@ -10,7 +10,7 @@ export const sha256 = (p) => createHash('sha256').update(readFileSync(p)).digest
 export const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export const writeJson = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
 export const git = (a) => execSync(`git ${a}`, {cwd: ROOT, encoding: 'utf8'}).trim();
-const CATS = {character: 'characters', animal: 'animals', object: 'objects'};
+const CATS = {character: 'characters', animal: 'animals', object: 'objects', kit: 'kits', material: 'materials'};
 export const dirOf = (cat, id, ver) => join(LIB, CATS[cat], id, `v${ver}`);
 export function allVersions() {   // every {id, category, version, dir} that exists on disk
   const out = [];

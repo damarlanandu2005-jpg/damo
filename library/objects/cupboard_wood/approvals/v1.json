@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "cupboard_wood",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for cupboard_wood@1:754e331d9f1a9b554a1f454babfe3c933846157a8f1c6bcf7840bc9fd32ee137; reviewers: independent-review-cupboard_wood-v1; tracker record sha ea327aab058c49e9",
+  "manifest_sha256": "754e331d9f1a9b554a1f454babfe3c933846157a8f1c6bcf7840bc9fd32ee137"
+}

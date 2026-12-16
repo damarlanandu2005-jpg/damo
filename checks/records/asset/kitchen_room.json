@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "kitchen_room",
+ "subject": "kitchen_room@1:c6e3c859baa2599fc004a6f089aa70b57c47c4580fbfee354196188a3c093bf6",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-kitchen_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_day.jpg",
+      "sha256": "a9dd6bf4a311f5cac336cee24fcbc8eecd9dcb4a2339170396895f0beebe54d4"
+     },
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_night.jpg",
+      "sha256": "f6ab0cf39b8ace1e4538a8123e9262e06932d1859e44a68df51923dd37ffe49d"
+     },
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_warm.jpg",
+      "sha256": "fda9fc31e017d123fb25ca88dbf1c34904249b1fbf719effdaf623c425d84493"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Side and back views are plain blotchy plaster walls (expected for a cut-away)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night reads dark and blue-grey."
+     }
+    ],
+    "note": "A stranger would know this is a kitchen: fridge, stove, curtained window, wardrobe, door, table with chairs, rug; lights differ. | doubts: Whether a doorway opening exists behind the door.; Feet contact in low-eye frame. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.557Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-kitchen_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_day.jpg",
+      "sha256": "a9dd6bf4a311f5cac336cee24fcbc8eecd9dcb4a2339170396895f0beebe54d4"
+     },
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_night.jpg",
+      "sha256": "f6ab0cf39b8ace1e4538a8123e9262e06932d1859e44a68df51923dd37ffe49d"
+     },
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/sheet_warm.jpg",
+      "sha256": "fda9fc31e017d123fb25ca88dbf1c34904249b1fbf719effdaf623c425d84493"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Man overlaps fridge and table in low-eye frame."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Wall cast shadow hard to judge."
+     }
+    ],
+    "note": "Man about two thirds of wall height; room base flat on the ground in every frame; no gap or pale ring. | doubts: Whether a doorway opening exists behind the door.; Feet contact in low-eye frame. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.561Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-kitchen_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/kitchen_room/v1/evidence/movement_day.jpg",
+      "sha256": "df00c0b83023364d94b485debab9390ff77e00920a6be5b19346dd44c36b11d0"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM The door opens onto plain wall; no doorway opening is visible."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Window shutter flutter subtle."
+     }
+    ],
+    "note": "Ambient frames show window and curtain motion; door goes from closed to edge-on; room constant; nothing detaches. | doubts: Whether a doorway opening exists behind the door.; Feet contact in low-eye frame. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.562Z"
+   }
+  ]
+ },
+ "repairs": []
+}

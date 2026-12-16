@@ -1,0 +1,109 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "bedroom_room",
+ "subject": "bedroom_room@1:f4555fa51bbe92d715c7dcb52e29c9f9b9c0a753c8d71030fe7090d09aba2b0b",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bedroom_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_day.jpg",
+      "sha256": "63a8216a3a7fdd6fd538a528c9bf4a3b9afd5faf0c5ccd06a1dfba132d506487"
+     },
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_night.jpg",
+      "sha256": "45539b116c47b391582c3592c785a4ae541ca298de6720b894b7696fc66f1fc0"
+     },
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_warm.jpg",
+      "sha256": "3be65c5b205218791b74063d44514a5b4ab9af7716e6e6d194dd74afd59d5b92"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Side and back views are plain blue walls (expected for a cut-away)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Wall texture blotchy."
+     }
+    ],
+    "note": "Front and three-quarter views read clearly as a bedroom: bed, wardrobe, desk and chair, window, door, rug; lights differ. | doubts: Door clearance at edge-on angles.; Night interior brightness. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.643Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bedroom_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_day.jpg",
+      "sha256": "63a8216a3a7fdd6fd538a528c9bf4a3b9afd5faf0c5ccd06a1dfba132d506487"
+     },
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_night.jpg",
+      "sha256": "45539b116c47b391582c3592c785a4ae541ca298de6720b894b7696fc66f1fc0"
+     },
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/sheet_warm.jpg",
+      "sha256": "3be65c5b205218791b74063d44514a5b4ab9af7716e6e6d194dd74afd59d5b92"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Room feels small next to the man, partly perspective."
+     }
+    ],
+    "note": "Room sits on the ground with a cast shadow matching the light in all three lights; no floating or sinking. | doubts: Door clearance at edge-on angles.; Night interior brightness. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.645Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bedroom_room-v1",
+    "evidence": [
+     {
+      "path": "library/kits/bedroom_room/v1/evidence/movement_day.jpg",
+      "sha256": "19f2e618f1fd06ae1aee18c91f3a850d017c2c73014ec3d673832a41035a30a1"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Curtain animation folds into a V shape in middle frames, stylised."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Door edge-on at t=0.75 to 1.25."
+     }
+    ],
+    "note": "Curtains and door show real motion; room constant; no popping; hinge stays attached. | doubts: Door clearance at edge-on angles.; Night interior brightness. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:43:54.646Z"
+   }
+  ]
+ },
+ "repairs": []
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "stove_gas",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for stove_gas@1:401d2e318079433a1c1eafeeab848ae23811c94e0f2e24e441047d79ca77bfc2; reviewers: independent-review-stove_gas-v1; tracker record sha 88c5fb9dd47601ce",
+  "manifest_sha256": "401d2e318079433a1c1eafeeab848ae23811c94e0f2e24e441047d79ca77bfc2"
+}

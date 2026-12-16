@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "bed_cot",
+ "subject": "bed_cot@1:b29cc22d99319ca2218243b2bfb4191c56f3902a5bf3aed408f412aa4291182b",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bed_cot-v1",
+    "evidence": [
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_day.jpg",
+      "sha256": "bafecbe12209b477f5535502ac73378563a36137abe030a41144afa99b3c4225"
+     },
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_night.jpg",
+      "sha256": "0f9cdc6647d545c9e42dfd1380cdd31bbab7525257f53499b127b645e665c8da"
+     },
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_warm.jpg",
+      "sha256": "337a1aa4ec345cca0967fe24f3c71ddba3331c27a59a696604fe7d4347373113"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Pillow is a plain block."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Night is dark."
+     }
+    ],
+    "note": "A single cot with wooden frame, mattress, pillow and red plaid blanket; no artifacts; lights differ. | doubts: Bounce amplitude small at 9:16 size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.736Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bed_cot-v1",
+    "evidence": [
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_day.jpg",
+      "sha256": "bafecbe12209b477f5535502ac73378563a36137abe030a41144afa99b3c4225"
+     },
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_night.jpg",
+      "sha256": "0f9cdc6647d545c9e42dfd1380cdd31bbab7525257f53499b127b645e665c8da"
+     },
+     {
+      "path": "library/objects/bed_cot/v1/evidence/sheet_warm.jpg",
+      "sha256": "337a1aa4ec345cca0967fe24f3c71ddba3331c27a59a696604fe7d4347373113"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Slightly short next to the man."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW Close-up crops the man."
+     }
+    ],
+    "note": "Legs on the floor with contact shadow in all three lights; no floating or sinking. | doubts: Bounce amplitude small at 9:16 size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.738Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-bed_cot-v1",
+    "evidence": [
+     {
+      "path": "library/objects/bed_cot/v1/evidence/movement_day.jpg",
+      "sha256": "5cfa3a0aac95c3bb39855ab3f0963f07a3d6ae60370d1d63831f1145860dbf50"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Bounce is subtle."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Only six frames."
+     }
+    ],
+    "note": "Blanket and mattress change shape across the bounce; frame and legs constant; no sliding. | doubts: Bounce amplitude small at 9:16 size. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:52.739Z"
+   }
+  ]
+ },
+ "repairs": [],
+ "history": [
+  {
+   "superseded_subject": "bed_cot@1:3fa3b4297b7bbd46f46635db212cd7c0c6a261285234a66fb9ea66b0337650b4",
+   "date": "2026-12-16T02:41:52.735Z"
+  }
+ ]
+}

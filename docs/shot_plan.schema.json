@@ -137,6 +137,16 @@
           },
           "mode": {
             "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "environment kit detail ids switched on in this scene (the kit card lists them); moving ones animate"
+          },
+          "jokes": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "background gags or visual jokes in this scene (1-2 per scene, a few words each)"
           }
         }
       }

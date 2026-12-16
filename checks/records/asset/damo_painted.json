@@ -1,0 +1,101 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "damo_painted",
+ "subject": "damo_painted@1:004c0c7740525e98d7b2a4b98896277d917c4d5fd34d4386261fcd02e2053823",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-damo_painted-v1",
+    "evidence": [
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "72145fa01dfb3fb995d4cb23657c0f4a8656601bcdf15ab2304789872e209d86"
+     },
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "f7a144fc0d77e6842ad4ce29da2ac587a6b2eb9ad7d91c846691a96a7b7efcd9"
+     },
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "e49bd8d11a5168d764e74266b4549e1095306f1ee296437f3005e33994c4daeb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Several swatches read as flat colour blocks (enamel, flame, ink); steel and brass show little sheen."
+     }
+    ],
+    "note": "Reads as a standing board of material swatches; wood, plaster, cloth and glass recognisable; lights differ. | doubts: Whether the swatches are meant to look glossy or metallic; they look matte.; Sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.882Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-damo_painted-v1",
+    "evidence": [
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_day.jpg",
+      "sha256": "72145fa01dfb3fb995d4cb23657c0f4a8656601bcdf15ab2304789872e209d86"
+     },
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_night.jpg",
+      "sha256": "f7a144fc0d77e6842ad4ce29da2ac587a6b2eb9ad7d91c846691a96a7b7efcd9"
+     },
+     {
+      "path": "library/materials/damo_painted/v1/evidence/sheet_warm.jpg",
+      "sha256": "e49bd8d11a5168d764e74266b4549e1095306f1ee296437f3005e33994c4daeb"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW Contact shadow thin and faint in low-eye and far frames."
+     }
+    ],
+    "note": "Board about man height, feet on floor, shadow consistent, no gap. | doubts: Whether the swatches are meant to look glossy or metallic; they look matte.; Sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.885Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-damo_painted-v1",
+    "evidence": [
+     {
+      "path": "library/materials/damo_painted/v1/evidence/movement_day.jpg",
+      "sha256": "76e2bfce9d855430c8fd3c21ed0a5d624f5e6404a93061641cbed6271dba2b53"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM Only a turntable rotation of a static board."
+     }
+    ],
+    "note": "Board rotates front-on to edge-on, feet stay planted, nothing pops or detaches. | doubts: Whether the swatches are meant to look glossy or metallic; they look matte.; Sheets are small. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T02:41:23.886Z"
+   }
+  ]
+ },
+ "repairs": []
+}
