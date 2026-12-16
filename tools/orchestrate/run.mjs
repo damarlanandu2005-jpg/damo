@@ -5,6 +5,7 @@
 // Commands run from the repo root through bash. {project} and {run_dir} are replaced. A stage passes only on exit 0.
 // A stage whose "needs" files are missing is a BLOCKER (for example the owner's voice mp3): the run stops, saying what is needed, and can be continued with --from.
 // Every attempt is written to runs/<project>/<run-id>/run.json (small text: command, exit code, seconds, last lines of output).
+import {recordFailure, resolveOpen} from '../repair/classify.mjs';
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs'; import {spawnSync} from 'node:child_process'; import {join, resolve, dirname} from 'node:path'; import {fileURLToPath} from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export function runPipeline(cfg, {from = null, only = null, root = ROOT, runId = new Date().toISOString().replace(/[:.]/g, '-'), log = console.log} = {}) {
@@ -24,8 +25,9 @@ export function runPipeline(cfg, {from = null, only = null, root = ROOT, runId =
       const r = sh(st.cmd); row.attempts.push({attempt: a, cmd: st.cmd, ...r}); log(`${r.exit === 0 ? 'PASS' : 'FAIL'} ${st.id} attempt ${a} (${r.seconds}s)`);
       if (r.exit === 0) { row.status = 'passed'; break; }
     }
-    save(); if (row.status !== 'passed') { rec.status = 'failed'; rec.blocker = `${st.id} failed after ${row.attempts.filter((x) => x.cmd).length} attempt(s)${st.blocker ? ': ' + st.blocker : ''}`; log('STOP ' + rec.blocker); save(); return rec; }
+    save(); if (row.status !== 'passed') { const last = row.attempts.filter((x) => x.cmd).at(-1); const rep = recordFailure({project: cfg.project, runId, stage: st.id, attempts: row.attempts.filter((x) => x.cmd).length, output: last?.tail ?? '', root}); row.repair = {class: rep.class, id: rep.id}; save(); rec.status = 'failed'; rec.blocker = `${st.id} failed after ${row.attempts.filter((x) => x.cmd).length} attempt(s)${st.blocker ? ': ' + st.blocker : ''}`; log('STOP ' + rec.blocker); save(); return rec; }
   }
+  if (!from && !only) resolveOpen({project: cfg.project, runId, root});
   rec.status = 'passed'; rec.finished = new Date().toISOString(); save(); return rec;
 }
 if (process.argv[1].endsWith('run.mjs')) {

@@ -1,0 +1,15 @@
+{
+  "id": "stone_road",
+  "channel": "mani",
+  "engine": "film3d",
+  "story": "films/stone_road/story.json",
+  "plan": "films/stone_road/plan.json",
+  "render_project": "stone_road",
+  "voice": "films/stone_road/voice.mp3",
+  "lang": "te",
+  "bilingual": true,
+  "branch": "pipeline",
+  "note": "pipeline proof production (test content, not for upload); the voice is a labelled synthetic stand-in made by tools/audio/standin_voice.py",
+  "captions_end": 25.2,
+  "preview_times": "1,4,7,10,13,16,19,22,24"
+}

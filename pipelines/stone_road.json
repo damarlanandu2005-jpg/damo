@@ -1,15 +1,22 @@
 {
  "project": "stone_road",
+ "generated_by": "tools/produce/produce.mjs",
+ "production": "productions/stone_road.json",
  "stages": [
+  {
+   "id": "story",
+   "cmd": "node tools/story/compile_story.mjs films/stone_road/story.json --gate",
+   "blocker": "fix the story file or the script gate FAIL lines"
+  },
   {
    "id": "plan",
    "cmd": "node tools/plan/validate_plan.mjs films/stone_road/plan.json",
-   "blocker": "fix the shot plan or finish the 3-round checks of its assets"
+   "blocker": "fix the shot plan or finish the 3-round checks of its assets/scene/shots/camera"
   },
   {
    "id": "assets",
-   "cmd": "node tools/checks/tracker.mjs gate asset mani_person && node tools/checks/tracker.mjs gate asset cow_painted && node tools/checks/tracker.mjs gate asset boulder_painted && node tools/quality/auto_approve.mjs mani_person 2 && node tools/quality/auto_approve.mjs cow_painted 1 && node tools/quality/auto_approve.mjs boulder_painted 4",
-   "blocker": "an asset has no complete, fresh 3-round record or approval: run tools/checks/review_bundle.mjs"
+   "cmd": "node tools/checks/tracker.mjs gate asset mani_person && node tools/quality/auto_approve.mjs mani_person 2 && node tools/checks/tracker.mjs gate asset cow_painted && node tools/quality/auto_approve.mjs cow_painted 1 && node tools/checks/tracker.mjs gate asset boulder_painted && node tools/quality/auto_approve.mjs boulder_painted 4",
+   "blocker": "an asset has no complete fresh 3-round record or approval: node tools/checks/review_bundle.mjs prepare <id>"
   },
   {
    "id": "glue",
@@ -28,7 +35,7 @@
   {
    "id": "render",
    "cmd": "node tools/orchestrate/gh_render.mjs stone_road pipeline {run_dir}/render",
-   "blocker": "GitHub render failed or a film check flagged a defect"
+   "blocker": "GitHub render failed or the film check flagged a defect (failed parts are retried once; the flicker check runs on full renders)"
   },
   {
    "id": "voice",
@@ -36,11 +43,12 @@
    "needs": [
     "films/stone_road/voice.mp3"
    ],
-   "blocker": "the owner records the voice (a labelled synthetic stand-in is used for this test)"
+   "blocker": "the owner records the voice (ElevenLabs) and puts the mp3 here; a synthetic stand-in is only for labelled test content"
   },
   {
    "id": "align",
-   "cmd": "python3 tools/audio/align_words.py --script films/stone_road/script_te.txt --voice films/stone_road/voice.mp3 --out {run_dir}/words.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass --end 25.2"
+   "cmd": "python3 tools/audio/align_words.py --script films/stone_road/script_te.txt --voice films/stone_road/voice.mp3 --out {run_dir}/words.json && node tools/story/line_times.mjs films/stone_road/story.json {run_dir}/words.json --lang te --plan films/stone_road/plan.json --out {run_dir}/line_times.json && python3 tools/captions/captions_ass.py --words {run_dir}/words.json --out {run_dir}/captions.ass --end 25.2",
+   "blocker": "the aligned words do not match the script, or a line is spoken outside its shot: fix the script/voice or retime the plan"
   },
   {
    "id": "mix",
@@ -52,7 +60,7 @@
   },
   {
    "id": "record",
-   "cmd": "node tools/orchestrate/record.mjs stone_road {run_dir}"
+   "cmd": "node tools/orchestrate/record.mjs stone_road {run_dir} && node tools/produce/deliver.mjs stone_road {run_dir}"
   }
  ]
 }

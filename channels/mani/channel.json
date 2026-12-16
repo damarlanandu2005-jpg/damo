@@ -6,5 +6,6 @@
   "logo": "channels/mani/logo.png",
   "title_pill": "set per video (never reveals the twist)",
   "end_card": "TBD by owner",
-  "note": "logo.png is a copy of src/live3d/logo.png used in the sleepwalker video"
+  "note": "logo.png is a copy of src/live3d/logo.png used in the sleepwalker video",
+  "library_character": "mani_person"
 }

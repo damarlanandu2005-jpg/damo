@@ -5,5 +5,7 @@
   "logo": "TBD by owner",
   "title_pill": "set per video (never reveals the twist)",
   "end_card": "TBD by owner",
-  "note": "fill in the owner's logo, watermark and end card; do not invent them"
+  "note": "library_character and cast_rig link the owner's existing stickman look (assets3d/stick.js) to the shared library; logo, watermark and end card are still owner inputs, do not invent them",
+  "library_character": "stickman_person",
+  "cast_rig": "characters/stickman/rig.js"
 }

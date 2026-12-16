@@ -1,0 +1,15 @@
+import {classify, recordFailure, resolveOpen, openEntries} from './classify.mjs'; import {mkdtempSync, readFileSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join} from 'node:path';
+let bad = 0; const t = (n, ok) => { console.log(ok ? 'PASS' : 'FAIL', n); if (!ok) bad++; };
+t('missing voice is owner_input', classify('voice', 'blocked: needs films/x/voice.mp3 (voice)').class === 'owner_input');
+t('stale asset record is an asset problem', classify('plan', 'ERROR asset cow_painted: record is STALE for this manifest hash').class === 'asset');
+t('fast camera is a camera problem', classify('plan', 'ERROR shot s2: camera moves 9.0 units/s, too fast').class === 'camera');
+t('skating feet is an animation problem', classify('plan', 'ERROR shot s2: mani walk covers 2.0 m/s (feet would skate)').class === 'animation');
+t('loudness failure is audio', classify('qc', 'FAIL loudness -19 LUFS').class === 'audio');
+t('failed render is renderer', classify('render', 'job 7 failed').class === 'renderer');
+t('unknown stays unknown, never guessed', classify('zzz', 'weird').class === 'unknown');
+const root = mkdtempSync(join(tmpdir(), 'rep-'));
+const e = recordFailure({project: 'p', runId: 'r1', stage: 'qc', attempts: 2, output: 'FAIL loudness -19 LUFS\nok', root});
+t('failure is recorded open with the exact issue and evidence', e.status === 'open' && e.issue[0].includes('loudness') && e.evidence[0] === 'runs/p/r1/run.json' && JSON.parse(readFileSync(join(root, 'repairs/p.json'), 'utf8')).entries.length === 1);
+t('same run is not marked resolved by itself', resolveOpen({project: 'p', runId: 'r1', root}) === 0 && openEntries('p', root).length === 1);
+t('a later passing run resolves it and keeps the history', resolveOpen({project: 'p', runId: 'r2', root}) === 1 && openEntries('p', root).length === 0 && JSON.parse(readFileSync(join(root, 'repairs/p.json'), 'utf8')).entries[0].resolved_by_run === 'r2');
+process.exit(bad ? 1 : 0);
