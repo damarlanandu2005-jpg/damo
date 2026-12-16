@@ -37,6 +37,21 @@ export const ASSETS = {
     ],
     rules: {material: 'flat vector fill with thick ink outline, no lighting', light: 'unlit card: day/night/warm change only the world around it', physics: 'none; pose set by named actions', sound: 'voice (not part of this asset)'},
   },
+  stickman_person: {
+    category: 'character', name: 'Stickman (original stickman, same 44 action names as the Mani rig)', used_in: [], tags: ['stickman', 'person', '2d-on-card', 'channel:stickman'],
+    sources: [{path: 'characters/stickman/rig.js', export: 'STICK_RIG (person, pose, paint, X)'}, {path: 'assets3d/stick.js', export: 'drawStick, rest, FACE, CAST'}],
+    meta: {kind: 'character', rig: 'Stickman drawing (assets3d/stick.js) on a camera-facing card, driven by characters/stickman/rig.js', units: 'metres, 1800 stick units = about 1.65 m, feet on y=0', size_m: {min: [0.5, 1.4, 0.0], max: [1.9, 2.4, 0.9]}, floor_contact: 'feet_row', height_m: {min: 1.4, max: 1.9}, check: {anim: 0.6}},
+    movements: [
+      {name: 'walk', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.002, standing: true},
+      {name: 'run', kind: 'canvas', times: [0, 0.1, 0.2, 0.3, 0.4, 0.5], min_diff_fraction: 0.002, standing: true},
+      {name: 'talk', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.0003, standing: true},
+      {name: 'wave', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.002, standing: true},
+      {name: 'laugh', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.0003, standing: true},
+      {name: 'dance', kind: 'canvas', times: [0, 0.15, 0.3, 0.45, 0.6, 0.75], min_diff_fraction: 0.002, standing: true},
+      {name: 'sit', kind: 'canvas', times: [0.5, 1, 1.5], min_diff_fraction: 0.005, standing: false},
+    ],
+    rules: {material: 'flat vector fill with thick ink outline, no lighting', light: 'unlit card: day/night/warm change only the world around it', physics: 'none; pose set by named actions', sound: 'voice (not part of this asset)'},
+  },
   cow_painted: {
     category: 'animal', name: 'Cow (Bella, painted)', used_in: [], tags: ['cow', 'painted', 'quadruped', 'india'],
     sources: [{path: 'assets3d/painted/cow.js', export: 'createCowPainted'}, {path: 'assets3d/painted/pkit.js', export: 'painted kit'}],

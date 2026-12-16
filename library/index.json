@@ -103,6 +103,16 @@
       "path": "library/animals/monkey_painted/v1"
     },
     {
+      "id": "stickman_person",
+      "category": "character",
+      "version": 1,
+      "parent": null,
+      "frozen": true,
+      "technical": "pass",
+      "visual": "pending_review",
+      "path": "library/characters/stickman_person/v1"
+    },
+    {
       "id": "tea_stall",
       "category": "object",
       "version": 1,

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "stickman_person",
+  "version": 1,
+  "status": "approved",
+  "approved_by": "auto-gate:checks-1",
+  "date": "2026-12-16",
+  "note": "all 3 rounds passed for stickman_person@1:79143ba287bf1dd6f23a7e9ab6ac945987225d1104aea389ed1e54b665238fe7; reviewers: independent-review-stickman_person-v1; tracker record sha 8b8ce529fd463287",
+  "manifest_sha256": "79143ba287bf1dd6f23a7e9ab6ac945987225d1104aea389ed1e54b665238fe7"
+}

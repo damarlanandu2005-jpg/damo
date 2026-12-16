@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "id": "stickman_person",
+  "category": "character",
+  "name": "Stickman (original stickman, same 44 action names as the Mani rig)",
+  "version": 1,
+  "parent": null,
+  "adapter": "adapter.js",
+  "registered": {
+    "mode": "by_reference",
+    "date": "2026-12-16",
+    "repo_commit": "b7d1b94b64c0bdf130b50a832a477b0c94d53180",
+    "branch": "pipeline"
+  },
+  "source": {
+    "files": [
+      {
+        "path": "characters/stickman/rig.js",
+        "sha256": "dabe54f0aa56187e61d9fcaa27528c4fa6d9b48e382fc108a9067c29ff1614ed",
+        "last_commit": "",
+        "export": "STICK_RIG (person, pose, paint, X)"
+      },
+      {
+        "path": "assets3d/stick.js",
+        "sha256": "b9a45e5ba27e4e9d7c1c5896d56f7ece0534d488a7e700f3dcfa980d9defb78a",
+        "last_commit": "ea8f7b4",
+        "export": "drawStick, rest, FACE, CAST"
+      }
+    ]
+  },
+  "dependencies": {
+    "files": [
+      {
+        "path": "assets3d/kit.js",
+        "sha256": "a643d600ffa8e12846fac7fd4424e6e7e9c3aa7b815f035019102fe61a274acb",
+        "last_commit": "ea8f7b4"
+      }
+    ],
+    "npm": {
+      "three": "0.187.0"
+    }
+  },
+  "meta": {
+    "kind": "character",
+    "rig": "Stickman drawing (assets3d/stick.js) on a camera-facing card, driven by characters/stickman/rig.js",
+    "units": "metres, 1800 stick units = about 1.65 m, feet on y=0",
+    "size_m": {
+      "min": [
+        0.5,
+        1.4,
+        0
+      ],
+      "max": [
+        1.9,
+        2.4,
+        0.9
+      ]
+    },
+    "floor_contact": "feet_row",
+    "height_m": {
+      "min": 1.4,
+      "max": 1.9
+    },
+    "check": {
+      "anim": 0.6
+    }
+  },
+  "movements": [
+    {
+      "name": "walk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.002,
+      "standing": true
+    },
+    {
+      "name": "run",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "min_diff_fraction": 0.002,
+      "standing": true
+    },
+    {
+      "name": "talk",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0003,
+      "standing": true
+    },
+    {
+      "name": "wave",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.002,
+      "standing": true
+    },
+    {
+      "name": "laugh",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.0003,
+      "standing": true
+    },
+    {
+      "name": "dance",
+      "kind": "canvas",
+      "times": [
+        0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75
+      ],
+      "min_diff_fraction": 0.002,
+      "standing": true
+    },
+    {
+      "name": "sit",
+      "kind": "canvas",
+      "times": [
+        0.5,
+        1,
+        1.5
+      ],
+      "min_diff_fraction": 0.005,
+      "standing": false
+    }
+  ],
+  "rules": {
+    "material": "flat vector fill with thick ink outline, no lighting",
+    "light": "unlit card: day/night/warm change only the world around it",
+    "physics": "none; pose set by named actions",
+    "sound": "voice (not part of this asset)"
+  },
+  "validation": {
+    "technical": {
+      "status": "pass",
+      "checks_total": 43,
+      "checks_failed": 0,
+      "run": {
+        "date": "2026-12-16T00:24:40.361Z",
+        "repo_commit": "b7d1b94b64c0bdf130b50a832a477b0c94d53180",
+        "chrome_args": "swiftshader (as the film renderers)",
+        "three": "0.187.0"
+      },
+      "details": "evidence/technical.json"
+    },
+    "visual": {
+      "status": "pending_review",
+      "approved": false,
+      "notes": []
+    }
+  },
+  "evidence": {
+    "sheet_day": "evidence/sheet_day.jpg",
+    "sheet_night": "evidence/sheet_night.jpg",
+    "sheet_warm": "evidence/sheet_warm.jpg",
+    "movement_day": "evidence/movement_day.jpg"
+  },
+  "issues": [],
+  "repair_history": [],
+  "used_in": [],
+  "tags": [
+    "stickman",
+    "person",
+    "2d-on-card",
+    "channel:stickman"
+  ]
+}

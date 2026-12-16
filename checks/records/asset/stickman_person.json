@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "ruleset": "checks-1",
+ "kind": "asset",
+ "id": "stickman_person",
+ "subject": "stickman_person@1:79143ba287bf1dd6f23a7e9ab6ac945987225d1104aea389ed1e54b665238fe7",
+ "rounds": {
+  "1": [
+   {
+    "attempt": 1,
+    "round": 1,
+    "name": "alone",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stickman_person-v1",
+    "evidence": [
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_day.jpg",
+      "sha256": "4f5b1bb2a42b4f9c423bb16d2f686e1ba2ccf4e4562f81288877c3ca90490b51"
+     },
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_night.jpg",
+      "sha256": "14e4b40fd9d2d38e48d3884b6c84d5dcad4ae496bc4ea61ef6d4d562d0e92d74"
+     },
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_warm.jpg",
+      "sha256": "545c0eaa7607388331aac93b45c3d19b78d3ce05725e52fda29ee402a96b87e4"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM In night light the black body almost disappears against the dark navy background; the rig is unlit by design, so this is a contrast limit."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The back view looks like the front view (camera-facing card)."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The body is a thick black bean with thin stick limbs, not a classic thin line figure."
+     }
+    ],
+    "note": "Reads as a flat cartoon stickman: round white head, simple face, black body, thin arms and legs. Clean line work, no seams or stretching. Day, night and warm look almost the same on the figure, as expected for an unlit card. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T00:25:41.450Z"
+   }
+  ],
+  "2": [
+   {
+    "attempt": 1,
+    "round": 2,
+    "name": "in_scene",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stickman_person-v1",
+    "evidence": [
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_day.jpg",
+      "sha256": "4f5b1bb2a42b4f9c423bb16d2f686e1ba2ccf4e4562f81288877c3ca90490b51"
+     },
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_night.jpg",
+      "sha256": "14e4b40fd9d2d38e48d3884b6c84d5dcad4ae496bc4ea61ef6d4d562d0e92d74"
+     },
+     {
+      "path": "library/characters/stickman_person/v1/evidence/sheet_warm.jpg",
+      "sha256": "545c0eaa7607388331aac93b45c3d19b78d3ce05725e52fda29ee402a96b87e4"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "LOW The man's shadow differs in style from the stickman's soft round contact shadow."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The stickman's head is slightly larger than the man's head."
+     }
+    ],
+    "note": "Stands on the floor with a soft contact shadow; no floating, sinking, pale ring or lit gap. Similar height to the man in near, far and low-eye shots. Nothing cut off or blocking. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T00:25:41.452Z"
+   }
+  ],
+  "3": [
+   {
+    "attempt": 1,
+    "round": 3,
+    "name": "moving",
+    "result": "pass",
+    "builder": "claude-builder-session",
+    "reviewer": "independent-review-stickman_person-v1",
+    "evidence": [
+     {
+      "path": "library/characters/stickman_person/v1/evidence/movement_day.jpg",
+      "sha256": "b823f4d37a220ea966862f9483c77c81778d811275f3ac5c2a27e01bb23116f1"
+     },
+     {
+      "path": "library/characters/stickman_person/v1/evidence/walk_follow_strip.jpg",
+      "sha256": "d57c98ba12376f2d86d0b73c31831ecb8a59889dea8e7725405f1e130408cdfe"
+     }
+    ],
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "MEDIUM In the sit frames the small chair sits in front of the feet, the legs are hidden and the three frames barely differ; sit reads weakly."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The wave arm is small and partly hidden behind the head and body."
+     },
+     {
+      "severity": "LOW",
+      "text": "LOW The follow strip reports minY=-0.103 in every frame (card padding below the feet); feet look planted."
+     }
+    ],
+    "note": "Walk, run, talk, laugh and dance each change the picture; size and shape constant across 12 follow frames, no popping or detached limbs, feet stay at the shadow. | doubts: Constant minY of -0.103 is probably card-origin padding.; Whether sit truly rests on the chair.; Only walk, run, talk, wave, laugh, dance and sit were shown; the other 37 of 44 action names are not covered by review. | independent agent of the same model family",
+    "ruleset": "checks-1",
+    "date": "2026-12-16T00:25:41.453Z"
+   }
+  ]
+ },
+ "repairs": []
+}
