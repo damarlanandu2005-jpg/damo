@@ -4,7 +4,7 @@
 # Layout in the dataset: flat files named <run_id>__<file> (Kaggle zips sub-folders, which broke the first try). Older runs stay (the new version includes them again). Nothing here is committed to git.
 set -euo pipefail
 project=$1; res=$2; run=$3
-slug="${KAGGLE_USERNAME}/damo-render-${project//_/-}"
+slug="${KAGGLE_USERNAME}/${KAGGLE_DATASET_PREFIX:-damo-render}-${project//_/-}"   # default prefix damo-render (render results); the delivery workflow sets damo-films
 rm -rf up down; mkdir -p up
 if kaggle datasets download -d "$slug" -p up --unzip >/dev/null 2>&1; then existed=1; else existed=0; rm -rf up; mkdir -p up; fi
 for f in "$res"/*; do cp "$f" "up/${run}__$(basename "$f")"; done

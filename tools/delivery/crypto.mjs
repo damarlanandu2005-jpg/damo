@@ -1,0 +1,9 @@
+// Hybrid encryption for the delivery bundle, openssl only (present on every runner): a random 32-byte key encrypts each file (AES-256-CBC, PBKDF2), the key is wrapped with the OWNER'S RSA PUBLIC key (OAEP).
+// Only the owner's private key (a GitHub secret, never in this repo or in a Claude session) can unwrap it. So a film with the owner's voice can travel over a public temporary branch and be unreadable there.
+import {execFileSync} from 'node:child_process'; import {randomBytes} from 'node:crypto'; import {writeFileSync, readFileSync, mkdtempSync, rmSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join} from 'node:path';
+const ossl = (...a) => execFileSync('openssl', a, {stdio: ['ignore', 'pipe', 'pipe']});
+export function newKey() { return randomBytes(32).toString('hex'); }
+export function wrapKey(keyHex, pubPem, outFile) { const d = mkdtempSync(join(tmpdir(), 'k-')); try { writeFileSync(join(d, 'k'), keyHex); ossl('pkeyutl', '-encrypt', '-pubin', '-inkey', pubPem, '-pkeyopt', 'rsa_padding_mode:oaep', '-pkeyopt', 'rsa_oaep_md:sha256', '-in', join(d, 'k'), '-out', outFile); } finally { rmSync(d, {recursive: true, force: true}); } }
+export function unwrapKey(keyEnc, privPem) { const d = mkdtempSync(join(tmpdir(), 'k-')); try { ossl('pkeyutl', '-decrypt', '-inkey', privPem, '-pkeyopt', 'rsa_padding_mode:oaep', '-pkeyopt', 'rsa_oaep_md:sha256', '-in', keyEnc, '-out', join(d, 'k')); return readFileSync(join(d, 'k'), 'utf8'); } finally { rmSync(d, {recursive: true, force: true}); } }
+export function encryptFile(keyHex, inFile, outFile) { ossl('enc', '-aes-256-cbc', '-pbkdf2', '-iter', '100000', '-salt', '-pass', 'pass:' + keyHex, '-in', inFile, '-out', outFile); }
+export function decryptFile(keyHex, inFile, outFile) { ossl('enc', '-d', '-aes-256-cbc', '-pbkdf2', '-iter', '100000', '-pass', 'pass:' + keyHex, '-in', inFile, '-out', outFile); }

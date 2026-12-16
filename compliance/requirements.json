@@ -1471,19 +1471,37 @@
     {
      "file": "tools/produce/deliver.mjs",
      "what": "records in_git false + Kaggle rule"
+    },
+    {
+     "file": "tools/delivery/bundle.mjs",
+     "what": "collect, hash, encrypt, verify, open"
+    },
+    {
+     "file": "tools/delivery/upload.mjs",
+     "what": "approval-gated upload stage"
+    },
+    {
+     "file": ".github/workflows/kaggle-upload.yml",
+     "what": "workflow holding the Kaggle secrets"
     }
    ],
    "orchestrator": [
     {
      "file": "tools/engines/adapters.mjs",
      "contains": "deliver.mjs"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "upload.mjs"
     }
    ],
    "status": "In progress",
-   "remaining": "Nothing uploads the final film to Kaggle from the orchestrator; the model is .github/workflows/backup-to-kaggle.yml (on branch kaggle-test). Needs an owner-approved upload stage using the existing GitHub secrets",
-   "dependency": "",
+   "remaining": "Built and tested up to the boundary: bundle, encryption, verification, approval gate, workflow file, delivery record update (all unit-tested, dry-run only). NOT executed: no real push, no workflow run, no Kaggle upload (needs the owner's key pair and DELIVERY_PRIVATE_KEY secret, the owner's per-upload approval, and the workflow on the default branch, i.e. after the owner approves the merge). docs/DELIVERY.md lists the steps.",
+   "dependency": "owner inputs: key pair, secret, upload approval",
    "evidence": [
-    "node tools/ci/check_storage_test.mjs"
+    "node tools/ci/check_storage_test.mjs",
+    "bash tools/delivery/delivery_test.sh",
+    "node tools/engines/engines_test.mjs"
    ]
   },
   {
@@ -2209,10 +2227,11 @@
     }
    ],
    "status": "In progress",
-   "remaining": "Kaggle upload stage not built (see ST-01)",
+   "remaining": "Configs, manifests, check trackers, repair history, run records, delivery records and the bundle/upload stages exist. Upload never executed (see ST-01); Kaggle verification and the delivery record flag after upload are unit-tested only.",
    "dependency": "",
    "evidence": [
-    "node tools/produce/produce_test.mjs"
+    "node tools/produce/produce_test.mjs",
+    "bash tools/delivery/delivery_test.sh"
    ]
   },
   {
@@ -2232,6 +2251,35 @@
    "remaining": "Being updated in this phase; the account copy of the skill (anthropic-skills:damo-shorts) is not changed by this repo",
    "dependency": "",
    "evidence": []
+  },
+  {
+   "id": "ST-07",
+   "source": "PINNED/blueprint/04_storage.md (private files stay private)",
+   "capability": "A film with the owner's voice never travels in readable form over the public repo",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/delivery/crypto.mjs",
+     "what": "hybrid encryption for the owner's public key"
+    },
+    {
+     "file": "tools/delivery/bundle.mjs",
+     "what": "manifest + encrypted bundle + verify/open"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "bundle.mjs make"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Tested with throwaway keys. The owner's real key pair does not exist yet (owner input), so no real bundle can be made.",
+   "dependency": "",
+   "evidence": [
+    "bash tools/delivery/delivery_test.sh"
+   ]
   }
  ]
 }

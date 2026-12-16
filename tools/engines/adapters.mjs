@@ -24,6 +24,11 @@ export function audioStages(p) {   // voice -> words -> captions -> mix -> qc ->
     {id: 'qc', cmd: 'python3 tools/qc/qc_gate.py {run_dir}/final.mp4'},
   ];
 }
+// Kaggle delivery (blueprint 04_storage): only when the production asks for it ("deliver_to_kaggle": true or a "kaggle_upload" approval). bundle = collect + hash + encrypt for the owner's public key; kaggle = push the encrypted
+// bundle to a temporary branch and run the GitHub workflow that holds the Kaggle secrets. The kaggle stage is BLOCKED until the owner's approval is recorded in the production file; nothing here reads or needs a secret.
+export const deliveryStages = (p) => (p.deliver_to_kaggle || p.kaggle_upload) ? [
+  {id: 'bundle', cmd: `node tools/delivery/bundle.mjs make ${p.id} {run_dir}`, blocker: "the owner has not put their RSA public key in delivery/recipient.pem (docs/DELIVERY.md) or the run has no final.mp4"},
+  {id: 'kaggle', cmd: `node tools/delivery/upload.mjs ${p.id} {run_dir}`, needs: [], blocker: "the owner has not approved this upload (productions/<id>.json kaggle_upload) or the bundle is incomplete"}] : [];
 export const recordStage = (p) => ({id: 'record', cmd: `node tools/orchestrate/record.mjs ${p.id} {run_dir} && node tools/produce/deliver.mjs ${p.id} {run_dir}`});
 
 const film3d = {
@@ -38,7 +43,7 @@ const film3d = {
       {id: 'glue', cmd: `node tools/library/project_glue.mjs --check ${glue} ${glueArgs}`, retry: {max: 1, repair: `node tools/library/project_glue.mjs ${glue} ${glueArgs}`}, blocker: 'an asset is not approved for production'},
       {id: 'preview', cmd: `rm -rf film3d/test && CHROME=\${CHROME:-/usr/bin/google-chrome} node tools/render3d/render.mjs ${p.render_project} frames ${p.preview_times ?? '1,4,7,10,13,16,19,22'} 1 && node tools/quality/frame_gate.mjs ${p.plan} film3d/test`, blocker: 'look at film3d/test/*.jpg and fix the plan or the asset'},
       {id: 'render', cmd: `node tools/orchestrate/gh_render.mjs ${p.render_project} ${p.branch ?? 'pipeline'} {run_dir}/render`, blocker: 'GitHub render failed or the film check flagged a defect (failed parts are retried once; the flicker check runs on full renders)'},
-      ...audioStages(p), recordStage(p)];
+      ...audioStages(p), recordStage(p), ...deliveryStages(p)];
   },
 };
 const python2d = {
@@ -53,7 +58,7 @@ const python2d = {
       {id: 'timeline', cmd: `node tools/engines/timeline_2d.mjs ${p.story} {run_dir}/words.json ${wd} --lang ${p.lang ?? 'en'} && python3 tools/audio/envelope.py ${voice} ${wd}/env30.json`, blocker: 'the aligned words do not match the story'},
       {id: 'preview', cmd: `cd src && for t in $(echo ${times} | tr ',' ' '); do ${env} python3 engine.py ${p.story_module ?? 'story_plan'} ../${wd} --still $t ../${wd}/still_$t.png || exit 1; done && cd .. && python3 tools/quality/still_gate.py ${wd} --min-count 1`, blocker: 'engine A failed on a still: read the traceback'},
       {id: 'render', cmd: `mkdir -p {run_dir}/render && cd src && ${env} python3 engine.py ${p.story_module ?? 'story_plan'} ../${wd} ../{run_dir}/render/silent.mp4`, retry: {max: 1}, blocker: 'engine A render failed (engine A renders on this machine: 2 cores, slow; the 20-part GitHub split is not available for it)'},
-      mx, qc, recordStage(p)];
+      mx, qc, recordStage(p), ...deliveryStages(p)];
   },
 };
 const live3d = {
@@ -70,7 +75,7 @@ const live3d = {
       {id: 'plan', cmd: `node tools/engines/live3d_plan.mjs {run_dir}/plan.json --id ${p.id} && node tools/plan/validate_plan.mjs {run_dir}/plan.json --engine live3d`, blocker: "the film's own shots/cameras break a plan rule (shot length, camera, safe frame)"},
       {id: 'preview', cmd: `cd ${inp} && node shoot.mjs --still ${p.preview_times ?? '2,6,10'} ../../{run_dir}/stills && cd ../.. && python3 tools/quality/still_gate.py {run_dir}/stills`, blocker: 'look at the stills'},
       {id: 'render', cmd: `node tools/orchestrate/gh_workflow.mjs w26-live ${p.branch ?? 'pipeline'} {run_dir}/render --branch w26-live-output --file w26_live.mp4`, retry: {max: 1}, blocker: 'the 20-part w26-live workflow failed (failed jobs are retried once inside the tool)'},
-      mx, qc, recordStage(p)];
+      mx, qc, recordStage(p), ...deliveryStages(p)];
   },
 };
 const video3d = {
@@ -81,7 +86,7 @@ const video3d = {
       {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
       ...(p.plan ? [{id: 'plan', cmd: `node tools/plan/validate_plan.mjs ${p.plan} --engine video3d`, blocker: "the recorded plan of the video's shots breaks a rule"}] : []),
       {id: 'render', cmd: `node tools/orchestrate/gh_render.mjs ${p.render_project} ${p.branch ?? 'pipeline'} {run_dir}/render`, blocker: 'GitHub render failed or the film check flagged a defect'},
-      ...audioStages(p), recordStage(p)];
+      ...audioStages(p), recordStage(p), ...deliveryStages(p)];
   },
 };
 export const ENGINES = {film3d, python2d, live3d, video3d};

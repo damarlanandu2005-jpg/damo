@@ -1,0 +1,46 @@
+name: kaggle-upload
+# Moves ONE finished, encrypted delivery bundle from a temporary transport branch into the private Kaggle dataset damo-films-<channel>, proves the download is identical, then deletes the branch.
+# The bundle is encrypted for the owner's public key (delivery/recipient.pem); only the repo secret DELIVERY_PRIVATE_KEY can open it, so a film with the owner's voice is never readable on the public branch.
+# Needs repo secrets KAGGLE_USERNAME, KAGGLE_KEY, DELIVERY_PRIVATE_KEY. Started by tools/delivery/upload.mjs, which refuses to run without the owner's recorded approval. Never run by a push.
+on:
+  workflow_dispatch:
+    inputs:
+      transport_branch: {description: 'temporary branch holding the encrypted bundle (delivery/<id>-<run>)', required: true}
+      channel: {description: 'mani or stickman', required: true}
+      run_id: {description: 'run id of the film (names the files in the dataset)', required: true}
+      confirm: {description: 'type UPLOAD to confirm the owner approved this upload', required: true}
+permissions:
+  contents: write
+concurrency:
+  group: kaggle-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_DATASET_PREFIX: damo-films
+    steps:
+      - name: Refuse without the confirmation word
+        run: '[ "${{ inputs.confirm }}" = "UPLOAD" ] || { echo "confirm must be UPLOAD"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: '${{ inputs.transport_branch }}', path: transport}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: pip install -q kaggle
+      - name: Check the bundle is complete, then decrypt it and check every sha256
+        run: |
+          set -e
+          node tools/delivery/bundle.mjs verify transport
+          umask 077; printf '%s' "${{ secrets.DELIVERY_PRIVATE_KEY }}" > "$RUNNER_TEMP/priv.pem"
+          node tools/delivery/bundle.mjs open transport "$RUNNER_TEMP/priv.pem" result
+          rm -f "$RUNNER_TEMP/priv.pem"
+          ls -la result
+      - name: Upload to the private Kaggle dataset and verify the download is identical
+        run: bash tools/render3d/kaggle_handoff.sh "${{ inputs.channel }}" result "${{ inputs.run_id }}"
+      - name: Delete the temporary transport branch
+        if: always()
+        run: git push origin --delete "${{ inputs.transport_branch }}" || true
