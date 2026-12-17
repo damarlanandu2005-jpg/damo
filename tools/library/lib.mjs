@@ -57,11 +57,13 @@ export function approvalStatus(e) {   // {approved, reason}
   if (a.manifest_sha256 !== manifestHash(e.dir)) return {approved: false, reason: 'approval was given for different files (manifest hash differs)'};
   return {approved: true, reason: 'approved by ' + a.approved_by + ' on ' + a.date, record: a};
 }
-export function approve(id, version, {by, note}) {   // a person's decision; refuses unless the version is frozen and technically passed
+export const OWNER_VISUAL = 'owner_visual', AGENT_NAME = /claude|agent|bot|auto|gate/i;
+export const isOwnerVisual = (a) => !!a && a.basis === OWNER_VISUAL && !!a.approved_by && !AGENT_NAME.test(a.approved_by);   // owner looked at the sheets (Hyderabad method); hash-bound through approvalStatus
+export function approve(id, version, {by, note, basis}) {   // a person's decision; refuses unless the version is frozen and technically passed
   const e = find(id, version); if (!isFrozen(e.dir)) throw new Error(`${id} v${version} is not frozen: cannot approve`);
-  if (!by || !note) throw new Error('approval needs a name and a note');
+  if (!by || !note) throw new Error('approval needs a name and a note'); if (basis && basis !== OWNER_VISUAL) throw new Error('unknown approval basis ' + basis); if (basis === OWNER_VISUAL && AGENT_NAME.test(by)) throw new Error('an owner_visual approval must be given by the owner (a person), not an agent or tool');
   const card = readJson(join(e.dir, 'card.json')); if (card.validation?.technical?.status !== 'pass') throw new Error(`${id} v${version}: technical validation has not passed`);
-  const p = approvalPath(e); mkdirSync(dirname(p), {recursive: true}); writeJson(p, {schema: 1, id, version: e.version, status: 'approved', approved_by: by, date: new Date().toISOString().slice(0, 10), note, manifest_sha256: manifestHash(e.dir)}); return p;
+  const p = approvalPath(e); mkdirSync(dirname(p), {recursive: true}); writeJson(p, {schema: 1, id, version: e.version, status: 'approved', approved_by: by, ...(basis ? {basis} : {}), date: new Date().toISOString().slice(0, 10), note, manifest_sha256: manifestHash(e.dir)}); return p;
 }
 export function revokeApproval(id, version, {by, note}) { const e = find(id, version), p = approvalPath(e); if (!existsSync(p)) throw new Error(`${id} v${version} has no approval record to revoke`); if (!by || !note) throw new Error('revocation needs a name and a note'); writeJson(p, {schema: 1, id, version: e.version, status: 'revoked', revoked_by: by, date: new Date().toISOString().slice(0, 10), note}); return p; }
 // Production retrieval needs ALL of: frozen, manifest identical, no source drift, technical pass, explicit visual approval.

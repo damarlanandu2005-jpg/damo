@@ -5,7 +5,7 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
-import {retrieve, ROOT} from '../library/lib.mjs'; import {resolve as resolveSettings} from '../library/settings.mjs';
+import {retrieve, ROOT, find as findAsset, approvalStatus, isOwnerVisual} from '../library/lib.mjs'; import {resolve as resolveSettings} from '../library/settings.mjs';
 import {load as loadRecord, state as recState, assetSubject} from '../checks/tracker.mjs';
 import {findException} from '../checks/exceptions.mjs';
 import {check as schemaCheck} from './schema_check.mjs';
@@ -31,7 +31,9 @@ export function validatePlan(plan, {lenient = false, root = ROOT, today = new Da
     let rec = null; try { rec = loadRecord('asset', a.id, root); } catch {}
     const subj = (() => { try { return assetSubject(a.id, ROOT, a.version); } catch { return null; } })();
     const st = rec?.rounds ? recState(rec, subj) : null;
-    if (!st || !st.ok) {
+    const ownerOk = (() => { try { return isOwnerVisual(approvalStatus(findAsset(a.id, a.version)).record); } catch { return false; } })();   // approved by the owner for this exact manifest hash
+    if (ownerOk && !(st && st.ok)) { /* owner_visual approval: the owner's own look replaces the AI rounds */ }
+    else if (!st || !st.ok) {
       const why = st ? st.reasons.join('; ') : 'no record', ex = findException(a.id, subj, today, root);
       if (ex) warn(`asset ${a.id}@${a.version}: EXCEPTION in use (${why}); approved by ${ex.approved_by} on ${ex.approved_on}, expires ${ex.expires}: ${ex.reason}`);
       else (lenient ? warn : err)(`asset ${a.id}@${a.version}: no complete 3-round check record (${why}); review it (tools/checks/review_bundle.mjs) or ask the owner for a documented exception`);

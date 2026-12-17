@@ -17,6 +17,9 @@ All three rounds are mandatory and run in order. A round never passes early on t
 - `tools/quality/auto_approve.mjs` writes the library approval (by `auto-gate:checks-1`) only when all of the above hold. The owner can still revoke any approval (`tools/library/cli.mjs revoke`).
 - Production plans check this strictly (`tools/plan/validate_plan.mjs`, strict by default). The only way around a missing record is a written, dated, expiring exception approved by the owner (`checks/exceptions.json`, see docs/QUALITY_GATE.md). Legacy assets are brought in with `tools/checks/review_bundle.mjs`; only assets entering new production need it.
 
+## 2b. Owner-visual approval (owner decision, 2026-12-17, chat)
+The owner may approve an asset by looking at its three-view sheet, the in-scene check and the moving frames (the Hyderabad method) instead of independent AI reviewer rounds. It is recorded as a person's approval with basis `owner_visual` (`node tools/library/cli.mjs owner-approve ...`), is bound to the manifest hash like every other approval, and needs no `checks/records` file. The sections above describe the AI-reviewer path, which stays available but is not required. An agent or tool can never give an owner-visual approval. Objective checks (section 2, first bullet) still run first.
+
 ## 3. What this approval is NOT (limits, stated plainly)
 - The reviewers are separate Claude agents of the same model family. They are NOT independent model providers, so they can share blind spots. Treat approval as strong evidence, not proof.
 - Reviewers judge sampled still frames. Smooth motion, timing and sound are not proven by them.

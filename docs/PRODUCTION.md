@@ -45,3 +45,13 @@ Other pieces added in the later phases:
 
 
 Guards in CI (`.github/workflows/shared-copy-check.yml`, not yet run on GitHub): no new copies of shared files, no media or files over 1 MB in git, no new top-level folder, uploaded videos untouched, compliance tracker consistent, node unit tests.
+
+## Asset workflow: the Hyderabad method (owner decision, 2026-12-17)
+The Hyderabad station film is the quality reference. New 3D worlds are built the same way, and the owner's own look is the approval:
+1. The AI decides from the story which assets and environment parts are needed (no fixed list). Story-critical and foreground things get detail; distant and minor things stay simple.
+2. Build each asset on its own and check it in three steps, the same three as before: **alone** (three-view sheet, day/night/warm), **in the scene** (beside a character, scale, light, shadow, ground contact), **moving** (consecutive frames, clipping, sliding, detached parts).
+3. Run the deterministic checks first, they cost no AI tokens: `node tools/library/validate.mjs` (technical), plus the Hyderabad scans (camera clearance, too-close-to-lens, coplanar surfaces, flicker). Only then show the sheets to the owner.
+4. The owner looks and decides. Approval is recorded with `node tools/library/cli.mjs owner-approve <id> <ver> "<note>" "<owner name>"`. It is bound to the frozen manifest hash: any change to the asset voids it and the asset goes back to step 2.
+5. Approved assets are reused (`node tools/efficiency/review_needed.mjs` lists REUSE / REVIEW): an unchanged approved asset is never checked or shown again.
+6. Assemble the world from approved assets, add life, sound and camera tours, inspect the whole world (placement, light, clipping, flicker, continuity), then ONE final render on GitHub (20 parts) after the checks pass. Use lightweight stills while building and correcting.
+The independent AI-reviewer path (`tools/checks/review_bundle.mjs`, `tools/quality/auto_approve.mjs`) still exists and still works; it is optional. An agent can never give an owner approval (CK-22). Final film review stays the owner's.

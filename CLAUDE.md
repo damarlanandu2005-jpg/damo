@@ -2,7 +2,7 @@
 Owner makes faceless YouTube Shorts for two channels (Mani cast, stickman) with Telugu voice, Indian settings and meme sounds. Same 2D character style and 3D world style for both.
 
 ## Current production path (branch `pipeline`, not yet merged to main)
-Read `docs/PRODUCTION.md` (how a production runs) and `compliance/COMPLIANCE.md` (what is really built and connected, requirement by requirement). New 3D films: `node tools/produce/produce.mjs check|pipeline|run <id>`. Never merge `pipeline` into `main` without the owner's explicit yes. Asset approval is automatic and evidence-based (`PINNED/blueprint/02_checks.md`); the final film review stays the owner's. Do not claim a feature exists unless the compliance tracker says Implemented or Integrated.
+Read `docs/PRODUCTION.md` (how a production runs) and `compliance/COMPLIANCE.md` (what is really built and connected, requirement by requirement). New 3D films: `node tools/produce/produce.mjs check|pipeline|run <id>`. Never merge `pipeline` into `main` without the owner's explicit yes. Asset approval is either automatic and evidence-based or the owner's own look (`owner_visual`, Hyderabad method, `PINNED/blueprint/02_checks.md` 2b); the final film review stays the owner's. Do not claim a feature exists unless the compliance tracker says Implemented or Integrated.
 
 ## Reading order (new chat)
 1. This file. 2. `PINNED/blueprint/00_how_we_work.md`, then `01_look.md`, `02_checks.md`, `03_library.md`, `04_storage.md`, `05_engines_map.md`.

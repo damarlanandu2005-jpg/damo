@@ -27,12 +27,12 @@ if (cmd === 'register') {
   writeJson(join(dir, 'card.json'), card); console.log('registered', id, 'v1: sources', card.source.files.length, 'dependencies', card.dependencies.files.length, 'commit', head.slice(0, 7));
 } else if (cmd === 'freeze') { const e = freeze(id, +ver); console.log('frozen', id, 'v' + ver, '(files read-only, MANIFEST.sha256 written)'); writeIndex();
 } else if (cmd === 'new-version') { const n = newVersion(id, +ver); console.log('created draft', relative(ROOT, n.dir), 'from v' + ver);
-} else if (cmd === 'approve' || cmd === 'revoke') {   // node cli.mjs approve|revoke <id> <ver> "<note>" "<name>"
+} else if (cmd === 'approve' || cmd === 'revoke' || cmd === 'owner-approve') {   // node cli.mjs approve|revoke|owner-approve <id> <ver> "<note>" "<name>"   (owner-approve = the owner looked at the sheets; no AI reviewer rounds needed)
   const [, , , , , note, name, extra] = process.argv, usage = `usage: node cli.mjs ${cmd} <id> <ver> "<note>" "<name>"`;
   if (!id || !ver || !note || !name) { console.error(`${cmd}: missing argument(s). ${usage}`); process.exit(2); }
   if (extra !== undefined) { console.error(`${cmd}: too many arguments (quote the note and the name). ${usage}`); process.exit(2); }
   if (!/^\d+$/.test(ver)) { console.error(`${cmd}: version must be a number, got "${ver}". ${usage}`); process.exit(2); }
-  try { console.log(cmd === 'approve' ? 'approval recorded:' : 'revocation recorded:', (cmd === 'approve' ? approve : revokeApproval)(id, +ver, {by: name, note})); } catch (e) { console.error(`${cmd}: ${e.message}`); process.exit(1); }
+  try { console.log(cmd !== 'revoke' ? 'approval recorded:' : 'revocation recorded:', (cmd === 'revoke' ? revokeApproval : approve)(id, +ver, {by: name, note, basis: cmd === 'owner-approve' ? 'owner_visual' : undefined})); } catch (e) { console.error(`${cmd}: ${e.message}`); process.exit(1); }
 } else if (cmd === 'index') { console.table(writeIndex());
 } else if (cmd === 'verify') { let bad = 0; for (const e of allVersions()) { if (!isFrozen(e.dir)) { console.log(`${e.id} v${e.version}: draft`); continue; } const d = verifyFrozen(e.dir); console.log(`${e.id} v${e.version}: ${d.length ? 'CHANGED ' + d.join('; ') : 'identical to its manifest'}`); bad += d.length; } process.exit(bad ? 1 : 0);
 } else if (cmd === 'repair') { const e = find(id, +ver); if (isFrozen(e.dir)) throw new Error('frozen: add a new version instead'); const p = join(e.dir, 'card.json'), c = readJson(p); c.repair_history.push({date: new Date().toISOString().slice(0, 10), version: +ver, entry: text}); writeJson(p, c);

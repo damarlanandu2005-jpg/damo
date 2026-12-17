@@ -972,7 +972,7 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Reviewers are same-family Claude agents (documented limit); no other provider is allowed without owner approval of cost",
+   "remaining": "Reviewers are same-family Claude agents (documented limit); no other provider is allowed without owner approval of cost Owner decision 2026-12-17: the owner may approve an asset by looking at its sheets instead (CK-22); the AI-reviewer path stays available but is not required.",
    "dependency": "",
    "evidence": [
     "node tools/checks/tracker_test.mjs"
@@ -2452,11 +2452,53 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Wired into produce.mjs check/asset resolution for the real library: an asset is only ready when manifest, source files, approval and the fresh three-round record all match; otherwise needs_review (tested with changed file, stale approval, missing record, no approval). REQUIRED.json is a lower bound with 25 reached files that build paths at run time listed for a human to check. Token counts are self-reported estimates, never measured.",
+   "remaining": "Wired into produce.mjs check/asset resolution for the real library: an asset is only ready when manifest, source files and approval match and either the fresh three-round record or an owner_visual approval (CK-22) is present; otherwise needs_review (tested with changed file, stale approval, missing record, no approval). REQUIRED.json is a lower bound with 25 reached files that build paths at run time listed for a human to check. Token counts are self-reported estimates, never measured.",
    "dependency": "",
    "evidence": [
     "node tools/efficiency/efficiency_test.mjs",
     "node tools/produce/produce_test.mjs"
+   ]
+  },
+  {
+   "id": "CK-22",
+   "source": "owner decision, chat 2026-12-17: follow the Hyderabad method (owner looks at each asset in three views, in the scene and moving) instead of independent AI reviewer rounds",
+   "capability": "Owner-visual approval: a person's approval record with basis owner_visual, bound to the exact frozen manifest hash, counts as sufficient for production use and for the review-reuse gate without three AI reviewer rounds. Agents cannot give it; a changed file or revocation voids it.",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/library/lib.mjs",
+     "what": "approve() accepts basis owner_visual (refuses agent names, unknown bases); isOwnerVisual(); approvalStatus keeps the hash binding"
+    },
+    {
+     "file": "tools/library/cli.mjs",
+     "what": "owner-approve <id> <ver> \"<note>\" \"<name>\" command"
+    },
+    {
+     "file": "tools/efficiency/review_needed.mjs",
+     "what": "owner_visual approval -> REUSE without a three-round record"
+    },
+    {
+     "file": "tools/plan/validate_plan.mjs",
+     "what": "plan validation accepts an owner_visual asset without a complete AI record"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/produce/produce.mjs",
+     "contains": "classify(findAsset"
+    },
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "validate_plan.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Unit-tested at library level with temp copies (tools/library/owner_visual_test.mjs). NOT verified here: the owner-approve CLI command was only syntax-checked (the repo-root esbuild dependency is missing in this environment, so cli_approval_test cannot run). The Hyderabad assets live on branch claude/story3d and are not registered in this library yet. Not proven on a real film. Scene, shot and camera records are still governed by the existing plan switches and were not changed.",
+   "dependency": "",
+   "evidence": [
+    "node tools/library/owner_visual_test.mjs",
+    "node tools/efficiency/efficiency_test.mjs"
    ]
   }
  ]
