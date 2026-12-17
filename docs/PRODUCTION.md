@@ -55,3 +55,10 @@ The Hyderabad station film is the quality reference. New 3D worlds are built the
 5. Approved assets are reused (`node tools/efficiency/review_needed.mjs` lists REUSE / REVIEW): an unchanged approved asset is never checked or shown again.
 6. Assemble the world from approved assets, add life, sound and camera tours, inspect the whole world (placement, light, clipping, flicker, continuity), then ONE final render on GitHub (20 parts) after the checks pass. Use lightweight stills while building and correcting.
 The independent AI-reviewer path (`tools/checks/review_bundle.mjs`, `tools/quality/auto_approve.mjs`) still exists and still works; it is optional. An agent can never give an owner approval (CK-22). Final film review stays the owner's.
+
+### One engine for 3D films (Hyderabad method, in the pipeline)
+- **A film is a folder** with its own world, life (animation as a function of time), camera path, captions and a small entry file; it imports reusable assets from `assets3d/`. `station3d/` (Hyderabad) is the working example and the template: copy its structure, not its objects.
+- **Render:** `projects/<film>.json` + the shared 20-part renderer (`tools/render3d/render.mjs`, `render-project.yml`). Hyderabad runs through it with `station3d/entry_shared.js` (a wrapper; the film files are unchanged) and gives a byte-identical frame to its own `render.mjs`.
+- **Assets:** reusable code assets in `assets3d/` are approved by the owner's look, recorded in `assets3d/APPROVED.json`, bound to the file and everything it imports. `node tools/assets3d/approvals.mjs check <film>` lists NEW and CHANGED assets (the only ones to look at); `approve` records your decision. The 21 Hyderabad assets are registered as approved (owner statement, 2026-12-17).
+- **Pipeline stage:** the `video3d` adapter runs this `assets` check before the render and stops with a plain message if an asset is new or changed.
+- **Not yet true:** the near-lens, clearance and flicker scans are still inside `station3d/film.js`, so a new film copies them with the template; they are not yet a shared module. No new film has been built through this path yet.

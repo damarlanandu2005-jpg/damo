@@ -86,6 +86,7 @@ const video3d = {
     return [
       {id: 'story', cmd: `node tools/story/compile_story.mjs ${p.story}${p.script_gate === false ? '' : ' --gate'}`, blocker: 'fix the story file or the script gate FAIL lines'},
       ...(p.plan ? [{id: 'plan', cmd: `node tools/plan/validate_plan.mjs ${p.plan} --engine video3d`, blocker: "the recorded plan of the video's shots breaks a rule"}] : []),
+      {id: 'assets', cmd: `node tools/assets3d/approvals.mjs check ${p.render_project} --strict`, blocker: 'new or changed assets: the owner looks at them (three-view sheet, in the scene, moving), then node tools/assets3d/approvals.mjs approve <project> <file> --by <owner> --note <text>; approved unchanged assets are never shown again'},
       {id: 'render', cmd: `node tools/orchestrate/gh_render.mjs ${p.render_project} ${p.branch ?? 'pipeline'} {run_dir}/render`, blocker: 'GitHub render failed or the film check flagged a defect'},
       ...audioStages(p), recordStage(p), ...deliveryStages(p)];
   },

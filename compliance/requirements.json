@@ -2500,6 +2500,44 @@
     "node tools/library/owner_visual_test.mjs",
     "node tools/efficiency/efficiency_test.mjs"
    ]
+  },
+  {
+   "id": "CK-23",
+   "source": "owner decision, chat 2026-12-17: one production engine with reusable assets, built the Hyderabad way",
+   "capability": "Code assets in assets3d/ are approved by the owner's look, bound to the file hash and its imports; the video3d engine stops before render if a used asset is NEW or CHANGED; Hyderabad (station3d) renders through the shared 20-part renderer with a wrapper entry",
+   "kind": "code",
+   "pipeline": true,
+   "implementation": [
+    {
+     "file": "tools/assets3d/approvals.mjs",
+     "what": "check / approve / revoke per assets3d file, esbuild import graph, agent names refused"
+    },
+    {
+     "file": "assets3d/APPROVED.json",
+     "what": "21 Hyderabad assets registered as owner-approved (owner statement in chat)"
+    },
+    {
+     "file": "projects/station3d.json",
+     "what": "Hyderabad on the shared renderer"
+    },
+    {
+     "file": "station3d/entry_shared.js",
+     "what": "thin wrapper (window.done/TOTAL/FPS); film files unchanged"
+    }
+   ],
+   "orchestrator": [
+    {
+     "file": "tools/engines/adapters.mjs",
+     "contains": "tools/assets3d/approvals.mjs"
+    }
+   ],
+   "status": "Integrated",
+   "remaining": "Proven: a frame rendered through the shared renderer is byte-identical to Hyderabad's own render.mjs (t=35 s, 540 px); approvals unit-tested on a temp repo. NOT done: the full film was not rendered through render-project.yml (GitHub), and station3d's own workflow output file names differ from the shared renderer's. The near-lens, clearance and flicker scans are still inside station3d/film.js, not a shared module. No new film has been built through this path. The Hyderabad registration rests on the owner's chat statement, not on a recorded review.",
+   "dependency": "",
+   "evidence": [
+    "node tools/assets3d/approvals_test.mjs",
+    "node tools/engines/engines_test.mjs"
+   ]
   }
  ]
 }

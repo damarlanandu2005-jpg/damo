@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "assets": {
+  "assets3d/kit.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "b73e7b25ae6953555828d79b951ce72d5e5ea208e01e7dafa9d08a278428849e",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/heritage.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "e2ed33e9ef740c9eb6921abf220bee2bdf0f987fe8522be680c47fa80108e5b0",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/signs.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "ad70eff9d3f829ef1e5d6c9928104c40c6a3d62329d2d7679b2e119d3fe25182",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/building.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "e0782770c50cf2d40bc8399090d5dcfa947d7eb0b204a2a9b5b301f2ed6f2aa3",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/bench.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "9c6e7cb699cee7b826767ba0f48df06b984c30a4ba9dae41a7f245308d15e0e5",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/trackside.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "a7d6470b1a75dbc287d81195701c0b7783ad7986d8a93cd450a15ec5c0bf6f86",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/stick.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "c3357155e07dc8b01b3ea9b92d13dc10061149136136e9e5999ff7f32724da71",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/motion.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "97144e7604f1be79119cec61df7b76f568f0f6e1a797d3a86860a619111944c1",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/person.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "dec48b7e5f5bb794c35e5c7a9c8b5a4a997300ed0ae1a926916ef866664fd2d5",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/cast.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "1dbefef73af0983e8d298ce4cb94aa546c97ecbcd937c40e7d22f77425e77a56",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/train.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "2315889437f6d10c007e10e627d4e0916fc000259e78f98455af74a2755f53e0",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/props.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "b70a514f14a644a3e002f5211124f813d87988a492063b316a6ceaaa4863fdc2",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/hall.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "446681e89aecb124450b335b4549be16aa996d29a760536595908a2341ffcd3a",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/street.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "834b263c346a06ea411ee6b6abf9436e0cd3dfbf5adcaa358e3975da5fc9b705",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/backdrop.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "5bea5d66ecbec04c04ecfcac44712306b9b5d64f250662599a8fde473b16700d",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/people.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "201b52294d879c01de40c07b686f6113520badb7948421094f4a6d5f06d2b9e5",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/animals.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "7938359151dc7226a75c83f1184e47f684b5d9f66f3db4c7e22c4cfdb3a464c2",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/goods.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "754e4830be9d0de6f7385b5774c5c7e9e1ef055d535a5fcf70d36798389e7cf4",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/metro.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "d30fbc1f2b83b9b8ce7fb6e499c31ef96e5bf6e0544cfdfad1a05bddcc2e8ec3",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/bus.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "af83344a2d90da51059f1fcef9239501e5d728a9cb86ad17163483ba9ccd8be7",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/fonts.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "f6d88ef7955740dc3e5d0ab6675acd2202ae5a5d8bc776e608f40ddd44d9db5a",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  }
+ }
+}

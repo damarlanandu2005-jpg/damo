@@ -1,0 +1,44 @@
+{
+  "project": "station3d",
+  "folder": "station3d",
+  "entry": "entry_shared.js",
+  "engine": "three.js in headless Chrome (SwiftShader, no GPU), one window.frame(t) per frame",
+  "esbuild_flags": [
+    "--bundle",
+    "--format=iife",
+    "--loader:.woff2=dataurl",
+    "--alias:three=./node_modules/three",
+    "--alias:@fontsource=./node_modules/@fontsource"
+  ],
+  "scale_define": "SCALE",
+  "env_hooks": [],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frame_dir_test": "test",
+  "frame_dir_full": "frames",
+  "frame_digits": 5,
+  "parts": 20,
+  "chrome_version": "158.0.8127.88",
+  "chrome_args": [
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--allow-file-access-from-files"
+  ],
+  "video": {
+    "name": "silent.mp4",
+    "codec": "libx264",
+    "preset": null,
+    "crf": 19,
+    "maxrate": null,
+    "bufsize": null,
+    "pix_fmt": "yuv420p"
+  },
+  "audio": null,
+  "flicker_check": true,
+  "verified": [
+    "entry_shared.js is a thin wrapper; film.js, world.js, life.js, path.js are unchanged",
+    "not run through the GitHub workflow"
+  ]
+}
