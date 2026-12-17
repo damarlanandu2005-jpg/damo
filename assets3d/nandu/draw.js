@@ -135,7 +135,11 @@ function lower(c, o, J, p) {
   const sit = p.sit, b = o.bottom;
   if (b === 'saree' || b === 'skirt') {
     const top = -870 + p.dy + sit * 175, bot = -28 + Math.min(0, p.dy), sway = (J.footL[0] + J.footR[0]) * 0.25 + p.dx, side = Math.abs(p.yaw) > 0.85 && !p.back, w = (425 + sit * 60) * (side ? 0.74 : 1);
-    const f = (k) => { const a = side ? 190 : 270; k.moveTo(-a + p.dx, top); k.lineTo(a + p.dx, top); k.bezierCurveTo(a + 100 + p.dx, top + 250, w + sway, bot - 330, w - 5 + sway, bot); k.lineTo(-w + 5 + sway, bot + 6); k.bezierCurveTo(-w + sway, bot - 330, -a - 100 + p.dx, top + 250, -a + p.dx, top); };
+    // when the body bends, the top of the skirt swings forward with it so no gap opens at the waist
+    const lean = (p.lean || 0) * 0.8, hx = J.hips[0], hy = J.hips[1], cs = Math.cos(lean), sn = Math.sin(lean), up = 90 * Math.min(1, Math.abs(lean) * 1.6);
+    const tp = (x, y) => { const dx = x - hx, dy = y - up - hy; return [hx + dx * cs - dy * sn, hy + dx * sn + dy * cs]; };
+    const f = (k) => { const a = side ? 190 : 270, tl = tp(-a + p.dx, top), tr = tp(a + p.dx, top), cr = tp(a + 100 + p.dx, top + 250), cl = tp(-a - 100 + p.dx, top + 250);
+      k.moveTo(tl[0], tl[1]); k.lineTo(tr[0], tr[1]); k.bezierCurveTo(cr[0], cr[1], w + sway, bot - 330, w - 5 + sway, bot); k.lineTo(-w + 5 + sway, bot + 6); k.bezierCurveTo(-w + sway, bot - 330, cl[0], cl[1], tl[0], tl[1]); };
     part(c, o.c2, f, [-w + sway, top, w * 2, bot - top], {gloss: true, deco: (k) => {
       k.fillStyle = o.zari; k.fillRect(-600, bot - 75, 1200, 52);
       for (let i = -2.5; i <= 2.5; i++) line(k, 'rgba(90,40,50,.22)', 11, (m) => { m.moveTo(p.dx + i * 48, top + 20); m.lineTo(sway + i * 92, bot - 10); });
@@ -162,7 +166,7 @@ export const EXPRESSIONS = Object.keys(EXPR);
 // pink cheek make-up for everyone: just a touch on the men and boys, a bit more on the women and girls
 export function blush(c, x, y, sp, e = {}) {
   if (sp.noBlush) return;
-  const a = (sp.lashes ? 0.5 : 0.24) + (e.blush ? 0.25 : 0);
+  const a = ((sp.lashes ? 0.5 : 0.24) + (e.blush ? 0.25 : 0)) * (e.fade ?? 1);
   c.save(); c.translate(x, y); c.scale(1, 0.62);
   const g = c.createRadialGradient(0, 0, 8, 0, 0, 96);
   g.addColorStop(0, `rgba(240,62,128,${a})`); g.addColorStop(0.6, `rgba(240,62,128,${a * 0.6})`); g.addColorStop(1, 'rgba(240,62,128,0)');
@@ -270,7 +274,11 @@ function head(c, sp, o, p) {
   part(c, sp.skin, (k) => k.ellipse(nx, 41, nw, nh, 0, 0, TAU), [nx - nw, 41 - nh, nw * 2, nh * 2], {lw: 8});
   if (ay <= 0.85) for (const s of [-1, 1]) oval(c, nx + s * 22, 59, 9, 9, 'rgba(60,20,25,.5)');
   c.globalAlpha = 0.6; oval(c, nx - 21, 17, 11, 5, '#fff', 0, -0.5); c.globalAlpha = 1;
-  for (const s of [-1, 1]) if (!(ay > 0.85 && s === Math.sign(yaw))) blush(c, cx + fx + s * 232, 70, sp, e);
+  for (const s of [-1, 1]) if (!(ay > 0.85 && s === Math.sign(yaw))) {
+    // turned head: cheeks follow the face, the far one is pulled in and made narrower so it stays on the face
+    const far = Math.max(0, s * yaw), x = cx + fx + s * 232 * (1 - 0.3 * ay) - s * 95 * far;
+    c.save(); c.translate(x, 70); c.scale(1 - 0.5 * far, 1); blush(c, 0, 0, sp, {...e, fade: 1 - 0.4 * far}); c.restore();
+  }
   const my = sp.stache ? 262 : 226;
   mouth(c, fx * (ay > 0.85 ? 1.45 : 1), my, e, p, sp);
   if (tr?.stache && sp.stache) tr.stache(c);
