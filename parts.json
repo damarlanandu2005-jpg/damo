@@ -1,0 +1,20 @@
+{"part":0,"frames":12,"total":228,"load_s":3.605,"frames_s":4.131,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":1,"frames":12,"total":228,"load_s":4.171,"frames_s":3.78,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":10,"frames":11,"total":228,"load_s":4.978,"frames_s":2.477,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":11,"frames":11,"total":228,"load_s":2.193,"frames_s":4.586,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":12,"frames":11,"total":228,"load_s":1.381,"frames_s":2.177,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":13,"frames":11,"total":228,"load_s":5.296,"frames_s":2.442,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":14,"frames":11,"total":228,"load_s":2.085,"frames_s":3.789,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":15,"frames":11,"total":228,"load_s":5.889,"frames_s":2.817,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":16,"frames":11,"total":228,"load_s":1.306,"frames_s":2.114,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":17,"frames":11,"total":228,"load_s":1.869,"frames_s":3.1,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":18,"frames":11,"total":228,"load_s":2.535,"frames_s":2.534,"cpu":"Intel(R) Xeon(R) 6973P-C"}
+{"part":19,"frames":11,"total":228,"load_s":2.606,"frames_s":3.5,"cpu":"INTEL(R) XEON(R) PLATINUM 8573C"}
+{"part":2,"frames":12,"total":228,"load_s":2.14,"frames_s":2.357,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":3,"frames":12,"total":228,"load_s":2.749,"frames_s":2.701,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":4,"frames":12,"total":228,"load_s":2.123,"frames_s":4.384,"cpu":"AMD EPYC 7763 64-Core Processor"}
+{"part":5,"frames":12,"total":228,"load_s":1.813,"frames_s":3.364,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":6,"frames":12,"total":228,"load_s":2.795,"frames_s":3.593,"cpu":"AMD EPYC 9V74 80-Core Processor"}
+{"part":7,"frames":12,"total":228,"load_s":5.75,"frames_s":2.618,"cpu":"Intel(R) Xeon(R) 6975P-C"}
+{"part":8,"frames":11,"total":228,"load_s":1.365,"frames_s":2.144,"cpu":"AMD EPYC 9V45 96-Core Processor"}
+{"part":9,"frames":11,"total":228,"load_s":2.26,"frames_s":2.205,"cpu":"AMD EPYC 9V45 96-Core Processor"}
