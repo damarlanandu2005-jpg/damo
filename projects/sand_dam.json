@@ -1,0 +1,22 @@
+{
+  "project": "sand_dam",
+  "folder": "films/sand_dam",
+  "entry": "main.js",
+  "engine": "three.js in headless Chrome (SwiftShader, no GPU), one window.frame(t) per frame",
+  "esbuild_flags": ["--bundle", "--format=iife", "--loader:.ttf=dataurl", "--alias:three=./node_modules/three"],
+  "scale_define": "SCALE",
+  "env_hooks": [],
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frame_dir_test": "test",
+  "frame_dir_full": "out/fr",
+  "frame_digits": 4,
+  "parts": 20,
+  "chrome_version": "158.0.8127.88",
+  "chrome_args": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
+  "video": {"name": "silent.mp4", "codec": "libx264", "preset": "slow", "crf": 20, "maxrate": "11M", "bufsize": "22M", "pix_fmt": "yuv420p"},
+  "audio": null,
+  "flicker_check": true,
+  "verified": []
+}

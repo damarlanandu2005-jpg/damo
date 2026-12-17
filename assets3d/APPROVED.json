@@ -7,7 +7,7 @@
    "hash": "b73e7b25ae6953555828d79b951ce72d5e5ea208e01e7dafa9d08a278428849e",
    "approved_by": "owner (chat)",
    "date": "2026-12-17",
-   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
   },
   "assets3d/heritage.js": {
    "status": "approved",
@@ -23,7 +23,7 @@
    "hash": "ad70eff9d3f829ef1e5d6c9928104c40c6a3d62329d2d7679b2e119d3fe25182",
    "approved_by": "owner (chat)",
    "date": "2026-12-17",
-   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
   },
   "assets3d/building.js": {
    "status": "approved",
@@ -47,7 +47,7 @@
    "hash": "a7d6470b1a75dbc287d81195701c0b7783ad7986d8a93cd450a15ec5c0bf6f86",
    "approved_by": "owner (chat)",
    "date": "2026-12-17",
-   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
   },
   "assets3d/stick.js": {
    "status": "approved",
@@ -135,7 +135,7 @@
    "hash": "7938359151dc7226a75c83f1184e47f684b5d9f66f3db4c7e22c4cfdb3a464c2",
    "approved_by": "owner (chat)",
    "date": "2026-12-17",
-   "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
   },
   "assets3d/goods.js": {
    "status": "approved",
@@ -168,6 +168,22 @@
    "approved_by": "owner (chat)",
    "date": "2026-12-17",
    "note": "Hyderabad station film: owner looked at all assets and passed them, none failed (owner statement in chat, 2026-12-17)"
+  },
+  "assets3d/sand_dam.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "3ffaca521593c9f0ff91539810d7247056df89a2cdb27b0a7c2d834e600ee504",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
+  },
+  "assets3d/mani_actor.js": {
+   "status": "approved",
+   "basis": "owner_visual",
+   "hash": "f063b904a4e8b3aee24cbe237a018a7b21d64e31e06ff77fa93d5e778e75ea52",
+   "approved_by": "owner (chat)",
+   "date": "2026-12-17",
+   "note": "owner saw the sheets and stills 2026-12-17 and said: Ok build it"
   }
  }
 }
