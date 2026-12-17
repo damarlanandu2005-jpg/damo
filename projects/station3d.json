@@ -16,7 +16,7 @@
   "height": 1920,
   "fps": 30,
   "frame_dir_test": "test",
-  "frame_dir_full": "frames",
+  "frame_dir_full": "out/fr",
   "frame_digits": 5,
   "parts": 20,
   "chrome_version": "158.0.8127.88",

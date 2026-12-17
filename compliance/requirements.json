@@ -2532,7 +2532,7 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Proven: a frame rendered through the shared renderer is byte-identical to Hyderabad's own render.mjs (t=35 s, 540 px); approvals unit-tested on a temp repo. NOT done: the full film was not rendered through render-project.yml (GitHub), and station3d's own workflow output file names differ from the shared renderer's. The near-lens, clearance and flicker scans are still inside station3d/film.js, not a shared module. No new film has been built through this path. The Hyderabad registration rests on the owner's chat statement, not on a recorded review.",
+   "remaining": "Proven: a frame rendered through the shared renderer is byte-identical to Hyderabad's own render.mjs (t=35 s, 540 px); approvals unit-tested on a temp repo. NOT done: the full film was not rendered through render-project.yml (GitHub), and the frame folder is out/fr (the shared workflow only uploads out/), unlike station3d's own workflow. The near-lens, clearance and flicker scans are still inside station3d/film.js, not a shared module. No new film has been built through this path. The Hyderabad registration rests on the owner's chat statement, not on a recorded review.",
    "dependency": "",
    "evidence": [
     "node tools/assets3d/approvals_test.mjs",
