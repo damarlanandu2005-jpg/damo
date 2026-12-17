@@ -2532,7 +2532,7 @@
     }
    ],
    "status": "Integrated",
-   "remaining": "Proven: a frame rendered through the shared renderer is byte-identical to Hyderabad's own render.mjs (t=35 s, 540 px); approvals unit-tested on a temp repo. NOT done: the full film was not rendered through render-project.yml (GitHub), and the frame folder is out/fr (the shared workflow only uploads out/), unlike station3d's own workflow. The near-lens, clearance and flicker scans are still inside station3d/film.js, not a shared module. No new film has been built through this path. The Hyderabad registration rests on the owner's chat statement, not on a recorded review.",
+   "remaining": "GitHub run 50021772339 (shared render-project workflow, pipeline 0430de7): all 20 parts rendered, 3255 frames, 1080x1920 at 30 fps, silent.mp4 joined (108.5 s); every structural check passed. The flicker check FAILED: 41 frames flagged (43.97-47.10 s, 55.57-61.13 s, 70.27 s, 80.47-82.97 s, largest patch 3115 px). In the contact sheet the flagged frames show people, pillars or trees passing close to the lens; not yet judged whether this is camera clipping, a detector false alarm or the known dark-floor-patch issue. A 40-frame slice run (50021204869) passed. Proven earlier: a shared-renderer frame is byte-identical to station3d/render.mjs (t=35 s, 540 px); approvals unit-tested on a temp repo. NOT done: sound (the shared renderer never mixes sound; station3d's own sound.py is separate); the near-lens, clearance and flicker scans are still inside station3d/film.js, not a shared module; no new film has been built through this path; the Hyderabad registration rests on the owner's chat statement, not on a recorded review.",
    "dependency": "",
    "evidence": [
     "node tools/assets3d/approvals_test.mjs",
